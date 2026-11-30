@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Fail-closed structural checks for the StoryBuilder static Pages site."""
+
+from __future__ import annotations
+
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+
+class SiteAudit(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: list[str] = []
+        self.fragments: list[str] = []
+        self.local_paths: list[str] = []
+        self.errors: list[str] = []
+        self.h1_count = 0
+        self.main_count = 0
+        self.html_lang = False
+        self.anchor_stack: list[dict[str, object]] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        element_id = values.get("id")
+        if element_id:
+            if element_id in self.ids:
+                self.errors.append(f"duplicate id: {element_id}")
+            self.ids.append(element_id)
+
+        if tag == "html":
+            self.html_lang = bool(values.get("lang"))
+        elif tag == "h1":
+            self.h1_count += 1
+        elif tag == "main":
+            self.main_count += 1
+        elif tag == "img" and values.get("alt") is None:
+            self.errors.append("image is missing alt text")
+        elif tag == "a":
+            self.anchor_stack.append({
+                "href": values.get("href", ""),
+                "label": values.get("aria-label") or values.get("title") or "",
+                "text": "",
+                "target": values.get("target", ""),
+                "rel": (values.get("rel") or "").lower().split(),
+            })
+
+        if tag == "a":
+            href = values.get("href") or ""
+            parsed = urlsplit(href)
+            if parsed.scheme and parsed.scheme not in ("https", "mailto"):
+                self.errors.append(f"unsupported link scheme: {href}")
+            elif href.startswith("#"):
+                self.fragments.append(unquote(href[1:]))
+            elif not parsed.scheme and not parsed.netloc:
+                path = unquote(parsed.path)
+                if path:
+                    self.local_paths.append(path)
+            if values.get("target") == "_blank":
+                rel = (values.get("rel") or "").lower().split()
+                if "noopener" not in rel or "noreferrer" not in rel:
+                    self.errors.append(f"target=_blank link must set rel=noopener noreferrer: {href}")
+
+    def handle_data(self, data: str) -> None:
+        for anchor in self.anchor_stack:
+            anchor["text"] = str(anchor["text"]) + data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self.anchor_stack:
+            anchor = self.anchor_stack.pop()
+            if not str(anchor["label"]).strip() and not str(anchor["text"]).strip():
+                self.errors.append(f"link has no accessible name: {anchor['href']}")
+
+
+def main() -> int:
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
+    page = root / "index.html"
+    if not page.is_file():
+        print(f"FAIL: missing entry point: {page}", file=sys.stderr)
+        return 1
+
+    audit = SiteAudit()
+    audit.feed(page.read_text(encoding="utf-8"))
+    audit.close()
+
+    if not audit.html_lang:
+        audit.errors.append("html element must declare a language")
+    if audit.h1_count != 1:
+        audit.errors.append(f"expected exactly one h1, found {audit.h1_count}")
+    if audit.main_count != 1:
+        audit.errors.append(f"expected exactly one main landmark, found {audit.main_count}")
+
+    known_ids = set(audit.ids)
+    for fragment in audit.fragments:
+        if fragment not in known_ids:
+            audit.errors.append(f"fragment target does not exist: #{fragment}")
+
+    for relative in audit.local_paths:
+        candidate = (root / relative).resolve()
+        if root not in candidate.parents and candidate != root:
+            audit.errors.append(f"local link escapes the site root: {relative}")
+        elif not candidate.is_file():
+            audit.errors.append(f"local link target does not exist: {relative}")
+
+    if audit.errors:
+        for error in audit.errors:
+            print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+
+    print(
+        "PASS: StoryBuilder Pages structure validated "
+        f"({len(audit.ids)} unique IDs, {len(audit.fragments)} fragments, "
+        f"{len(audit.local_paths)} local file links, {audit.h1_count} h1, "
+        f"{audit.main_count} main landmark)."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
