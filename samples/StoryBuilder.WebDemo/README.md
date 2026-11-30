@@ -52,7 +52,7 @@ The studios are different views into one evolving workspace. Revisit earlier rec
 - **Page Compositions:** section layouts, exact visual-revision selection, image/text regions, focal point, fit, layer order, and discovery gates.
 - **Reader and Book Preview:** read-only composition preview and deterministic manuscript/book output.
 
-For the domain meanings and limits of these records, see [Story Domain Contract](../../docs/STORY_DOMAIN_CONTRACT.md), [Historical Discovery and Place-Based Lore](../../docs/HISTORICAL_DISCOVERY_AND_PLACE_BASED_LORE.md), [Visual Asset Records](../../docs/VISUAL_ASSET_RECORDS.md), and [Page Composition](../../docs/PAGE_COMPOSITION.md).
+For the domain meanings and limits of these records, see [Story Domain Contract](../../docs/STORY_DOMAIN_CONTRACT.md), [Historical Discovery and Place-Based Lore](../../docs/HISTORICAL_DISCOVERY_AND_PLACE_BASED_LORE.md), [Visual Asset Records](../../docs/VISUAL_ASSET_RECORDS.md).
 
 ## City and external place boundary
 
