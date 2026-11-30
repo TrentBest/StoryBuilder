@@ -7,12 +7,12 @@
 
 # ✳️ 00 StoryBuilder
 
-[![Build and test](https://img.shields.io/github/actions/workflow/status/TrentBest/StoryBuilder/dotnet.yml?branch=development&style=flat-square&logo=github)](https://github.com/TrentBest/StoryBuilder/actions/workflows/dotnet.yml)
+[![Build and test](https://img.shields.io/github/actions/workflow/status/TrentBest/StoryBuilder/dotnet.yml?branch=development&style=flat-square&logo=github)](https://github.com/TrentBest/StoryBuilder/actions/workflows/dotnet.yml) [![Pages](https://img.shields.io/github/actions/workflow/status/TrentBest/StoryBuilder/pages.yml?branch=development&style=flat-square&logo=github)](https://github.com/TrentBest/StoryBuilder/actions/workflows/pages.yml)
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/StoryBuilder/actions/workflows/sith-policy.yml)
 **Build the Experience. Compose its history. Let the campaign make it live.**
 
-**[Explore the StoryBuilder Pages experience](https://trentbest.github.io/StoryBuilder/)** — a guided tour of the authoring journey, Workshop boundaries, and source-backed proof.
+**[Explore the StoryBuilder Pages experience](https://trentbest.github.io/StoryBuilder/)** — a guided tour of the authoring journey, Workshop boundaries, and source-backed proof. See the [CiAi repository manifest](.ciai/repository.json) and [declared workstreams](.ciai/progress.json) for the machine-readable dependency and readiness contracts.
 
 ## 🟦 01 What
 
