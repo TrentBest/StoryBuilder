@@ -1,6 +1,7 @@
 {
   "schema": "ciai.repository.v2",
   "repository": "TrentBest/StoryBuilder",
+  "observerProfile": null,
   "badges": [
     {
       "id": "dotnet-build",
@@ -24,6 +25,10 @@
       "capability": "optional record lifecycle adapter"
     },
     {
+      "repository": "TrentBest/TheSingularityWorkshop.CiAi",
+      "capability": "pinned Pages artifact deployer and repository manifest validation"
+    },
+    {
       "repository": "TrentBest/TheSingularityWorkshop.FSM_COS",
       "capability": "host-side MicroBundle composition adapter and integration tests"
     },
@@ -32,20 +37,25 @@
       "capability": "binary workspace stream contract"
     },
     {
-      "repository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
-      "capability": "authoring capability bundle contract"
-    },
-    {
       "repository": "TrentBest/TheSingularityWorkshop.GUI",
       "capability": "pinned GUI.Core and GUI.SVG source submodule"
     },
     {
-      "repository": "TrentBest/TheSingularityWorkshop.CiAi",
-      "capability": "pinned Pages artifact deployer and repository manifest validation"
+      "repository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
+      "capability": "authoring capability bundle contract"
     }
   ],
   "extensions": [],
   "relationships": [
+    {
+      "relationshipId": "storybuilder-ciai-pages-deployer",
+      "contractVersion": 1,
+      "kind": "BuildDependency",
+      "sourceRepository": "TrentBest/StoryBuilder",
+      "targetRepository": "TrentBest/TheSingularityWorkshop.CiAi",
+      "artifactKind": "reusable-pages-artifact-deployer",
+      "authorityRepository": "TrentBest/TheSingularityWorkshop.CiAi"
+    },
     {
       "relationshipId": "storybuilder-fsm-api-lifecycle",
       "contractVersion": 1,
@@ -74,15 +84,6 @@
       "authorityRepository": "TrentBest/TheSingularityWorkshop.FSM_Serialization"
     },
     {
-      "relationshipId": "storybuilder-microbundle-domain",
-      "contractVersion": 1,
-      "kind": "BuildDependency",
-      "sourceRepository": "TrentBest/StoryBuilder",
-      "targetRepository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
-      "artifactKind": "authoring-capability-bundle-contract",
-      "authorityRepository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain"
-    },
-    {
       "relationshipId": "storybuilder-gui-presentation",
       "contractVersion": 1,
       "kind": "BuildDependency",
@@ -92,13 +93,13 @@
       "authorityRepository": "TrentBest/TheSingularityWorkshop.GUI"
     },
     {
-      "relationshipId": "storybuilder-ciai-pages-deployer",
+      "relationshipId": "storybuilder-microbundle-domain",
       "contractVersion": 1,
       "kind": "BuildDependency",
       "sourceRepository": "TrentBest/StoryBuilder",
-      "targetRepository": "TrentBest/TheSingularityWorkshop.CiAi",
-      "artifactKind": "reusable-pages-artifact-deployer",
-      "authorityRepository": "TrentBest/TheSingularityWorkshop.CiAi"
+      "targetRepository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
+      "artifactKind": "authoring-capability-bundle-contract",
+      "authorityRepository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain"
     }
   ],
   "adp": null
