@@ -16,6 +16,8 @@ The site is built from `site/` and published as one Pages artifact. The reposito
 
 The reusable workflow is pinned to CiAi commit `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. At the time this integration was added, the reusable workflow existed on CiAi `development`, not `master`. The pin is immutable and must be deliberately reviewed/updated when CiAi publishes a newer approved contract.
 
+StoryBuilder also declares `.ciai/repository.json` using CiAi manifest v2. It records direct repository dependencies and typed `BuildDependency` relationships with explicit authority owners. The pinned CiAi repository validator runs in the .NET workflow against the exact event commit. `.ciai/progress.json` defines seven weighted workstreams; every workstream is currently `not-assessed`, so weighted readiness is intentionally unavailable rather than guessed. A separate CI job runs CiAi's progress validator. Both declarations are copied into the published Pages artifact for inspection.
+
 This is a consumer of CiAi's existing reusable artifact deployer. It is not evidence that the broader CiAi `WithPages` composition API, host adapter, exact deployment evidence, or durable last-known-good retention is complete. Those capabilities are tracked in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
 
 ## Evidence semantics
