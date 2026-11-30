@@ -62,6 +62,7 @@ jobs:
               encoding="utf-8",
           )
           PY
+          python tools/validate-pages.py _site
           test -s _site/index.html
           test -s _site/build.json
           test -s _site/repository.json
