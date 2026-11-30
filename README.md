@@ -12,6 +12,8 @@
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/StoryBuilder/actions/workflows/sith-policy.yml)
 **Build the Experience. Compose its history. Let the campaign make it live.**
 
+**[Explore the StoryBuilder Pages experience](https://trentbest.github.io/StoryBuilder/)** — a guided tour of the authoring journey, Workshop boundaries, and source-backed proof.
+
 ## 🟦 01 What
 
 StoryBuilder is a workbench for **creating and running stories**. It records how an Experience or Tool is built, gives authors low-friction ways to define characters and worlds, and helps campaigns preserve choices, events, and continuity. Its longer-term direction is a GM workbench: the story that is actually happening to the players, prepared and operated through a campaign dashboard.
