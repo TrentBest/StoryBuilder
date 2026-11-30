@@ -1,0 +1,65 @@
+{
+  "schema": "ciai.progress.v1",
+  "repository": "TrentBest/StoryBuilder",
+  "title": "StoryBuilder development",
+  "updatedUtc": "2026-11-30T00:35:14.301Z",
+  "method": "weighted-workstreams-v1",
+  "workstreams": [
+    {
+      "id": "authoring-domain",
+      "label": "Authoring domain and story semantics",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "provenance-continuity",
+      "label": "Attribution, provenance, canon, and continuity",
+      "weight": 20,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "composition-adapters",
+      "label": "MicroBundle composition and Workshop technology integration",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "persistence-publication",
+      "label": "Workspace persistence and publication lineage",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "interactive-experience",
+      "label": "Interactive authoring, GUI presentation, and visualization",
+      "weight": 15,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "campaign-runtime",
+      "label": "Campaign operation and runtime delivery boundaries",
+      "weight": 10,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    },
+    {
+      "id": "docs-evidence",
+      "label": "Documentation, demonstrations, and reproducible evidence",
+      "weight": 5,
+      "completionPercent": null,
+      "assessmentStatus": "not-assessed",
+      "evidence": []
+    }
+  ]
+}
