@@ -1,0 +1,43 @@
+# StoryBuilder Pages experience
+
+## Purpose
+
+The StoryBuilder Pages site is the public front door for understanding the repository. It is an evidence index and guided product narrative, not a hosted StoryBuilder server and not a replacement for the source README, technical documentation, tests, or interactive WebDemo.
+
+The site is built from `site/` and published as one Pages artifact. The repository owns the content and artifact assembly. CiAi's reusable workflow owns only the final artifact deployment step.
+
+## Publication path
+
+1. A push to `development` or a pull request targeting `development` runs the Pages build.
+2. The build copies `site/` into the output directory, writes `build.json` with repository/ref/full SHA/workflow/run/attempt identity, and validates the entry point and provenance record.
+3. The build uploads the complete artifact using a pinned GitHub Action.
+4. Only a push to `development`, or a manual dispatch explicitly targeting `development`, calls CiAi's reusable `deploy-pages.yml` workflow.
+5. Pull requests build and validate but do not deploy.
+
+The reusable workflow is pinned to CiAi commit `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. At the time this integration was added, the reusable workflow existed on CiAi `development`, not `master`. The pin is immutable and must be deliberately reviewed/updated when CiAi publishes a newer approved contract.
+
+This is a consumer of CiAi's existing reusable artifact deployer. It is not evidence that the broader CiAi `WithPages` composition API, host adapter, exact deployment evidence, or durable last-known-good retention is complete. Those capabilities are tracked in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
+
+## Evidence semantics
+
+The generated `build.json` identifies the exact source commit and Actions run that assembled the Pages artifact. It proves the provenance of this static site build. It does not prove:
+- that StoryBuilder's full .NET build or tests passed;
+- that every feature described on the site has been independently verified on this exact commit;
+- that the interactive WebDemo is hosted by GitHub Pages;
+- that a neighboring repository integration is complete;
+- that a Pages deployment is authorization for a package release or any other privileged operation.
+
+The repository's .NET workflow remains the source of build/test evidence. Pages build and deployment outcomes are separate provider facts.
+
+## Content rules
+
+- Describe implemented behavior separately from partial, advisory, planned, and unintegrated work.
+- Link capability claims to their owning docs, source directories, tests, and Actions workflows.
+- Do not present illustrative data as live StoryBuilder state.
+- Do not describe the local host-filesystem workspace as cloud storage, account isolation, or collaboration.
+- Keep domain authority in StoryBuilder. GUI is a presentation layer; it does not own story mutations or provenance.
+- Explain ecosystem dependencies by actual source/project/test evidence, not visual proximity or aspirational architecture.
+
+## Local preview
+
+The site is static HTML and CSS. Open `site/index.html` directly or serve the `site/` directory with any static file server. The interactive authoring workbench remains the .NET WebDemo documented in the [README](../README.md).
