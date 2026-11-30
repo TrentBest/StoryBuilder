@@ -47,3 +47,9 @@ jobs:
         run: pwsh tests/StoryBuilder.WebDemo.BrowserTests/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
       - name: Verify host persistence through browser reload and host restart
         run: dotnet test tests/StoryBuilder.WebDemo.BrowserTests/StoryBuilder.WebDemo.BrowserTests.csproj --configuration Release --no-build
+
+  ciai-repository-contract:
+    name: Validate CiAi repository manifest
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+    with:
+      ciai-ref: 1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
