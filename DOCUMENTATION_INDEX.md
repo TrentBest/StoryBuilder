@@ -1,5 +1,7 @@
 # StoryBuilder Documentation Index
 
+- [Pages Experience](docs/PAGES_EXPERIENCE.md) — public site architecture, CiAi artifact deployment, source provenance, and evidence semantics.
+
 | If you want to... | Start here |
 | Learn the craft of composing a story, with examples and exercises | [Storycraft Workshop](docs/STORYCRAFT_WORKSHOP.md) |
 |---|---|
