@@ -86,8 +86,23 @@
             </div>
             <div class="field-grid">
                 <div class="field">
-                    <label for="actor">Actor / participant</label>
-                    <input id="actor" @bind="actorLabel" placeholder="Mara" />
+                    <label for="actor-character">Character from Casting (optional)</label>
+                    <select id="actor-character" @bind="selectedActorId">
+                        <option value="">Unlinked / use a free-text participant</option>
+                        @foreach (var character in Session.Workspace.Characters.OrderBy(item => item.Name))
+                        {
+                            <option value="@character.Id">@character.Name · @character.Status</option>
+                        }
+                    </select>
+                    <span class="muted">Choose a character to preserve its StoryBuilder identity on this beat. Draft and proposed characters remain selectable.</span>
+                </div>
+                <div class="field">
+                    <label for="actor">Participant label (optional)</label>
+                    <input id="actor" @bind="actorLabel" placeholder="Guest, crowd, unnamed guard…" />
+                    @if (SelectedActor is not null)
+                    {
+                        <span class="muted">Linked to @SelectedActor.Name (@ShortId(SelectedActor.Id)). Leave the label blank to use the character's current name.</span>
+                    }
                 </div>
                 <div class="field">
                     <label for="beat-kind">Beat type</label>
@@ -153,7 +168,7 @@
                         <div class="row">
                             <span class="chip">@(beat.Sequence.ToString("00"))</span>
                             <strong>@beat.Kind</strong>
-                            <span class="grow">@beat.ActorLabel</span>
+                            <span class="grow">@BeatActorDescription(beat)</span>
                             <button class="secondary" disabled="@(beat.Sequence == 1)" @onclick="() => MoveBeat(beat.Id, -1)">↑</button>
                             <button class="secondary" disabled="@(beat.Sequence == currentScene.Beats.Count)" @onclick="() => MoveBeat(beat.Id, 1)">↓</button>
                             <button class="danger" @onclick="() => RemoveBeat(beat.Id)">Remove</button>
@@ -288,6 +303,11 @@
     private string captureMode = "Freeform";
     private SceneRecord? currentScene;
     private string actorLabel = string.Empty;
+    private string selectedActorId = string.Empty;
+    private CharacterProfile? SelectedActor =>
+        Guid.TryParse(selectedActorId, out var actorId)
+            ? Session.Workspace.Characters.FirstOrDefault(character => character.Id == actorId)
+            : null;
     private string beatKind = "Action";
     private string actionText = string.Empty;
     private string reactionText = string.Empty;
@@ -478,6 +498,21 @@
         public string Text { get; set; } = string.Empty;
     }
 
+    private string BeatActorDescription(SceneBeat beat)
+    {
+        if (beat.ActorId is Guid actorId)
+        {
+            var character = Session.Workspace.Characters.FirstOrDefault(item => item.Id == actorId);
+            if (character is not null)
+                return $"{character.Name} · linked character";
+            return $"{beat.ActorLabel ?? "Unknown participant"} · missing character {ShortId(actorId)}";
+        }
+
+        return beat.ActorLabel ?? "Unattributed participant";
+    }
+
+    private static string ShortId(Guid id) => id.ToString("N")[..8];
+
     private void CreateScene()
     {
         currentScene = Session.CreateScene(sceneTitle, sceneLocation, SelectedCaptureMode);
@@ -520,10 +555,14 @@
             return;
 
         var kind = Enum.TryParse<SceneBeatKind>(beatKind, out var value) ? value : SceneBeatKind.Action;
+        var selectedActor = SelectedActor;
         var beat = new SceneBeat
         {
             Kind = kind,
-            ActorLabel = string.IsNullOrWhiteSpace(actorLabel) ? null : actorLabel.Trim(),
+            ActorId = selectedActor?.Id,
+            ActorLabel = string.IsNullOrWhiteSpace(actorLabel)
+                ? selectedActor?.Name
+                : actorLabel.Trim(),
             Action = actionText.Trim(),
             Reaction = reactionText.Trim(),
             Dialogue = dialogueText.Trim(),
