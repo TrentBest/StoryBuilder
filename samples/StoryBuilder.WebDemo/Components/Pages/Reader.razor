@@ -38,13 +38,51 @@ else
             </label>
         </div>
 
+        @if (Session.Workspace.Characters.Count > 0)
+        {
+            <section class="panel stack" aria-label="Observer reading lens">
+                <label><input type="checkbox" @bind="observerLensEnabled" /> Read through a character's knowledge</label>
+                @if (observerLensEnabled)
+                {
+                    <div class="field">
+                        <label for="reader-observer">Observer</label>
+                        <select id="reader-observer" @bind="selectedObserverId">
+                            @foreach (var character in Session.Workspace.Characters)
+                            {
+                                <option value="@character.Id">@character.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="reader-anchor">Knowledge available at this event</label>
+                        <select id="reader-anchor" @bind="selectedObserverAnchorId">
+                            <option value="">Baseline knowledge only</option>
+                            @foreach (var storyEvent in Session.Workspace.Events)
+                            {
+                                <option value="@storyEvent.Id">@storyEvent.Title</option>
+                            }
+                        </select>
+                    </div>
+                    <p class="muted">Only sections explicitly linked to events with accepted, causally available knowledge are shown. Unlinked prose is withheld because its claims cannot yet be evaluated safely.</p>
+                }
+            </section>
+        }
+
         <div class="reader-progress" role="progressbar" aria-label="Reading progress"
              aria-valuemin="1" aria-valuemax="@Sections.Count" aria-valuenow="@(currentIndex + 1)">
             <span style="width:@($"{(currentIndex + 1) * 100d / Sections.Count:0.##}%")"></span>
         </div>
 
         <article class="reader-page" @key="CurrentSection.Id" tabindex="0" @onkeydown="HandlePageKey" aria-label="Page @((currentIndex + 1)) of @Sections.Count: @CurrentSection.Title">
-            @if (FindComposition(CurrentSection.Id) is { } composition)
+            @if (observerLensEnabled && !IsCurrentSectionPermitted)
+            {
+                <div class="reader-text-page" role="status">
+                    <div class="eyebrow">Observer boundary · Withheld</div>
+                    <h2>This passage is not available to this observer.</h2>
+                    <p>The section has no complete set of accepted, causally available observer-knowledge records. The Reader will not infer knowledge from the existence of a world event or reveal unrestricted manuscript text.</p>
+                </div>
+            }
+            else if (FindComposition(CurrentSection.Id) is { } composition)
             {
                 var illustration = FindCompositionImage(composition);
                 <PageCompositionView Composition="composition" Section="CurrentSection" Illustration="illustration" CssClass="reader-composition" OnDiscoveryFound="AdvanceFromDiscovery" ShowDiscoveryTarget="true" />
@@ -87,6 +125,31 @@ else
     private Guid? selectedManuscriptId;
     private int currentIndex;
     private bool discoveryFound;
+    private bool observerLensEnabled;
+    private Guid? selectedObserverId;
+    private Guid? selectedObserverAnchorId;
+
+    private bool IsCurrentSectionPermitted
+    {
+        get
+        {
+            if (!observerLensEnabled) return true;
+            if (selectedObserverId is not Guid observerId || CurrentSection.EventIds.Count == 0)
+                return false;
+
+            try
+            {
+                var projection = new StoryBuilder.Core.Services.ObserverKnowledgeProjectionService()
+                    .Project(Session.Workspace, observerId, selectedObserverAnchorId);
+                var permittedEventIds = projection.Events.Select(item => item.EventId).ToHashSet();
+                return CurrentSection.EventIds.All(permittedEventIds.Contains);
+            }
+            catch (KeyNotFoundException)
+            {
+                return false;
+            }
+        }
+    }
 
     private ManuscriptEdition? CurrentManuscript =>
         Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == selectedManuscriptId)
@@ -112,6 +175,8 @@ else
     {
         Session.Changed += OnSessionChanged;
         selectedManuscriptId = Session.Workspace.Manuscripts.FirstOrDefault()?.Id;
+        selectedObserverId = Session.Workspace.Characters.FirstOrDefault()?.Id;
+        selectedObserverAnchorId = Session.Workspace.Events.FirstOrDefault()?.Id;
     }
 
     private void ChangeManuscript(ChangeEventArgs args)
