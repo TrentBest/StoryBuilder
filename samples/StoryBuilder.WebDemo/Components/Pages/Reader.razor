@@ -160,6 +160,8 @@ else
                         && item.Claims.Count > 0
                         && item.Segments.All(segment => segment.EventIds.Count > 0
                             && segment.EventIds.All(eventId => projection.Events.Any(known => known.EventId == eventId)))
+                        && item.Segments.SelectMany(segment => segment.EventIds).Distinct()
+                            .All(eventId => item.Claims.Any(claim => claim.EventId == eventId))
                         && item.Claims.All(claim => permittedClaims.Contains((claim.EventId, claim.Mode))))
                     .Select(item => item.AcceptedText)
                     .FirstOrDefault();
@@ -170,8 +172,6 @@ else
             }
         }
     }
-
-    private bool IsCurrentSectionPermitted => !observerLensEnabled || ObserverSafeAcceptedText is not null;
 
     private ManuscriptEdition? CurrentManuscript =>
         Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == selectedManuscriptId)
