@@ -162,7 +162,8 @@ else
                             && segment.EventIds.All(eventId => projection.Events.Any(known => known.EventId == eventId)))
                         && item.Segments.SelectMany(segment => segment.EventIds).Distinct()
                             .All(eventId => item.Claims.Any(claim => claim.EventId == eventId))
-                        && item.Claims.All(claim => permittedClaims.Contains((claim.EventId, claim.Mode))))
+                        && item.Claims.All(claim => item.Segments.Any(segment => segment.EventIds.Contains(claim.EventId))
+                            && permittedClaims.Contains((claim.EventId, claim.Mode))))
                     .Select(item => item.AcceptedText)
                     .FirstOrDefault();
             }
