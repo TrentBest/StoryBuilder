@@ -112,6 +112,42 @@
             </div>
             <span class="chip">Identity @ShortId(selectedCharacter.Id)</span>
         </div>
+        <section class="panel stack" aria-label="Scenes featuring this character">
+            <div class="row">
+                <div class="grow">
+                    <div class="eyebrow">On the stage</div>
+                    <h3>Scenes featuring @selectedCharacter.Name</h3>
+                </div>
+                <a href="/stage">Open The Stage →</a>
+            </div>
+            @{
+                var characterScenes = Session.Workspace.Scenes
+                    .Where(scene => scene.Beats.Any(beat => beat.ActorId == selectedCharacter.Id))
+                    .OrderBy(scene => scene.Title)
+                    .ToArray();
+            }
+            @if (characterScenes.Length == 0)
+            {
+                <p class="muted">This character has not been linked to a scene beat yet. Choose them in The Stage to create the first explicit appearance; matching a name in free text does not count as a character relationship.</p>
+            }
+            else
+            {
+                <div class="list">
+                    @foreach (var scene in characterScenes)
+                    {
+                        var linkedBeats = scene.Beats.Where(beat => beat.ActorId == selectedCharacter.Id).OrderBy(beat => beat.Sequence).ToArray();
+                        <div class="list-item">
+                            <strong>@scene.Title</strong>
+                            <span class="chip">@linkedBeats.Length linked beat(s)</span>
+                            @foreach (var beat in linkedBeats)
+                            {
+                                <span>@beat.Sequence.ToString("00") · @beat.Kind · @(beat.Action ?? beat.Dialogue ?? beat.Reaction ?? "No text description")</span>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </section>
         <div class="field-grid">
             <div class="field">
                 <label for="edit-name">Name</label>
