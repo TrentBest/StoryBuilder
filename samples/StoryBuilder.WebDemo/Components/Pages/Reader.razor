@@ -78,10 +78,24 @@ else
             {
                 @if (ObserverSafeAcceptedText is string permittedText)
                 {
-                    <div class="reader-text-page">
-                        <div class="eyebrow">Accepted narration · Observer-scoped</div>
-                        <p>@permittedText</p>
-                    </div>
+                    @if (FindComposition(CurrentSection.Id) is { } observerComposition)
+                    {
+                        <div class="muted">Page layout is preserved. The illustration and discovery target are withheld until their visual content has explicit observer-safe provenance.</div>
+                        <PageCompositionView Composition="observerComposition"
+                                             Section="CurrentSection"
+                                             TextOverride="permittedText"
+                                             AccessibleLabel="Observer-scoped page composition"
+                                             WithholdIllustration="true"
+                                             CssClass="reader-composition observer-reader-composition"
+                                             ShowDiscoveryTarget="false" />
+                    }
+                    else
+                    {
+                        <div class="reader-text-page">
+                            <div class="eyebrow">Accepted narration · Observer-scoped</div>
+                            <p>@permittedText</p>
+                        </div>
+                    }
                 }
                 else
                 {
