@@ -280,6 +280,26 @@
                         <label for="narration-segment-@segment.BeatId">Beat @segment.Sequence · @segment.Kind · @(segment.ActorLabel ?? "Unattributed participant")</label>
                         <textarea id="narration-segment-@segment.BeatId" @bind="segment.Text" rows="3"></textarea>
                         <span class="muted">Source beat: @segment.BeatId · @DescribeEvents(segment)</span>
+                        @if (segment.EventIds.Count > 0)
+                        {
+                            <div class="stack">
+                                <span class="muted">Choose how this passage frames each linked world event. These are explicit author claims, not automatic inferences from the event link.</span>
+                                @foreach (var eventId in segment.EventIds)
+                                {
+                                    var storyEvent = Session.Workspace.Events.FirstOrDefault(item => item.Id == eventId);
+                                    <div class="field">
+                                        <label for="narration-claim-@segment.BeatId-@eventId">@(storyEvent?.Title ?? "Missing event") · claim mode</label>
+                                        <select id="narration-claim-@segment.BeatId-@eventId" @bind="segment.ClaimModes[eventId]">
+                                            <option value="">Choose a claim mode</option>
+                                            @foreach (var mode in GetPermittedClaimModes(eventId))
+                                            {
+                                                <option value="@mode">@ClaimModeLabel(mode)</option>
+                                            }
+                                        </select>
+                                    </div>
+                                }
+                            </div>
+                        }
                     </div>
                 }
             </div>
@@ -399,6 +419,7 @@
                     Kind = source.Kind,
                     ActorLabel = source.ActorLabel,
                     EventIds = source.EventIds,
+                    ClaimModes = source.EventIds.ToDictionary(eventId => eventId, _ => string.Empty),
                     Text = Session.SceneComposer.ComposeNarrationBeat(beat)
                 });
             }
@@ -457,7 +478,19 @@
             ProviderId = "author",
             ModelId = "manual-authoring",
             Segments = Array.AsReadOnly(proposalSegments.ToArray()),
-            Claims = Array.Empty<NarrationEventClaim>()
+            Claims = Array.AsReadOnly(populatedSegments
+                .SelectMany(segment => segment.EventIds.Select(eventId =>
+                {
+                    if (!segment.ClaimModes.TryGetValue(eventId, out var selectedMode)
+                        || !Enum.TryParse<NarrationClaimMode>(selectedMode, out var mode)
+                        || !Enum.IsDefined(mode))
+                        throw new InvalidOperationException(
+                            $"Choose an explicit claim mode for every linked event before accepting beat {segment.Sequence}.");
+
+                    return new NarrationEventClaim(eventId, mode);
+                }))
+                .Distinct()
+                .ToArray())
         };
 
         try
@@ -482,6 +515,29 @@
         narratorMessage = "Prepared passage discarded. The manuscript was not changed.";
     }
 
+    private IReadOnlyList<NarrationClaimMode> GetPermittedClaimModes(Guid eventId)
+    {
+        if (pendingNarrationRequest?.ObserverKnowledge is not { } projection)
+            return Enum.GetValues<NarrationClaimMode>();
+
+        return projection.Events
+            .FirstOrDefault(item => item.EventId == eventId)?
+            .PermittedClaims
+            .Select(claim => claim.Mode)
+            .Distinct()
+            .OrderBy(mode => mode)
+            .ToArray() ?? Array.Empty<NarrationClaimMode>();
+    }
+
+    private static string ClaimModeLabel(NarrationClaimMode mode) => mode switch
+    {
+        NarrationClaimMode.DirectFact => "Direct fact",
+        NarrationClaimMode.AttributedReport => "Attributed report",
+        NarrationClaimMode.Inference => "Inference",
+        NarrationClaimMode.Belief => "Belief",
+        _ => mode.ToString()
+    };
+
     private string DescribeEvents(NarrationSegmentDraft segment) =>
         segment.EventIds.Count == 0
             ? "No linked world events; beat-level provenance only"
@@ -495,6 +551,7 @@
         public SceneBeatKind Kind { get; init; }
         public string? ActorLabel { get; init; }
         public IReadOnlyList<Guid> EventIds { get; init; } = Array.Empty<Guid>();
+        public Dictionary<Guid, string> ClaimModes { get; init; } = [];
         public string Text { get; set; } = string.Empty;
     }
 
