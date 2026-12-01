@@ -25,7 +25,7 @@ else
         <div class="reader-toolbar">
             <div>
                 <div class="eyebrow">@CurrentManuscript.Title</div>
-                <div class="reader-section-title">@CurrentSection.Title</div>
+                <div class="reader-section-title">@(observerLensEnabled ? "Observer-scoped passage" : CurrentSection.Title)</div>
             </div>
             <label class="reader-book-select">
                 <span class="muted">Book</span>
@@ -73,7 +73,7 @@ else
             <span style="width:@($"{(currentIndex + 1) * 100d / Sections.Count:0.##}%")"></span>
         </div>
 
-        <article class="reader-page" @key="CurrentSection.Id" tabindex="0" @onkeydown="HandlePageKey" aria-label="Page @((currentIndex + 1)) of @Sections.Count: @CurrentSection.Title">
+        <article class="reader-page" @key="CurrentSection.Id" tabindex="0" @onkeydown="HandlePageKey" aria-label="Page @((currentIndex + 1)) of @Sections.Count">
             @if (observerLensEnabled && !IsCurrentSectionPermitted)
             {
                 <div class="reader-text-page" role="status">
@@ -107,7 +107,7 @@ else
                 <select value="@currentIndex" @onchange="JumpToPage" aria-label="Jump to page" disabled="@(HasDiscovery && !discoveryFound)">
                     @for (var index = 0; index < Sections.Count; index++)
                     {
-                        <option value="@index">@(index + 1) · @Sections[index].Kind — @Sections[index].Title</option>
+                        <option value="@index">@(index + 1) · @Sections[index].Kind — @(observerLensEnabled ? "Passage" : Sections[index].Title)</option>
                     }
                 </select>
             </label>
@@ -160,7 +160,7 @@ else
 
     private ManuscriptSection CurrentSection => Sections[Math.Clamp(currentIndex, 0, Sections.Count - 1)];
     private PageComposition? CurrentComposition => FindComposition(CurrentSection.Id);
-    private bool HasDiscovery => currentIndex < Sections.Count - 1 && CurrentComposition?.DiscoveryRegion is not null;
+    private bool HasDiscovery => !observerLensEnabled && currentIndex < Sections.Count - 1 && CurrentComposition?.DiscoveryRegion is not null;
     private bool CanAdvance => currentIndex < Sections.Count - 1 && (!HasDiscovery || discoveryFound);
 
     private PageComposition? FindComposition(Guid sectionId) =>
