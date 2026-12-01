@@ -184,6 +184,94 @@ else
     </section>
 }
 
+<section class="panel stack" style="margin-top:1rem" aria-label="Live workspace progress">
+    <div class="row">
+        <div class="grow">
+            <div class="eyebrow">The workshop floor · live workspace</div>
+            <h2>Your world, as it exists right now</h2>
+            <p class="muted">These counts come from the same StoryBuilder workspace used by every studio below. Create or revise a record in one room and its footprint appears here when you return.</p>
+        </div>
+        <span class="chip">Live session view</span>
+    </div>
+    <div class="workbench-grid">
+        <article class="panel stack">
+            <div class="eyebrow">01 · Intent</div>
+            <h3>@Session.Workspace.Premises.Count premise(s)</h3>
+            <p class="muted">The ideas that give this world its direction.</p>
+            <a href="/">Return to the Narrator →</a>
+        </article>
+        <article class="panel stack">
+            <div class="eyebrow">02 · People</div>
+            <h3>@Session.Workspace.Characters.Count character(s)</h3>
+            <p class="muted">The people and roles who can make choices.</p>
+            <a href="/casting">Enter Casting →</a>
+        </article>
+        <article class="panel stack">
+            <div class="eyebrow">03 · Moments</div>
+            <h3>@Session.Workspace.Scenes.Count scene(s)</h3>
+            <p class="muted">Recorded moments, beats, and performance notes.</p>
+            <a href="/stage">Enter The Stage →</a>
+        </article>
+        <article class="panel stack">
+            <div class="eyebrow">04 · Memory</div>
+            <h3>@Session.Workspace.HistoricalClaims.Count claim(s)</h3>
+            <p class="muted">Accounts, sources, and deliberate canon decisions.</p>
+            <a href="/archive">Visit the World Archive →</a>
+        </article>
+        <article class="panel stack">
+            <div class="eyebrow">05 · Play</div>
+            <h3>@Session.Workspace.Campaigns.Count campaign(s)</h3>
+            <p class="muted">Participant choices and playable threads.</p>
+            <a href="/campaigns">Open Campaign Room →</a>
+        </article>
+        <article class="panel stack">
+            <div class="eyebrow">06 · Manuscript</div>
+            <h3>@Session.Workspace.Manuscripts.Count manuscript(s)</h3>
+            <p class="muted">Authored passages assembled from reviewed material.</p>
+            <a href="/book">Preview the Book →</a>
+        </article>
+    </div>
+    <div class="panel stack">
+        <div class="eyebrow">A suggested next move</div>
+        @if (Session.Workspace.Premises.Count == 0)
+        {
+            <h3>Give the world its first spark.</h3>
+            <p class="muted">Capture one idea. It remains a proposal until you decide otherwise.</p>
+            <a href="/">Start with the Narrator →</a>
+        }
+        else if (Session.Workspace.Characters.Count == 0)
+        {
+            <h3>Give the idea someone who can act.</h3>
+            <p class="muted">A name and one useful tension are enough to begin.</p>
+            <a href="/casting">Create a character draft →</a>
+        }
+        else if (Session.Workspace.Scenes.Count == 0)
+        {
+            <h3>Put someone in a moment that can change.</h3>
+            <p class="muted">Record a scene and add one action, reaction, line, or pose.</p>
+            <a href="/stage">Build the first scene →</a>
+        }
+        else if (Session.Workspace.HistoricalClaims.Count == 0)
+        {
+            <h3>Decide what is known—and how.</h3>
+            <p class="muted">Record an account and its source without silently turning it into canon.</p>
+            <a href="/archive">Record a historical claim →</a>
+        }
+        else if (Session.Workspace.Manuscripts.Count == 0)
+        {
+            <h3>Give the material a place to become a book.</h3>
+            <p class="muted">Create a manuscript and assemble reviewed passages.</p>
+            <a href="/book">Open Book Preview →</a>
+        }
+        else
+        {
+            <h3>The next chapter is yours to choose.</h3>
+            <p class="muted">Your workspace has material across the authoring lifecycle. Follow a thread, deepen a record, or invite participants into a campaign.</p>
+            <a href="/continuity">Review continuity →</a>
+        }
+    </div>
+</section>
+
 @if (Session.Workspace.Premises.Count > 0)
 {
     <section class="panel stack" style="margin-top:1rem">
