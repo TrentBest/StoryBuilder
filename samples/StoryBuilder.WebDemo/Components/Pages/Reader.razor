@@ -74,13 +74,23 @@ else
         </div>
 
         <article class="reader-page" @key="CurrentSection.Id" tabindex="0" @onkeydown="HandlePageKey" aria-label="Page @((currentIndex + 1)) of @Sections.Count">
-            @if (observerLensEnabled && !IsCurrentSectionPermitted)
+            @if (observerLensEnabled)
             {
-                <div class="reader-text-page" role="status">
-                    <div class="eyebrow">Observer boundary · Withheld</div>
-                    <h2>This passage is not available to this observer.</h2>
-                    <p>The section has no complete set of accepted, causally available observer-knowledge records. The Reader will not infer knowledge from the existence of a world event or reveal unrestricted manuscript text.</p>
-                </div>
+                @if (ObserverSafeAcceptedText is string permittedText)
+                {
+                    <div class="reader-text-page">
+                        <div class="eyebrow">Accepted narration · Observer-scoped</div>
+                        <p>@permittedText</p>
+                    </div>
+                }
+                else
+                {
+                    <div class="reader-text-page" role="status">
+                        <div class="eyebrow">Observer boundary · Withheld</div>
+                        <h2>This passage is not available to this observer.</h2>
+                        <p>No immutable accepted narration snapshot in this section has complete source-event provenance and claims permitted by this observer at the selected causal horizon. The Reader will not substitute editable manuscript text.</p>
+                    </div>
+                }
             }
             else if (FindComposition(CurrentSection.Id) is { } composition)
             {
@@ -129,27 +139,39 @@ else
     private Guid? selectedObserverId;
     private Guid? selectedObserverAnchorId;
 
-    private bool IsCurrentSectionPermitted
+    private string? ObserverSafeAcceptedText
     {
         get
         {
-            if (!observerLensEnabled) return true;
-            if (selectedObserverId is not Guid observerId || CurrentSection.EventIds.Count == 0)
-                return false;
+            if (!observerLensEnabled || selectedObserverId is not Guid observerId)
+                return null;
 
             try
             {
                 var projection = new StoryBuilder.Core.Services.ObserverKnowledgeProjectionService()
                     .Project(Session.Workspace, observerId, selectedObserverAnchorId);
-                var permittedEventIds = projection.Events.Select(item => item.EventId).ToHashSet();
-                return CurrentSection.EventIds.All(permittedEventIds.Contains);
+                var permittedClaims = projection.Events
+                    .SelectMany(item => item.PermittedClaims.Select(claim => (item.EventId, claim.Mode)))
+                    .ToHashSet();
+                return CurrentSection.NarrationAcceptances
+                    .OrderByDescending(item => item.AcceptedAtUtc)
+                    .Where(item => !string.IsNullOrWhiteSpace(item.AcceptedText)
+                        && item.Segments.Count > 0
+                        && item.Claims.Count > 0
+                        && item.Segments.All(segment => segment.EventIds.Count > 0
+                            && segment.EventIds.All(eventId => projection.Events.Any(known => known.EventId == eventId)))
+                        && item.Claims.All(claim => permittedClaims.Contains((claim.EventId, claim.Mode))))
+                    .Select(item => item.AcceptedText)
+                    .FirstOrDefault();
             }
             catch (KeyNotFoundException)
             {
-                return false;
+                return null;
             }
         }
     }
+
+    private bool IsCurrentSectionPermitted => !observerLensEnabled || ObserverSafeAcceptedText is not null;
 
     private ManuscriptEdition? CurrentManuscript =>
         Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == selectedManuscriptId)
