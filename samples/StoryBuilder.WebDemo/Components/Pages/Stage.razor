@@ -451,6 +451,23 @@
             return;
         }
 
+        var claims = new List<NarrationEventClaim>();
+        foreach (var segment in populatedSegments)
+        {
+            foreach (var eventId in segment.EventIds)
+            {
+                if (!segment.ClaimModes.TryGetValue(eventId, out var selectedMode)
+                    || !Enum.TryParse<NarrationClaimMode>(selectedMode, out var mode)
+                    || !Enum.IsDefined(mode))
+                {
+                    narratorMessage = $"Choose an explicit claim mode for every linked event before accepting beat {segment.Sequence}.";
+                    return;
+                }
+
+                claims.Add(new NarrationEventClaim(eventId, mode));
+            }
+        }
+
         var passageParts = new List<string>();
         var proposalSegments = new List<NarrationDraftSegment>();
         var textOffset = 0;
@@ -478,19 +495,7 @@
             ProviderId = "author",
             ModelId = "manual-authoring",
             Segments = Array.AsReadOnly(proposalSegments.ToArray()),
-            Claims = Array.AsReadOnly(populatedSegments
-                .SelectMany(segment => segment.EventIds.Select(eventId =>
-                {
-                    if (!segment.ClaimModes.TryGetValue(eventId, out var selectedMode)
-                        || !Enum.TryParse<NarrationClaimMode>(selectedMode, out var mode)
-                        || !Enum.IsDefined(mode))
-                        throw new InvalidOperationException(
-                            $"Choose an explicit claim mode for every linked event before accepting beat {segment.Sequence}.");
-
-                    return new NarrationEventClaim(eventId, mode);
-                }))
-                .Distinct()
-                .ToArray())
+            Claims = Array.AsReadOnly(claims.Distinct().ToArray())
         };
 
         try
