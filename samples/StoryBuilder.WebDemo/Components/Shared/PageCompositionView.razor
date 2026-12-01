@@ -10,7 +10,7 @@
     }
     else if (WithholdIllustration)
     {
-        <div class="page-composition-image-placeholder" aria-hidden="true"
+        <div class="page-composition-image page-composition-image-placeholder" aria-hidden="true"
              style="@($"{RegionStyle(Composition.ImageRegion)};background:rgba(148,163,184,.08);border:1px dashed rgba(148,163,184,.35)")"></div>
     }
     <div class="page-composition-text" style="@RegionStyle(Composition.TextRegion)">@(TextOverride ?? Section.Body)</div>
