@@ -4,7 +4,12 @@
   "authority": {
     "charter": "docs/ECOSYSTEM_NARRATIVE_CHARTER.md",
     "coordinationIssue": "https://github.com/TrentBest/StoryBuilder/issues/21",
-    "statusVocabulary": ["implemented", "partial", "planned", "unverified"],
+    "statusVocabulary": [
+      "implemented",
+      "partial",
+      "planned",
+      "unverified"
+    ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
   "checkedRevision": "0f0c06b8e5d380b5dd3d606f2f411eaab110c930",
@@ -27,12 +32,13 @@
       "name": "StoryBuilder Archive",
       "owner": "TrentBest/StoryBuilder",
       "narrativeRole": "Narrative continuity, authored worlds, provenance, and the shared destination index.",
-      "canonicalRoute": null,
+      "canonicalRoute": "https://trentbest.github.io/StoryBuilder/",
       "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/StoryBuilder/tree/development/site",
         "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/47021648001"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47021648001",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
       ],
       "handoff": "Relevant domain destination; return to the Workshop"
     },
