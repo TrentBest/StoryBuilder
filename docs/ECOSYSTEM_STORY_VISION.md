@@ -76,6 +76,20 @@ A cinematic presentation must never be mistaken for a validated physical model. 
 
 A demo should answer a question. It should state what is interactive, what is simulated, what data is fixed, what services are live, and what repository owns the behavior.
 
+### The built environment and information fabric
+
+The Workshop's ambitions are not limited to games, simulations, and digital worlds. A second important frontier is the built environment: buildings, infrastructure, project information, families, parameters, schedules, and the many applications that must work with the same underlying data.
+
+**SingularityWarehouse** carries this thread from its BIM/AEC origins toward a broader data fabric: information should remain the asset, while models and applications are views or consumers of that information. Its relationship to **DataWarehouse** must be described carefully; the similarly named repositories are separate projects with their own source, contracts, and maturity. The public story should explain their distinct responsibilities rather than imply they are one product.
+
+**TheForge** is a broader development and architectural foundation that connects data-driven tooling, automation, and composable systems. **ZeroTouchFTI** focuses on Revit-oriented automation for migrating and restructuring project/family data, including relabeling and parameter tooling. **RevitFamilyManagerBuilders** provides a declarative builder-oriented workflow for family management and catalog configuration, with explicit production-verification boundaries. These destinations make the Workshop relevant to practitioners who work in real project environments, not only to software developers.
+
+**FTI_BIM**, **AmazonBIM**, **DSD_BIM**, and related BIM repositories are project/tool-specific destinations. Their exact place in the public story should be established from their own current documentation and working demonstrations, not inferred from repository names. They should identify the practical workflow they improve, the Revit/Dynamo/API versions they support, the owning code, and whether the behavior has been validated in a real host session.
+
+The visitor journey here is practical: begin with a real information or coordination problem; enter the appropriate BIM/tooling destination; inspect a small, reproducible workflow; understand what data is changed and what is preserved; then inspect the source, test, and host-validation evidence. A successful .NET build is not proof that a Revit transaction, family edit, catalog synchronization, or production model update is safe. Real-host validation and rollback boundaries matter.
+
+This built-environment wing should connect to the Workshop's broader ideas—portable capabilities, explicit data identity, deterministic workflows, creator/operator ownership, and evidence-led automation—without pretending every BIM repository is a runtime dependency of the Workshop platform.
+
 ### Learning, authorship, and companionship
 
 **Singularity University** is the learning institution: a place for guided paths, lessons, experiments, and assessment grounded in the actual capabilities of the Workshop. It should connect theory to a practical destination and then to evidence.
