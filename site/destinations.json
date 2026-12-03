@@ -108,6 +108,87 @@
       "handoff": "Profiles-owned identity and presentation experience"
     },
     {
+      "id": "assembly-hall",
+      "name": "FSM_COS Assembly Hall",
+      "owner": "TrentBest/TheSingularityWorkshop.FSM_COS",
+      "narrativeRole": "The composition boundary that resolves and validates MicroBundle capabilities into a dependency-ordered RuntimeAssembly for a host.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/",
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation"
+    },
+    {
+      "id": "capability-exchange",
+      "name": "FSM_REST Capability Exchange",
+      "owner": "TrentBest/TheSingularityWorkshop.FSM_REST",
+      "narrativeRole": "Remote-operation boundary for describing REST operations, request bindings, transport, and responses.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.FSM_REST/",
+      "readiness": "implemented",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST",
+        "https://github.com/TrentBest/StoryBuilder/issues/21",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/46825426603"
+      ],
+      "handoff": "FSM_REST owns its API/transport contracts; domain owners retain application meaning"
+    },
+    {
+      "id": "exchange-market-hall",
+      "name": "Economy Exchange / Market Hall",
+      "owner": "TrentBest/TheSingularityWorkshop.Economy",
+      "narrativeRole": "Shared economic vocabulary and deterministic example scenarios for value, accounts, offers, production, and exchange.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.Economy/",
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "handoff": "Economy owns economic semantics; Experiences own their gameplay policies and presentation"
+    },
+    {
+      "id": "fleet-operations",
+      "name": "ServerApp Fleet Operations",
+      "owner": "TrentBest/TheSingularityWorkshop.ServerApp",
+      "narrativeRole": "Hosting and fleet-operations institution for approved server roles, provisioning, capacity placement, and hosted-session lifecycle.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.ServerApp/",
+      "relatedRoutes": [
+        "https://trentbest.github.io/TheSingularityWorkshop.ServerApp/competitive-ladder/"
+      ],
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.ServerApp",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "Fleet Lab is an illustrative browser-side placement model, not a connection to real hosts or a production fleet.",
+        "Competitive Ladder Lab is a static simulation, not a live ladder or game-session host."
+      ],
+      "handoff": "ServerApp owns hosting/operations; Experiences and domain repositories own hosted content and semantics"
+    },
+    {
+      "id": "subterranean-world-lab",
+      "name": "FSM_Dungeon — The Descent",
+      "owner": "TrentBest/FSM_Dungeon",
+      "narrativeRole": "Interactive subterranean world laboratory and exploration proving ground.",
+      "canonicalRoute": "https://trentbest.github.io/FSM_Dungeon/delve.html",
+      "relatedRoutes": [
+        "https://trentbest.github.io/FSM_Dungeon/capability-atlas.html"
+      ],
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/FSM_Dungeon",
+        "https://github.com/TrentBest/StoryBuilder/issues/21",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/53"
+      ],
+      "limitations": [
+        "The browser expedition uses authored teaching geometry; it is not the authoritative generated dungeon.",
+        "The browser viewport does not yet consume the verified Renderer frames; the RendererFrameAdapter handoff remains open."
+      ],
+      "handoff": "FSM_Dungeon owns underground environment identity/topology; SURPS, Physics, Renderer, Visualize, and the host retain their stated boundaries"
+    },
+    {
       "id": "warehouse-studio",
       "name": "Warehouse Studio",
       "owner": "TrentBest/TheSingularityWorkshop.Experiences",
