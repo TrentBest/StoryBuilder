@@ -1,0 +1,118 @@
+{
+  "schema": "storybuilder.destination-register.v1",
+  "repository": "TrentBest/StoryBuilder",
+  "authority": {
+    "charter": "docs/ECOSYSTEM_NARRATIVE_CHARTER.md",
+    "coordinationIssue": "https://github.com/TrentBest/StoryBuilder/issues/21",
+    "statusVocabulary": ["implemented", "partial", "planned", "unverified"],
+    "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
+  },
+  "checkedRevision": "0f0c06b8e5d380b5dd3d606f2f411eaab110c930",
+  "destinations": [
+    {
+      "id": "workshop-front-door",
+      "name": "The Workshop",
+      "owner": "TrentBest/WebPage",
+      "narrativeRole": "Shared Workshop arrival point and orientation.",
+      "canonicalRoute": "https://trentbest.github.io/WebPage/",
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/WebPage",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/site/index.html"
+      ],
+      "handoff": "StoryBuilder Archive"
+    },
+    {
+      "id": "storybuilder-archive",
+      "name": "StoryBuilder Archive",
+      "owner": "TrentBest/StoryBuilder",
+      "narrativeRole": "Narrative continuity, authored worlds, provenance, and the shared destination index.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/StoryBuilder/tree/development/site",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47021648001"
+      ],
+      "handoff": "Relevant domain destination; return to the Workshop"
+    },
+    {
+      "id": "singularity-city",
+      "name": "Singularity City",
+      "owner": "TrentBest/TheSingularityWorkshop.SingularityCity",
+      "narrativeRole": "The Workshop's civic and inhabited-world destination.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/",
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity",
+        "https://github.com/TrentBest/StoryBuilder/issues/19"
+      ],
+      "handoff": "City-owned visitor experience and civic journey"
+    },
+    {
+      "id": "performance-laboratory",
+      "name": "Performance Laboratory",
+      "owner": "TrentBest/FSM_API_Benchmark",
+      "narrativeRole": "Inspect measurable state-machine performance and benchmark evidence.",
+      "canonicalRoute": "https://trentbest.github.io/FSM_API_Benchmark/",
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/FSM_API_Benchmark"
+      ],
+      "handoff": "Benchmark repository owns measurements, methodology, and interpretation"
+    },
+    {
+      "id": "gauntlet",
+      "name": "Gauntlet",
+      "owner": "TrentBest/TheSingularityWorkshop.Gauntlet",
+      "narrativeRole": "Workshop proving grounds for observable demonstrations and conformance.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet",
+        "https://github.com/TrentBest/StoryBuilder/issues/18"
+      ],
+      "handoff": "Gauntlet-owned demonstrations and evidence"
+    },
+    {
+      "id": "ciai",
+      "name": "CiAi",
+      "owner": "TrentBest/TheSingularityWorkshop.CiAi",
+      "narrativeRole": "Evidence, repository policy, validation, and governed publication.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47021646208"
+      ],
+      "handoff": "CiAi-owned policy and evidence surfaces"
+    },
+    {
+      "id": "profiles",
+      "name": "Profiles",
+      "owner": "TrentBest/TheSingularityWorkshop.Profiles",
+      "narrativeRole": "Identity and profile destination within the Workshop universe.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Profiles",
+        "https://github.com/TrentBest/StoryBuilder/issues/20"
+      ],
+      "handoff": "Profiles-owned identity and presentation experience"
+    },
+    {
+      "id": "warehouse-studio",
+      "name": "Warehouse Studio",
+      "owner": "TrentBest/TheSingularityWorkshop.Experiences",
+      "narrativeRole": "Experience authoring and the transition from one dock to a network of worlds.",
+      "canonicalRoute": null,
+      "readiness": "planned",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76"
+      ],
+      "handoff": "Experiences must supply the authored fixture and canonical host destination before this entry is promoted"
+    }
+  ]
+}
