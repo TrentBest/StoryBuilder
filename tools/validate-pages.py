@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed structural checks for the StoryBuilder static Pages site."""
+"""Fail-closed structural checks for every StoryBuilder static HTML page."""
 
 from __future__ import annotations
 
@@ -42,11 +42,7 @@ class SiteAudit(HTMLParser):
                 "href": values.get("href", ""),
                 "label": values.get("aria-label") or values.get("title") or "",
                 "text": "",
-                "target": values.get("target", ""),
-                "rel": (values.get("rel") or "").lower().split(),
             })
-
-        if tag == "a":
             href = values.get("href") or ""
             parsed = urlsplit(href)
             if parsed.scheme and parsed.scheme not in ("https", "mailto"):
@@ -60,7 +56,9 @@ class SiteAudit(HTMLParser):
             if values.get("target") == "_blank":
                 rel = (values.get("rel") or "").lower().split()
                 if "noopener" not in rel or "noreferrer" not in rel:
-                    self.errors.append(f"target=_blank link must set rel=noopener noreferrer: {href}")
+                    self.errors.append(
+                        f"target=_blank link must set rel=noopener noreferrer: {href}"
+                    )
 
     def handle_data(self, data: str) -> None:
         for anchor in self.anchor_stack:
@@ -73,14 +71,9 @@ class SiteAudit(HTMLParser):
                 self.errors.append(f"link has no accessible name: {anchor['href']}")
 
 
-def main() -> int:
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
-    page = root / "index.html"
-    if not page.is_file():
-        print(f"FAIL: missing entry point: {page}", file=sys.stderr)
-        return 1
-
+def audit_page(root: Path, page: Path) -> tuple[list[str], tuple[int, int, int]]:
     audit = SiteAudit()
+    relative_page = page.relative_to(root).as_posix()
     audit.feed(page.read_text(encoding="utf-8"))
     audit.close()
 
@@ -97,22 +90,41 @@ def main() -> int:
             audit.errors.append(f"fragment target does not exist: #{fragment}")
 
     for relative in audit.local_paths:
-        candidate = (root / relative).resolve()
+        candidate = (page.parent / relative).resolve()
         if root not in candidate.parents and candidate != root:
             audit.errors.append(f"local link escapes the site root: {relative}")
         elif not candidate.is_file():
             audit.errors.append(f"local link target does not exist: {relative}")
 
-    if audit.errors:
-        for error in audit.errors:
+    return [f"{relative_page}: {error}" for error in audit.errors], (
+        len(audit.ids), len(audit.fragments), len(audit.local_paths)
+    )
+
+
+def main() -> int:
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
+    entry = root / "index.html"
+    if not entry.is_file():
+        print(f"FAIL: missing entry point: {entry}", file=sys.stderr)
+        return 1
+
+    pages = sorted(root.rglob("*.html"))
+    totals = [0, 0, 0]
+    errors: list[str] = []
+    for page in pages:
+        page_errors, counts = audit_page(root, page)
+        errors.extend(page_errors)
+        totals = [total + count for total, count in zip(totals, counts)]
+
+    if errors:
+        for error in errors:
             print(f"FAIL: {error}", file=sys.stderr)
         return 1
 
     print(
-        "PASS: StoryBuilder Pages structure validated "
-        f"({len(audit.ids)} unique IDs, {len(audit.fragments)} fragments, "
-        f"{len(audit.local_paths)} local file links, {audit.h1_count} h1, "
-        f"{audit.main_count} main landmark)."
+        f"PASS: {len(pages)} StoryBuilder HTML pages validated "
+        f"({totals[0]} unique IDs, {totals[1]} fragments, "
+        f"{totals[2]} local file links)."
     )
     return 0
 
