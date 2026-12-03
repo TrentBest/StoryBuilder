@@ -52,7 +52,7 @@ The **Ontology Archive** should make these ideas approachable through concrete e
 
 ### The instruments: rendering, visualization, and interaction
 
-**Renderer** turns semantic or scene information into rendering work. **Visualize** provides visualization and execution pathways, including the work toward real device-backed GPU output. **GUI** provides interaction surfaces and controls. **Gestures** explores embodied input and movement.
+**Renderer** turns semantic or scene information into rendering work. **Visualize** provides visualization and execution pathways, including the work toward real device-backed GPU output. **GUI** provides interaction surfaces and controls. **FSM_UserIO** defines platform-neutral human input/output and semantic interaction contracts, including boundaries for audio capture and other human-facing capabilities. It must remain distinct from workflow execution, which belongs to FSM_Execution. **Gestures** explores embodied input and movement.
 
 Together they are intended to make the Workshop visible and usable across hosts and devices. The architectural direction is a pipeline, not a set of competing renderers: a domain describes what it means; rendering and visualization manifest it; GUI and gesture systems let a person observe and act.
 
