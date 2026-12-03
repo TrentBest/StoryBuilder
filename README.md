@@ -72,6 +72,8 @@ dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --confi
 
 ## 🟪 05 Available documentation and theory
 
+- [Ecosystem Narrative Charter](docs/ECOSYSTEM_NARRATIVE_CHARTER.md) — the shared story, visitor experience contract, evidence rules, and cross-repository coordination protocol.
+
 - [Phone Review Guide](docs/PHONE_REVIEW.md) — concise readiness, evidence, and next steps for reviewing this work on a phone.
 - [Documentation Index](DOCUMENTATION_INDEX.md) — choose a path through the repository.
 - [Legacy Project Migration](docs/LEGACY_PROJECT_MIGRATION.md) — import the first-generation JSON schema while preserving the original source payload across binary saves.
