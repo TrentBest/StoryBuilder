@@ -28,7 +28,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="wrap bar"><a class="brand" href="#top" style="color:var(--ink);text-decoration:none">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><nav aria-label="Primary navigation"><a href="#journey">The journey</a><a href="#studios">Studios</a><a href="#ecosystem">Technology</a><a href="#proof">Proof</a><a href="#boundaries">Boundaries</a></nav></div></header>
+  <header><div class="wrap bar"><a class="brand" href="#top" style="color:var(--ink);text-decoration:none">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><nav aria-label="Primary navigation"><a href="#journey">The journey</a><a href="#studios">Studios</a><a href="#ecosystem">Technology</a><a href="#proof">Proof</a><a href="#destinations">Destinations</a><a href="#boundaries">Boundaries</a><a href="https://trentbest.github.io/WebPage/">Return to the Workshop ↗</a></nav></div></header>
   <main id="main" class="wrap">
     <div id="top" class="hero">
       <div class="eyebrow">A Workshop for authored worlds</div>
@@ -85,8 +85,21 @@
       </div>
     </section>
 
+    <section id="destinations">
+      <div class="section-head"><div><div class="eyebrow">04 / The wider Workshop</div><h2>One world. Many doors.</h2></div><p>StoryBuilder is the Archive: it gives the Workshop's worlds, institutions, events, and experiences authored meaning. The destinations below own their own spatial, technical, operational, or experimental truth. These links are visitor pathways—not new package dependencies or claims of a shared runtime.</p></div>
+      <div class="grid">
+        <article class="card"><div class="num">THE FRONT DOOR</div><h3>WebPage / The Workshop</h3><p>Begin with the public Workshop atlas, then follow a question into the relevant institution, instrument, Experience, or proof.</p><div class="links"><a href="https://trentbest.github.io/WebPage/">Enter the Workshop ↗</a><a href="https://github.com/TrentBest/WebPage">WebPage source</a></div></article>
+        <article class="card"><div class="num">THE INHABITED WORLD</div><h3>Singularity City</h3><p>Explore the spatial and civic manifestation: districts, places, institutions, routes, and authored fixtures. City owns those spatial records; StoryBuilder owns authored history and canon.</p><div class="links"><a href="https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/">Explore City ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity">City source</a><a href="https://github.com/TrentBest/StoryBuilder/issues/19">Coordination</a></div></article>
+        <article class="card"><div class="num">THE PERFORMANCE FOUNDRY</div><h3>Performance Laboratory</h3><p>Inspect controlled experiments, exact runner provenance, raw benchmark evidence, and workload-specific interpretation. Benchmark evidence belongs to its experiment and measured revision.</p><div class="links"><a href="https://trentbest.github.io/FSM_API_Benchmark/">Visit the laboratory ↗</a><a href="https://github.com/TrentBest/FSM_API_Benchmark">Source and evidence</a></div></article>
+        <article class="card"><div class="num">THE PROVING GROUND</div><h3>Gauntlet</h3><p>Bounded adversarial trials evaluate exact candidates and produce evidence. A report is an input to governance—not a CI verdict or permission to publish.</p><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet">Gauntlet source</a><a href="https://github.com/TrentBest/StoryBuilder/issues/18">Narrative coordination</a></div></article>
+        <article class="card"><div class="num">THE EVIDENCE AUTHORITY</div><h3>CiAi / ADP</h3><p>Correlate exact-SHA workflow evidence, evaluate repository policy, and govern development and publication boundaries. Evidence does not replace human authority.</p><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi">CiAi source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91">Pages capability work</a></div></article>
+        <article class="card"><div class="num">THE IDENTITY WING</div><h3>Profiles</h3><p>Explore stable profile identity, personas, observer-specific disclosure, relationships, and provenance—without confusing representation with authentication or authorization.</p><div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Profiles">Profiles source</a><a href="https://github.com/TrentBest/StoryBuilder/issues/20">Coordination</a></div></article>
+      </div>
+      <p class="callout">The shared visitor map and ownership contract live in <a href="https://github.com/TrentBest/StoryBuilder/issues/21">StoryBuilder issue #21</a>. Warehouse Studio remains a planned destination until its authored Experience fixture and canonical host destination are present; see <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76">Experiences #76</a>. Do not infer a direct dependency from a visitor link.</p>
+    </section>
+
     <section id="proof">
-      <div class="section-head"><div><div class="eyebrow">04 / Inspect the proof</div><h2>Show the work. Keep the claims small.</h2></div><p>Every meaningful claim should have a path to inspect it. This site is an index into source, tests, docs, and Actions—not a substitute for any of them.</p></div>
+      <div class="section-head"><div><div class="eyebrow">05 / Inspect the proof</div><h2>Show the work. Keep the claims small.</h2></div><p>Every meaningful claim should have a path to inspect it. This site is an index into source, tests, docs, and Actions—not a substitute for any of them.</p></div>
       <div class="proof">
         <article class="proofbox"><h3>Run the interactive workbench</h3><p style="color:var(--muted)">Requires the .NET 10 SDK and initialized GUI.SVG source submodule.</p><code class="code">git submodule update --init --recursive
 dotnet run --project samples/StoryBuilder.WebDemo/StoryBuilder.WebDemo.csproj --urls http://localhost:5080</code><p><a href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">WebDemo source ↗</a></p></article>
@@ -99,7 +112,7 @@ dotnet test tests/StoryBuilder.StoryForge.Tests/StoryBuilder.StoryForge.Tests.cs
     </section>
 
     <section id="boundaries">
-      <div class="section-head"><div><div class="eyebrow">05 / Honest status</div><h2>What exists—and what does not.</h2></div><p>Good architecture includes boundaries. The status below reflects the repository's current documented implementation, not an aspiration presented as a finished product.</p></div>
+      <div class="section-head"><div><div class="eyebrow">06 / Honest status</div><h2>What exists—and what does not.</h2></div><p>Good architecture includes boundaries. The status below reflects the repository's current documented implementation, not an aspiration presented as a finished product.</p></div>
       <div class="grid">
         <article class="card"><span class="status">Implemented</span><h3>Authoring core</h3><p>Character and place records, scene beats, vocabulary, session operations, provenance, review lifecycle adapter, and MicroBundle composition surface.</p></article>
         <article class="card"><span class="status">Implemented</span><h3>Publication and persistence</h3><p>Deterministic Markdown, immutable book editions, in-world publication lineage, and versioned binary workspace persistence.</p></article>
@@ -111,6 +124,6 @@ dotnet test tests/StoryBuilder.StoryForge.Tests/StoryBuilder.StoryForge.Tests.cs
       <p class="callout">The WebDemo persists to a host-local filesystem directory. That is not cloud storage, backup, account isolation, or collaboration. This Pages site is static documentation and evidence navigation, not a hosted StoryBuilder server.</p>
     </section>
   </main>
-  <footer><div class="wrap footerline"><span>StoryBuilder · The Singularity Workshop</span><span><a href="https://github.com/TrentBest/StoryBuilder">Source</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues">Issues</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/README.md">README</a></span></div><div class="wrap meta"><span id="build-summary">Publication provenance is available in build.json.</span></div></footer>
+  <footer><div class="wrap footerline"><span>StoryBuilder · The Singularity Workshop</span><span><a href="https://trentbest.github.io/WebPage/">Return to the Workshop ↗</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Ecosystem map</a> · <a href="https://github.com/TrentBest/StoryBuilder">Source</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues">Issues</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/README.md">README</a></span></div><div class="wrap meta"><span id="build-summary">Publication provenance is available in build.json.</span></div></footer>
 </body>
 </html>
