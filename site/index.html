@@ -70,7 +70,7 @@
     </section>
 
     <section id="ecosystem">
-      <div class="section-head"><div><div class="eyebrow">03 / Workshop architecture</div><h2>One ecosystem. Clear ownership.</h2></div><p>The Workshop is not one giant package. It is a set of specialized technologies with explicit responsibility boundaries. StoryBuilder consumes capabilities where they solve a real problem; it does not absorb their ownership.</p></div>
+      <div class="section-head"><div><div class="eyebrow">03 / Workshop architecture</div><h2>One ecosystem. Clear ownership.</h2></div><p>The Workshop is not one giant package. It is a set of specialized technologies with explicit responsibility boundaries. StoryBuilder consumes capabilities where they solve a real problem; it does not absorb their ownership. <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md">Read the ecosystem narrative charter ↗</a>.</p></div>
       <div class="stack">
         <div class="layer"><strong>StoryBuilder</strong><p><b>Owns:</b> story records, authoring sessions, attribution, provenance, canon/review semantics, manuscript composition, publication editions, and workspace persistence policy.</p></div>
         <div class="layer"><strong>FSM_API</strong><p><b>Used for:</b> explicit record lifecycle behavior through StoryBuilder's optional adapter. The adapter references package <code>1.0.13</code>; FSM_API does not own story semantics or decide whether a narrator's proposal is accepted. <a href="https://github.com/TrentBest/StoryBuilder/blob/development/src/StoryBuilder.FSM/StoryBuilder.FSM.csproj">Package reference ↗</a> · <a href="https://github.com/TrentBest/FSM_API">Repository ↗</a></p></div>
