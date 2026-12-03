@@ -11,7 +11,7 @@
     *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--void);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
     body{background:radial-gradient(ellipse at 50% 48%,#1a3552 0,#0b1728 42%,#080d17 78%)}
     a{color:var(--cyan);text-decoration:none}a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-    input[name=scene]{position:absolute;opacity:0;pointer-events:none}
+    input[name=scene]{position:absolute;opacity:0;pointer-events:none}\n    #scene-arrival:focus-visible~.shell label[for=scene-arrival],#scene-worlds:focus-visible~.shell label[for=scene-worlds],#scene-evidence:focus-visible~.shell label[for=scene-evidence],#scene-charter:focus-visible~.shell label[for=scene-charter]{outline:2px solid var(--cyan);outline-offset:3px}
     .shell{height:100dvh;min-height:480px;display:grid;grid-template-rows:64px minmax(0,1fr) 38px;gap:12px;padding:16px clamp(12px,2vw,28px) 12px;max-width:1800px;margin:auto}
     .top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #40546c88;padding:0 4px 12px;gap:16px}
     .identity{display:flex;align-items:center;gap:12px;min-width:0}.sigil{width:38px;height:38px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:19px;box-shadow:0 0 24px #72e3e833}
