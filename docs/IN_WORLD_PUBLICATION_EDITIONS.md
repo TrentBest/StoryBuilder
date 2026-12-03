@@ -66,7 +66,7 @@ The same contract can represent a museum or research archive publishing a catalo
 - duplicate provenance references;
 - content hash integrity.
 
-`StoryWorkspaceBinaryDocument` stores publication outlets and editions as part of the single current development schema (version 1). Historical unpublished binary snapshots are not supported; the schema and all in-repository consumers evolve together. Outlets are restored before editions, and edition insertion order preserves correction lineage.
+`StoryWorkspaceBinaryDocument` writes format version 5 (`SBW1`) and currently accepts format versions 4 and 5. This is a deliberately limited compatibility window, not a general migration guarantee for every historical workspace format. The current writer appends publication outlets and in-world publication editions to the workspace payload; readers restore outlets before editions, and edition insertion order preserves correction lineage. When the binary layout changes, update the format version and its reader/tests together.
 
 ## Ownership boundary
 
