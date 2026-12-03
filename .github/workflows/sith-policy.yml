@@ -160,7 +160,7 @@ jobs:
           event_deleted="$(jq -r '.deleted // false' "$GITHUB_EVENT_PATH")"
           git add assets/sith-policy.svg assets/sith-policy.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh Sith policy evidence"
+            git commit -m "chore: refresh Sith policy evidence [skip ci]"
             git push origin "HEAD:$TARGET_BRANCH"
           fi
 
