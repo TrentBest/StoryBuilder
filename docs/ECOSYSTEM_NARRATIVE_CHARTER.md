@@ -150,3 +150,44 @@ The coordination role must never turn StoryBuilder into the technical authority 
 ---
 
 **The promise:** each instrument stands on its own, and together they make more possible than any one instrument could alone.
+
+## 11. Canonical coordination index and destination truth
+
+StoryBuilder issue [#21 — Shared coordination index / unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21) is the coordination entry point for the cross-repository story. This charter defines the rules; issue #21 tracks the active destination map, handoffs, and unresolved coordination.
+
+The canonical visitor journey is:
+
+1. **WebPage — The Workshop front door:** establish the overall identity and offer a small number of meaningful entrances.
+2. **StoryBuilder — The Archive:** explain the shared world, preserve continuity and provenance, and orient the visitor to the instruments.
+3. **Domain destinations:** visit the relevant city, studio, service, application, or laboratory. Each destination remains responsible for its own technical truth.
+4. **Gauntlet — The proving grounds:** inspect demonstrations and challenge claims with observable behavior.
+5. **CiAi — The evidence and governance layer:** inspect build, test, policy, and approval evidence that supports responsible change.
+6. **Return to the Workshop:** preserve orientation and make the ecosystem feel like one connected place rather than a chain of unrelated sites.
+
+This is a visitor route, not a mandatory sequence and not a dependency graph. A visitor may enter at any destination and should always be able to understand where they are and how to return.
+
+### Navigation is not integration
+
+A Pages link establishes discoverability only. It does not establish a package dependency, runtime connection, shared data contract, or tested integration. Those claims require evidence from the owning repositories: project/package references, explicit contracts, tests, or runtime demonstrations tied to identifiable source revisions.
+
+Every destination record should distinguish:
+- **Owner:** the repository or workstream accountable for its implementation and technical claims.
+- **Narrative role:** why the destination exists in the Workshop story.
+- **Canonical route:** the confirmed public Pages destination, if one exists.
+- **Source:** the repository and relevant issue, documentation, or implementation reference.
+- **Readiness:** one of the status terms below, with evidence and a checked revision where available.
+- **Handoff:** the next destination or owning workstream, without implying technical integration.
+
+### Shared status vocabulary
+
+Use these terms consistently across StoryBuilder's register and public narrative:
+
+- **Implemented:** the capability or destination exists in the identified source revision and has direct supporting evidence.
+- **Partial:** a real portion exists, but a material part of the described capability or visitor journey is absent.
+- **Planned:** an accepted intention or coordinated work item exists, but the capability is not yet implemented.
+- **Unverified:** a claim or destination is known or visible, but current source or execution evidence has not been checked.
+
+A green Pages workflow is evidence that the site artifact built; it is not proof that every linked destination is live, current, or integrated. A status must never be upgraded solely because a link was added.
+
+The destination register is a narrative index. It must not become a competing dependency manifest or silently take ownership of another repository's roadmap.
+
