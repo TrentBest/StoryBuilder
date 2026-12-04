@@ -74,7 +74,7 @@ jobs:
           test -s _site/build.json
           test -s _site/repository.json
           test -s _site/progress.json
-          grep -F 'Build the Experience.' _site/index.html
+          grep -F 'The Authoring Journey' _site/index.html
           grep -F 'storybuilder.pages-build.v1' _site/build.json
           grep -F 'ciai.repository.v2' _site/repository.json
           grep -F 'ciai.progress.v1' _site/progress.json
