@@ -19,6 +19,8 @@ public sealed record PublicationSourceProvenance
 {
     public string ManifestPath { get; init; } = string.Empty;
     public string ManifestBlobSha { get; init; } = string.Empty;
+    public Guid? PublishedEditionId { get; init; }
+    public string? PublishedEditionContentSha256 { get; init; }
     public IReadOnlyDictionary<string, Guid> SourceSectionIds { get; init; } =
         new Dictionary<string, Guid>(StringComparer.Ordinal);
 }
