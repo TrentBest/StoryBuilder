@@ -261,6 +261,20 @@ public sealed class PublicationSnapshotExporterTests
     }
 
     [Fact]
+    public void Export_rejects_section_text_that_renderer_normalization_would_change()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+        fixture.Session.UpdateManuscriptSection(
+            fixture.ManuscriptId, fixture.SectionId, "Page 01", "  A story page.  ");
+        var edition = fixture.Session.PublishManuscript(fixture.ManuscriptId);
+
+        Assert.Throws<InvalidDataException>(() => PublicationSnapshotExporter.Export(
+            fixture.Session, edition, "manifest.json", SourceManifestBlobSha, fixture.SourceIds));
+    }
+
+    [Fact]
     public void Export_rejects_an_edition_from_another_manuscript_or_a_tampered_edition_copy()
     {
         var fixture = CreateComposedStory();
