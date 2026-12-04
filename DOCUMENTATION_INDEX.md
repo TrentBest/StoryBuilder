@@ -2,6 +2,7 @@
 
 - [Pages Experience](docs/PAGES_EXPERIENCE.md) — public site architecture, CiAi artifact deployment, source provenance, and evidence semantics.
 - [Ecosystem Story Vision](docs/ECOSYSTEM_STORY_VISION.md) — comprehensive review draft for the shared Workshop universe, repository roles, visitor journey, evidence boundaries, and cross-repository coordination.
+- [SURPS Integration](docs/SURPS_INTEGRATION.md) — the boundary between StoryBuilder narrative continuity and SURPS roleplaying rules, plus the first campaign handoff target.
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
 
 | If you want to... | Start here |

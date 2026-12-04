@@ -73,6 +73,7 @@ dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --confi
 ## 🟪 05 Available documentation and theory
 
 - [Ecosystem Narrative Charter](docs/ECOSYSTEM_NARRATIVE_CHARTER.md) — the shared story, visitor experience contract, evidence rules, and cross-repository coordination protocol.
+- [SURPS Integration](docs/SURPS_INTEGRATION.md) — the ownership boundary and planned campaign handoff between StoryBuilder's narrative continuity and SURPS's roleplaying ontology.
 
 - [Phone Review Guide](docs/PHONE_REVIEW.md) — concise readiness, evidence, and next steps for reviewing this work on a phone.
 - [Documentation Index](DOCUMENTATION_INDEX.md) — choose a path through the repository.
