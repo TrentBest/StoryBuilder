@@ -6,6 +6,7 @@
 
 - The manifest's source path and Git blob SHA become a `SourceRecord` and a durable `CompositionManifestProvenance` record.
 - The dedication, 33 numbered story pages, and closing page become 35 ordered `ManuscriptSection` records.
+- The manifest must declare `schemaVersion: 1`; missing or unsupported versions fail closed before any workspace records are created.
 - Page numbers must be contiguous and ordered from 1 through 33. Missing, empty, or out-of-order pages fail closed.
 - Cast records represent only identities and story roles supported by the manuscript. Appearance remains unspecified; generated designs are explicitly provisional.
 - Beach and underwater locations become `PlaceRecord` records.
