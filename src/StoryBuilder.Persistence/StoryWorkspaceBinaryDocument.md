@@ -8,9 +8,9 @@ StoryWorkspaceBinaryDocument defines the single current StoryBuilder workspace b
 
 ## Current development contract
 
-The payload begins with the four-byte `SBW1` marker followed by schema version `5`. Version 5 adds author-accepted narration snapshots to manuscript sections, including the accepted text, request/scene identity, author and provider/model attribution, source-beat text ranges, and event claims. The reader also accepts version `4`; version-4 manuscripts restore with an empty narration-acceptance history.
+The payload begins with the four-byte `SBW1` marker followed by schema version `6`. Version 5 added author-accepted narration snapshots to manuscript sections, including accepted text, request/scene identity, author and provider/model attribution, source-beat text ranges, and event claims. Version 6 appends an ordered collection of immutable publication approval attestations bound to published edition and publication snapshot identities/digests.
 
-The writer emits version 5. The reader accepts versions 4 and 5, with version-4 manuscript sections defaulting to no narration acceptance records. When the workspace model changes, update the writer, reader, fixtures, tests, and every in-repository consumer together.
+The writer emits version 6. The reader accepts versions 4, 5, and 6. Version-4/5 workspaces restore with an empty publication-approval collection; version-4 manuscript sections also restore with no narration-acceptance history. The version-6 approval collection is appended after the unchanged version-5 workspace body. When the workspace model changes, update the writer, reader, fixtures, tests, and every in-repository consumer together.
 
 This is an internal persistence contract, not a released interchange format. A future public release can establish its own compatibility policy based on actual published data and consumers.
 
