@@ -53,7 +53,11 @@ def main() -> int:
     if authority.get("charter") != "docs/ECOSYSTEM_NARRATIVE_CHARTER.md":
         fail("authority.charter must point to the canonical narrative charter")
     vocabulary = authority.get("statusVocabulary")
-    if not isinstance(vocabulary, list) or set(vocabulary) != STATUSES:
+    if (
+        not isinstance(vocabulary, list)
+        or any(not isinstance(item, str) for item in vocabulary)
+        or set(vocabulary) != STATUSES
+    ):
         fail("authority.statusVocabulary must contain exactly the four supported readiness states")
 
     destinations = data.get("destinations")
@@ -81,7 +85,7 @@ def main() -> int:
                 fail(f"{label}.{field} must be a non-empty string")
         if not isinstance(destination["owner"], str) or not SLUG.fullmatch(destination["owner"]):
             fail(f"{label}.owner must be an owner/repository slug")
-        if destination["readiness"] not in STATUSES:
+        if not isinstance(destination["readiness"], str) or destination["readiness"] not in STATUSES:
             fail(f"{label}.readiness is not a supported status")
 
         route = destination["canonicalRoute"]
@@ -103,7 +107,7 @@ def main() -> int:
         ):
             fail(f"{label}.limitations must be an array of non-empty strings")
 
-    print(f"PASS: {len(destinations)} destination records; unique IDs, owners, readiness states, and HTTPS references validated.")
+    print(f"PASS: {len(destinations)} destination records; unique IDs, supported readiness states, and HTTPS references validated.")
     return 0
 
 
