@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define the evidence boundary between a frozen manuscript edition, its visual/composition set, author approval, and the publication handoff. This document is an implementation contract; it does not claim that an author-approval workflow already exists.
+Define the evidence boundary between a frozen manuscript edition, its visual/composition set, author approval, and the publication handoff. The code now provides an explicit snapshot-bound decision attestation and an approved-handoff envelope; durable workspace persistence and an interactive author review workflow remain outstanding.
 
 ## Existing guarantees
 
@@ -16,16 +16,18 @@ Define the evidence boundary between a frozen manuscript edition, its visual/com
 
 An author approval must be an explicit, attributable, immutable record. It must not be inferred from calling `PublishManuscript`, from a visual-asset approval, or from the existence of a successful export.
 
-The approval must bind to all of the following:
+The approval binds to the published edition ID and Markdown SHA-256, exact publication snapshot ID and content SHA-256, approving principal, UTC decision timestamp, and explicit decision. The snapshot itself carries the exact ordered section IDs, composition IDs, selected visual revision IDs, asset hashes, and visual-review evidence. Binding the attestation to the complete snapshot digest therefore binds those details without duplicating a second mutable list in the approval record.
 
-1. Published edition ID and edition Markdown SHA-256.
-2. The exact publication snapshot content SHA-256.
-3. The exact ordered section IDs represented by the snapshot.
-4. The exact selected composition IDs and selected visual asset revision IDs represented by the snapshot.
-5. The approving author/principal and approval timestamp.
-6. An explicit decision. Only an affirmative decision authorizes the approved handoff; rejection or withdrawal must not be silently treated as approval.
+The snapshot hash is computed over its deterministic representation with its own digest field empty and excludes the approval record. The separate attestation then binds to that digest, avoiding circular hashing. A changed section, composition, selected visual revision, visual asset digest, or edition produces a different snapshot hash and invalidates the prior attestation for that candidate.
 
-The snapshot hash is the binding key. It must be computed over a deterministic canonical representation of the handoff content, excluding the approval record itself. This avoids a circular hash. The approval record then attests to that exact hash. A changed section, composition, selected visual revision, visual asset digest, or edition produces a different snapshot hash and invalidates the prior approval for that candidate.
+## Implemented: decision attestation and approved handoff
+
+- `PublicationApprovalAttestation` records the edition ID/hash, snapshot ID/hash, approver, UTC timestamp, explicit Approved/Rejected decision, and optional notes.
+- `PublicationApprovalService.RecordDecision` validates the complete snapshot and requires it to be bound to a frozen published edition. It does not infer approval from export or visual review.
+- `SerializeApprovedHandoff` only emits an approved envelope and rejects a rejected decision.
+- `DeserializeApprovedHandoff` revalidates the snapshot digest and every attestation binding before returning the handoff.
+- An attestation cannot be reused for a different snapshot identity or digest.
+- The approver string is attribution supplied by the caller, not authenticated identity. The attestation is not a cryptographic signature and does not independently prove who supplied that value.
 
 ## Recommended lifecycle
 
@@ -40,11 +42,15 @@ A revised manuscript or visual/composition selection is a new candidate and requ
 
 ## Persistence and compatibility constraints
 
-- Approval evidence must survive `StoryWorkspaceBinaryDocument` round trips.
+- Approval evidence must survive `StoryWorkspaceBinaryDocument` round trips before it can be treated as durable workspace evidence.
 - The current workspace binary document is format version 5 (`SBW1`) and reads versions 4 and 5. Adding persisted approval data requires an intentional format-version increment with explicit version-4/5 read compatibility and round-trip tests. Do not append fields to the existing version-5 payload while continuing to label it version 5.
+- The current attestation is transported in the handoff envelope; it is not yet stored in `StoryWorkspace` or the binary workspace document.
 - Keep the existing publication snapshot schema at version 1 unless a genuinely incompatible public contract requires a deliberate version decision. Do not introduce parallel version shapes for convenience.
 - The implementation must fail closed: missing, mismatched, malformed, or non-affirmative approval evidence means the handoff is not author-approved.
 
-## Not yet implemented
+## Remaining work
 
-This document records the target contract only. The current code does not yet provide a distinct author-approval record, approval capture workflow, or approval-attested handoff package. The existing exporter verifies edition identity and current visual-review evidence, but does not prove that an author approved the complete snapshot.
+- Persist approval attestations in the workspace with immutable append-only semantics.
+- Bump the binary workspace format deliberately (version 6), preserve reading versions 4 and 5, and add compatibility/round-trip/tamper tests.
+- Add an actual author review interaction that presents the exact candidate snapshot before recording a decision.
+- Establish an authenticated principal source before describing the approver field as verified identity.
