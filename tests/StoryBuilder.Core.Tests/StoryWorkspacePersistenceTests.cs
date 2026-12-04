@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatSixRoundTripsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatSevenRoundTripsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(6, payload[4]);
+        Assert.Equal(7, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -755,21 +755,31 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatSixReaderRetainsVersionFiveCompatibility()
+    public void BinaryFormatSevenReaderRetainsVersionSixAndFiveCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionSixPayload = output.ToArray();
+        var versionSevenPayload = output.ToArray();
 
-        // Format 6 appends one empty approval-list count to the unchanged version-5 body.
+        // Format 7 appends one empty provenance-list count to the unchanged format-6 body.
+        var versionSixPayload = versionSevenPayload[..^sizeof(int)];
+        versionSixPayload[4] = 6;
+
+        using var versionSixInput = new MemoryBinaryStream(versionSixPayload);
+        var versionSixRestored = new StoryWorkspaceBinaryDocument();
+        versionSixRestored.Unpack(versionSixInput);
+        Assert.Empty(versionSixRestored.Workspace.PublicationApprovalAttestations);
+        Assert.Empty(versionSixRestored.Workspace.CompositionManifestProvenance);
+
+        // Format 6 appends one empty approval-list count to the unchanged format-5 body.
         var versionFivePayload = versionSixPayload[..^sizeof(int)];
         versionFivePayload[4] = 5;
 
-        using var input = new MemoryBinaryStream(versionFivePayload);
-        var restored = new StoryWorkspaceBinaryDocument();
-        restored.Unpack(input);
-
-        Assert.Empty(restored.Workspace.PublicationApprovalAttestations);
+        using var versionFiveInput = new MemoryBinaryStream(versionFivePayload);
+        var versionFiveRestored = new StoryWorkspaceBinaryDocument();
+        versionFiveRestored.Unpack(versionFiveInput);
+        Assert.Empty(versionFiveRestored.Workspace.PublicationApprovalAttestations);
+        Assert.Empty(versionFiveRestored.Workspace.CompositionManifestProvenance);
     }
 
 
