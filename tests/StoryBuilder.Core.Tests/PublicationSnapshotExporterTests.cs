@@ -253,6 +253,45 @@ public sealed class PublicationSnapshotExporterTests
     }
 
     [Fact]
+    public void Export_frozen_edition_reads_source_identity_map_from_persisted_workspace_provenance()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.Workspace.AddCompositionManifestProvenance(new CompositionManifestProvenance
+        {
+            ManuscriptId = fixture.ManuscriptId,
+            SourcePath = "experiences/Lenny/CompositionManifest.json",
+            SourceBlobSha = SourceManifestBlobSha,
+            SourceSectionIds = new Dictionary<string, Guid>(StringComparer.Ordinal)
+            {
+                ["lenny-page-01"] = fixture.SectionId
+            }
+        });
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+        var edition = fixture.Session.PublishManuscript(fixture.ManuscriptId);
+
+        var snapshot = PublicationSnapshotExporter.Export(fixture.Session, edition);
+
+        Assert.Equal(edition.Id, snapshot.Source.PublishedEditionId);
+        Assert.Equal(edition.ContentSha256, snapshot.Source.PublishedEditionContentSha256);
+        Assert.Equal("experiences/Lenny/CompositionManifest.json", snapshot.Source.ManifestPath);
+        Assert.Equal(SourceManifestBlobSha, snapshot.Source.ManifestBlobSha);
+        Assert.Equal(fixture.SectionId, snapshot.Source.SourceSectionIds["lenny-page-01"]);
+    }
+
+    [Fact]
+    public void Export_frozen_edition_fails_closed_without_persisted_manifest_provenance()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+        var edition = fixture.Session.PublishManuscript(fixture.ManuscriptId);
+
+        Assert.Throws<InvalidDataException>(() =>
+            PublicationSnapshotExporter.Export(fixture.Session, edition));
+    }
+
+    [Fact]
     public void Export_fails_closed_when_workspace_has_no_manifest_provenance_for_manuscript()
     {
         var fixture = CreateComposedStory();
