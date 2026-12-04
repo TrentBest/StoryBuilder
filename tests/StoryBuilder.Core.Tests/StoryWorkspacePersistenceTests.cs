@@ -676,6 +676,14 @@ public sealed class StoryWorkspacePersistenceTests
             Notes = "Reviewed exact publication snapshot."
         };
         session.Workspace.AddPublicationApprovalAttestation(approval);
+        var rejection = approval with
+        {
+            Id = Guid.NewGuid(),
+            DecidedAtUtc = DateTimeOffset.Parse("2026-12-04T00:02:00Z"),
+            Decision = PublicationApprovalDecision.Rejected,
+            Notes = "A later review superseded the earlier approval."
+        };
+        session.Workspace.AddPublicationApprovalAttestation(rejection);
 
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
@@ -686,9 +694,11 @@ public sealed class StoryWorkspacePersistenceTests
         var restored = new StoryWorkspaceBinaryDocument();
         restored.Unpack(input);
 
-        var restoredApproval = Assert.Single(restored.Workspace.PublicationApprovalAttestations);
-        Assert.Equal(approval, restoredApproval);
-        Assert.Equal(edition.Id, restoredApproval.PublishedEditionId);
+        var restoredApprovals = restored.Workspace.PublicationApprovalAttestations;
+        Assert.Equal(2, restoredApprovals.Count);
+        Assert.Equal(approval, restoredApprovals[0]);
+        Assert.Equal(rejection, restoredApprovals[1]);
+        Assert.Equal(edition.Id, restoredApprovals[1].PublishedEditionId);
     }
 
     [Fact]
