@@ -647,4 +647,67 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Equal(firstRevision.Id, retained.VisualAssetRevisionId);
     }
 
+
+    [Fact]
+    public void BinaryFormatSixRoundTripsAppendOnlyPublicationApprovalAttestations()
+    {
+        var session = new StoryBuilderSession("Approval persistence");
+        var manuscript = session.CreateManuscript("Approved manuscript");
+        const string emptyContentSha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+        var edition = new PublishedBookEdition
+        {
+            ManuscriptId = manuscript.Id,
+            Title = "Approved manuscript",
+            Author = "Author",
+            Markdown = string.Empty,
+            ContentSha256 = emptyContentSha256,
+            PublishedAtUtc = DateTimeOffset.Parse("2026-12-04T00:00:00Z")
+        };
+        session.Workspace.AddPublishedEdition(edition);
+        var approval = new PublicationApprovalAttestation
+        {
+            PublishedEditionId = edition.Id,
+            PublishedEditionContentSha256 = emptyContentSha256,
+            PublicationSnapshotId = Guid.NewGuid(),
+            PublicationSnapshotContentSha256 = new string('A', 64),
+            Approver = "Author",
+            DecidedAtUtc = DateTimeOffset.Parse("2026-12-04T00:01:00Z"),
+            Decision = PublicationApprovalDecision.Approved,
+            Notes = "Reviewed exact publication snapshot."
+        };
+        session.Workspace.AddPublicationApprovalAttestation(approval);
+
+        using var output = new MemoryBinaryStream();
+        StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
+        var payload = output.ToArray();
+        Assert.Equal(6, payload[4]);
+
+        using var input = new MemoryBinaryStream(payload);
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        var restoredApproval = Assert.Single(restored.Workspace.PublicationApprovalAttestations);
+        Assert.Equal(approval, restoredApproval);
+        Assert.Equal(edition.Id, restoredApproval.PublishedEditionId);
+    }
+
+    [Fact]
+    public void BinaryFormatSixReaderRetainsVersionFiveCompatibility()
+    {
+        using var output = new MemoryBinaryStream();
+        new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
+        var versionSixPayload = output.ToArray();
+
+        // Format 6 appends one empty approval-list count to the unchanged version-5 body.
+        var versionFivePayload = versionSixPayload[..^sizeof(int)];
+        versionFivePayload[4] = 5;
+
+        using var input = new MemoryBinaryStream(versionFivePayload);
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        Assert.Empty(restored.Workspace.PublicationApprovalAttestations);
+    }
+
+
 }
