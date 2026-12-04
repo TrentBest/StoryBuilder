@@ -7,13 +7,11 @@
   ],
   "actual_branches": [
     "development",
-    "feature/organization-history-authoring",
-    "feature/vesper-reach-authored-workspace",
     "master"
   ],
-  "branch_count": 4,
-  "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-03T03:52:36Z",
-  "workflow_run": "https://github.com/TrentBest/StoryBuilder/actions/runs/47030950595",
-  "triggering_commit": "035fd871ce1e6a857db7546e8bd7460bc9509c05"
+  "branch_count": 2,
+  "status": "COMPLIANT",
+  "evaluated_at": "2026-12-04T00:51:15Z",
+  "workflow_run": "https://github.com/TrentBest/StoryBuilder/actions/runs/47239028726",
+  "triggering_commit": "83a4b0a3b27814e83e1d5ed06be80262532d0d16"
 }
