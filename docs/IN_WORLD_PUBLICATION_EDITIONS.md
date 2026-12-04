@@ -66,7 +66,7 @@ The same contract can represent a museum or research archive publishing a catalo
 - duplicate provenance references;
 - content hash integrity.
 
-`StoryWorkspaceBinaryDocument` writes format version 5 (`SBW1`) and currently accepts format versions 4 and 5. This is a deliberately limited compatibility window, not a general migration guarantee for every historical workspace format. The current writer appends publication outlets and in-world publication editions to the workspace payload; readers restore outlets before editions, and edition insertion order preserves correction lineage. When the binary layout changes, update the format version and its reader/tests together.
+`StoryWorkspaceBinaryDocument` currently writes workspace format version **6** (`SBW1`) and accepts format versions **4, 5, and 6**. The version applies to the complete workspace document, not specifically to this publication record type. This is a deliberately limited compatibility window, not a general migration guarantee for every historical workspace format. The current writer includes publication outlets and in-world publication editions in the workspace payload; readers restore outlets before editions, and edition insertion order preserves correction lineage. The current reader and tests are the authority for the supported format window. When the binary layout changes, update the format version and its reader/tests together.
 
 ## Ownership boundary
 
