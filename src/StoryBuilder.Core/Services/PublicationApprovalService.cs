@@ -44,6 +44,24 @@ public static class PublicationApprovalService
     }
 
     /// <summary>
+    /// Records a decision and appends its attestation to the workspace that owns the frozen edition.
+    /// The attestation is created and validated before the workspace is mutated.
+    /// </summary>
+    public static PublicationApprovalAttestation RecordDecisionAndAppend(
+        StoryWorkspace workspace,
+        PublicationSnapshot snapshot,
+        string approver,
+        PublicationApprovalDecision decision,
+        DateTimeOffset decidedAtUtc,
+        string? notes = null)
+    {
+        ArgumentNullException.ThrowIfNull(workspace);
+        var attestation = RecordDecision(snapshot, approver, decision, decidedAtUtc, notes);
+        workspace.AddPublicationApprovalAttestation(attestation);
+        return attestation;
+    }
+
+    /// <summary>
     /// Serializes a handoff only when its approval attestation says Approved and still matches
     /// the exact snapshot identity and content digest.
     /// </summary>
