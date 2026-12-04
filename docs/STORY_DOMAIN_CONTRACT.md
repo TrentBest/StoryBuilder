@@ -73,7 +73,7 @@ The implemented domain includes immutable, content-hashed manuscript publication
 
 `PlaceRecord` is the canonical, stable identity for a named place. A place can be classified by `Kind` and contained by another place through `ParentPlaceId`. Create the parent before its child. A `SceneRecord` may keep its original free-form `Location` note and independently set `PlaceId` to the canonical place. Use `StoryBuilderSession.CreatePlace` to create a place, `AssignSceneToPlace` to link a scene, and `UpdatePlace` to revise the record. The workspace validator reports a scene link or parent link that points to a missing place.
 
-Place records and scene place IDs are stored in binary workspace format 10. Readers for formats 1–9 remain supported; older workspaces restore without canonical place records and keep their existing free-form scene location text.
+Place records and scene place IDs are part of the current workspace document format 6. The current `StoryWorkspaceBinaryDocument` reader accepts formats 4–6; older development formats outside that compatibility window are not promised to restore. Older accepted payloads that predate canonical place identity retain their existing free-form scene location text.
 
 ## Practical rule
 
