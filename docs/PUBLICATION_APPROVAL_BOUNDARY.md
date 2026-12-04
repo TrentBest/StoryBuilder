@@ -56,7 +56,7 @@ The WebDemo exposes `/publication-review` as an explicit review desk. A reviewer
 
 The review surface presents the snapshot's source manifest provenance, edition and snapshot hashes, ordered section bodies, stable section/source IDs, selected composition, exact visual revision, visual digest, and visual-review attribution. It does not substitute current editable manuscript text or infer a newer visual revision.
 
-The reviewer must enter an attribution label and explicitly choose Approve or Reject. The decision is appended to the workspace and the host persistence coordinator is asked to save it. An approved decision produces the serialized snapshot-plus-attestation handoff; a later rejection removes that approved handoff from the current review view and blocks workspace-aware handoff serialization.
+The reviewer must enter an attribution label and explicitly choose Approve or Reject. The decision controls remain disabled until the host workspace has loaded successfully; a load failure cannot be mistaken for an in-memory review session. The decision is appended to the workspace and the host persistence coordinator is asked to save it. An approved decision produces the serialized snapshot-plus-attestation handoff only after the save reports success; a later rejection removes that approved handoff from the current review view and blocks workspace-aware handoff serialization.
 
 This is a first usable author-review interaction, not an authentication system. The label remains caller-supplied attribution, and the page reports host-save errors rather than claiming a durable save when one fails. The candidate must currently be exported elsewhere and supplied as JSON; in-page candidate generation and authenticated principal integration remain future work.
 
