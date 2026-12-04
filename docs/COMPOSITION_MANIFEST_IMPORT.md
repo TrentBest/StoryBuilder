@@ -20,7 +20,13 @@ var session = CompositionManifestImporter.Import(File.ReadAllText(manifestPath))
 var workspace = session.Workspace;
 ```
 
-The imported workspace can then be saved through the existing persistence adapter. The manifest remains the canonical source for transcription and page order; the workspace preserves its exact source identity map across save and restore. The current importer still creates a fresh `StoryBuilderSession`; importing into an already-open workspace is a separate, not-yet-implemented operation. Duplicate source identities and conflicting provenance are rejected when provenance is attached.
+The imported workspace can then be saved through the existing persistence adapter. The manifest remains the canonical source for transcription and page order; the workspace preserves its exact source identity map across save and restore. After restoration, publication export can resolve that durable map directly without retaining the transient import result:
+
+```csharp
+var snapshot = PublicationSnapshotExporter.Export(session, manuscriptId);
+```
+
+The overload fails closed when the manuscript has no stored composition-manifest provenance. The current importer still creates a fresh `StoryBuilderSession`; importing into an already-open workspace is a separate, not-yet-implemented operation. Duplicate source identities and conflicting provenance are rejected when provenance is attached.
 
 ## Lenny pilot
 
