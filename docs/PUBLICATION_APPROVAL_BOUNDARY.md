@@ -27,6 +27,7 @@ The snapshot hash is computed over its deterministic representation with its own
 - `SerializeApprovedHandoff` only emits an approved envelope and rejects a rejected decision.
 - `DeserializeApprovedHandoff` revalidates the snapshot digest and every attestation binding before returning the handoff.
 - An attestation cannot be reused for a different snapshot identity or digest.
+- `GetLatestDecision` reads the last appended decision for the exact edition/snapshot binding. `SerializeApprovedHandoff(workspace, snapshot)` requires that latest decision to be Approved, so a later rejection supersedes an earlier approval in the workspace workflow. Append order is authoritative; timestamps remain evidence, not a sorting mechanism.
 - The approver string is attribution supplied by the caller, not authenticated identity. The attestation is not a cryptographic signature and does not independently prove who supplied that value.
 
 ## Recommended lifecycle
