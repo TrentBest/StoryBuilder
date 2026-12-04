@@ -1,0 +1,188 @@
+@page "/publication-review"
+@inject StoryBuilderSession Session
+@inject StoryBuilderPersistenceCoordinator Persistence
+
+<PageTitle>Publication Review · StoryBuilder</PageTitle>
+
+<div class="page-head">
+    <div class="eyebrow">Publication desk · Immutable candidate review</div>
+    <h1>Review the exact edition.</h1>
+    <p class="lede">Bring in a frozen publication snapshot, inspect its source lineage and every ordered page, then record an explicit decision against that exact content. This desk never approves the editable manuscript by implication.</p>
+</div>
+
+<section class="panel stack">
+    <div class="eyebrow">Candidate snapshot</div>
+    <div class="field">
+        <label for="candidate-json">Publication snapshot JSON</label>
+        <textarea id="candidate-json" @bind="candidateJson" rows="7" placeholder="Paste the JSON exported by PublicationSnapshotExporter."></textarea>
+    </div>
+    <button @onclick="LoadCandidate" disabled="@string.IsNullOrWhiteSpace(candidateJson)">Inspect frozen candidate</button>
+    @if (!string.IsNullOrWhiteSpace(reviewError))
+    {
+        <p class="error" role="alert">@reviewError</p>
+    }
+    @if (candidate is not null)
+    {
+        <div class="row wrap">
+            <span class="chip">Schema @candidate.SchemaVersion</span>
+            <span class="chip">@candidate.Sections.Count ordered section(s)</span>
+            <span class="chip">Edition-bound</span>
+        </div>
+        <p><strong>@candidate.Manuscript.Title</strong> · @candidate.Manuscript.Author</p>
+        <p class="muted">Candidate ID: @candidate.Id</p>
+        <p class="muted">Snapshot SHA-256: @candidate.ContentSha256</p>
+        <p class="muted">Frozen edition: @candidate.Source.PublishedEditionId</p>
+        <p class="muted">Edition SHA-256: @candidate.Source.PublishedEditionContentSha256</p>
+        <p class="muted">Source manifest: @candidate.Source.ManifestPath</p>
+        <p class="muted">Manifest Git blob SHA: @candidate.Source.ManifestBlobSha</p>
+        @if (latestDecision is not null)
+        {
+            <div class="panel stack">
+                <div class="eyebrow">Latest recorded decision · append order</div>
+                <strong>@latestDecision.Decision</strong>
+                <p class="muted">Attributed to @latestDecision.Approver · @latestDecision.DecidedAtUtc.ToString("u")</p>
+                @if (!string.IsNullOrWhiteSpace(latestDecision.Notes))
+                {
+                    <p>@latestDecision.Notes</p>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="muted">No decision has been recorded for this exact snapshot.</p>
+        }
+    }
+</section>
+
+@if (candidate is not null)
+{
+    <section class="panel stack">
+        <div class="eyebrow">Frozen manuscript · review in reading order</div>
+        @foreach (var section in candidate.Sections.OrderBy(item => item.Sequence))
+        {
+            <article class="book-section">
+                <div class="eyebrow">Section @section.Sequence · @section.Kind · @section.SourceId</div>
+                <h2>@section.Title</h2>
+                <p class="muted">Section ID: @section.SectionId · Body SHA-256: @section.BodySha256</p>
+                <div class="book-paragraph">@section.Body</div>
+                @if (section.Composition is { } composition)
+                {
+                    <div class="panel stack">
+                        <div class="eyebrow">Frozen page composition · @composition.Name</div>
+                        <p class="muted">Composition ID: @composition.Id · @composition.Orientation · @composition.ImageFit</p>
+                        <p class="muted">Visual asset: @composition.VisualAsset.AssetId · revision @composition.VisualAsset.RevisionNumber</p>
+                        <p class="muted">Revision ID: @composition.VisualAsset.RevisionId</p>
+                        <p class="muted">Media: @composition.VisualAsset.MediaType · @composition.VisualAsset.Location</p>
+                        <p class="muted">Visual SHA-256: @composition.VisualAsset.ContentSha256</p>
+                        <p class="muted">Visual review: @composition.VisualAsset.Approval.Decision · @composition.VisualAsset.Approval.Reviewer · @composition.VisualAsset.Approval.ReviewedAtUtc.ToString("u")</p>
+                    </div>
+                }
+            </article>
+        }
+    </section>
+
+    <section class="panel stack">
+        <div class="eyebrow">Your decision · bound to this snapshot hash</div>
+        <p>Approval is a separate act from visual review. A rejection remains in the append-only history and supersedes an earlier approval for this exact candidate.</p>
+        <div class="field">
+            <label for="reviewer">Reviewer attribution</label>
+            <input id="reviewer" @bind="reviewer" placeholder="Name or role supplied by the reviewer" />
+        </div>
+        <div class="field">
+            <label for="decision-notes">Review notes</label>
+            <textarea id="decision-notes" @bind="decisionNotes" rows="3" placeholder="Optional notes attached to this decision."></textarea>
+        </div>
+        <p class="muted">Identity boundary: this demo records the reviewer label you enter. It does not authenticate that identity or create a cryptographic signature.</p>
+        <div class="row wrap">
+            <button @onclick="() => RecordDecision(PublicationApprovalDecision.Approved)"
+                    disabled="@(!CanDecide)">Approve this exact snapshot</button>
+            <button class="danger" @onclick="() => RecordDecision(PublicationApprovalDecision.Rejected)"
+                    disabled="@(!CanDecide)">Reject this snapshot</button>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(decisionMessage))
+        {
+            <p role="status">@decisionMessage</p>
+        }
+        @if (!string.IsNullOrWhiteSpace(handoffJson))
+        {
+            <div class="field">
+                <label for="approved-handoff">Approved handoff JSON · snapshot plus separate attestation</label>
+                <textarea id="approved-handoff" value="@handoffJson" rows="8" readonly></textarea>
+            </div>
+        }
+    </section>
+}
+
+@code {
+    private string candidateJson = string.Empty;
+    private string reviewer = string.Empty;
+    private string decisionNotes = string.Empty;
+    private string? reviewError;
+    private string? decisionMessage;
+    private string? handoffJson;
+    private PublicationSnapshot? candidate;
+    private PublicationApprovalAttestation? latestDecision;
+
+    private bool CanDecide =>
+        candidate is not null &&
+        !string.IsNullOrWhiteSpace(reviewer) &&
+        Session.Workspace.PublishedEditions.Any(edition =>
+            edition.Id == candidate.Source.PublishedEditionId &&
+            string.Equals(edition.ContentSha256, candidate.Source.PublishedEditionContentSha256,
+                StringComparison.OrdinalIgnoreCase));
+
+    private void LoadCandidate()
+    {
+        reviewError = null;
+        decisionMessage = null;
+        handoffJson = null;
+        candidate = null;
+        latestDecision = null;
+        try
+        {
+            var loaded = PublicationSnapshotExporter.Deserialize(candidateJson);
+            if (!Session.Workspace.PublishedEditions.Any(edition =>
+                edition.Id == loaded.Source.PublishedEditionId &&
+                string.Equals(edition.ContentSha256, loaded.Source.PublishedEditionContentSha256,
+                    StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidDataException("This workspace does not contain the exact frozen edition referenced by the candidate.");
+
+            candidate = loaded;
+            latestDecision = PublicationApprovalService.GetLatestDecision(Session.Workspace, loaded);
+        }
+        catch (Exception exception) when (exception is InvalidDataException or ArgumentException or System.Text.Json.JsonException)
+        {
+            reviewError = exception.Message;
+        }
+    }
+
+    private async Task RecordDecision(PublicationApprovalDecision decision)
+    {
+        if (!CanDecide || candidate is null)
+            return;
+
+        try
+        {
+            var attestation = PublicationApprovalService.RecordDecisionAndAppend(
+                Session.Workspace,
+                candidate,
+                reviewer,
+                decision,
+                DateTimeOffset.UtcNow,
+                decisionNotes);
+            await Persistence.SaveAsync();
+            latestDecision = attestation;
+            handoffJson = decision == PublicationApprovalDecision.Approved
+                ? PublicationApprovalService.SerializeApprovedHandoff(Session.Workspace, candidate)
+                : null;
+            decisionMessage = Persistence.SaveError is null
+                ? $"Recorded {decision} for snapshot {candidate.Id}."
+                : $"Recorded {decision} in the current workspace, but the host save reported: {Persistence.SaveError}";
+        }
+        catch (Exception exception) when (exception is InvalidDataException or ArgumentException or InvalidOperationException)
+        {
+            decisionMessage = $"Decision was not recorded: {exception.Message}";
+            handoffJson = null;
+        }
+    }
+}
