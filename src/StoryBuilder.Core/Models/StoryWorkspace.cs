@@ -190,6 +190,7 @@ public sealed class StoryWorkspace
     private readonly List<QuestRecord> _quests = [];
     private readonly List<QuestObjectiveRecord> _questObjectives = [];
     private readonly List<CampaignSessionRecord> _campaignSessions = [];
+    private readonly List<PublicationApprovalAttestation> _publicationApprovalAttestations = [];
     private readonly List<SourcebookAttachment> _sourcebookAttachments = [];
     private readonly List<ParticipantAction> _participantActions = [];
     private readonly List<SourceRecord> _sources = [];
@@ -222,6 +223,8 @@ public sealed class StoryWorkspace
     public IReadOnlyList<QuestRecord> Quests => _quests.AsReadOnly();
     public IReadOnlyList<QuestObjectiveRecord> QuestObjectives => _questObjectives.AsReadOnly();
     public IReadOnlyList<CampaignSessionRecord> CampaignSessions => _campaignSessions.AsReadOnly();
+    /// <summary>Append-only author decisions bound to immutable publication snapshots.</summary>
+    public IReadOnlyList<PublicationApprovalAttestation> PublicationApprovalAttestations => _publicationApprovalAttestations.AsReadOnly();
     public IReadOnlyList<SourcebookAttachment> SourcebookAttachments => _sourcebookAttachments.AsReadOnly();
     public IReadOnlyList<ParticipantAction> ParticipantActions => _participantActions.AsReadOnly();
     public IReadOnlyList<SourceRecord> Sources => _sources.AsReadOnly();
@@ -301,6 +304,30 @@ public sealed class StoryWorkspace
         }
         _publishedEditions.Add(edition);
     }
+
+    /// <summary>Appends an immutable approval decision bound to an existing published edition.</summary>
+    public void AddPublicationApprovalAttestation(PublicationApprovalAttestation attestation)
+    {
+        ArgumentNullException.ThrowIfNull(attestation);
+        EnsureUnique(_publicationApprovalAttestations.Select(item => item.Id), attestation.Id, nameof(attestation));
+        var edition = _publishedEditions.FirstOrDefault(item => item.Id == attestation.PublishedEditionId)
+            ?? throw new KeyNotFoundException($"Published edition '{attestation.PublishedEditionId}' must exist before an approval can be recorded.");
+        if (attestation.SchemaVersion != 1 ||
+            attestation.PublishedEditionId == Guid.Empty ||
+            !string.Equals(edition.ContentSha256, attestation.PublishedEditionContentSha256, StringComparison.OrdinalIgnoreCase) ||
+            !IsSha256(attestation.PublishedEditionContentSha256) ||
+            attestation.PublicationSnapshotId == Guid.Empty ||
+            !IsSha256(attestation.PublicationSnapshotContentSha256) ||
+            string.IsNullOrWhiteSpace(attestation.Approver) ||
+            attestation.DecidedAtUtc == default ||
+            attestation.DecidedAtUtc.Offset != TimeSpan.Zero ||
+            attestation.Decision is not (PublicationApprovalDecision.Approved or PublicationApprovalDecision.Rejected))
+            throw new ArgumentException("The publication approval attestation is incomplete or does not match its published edition.", nameof(attestation));
+        _publicationApprovalAttestations.Add(attestation);
+    }
+
+    private static bool IsSha256(string? value) =>
+        value is { Length: 64 } && value.All(Uri.IsHexDigit);
 
     public void AddPublicationOutlet(PublicationOutlet outlet)
     {
