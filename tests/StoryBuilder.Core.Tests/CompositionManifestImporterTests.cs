@@ -75,6 +75,43 @@ public sealed class CompositionManifestImporterTests
         Assert.Equal(import.SourceSectionIds, provenance.SourceSectionIds);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]
+    public void RejectsUnsupportedCompositionManifestSchemaVersion(int schemaVersion)
+    {
+        var json = $"""
+        {
+          "schemaVersion": {{schemaVersion}},
+          "title": "Lenny",
+          "source": { "path": "source.md", "blobSha": "0123456789012345678901234567890123456789" },
+          "dedication": { "id": "dedication", "text": "Dedication" },
+          "storyPages": [],
+          "closingPage": { "id": "closing", "text": "Closing" }
+        }
+        """;
+
+        Assert.Throws<InvalidDataException>(() =>
+            CompositionManifestImporter.ImportWithIdentityMap(json));
+    }
+
+    [Fact]
+    public void RejectsCompositionManifestWithoutSchemaVersion()
+    {
+        const string json = """
+        {
+          "title": "Lenny",
+          "source": { "path": "source.md", "blobSha": "0123456789012345678901234567890123456789" },
+          "dedication": { "id": "dedication", "text": "Dedication" },
+          "storyPages": [],
+          "closingPage": { "id": "closing", "text": "Closing" }
+        }
+        """;
+
+        Assert.Throws<InvalidDataException>(() =>
+            CompositionManifestImporter.ImportWithIdentityMap(json));
+    }
+
     [Fact]
     public void RejectsManifestWithMissingOrOutOfOrderPages()
     {
