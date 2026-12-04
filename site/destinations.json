@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "6f100c8ab21eff467bfd514193acd4198d70ad1c",
+  "checkedRevision": "928945d2f9d7138f8bd8172844c3f79b6bb5aa71",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -253,6 +253,28 @@
         "Experiences owns BundleId, artifact version, and canonical artifact SHA-256; neither the StoryBuilder edition hash nor a Git blob SHA substitutes for that identity."
       ],
       "handoff": "StoryBuilder owns authored manuscript and immutable publication editions; Experiences owns reader composition and immutable artifact identity; MyVR owns reader manifestation."
+    },
+    {
+      "id": "microbundle-capability-intake",
+      "name": "MicroBundle Ingestor — Capability Intake",
+      "owner": "TrentBest/TheSingularityWorkshop.MicroBundleIngestor",
+      "narrativeRole": "The Contract Observatory turns external API descriptions into transport-neutral capability definitions and ports for Forge to compose into Experiences.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.MicroBundleIngestor/",
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/tree/development/site",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/commit/609d55f9f2044ce04ee86cbcbd2e61f687f1842d",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/actions/runs/47268757975",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The guided three-stage browser experience explains the pipeline; it does not execute the .NET package.",
+        "OpenAPI/Swagger support is partial; advanced references, nested schemas, request bodies, and other contract features remain incomplete.",
+        "Capability policy metadata is descriptive; the trusted host must enforce network, credential, caller, and write restrictions.",
+        "The destination link and Pages deployment do not prove a runtime integration with Forge or FSM_COS."
+      ],
+      "handoff": "The Ingestor owns contract acquisition, parsing, capability compilation, and semantic port hints. Forge/FSM_COS owns composition; the host owns execution and security enforcement. StoryBuilder owns shared narrative continuity and destination navigation."
     }
   ]
 }
