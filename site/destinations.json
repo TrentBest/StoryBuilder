@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "0f0c06b8e5d380b5dd3d606f2f411eaab110c930",
+  "checkedRevision": "6f100c8ab21eff467bfd514193acd4198d70ad1c",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -130,9 +130,15 @@
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST",
         "https://github.com/TrentBest/StoryBuilder/issues/21",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/46825426603"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/46825426603",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/commit/8ccb22a4f02862e6c3dc50fe05413a88584baf6e",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST/actions/runs/47249655748"
       ],
-      "handoff": "FSM_REST owns its API/transport contracts; domain owners retain application meaning"
+      "handoff": "FSM_REST owns its API/transport contracts; domain owners retain application meaning",
+      "relatedRoutes": [
+        "https://trentbest.github.io/TheSingularityWorkshop.FSM_REST/operation.html",
+        "https://trentbest.github.io/TheSingularityWorkshop.FSM_REST/composition.html"
+      ]
     },
     {
       "id": "exchange-market-hall",
