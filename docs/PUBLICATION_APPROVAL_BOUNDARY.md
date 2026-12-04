@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define the evidence boundary between a frozen manuscript edition, its visual/composition set, author approval, and the publication handoff. The code now provides an explicit snapshot-bound decision attestation and an approved-handoff envelope; durable workspace persistence and an interactive author review workflow remain outstanding.
+Define the evidence boundary between a frozen manuscript edition, its visual/composition set, author approval, and the publication handoff. The code provides an explicit snapshot-bound decision attestation, an approved-handoff envelope, append-only workspace storage, and binary format-6 persistence. An interactive author review workflow and authenticated principal source remain outstanding.
 
 ## Existing guarantees
 
@@ -42,15 +42,14 @@ A revised manuscript or visual/composition selection is a new candidate and requ
 
 ## Persistence and compatibility constraints
 
-- Approval evidence must survive `StoryWorkspaceBinaryDocument` round trips before it can be treated as durable workspace evidence.
-- The current workspace binary document is format version 5 (`SBW1`) and reads versions 4 and 5. Adding persisted approval data requires an intentional format-version increment with explicit version-4/5 read compatibility and round-trip tests. Do not append fields to the existing version-5 payload while continuing to label it version 5.
-- The current attestation is transported in the handoff envelope; it is not yet stored in `StoryWorkspace` or the binary workspace document.
+- `StoryWorkspace` now exposes `PublicationApprovalAttestations` as a read-only collection and `AddPublicationApprovalAttestation` as an append-only operation. Duplicate attestation IDs, incomplete decisions, invalid digests, and edition/hash mismatches are rejected.
+- `StoryWorkspaceBinaryDocument` now writes format version 6 (`SBW1`) and reads versions 4, 5, and 6. The approval collection is appended after the unchanged version-5 workspace body; older payloads restore with no approval attestations.
+- Format-6 round-trip coverage verifies that the complete attestation survives persistence. A compatibility test removes the sole appended empty-list count from a version-6 empty workspace to exercise the version-5 reader path.
+- The approver string remains caller-supplied attribution, not authenticated identity. The attestation is not a cryptographic signature and does not independently prove who supplied that value.
 - Keep the existing publication snapshot schema at version 1 unless a genuinely incompatible public contract requires a deliberate version decision. Do not introduce parallel version shapes for convenience.
 - The implementation must fail closed: missing, mismatched, malformed, or non-affirmative approval evidence means the handoff is not author-approved.
 
 ## Remaining work
 
-- Persist approval attestations in the workspace with immutable append-only semantics.
-- Bump the binary workspace format deliberately (version 6), preserve reading versions 4 and 5, and add compatibility/round-trip/tamper tests.
 - Add an actual author review interaction that presents the exact candidate snapshot before recording a decision.
 - Establish an authenticated principal source before describing the approver field as verified identity.
