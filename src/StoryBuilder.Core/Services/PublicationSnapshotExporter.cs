@@ -41,6 +41,25 @@ public static class PublicationSnapshotExporter
     /// immutable publication edition. This binds page records to a frozen edition without
     /// pretending that the edition itself carries a separate author-approval record.
     /// </summary>
+    /// <summary>
+    /// Exports from the durable source identity map stored with the manuscript's workspace.
+    /// This is the preferred path after an imported workspace has been saved and restored.
+    /// </summary>
+    public static PublicationSnapshot Export(StoryBuilderSession session, Guid manuscriptId)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        var provenance = session.Workspace.CompositionManifestProvenance
+            .SingleOrDefault(item => item.ManuscriptId == manuscriptId)
+            ?? throw new InvalidDataException($"Manuscript '{manuscriptId}' has no stored composition-manifest provenance.");
+
+        return Export(
+            session,
+            manuscriptId,
+            provenance.SourcePath,
+            provenance.SourceBlobSha,
+            provenance.SourceSectionIds);
+    }
+
     public static PublicationSnapshot Export(
         StoryBuilderSession session,
         PublishedBookEdition edition,
