@@ -270,7 +270,10 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/tree/development/site",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/commit/609d55f9f2044ce04ee86cbcbd2e61f687f1842d",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/actions/runs/47268757975",
-        "https://github.com/TrentBest/StoryBuilder/issues/21"
+        "https://github.com/TrentBest/StoryBuilder/issues/21",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/commit/3236079c4412f37e19d9cdd9b6a047065e05afd0",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/actions/runs/47272122182",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleIngestor/actions/runs/47272121718"
       ],
       "limitations": [
         "The guided three-stage browser experience explains the pipeline; it does not execute the .NET package.",
