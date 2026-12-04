@@ -191,6 +191,7 @@ public sealed class StoryWorkspace
     private readonly List<QuestObjectiveRecord> _questObjectives = [];
     private readonly List<CampaignSessionRecord> _campaignSessions = [];
     private readonly List<PublicationApprovalAttestation> _publicationApprovalAttestations = [];
+    private readonly List<CompositionManifestProvenance> _compositionManifestProvenance = [];
     private readonly List<SourcebookAttachment> _sourcebookAttachments = [];
     private readonly List<ParticipantAction> _participantActions = [];
     private readonly List<SourceRecord> _sources = [];
@@ -225,6 +226,8 @@ public sealed class StoryWorkspace
     public IReadOnlyList<CampaignSessionRecord> CampaignSessions => _campaignSessions.AsReadOnly();
     /// <summary>Append-only author decisions bound to immutable publication snapshots.</summary>
     public IReadOnlyList<PublicationApprovalAttestation> PublicationApprovalAttestations => _publicationApprovalAttestations.AsReadOnly();
+    /// <summary>Durable source-manifest identity maps for imported manuscripts.</summary>
+    public IReadOnlyList<CompositionManifestProvenance> CompositionManifestProvenance => _compositionManifestProvenance.AsReadOnly();
     public IReadOnlyList<SourcebookAttachment> SourcebookAttachments => _sourcebookAttachments.AsReadOnly();
     public IReadOnlyList<ParticipantAction> ParticipantActions => _participantActions.AsReadOnly();
     public IReadOnlyList<SourceRecord> Sources => _sources.AsReadOnly();
@@ -324,6 +327,41 @@ public sealed class StoryWorkspace
             attestation.Decision is not (PublicationApprovalDecision.Approved or PublicationApprovalDecision.Rejected))
             throw new ArgumentException("The publication approval attestation is incomplete or does not match its published edition.", nameof(attestation));
         _publicationApprovalAttestations.Add(attestation);
+    }
+
+    /// <summary>Appends the exact source identity map for an imported manuscript.</summary>
+    public void AddCompositionManifestProvenance(CompositionManifestProvenance provenance)
+    {
+        ArgumentNullException.ThrowIfNull(provenance);
+        EnsureUnique(_compositionManifestProvenance.Select(item => item.Id), provenance.Id, nameof(provenance));
+        if (provenance.SchemaVersion != 1 ||
+            provenance.Id == Guid.Empty ||
+            provenance.ManuscriptId == Guid.Empty ||
+            string.IsNullOrWhiteSpace(provenance.SourcePath) ||
+            string.IsNullOrWhiteSpace(provenance.SourceBlobSha) ||
+            provenance.SourceBlobSha.Length != 40 ||
+            !provenance.SourceBlobSha.All(Uri.IsHexDigit) ||
+            provenance.SourceSectionIds.Count == 0 ||
+            provenance.SourceSectionIds.Any(pair => string.IsNullOrWhiteSpace(pair.Key) || pair.Value == Guid.Empty) ||
+            provenance.SourceSectionIds.Keys.Distinct(StringComparer.Ordinal).Count() != provenance.SourceSectionIds.Count ||
+            provenance.SourceSectionIds.Values.Distinct().Count() != provenance.SourceSectionIds.Count)
+            throw new ArgumentException("The composition-manifest provenance is incomplete or malformed.", nameof(provenance));
+
+        var manuscript = _manuscripts.FirstOrDefault(item => item.Id == provenance.ManuscriptId)
+            ?? throw new KeyNotFoundException($"Manuscript '{provenance.ManuscriptId}' must exist before provenance is added.");
+        var manuscriptSectionIds = manuscript.Sections.Select(section => section.Id).ToHashSet();
+        if (provenance.SourceSectionIds.Values.Any(sectionId => !manuscriptSectionIds.Contains(sectionId)))
+            throw new ArgumentException("Every source identity must map to a section in the referenced manuscript.", nameof(provenance));
+        if (_compositionManifestProvenance.Any(item =>
+                item.ManuscriptId == provenance.ManuscriptId ||
+                (string.Equals(item.SourcePath, provenance.SourcePath, StringComparison.Ordinal) &&
+                 string.Equals(item.SourceBlobSha, provenance.SourceBlobSha, StringComparison.OrdinalIgnoreCase))))
+            throw new InvalidOperationException("This manuscript or exact source manifest already has composition provenance.");
+
+        _compositionManifestProvenance.Add(provenance with
+        {
+            SourceSectionIds = new Dictionary<string, Guid>(provenance.SourceSectionIds, StringComparer.Ordinal)
+        });
     }
 
     private static bool IsSha256(string? value) =>
