@@ -79,6 +79,9 @@
       "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/blob/development/docs/SERIALIZATION_HEIST_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/blob/development/TheSingularityWorkshop.FSM_Serialization.Tests/SerializationHeistProofTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/commit/f8fa653869d5ccc5b46df6b45e890e9329e04276",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47266776487",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/issues/13",
         "https://github.com/TrentBest/StoryBuilder/issues/21",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47260038330"
@@ -87,7 +90,7 @@
         "The interactive mission is a browser-side pedagogical simulation using browser byte primitives; it does not execute the .NET package.",
         "StoryBuilder has been asked to review the scene grammar and destination placement; that review is not yet recorded."
       ],
-      "handoff": "StoryBuilder owns mission narrative and continuity; FSM_Serialization owns byte semantics, implementation, tests, and technical evidence"
+      "handoff": "StoryBuilder owns mission narrative and continuity; FSM_Serialization owns byte semantics, implementation, tests, and technical evidence. Serialization is not publication authority: parent Workshop admission belongs to the Workshop Experience; child ecosystems retain their own namespaces."
     },
     {
       "id": "gauntlet",
