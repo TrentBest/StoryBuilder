@@ -60,6 +60,28 @@ public static class PublicationSnapshotExporter
             provenance.SourceSectionIds);
     }
 
+    /// <summary>
+    /// Exports a frozen publication edition using the durable manifest provenance stored
+    /// with its manuscript. This is the preferred restored-workspace publication path.
+    /// </summary>
+    public static PublicationSnapshot Export(
+        StoryBuilderSession session,
+        PublishedBookEdition edition)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        ArgumentNullException.ThrowIfNull(edition);
+        var provenance = session.Workspace.CompositionManifestProvenance
+            .SingleOrDefault(item => item.ManuscriptId == edition.ManuscriptId)
+            ?? throw new InvalidDataException($"Manuscript '{edition.ManuscriptId}' has no stored composition-manifest provenance.");
+
+        return Export(
+            session,
+            edition,
+            provenance.SourcePath,
+            provenance.SourceBlobSha,
+            provenance.SourceSectionIds);
+    }
+
     public static PublicationSnapshot Export(
         StoryBuilderSession session,
         PublishedBookEdition edition,
