@@ -93,6 +93,14 @@
             <textarea id="decision-notes" @bind="decisionNotes" rows="3" placeholder="Optional notes attached to this decision."></textarea>
         </div>
         <p class="muted">Identity boundary: this demo records the reviewer label you enter. It does not authenticate that identity or create a cryptographic signature.</p>
+        @if (!Persistence.IsLoaded)
+        {
+            <p class="muted" role="status">Waiting for the host workspace to finish loading. Decisions remain disabled until persistence is ready.</p>
+        }
+        else if (Persistence.LoadError is not null)
+        {
+            <p class="error" role="alert">The host workspace could not be loaded. Review decisions are disabled to prevent an in-memory-only approval.</p>
+        }
         <div class="row wrap">
             <button @onclick="() => RecordDecision(PublicationApprovalDecision.Approved)"
                     disabled="@(!CanDecide)">Approve this exact snapshot</button>
@@ -124,6 +132,8 @@
     private PublicationApprovalAttestation? latestDecision;
 
     private bool CanDecide =>
+        Persistence.IsLoaded &&
+        Persistence.LoadError is null &&
         candidate is not null &&
         !string.IsNullOrWhiteSpace(reviewer) &&
         Session.Workspace.PublishedEditions.Any(edition =>
