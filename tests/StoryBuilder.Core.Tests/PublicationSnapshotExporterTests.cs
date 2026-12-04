@@ -228,6 +228,40 @@ public sealed class PublicationSnapshotExporterTests
 
 
     [Fact]
+    public void Export_reads_source_identity_map_from_persisted_workspace_provenance()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.Workspace.AddCompositionManifestProvenance(new CompositionManifestProvenance
+        {
+            ManuscriptId = fixture.ManuscriptId,
+            SourcePath = "experiences/Lenny/CompositionManifest.json",
+            SourceBlobSha = SourceManifestBlobSha,
+            SourceSectionIds = new Dictionary<string, Guid>(StringComparer.Ordinal)
+            {
+                ["lenny-page-01"] = fixture.SectionId
+            }
+        });
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+
+        var snapshot = PublicationSnapshotExporter.Export(fixture.Session, fixture.ManuscriptId);
+
+        Assert.Equal("experiences/Lenny/CompositionManifest.json", snapshot.Source.ManifestPath);
+        Assert.Equal(SourceManifestBlobSha, snapshot.Source.ManifestBlobSha);
+        Assert.Equal(fixture.SectionId, snapshot.Source.SourceSectionIds["lenny-page-01"]);
+        Assert.Equal(fixture.SectionId, Assert.Single(snapshot.Sections).SectionId);
+    }
+
+    [Fact]
+    public void Export_fails_closed_when_workspace_has_no_manifest_provenance_for_manuscript()
+    {
+        var fixture = CreateComposedStory();
+
+        Assert.Throws<InvalidDataException>(() =>
+            PublicationSnapshotExporter.Export(fixture.Session, fixture.ManuscriptId));
+    }
+
+    [Fact]
     public void Export_binds_page_records_to_the_exact_frozen_publication_edition()
     {
         var fixture = CreateComposedStory();
