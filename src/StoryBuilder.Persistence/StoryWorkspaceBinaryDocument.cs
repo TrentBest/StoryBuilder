@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 5;
+    private const int FormatVersion = 6;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or FormatVersion))
+        if (version is not (4 or 5 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -151,6 +151,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.Quests, WriteQuest);
         BinaryCodec.WriteList(stream, workspace.QuestObjectives, WriteQuestObjective);
         BinaryCodec.WriteList(stream, workspace.CampaignSessions, WriteCampaignSession);
+        BinaryCodec.WriteList(stream, workspace.PublicationApprovalAttestations, WritePublicationApprovalAttestation);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -185,6 +186,9 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var quests = BinaryCodec.ReadList(stream, ReadQuest);
         var questObjectives = BinaryCodec.ReadList(stream, ReadQuestObjective);
         var campaignSessions = BinaryCodec.ReadList(stream, ReadCampaignSession);
+        var publicationApprovals = formatVersion >= 6
+            ? BinaryCodec.ReadList(stream, ReadPublicationApprovalAttestation)
+            : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -214,6 +218,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in quests) workspace.AddQuest(item);
         foreach (var item in questObjectives) workspace.AddQuestObjective(item);
         foreach (var item in campaignSessions) workspace.AddCampaignSession(item);
+        foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         return workspace;
     }
 
@@ -1125,6 +1130,34 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         GameMasterNotes = BinaryCodec.ReadRequiredString(stream, nameof(CampaignSessionRecord.GameMasterNotes)),
         CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
         UpdatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+    };
+
+    private static void WritePublicationApprovalAttestation(IBinaryStream stream, PublicationApprovalAttestation item)
+    {
+        BinaryCodec.WriteInt32(stream, item.SchemaVersion);
+        BinaryCodec.WriteGuid(stream, item.Id);
+        BinaryCodec.WriteGuid(stream, item.PublishedEditionId);
+        BinaryCodec.WriteString(stream, item.PublishedEditionContentSha256);
+        BinaryCodec.WriteGuid(stream, item.PublicationSnapshotId);
+        BinaryCodec.WriteString(stream, item.PublicationSnapshotContentSha256);
+        BinaryCodec.WriteString(stream, item.Approver);
+        BinaryCodec.WriteDateTimeOffset(stream, item.DecidedAtUtc);
+        BinaryCodec.WriteEnum(stream, item.Decision);
+        BinaryCodec.WriteString(stream, item.Notes);
+    }
+
+    private static PublicationApprovalAttestation ReadPublicationApprovalAttestation(IBinaryStream stream) => new()
+    {
+        SchemaVersion = BinaryCodec.ReadInt32(stream),
+        Id = BinaryCodec.ReadGuid(stream),
+        PublishedEditionId = BinaryCodec.ReadGuid(stream),
+        PublishedEditionContentSha256 = BinaryCodec.ReadRequiredString(stream, nameof(PublicationApprovalAttestation.PublishedEditionContentSha256)),
+        PublicationSnapshotId = BinaryCodec.ReadGuid(stream),
+        PublicationSnapshotContentSha256 = BinaryCodec.ReadRequiredString(stream, nameof(PublicationApprovalAttestation.PublicationSnapshotContentSha256)),
+        Approver = BinaryCodec.ReadRequiredString(stream, nameof(PublicationApprovalAttestation.Approver)),
+        DecidedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+        Decision = BinaryCodec.ReadEnum<PublicationApprovalDecision>(stream),
+        Notes = BinaryCodec.ReadString(stream)
     };
 
     private static void WriteAdventure(IBinaryStream stream, AdventureRecord item)
