@@ -82,7 +82,7 @@ public sealed class CompositionManifestImporterTests
     {
         var json = $"""
         {
-          "schemaVersion": {{schemaVersion}},
+          "schemaVersion": {schemaVersion},
           "title": "Lenny",
           "source": { "path": "source.md", "blobSha": "0123456789012345678901234567890123456789" },
           "dedication": { "id": "dedication", "text": "Dedication" },
