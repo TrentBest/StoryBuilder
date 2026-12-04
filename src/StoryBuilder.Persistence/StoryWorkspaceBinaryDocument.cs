@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 6;
+    private const int FormatVersion = 7;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or FormatVersion))
+        if (version is not (4 or 5 or 6 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -152,6 +152,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.QuestObjectives, WriteQuestObjective);
         BinaryCodec.WriteList(stream, workspace.CampaignSessions, WriteCampaignSession);
         BinaryCodec.WriteList(stream, workspace.PublicationApprovalAttestations, WritePublicationApprovalAttestation);
+        BinaryCodec.WriteList(stream, workspace.CompositionManifestProvenance, WriteCompositionManifestProvenance);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -189,6 +190,9 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var publicationApprovals = formatVersion >= 6
             ? BinaryCodec.ReadList(stream, ReadPublicationApprovalAttestation)
             : [];
+        var compositionManifestProvenance = formatVersion >= 7
+            ? BinaryCodec.ReadList(stream, ReadCompositionManifestProvenance)
+            : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -219,6 +223,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in questObjectives) workspace.AddQuestObjective(item);
         foreach (var item in campaignSessions) workspace.AddCampaignSession(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
+        foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
     }
 
@@ -1159,6 +1164,52 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         Decision = BinaryCodec.ReadEnum<PublicationApprovalDecision>(stream),
         Notes = BinaryCodec.ReadString(stream)
     };
+
+    private static void WriteCompositionManifestProvenance(IBinaryStream stream, CompositionManifestProvenance item)
+    {
+        BinaryCodec.WriteInt32(stream, item.SchemaVersion);
+        BinaryCodec.WriteGuid(stream, item.Id);
+        BinaryCodec.WriteGuid(stream, item.ManuscriptId);
+        BinaryCodec.WriteString(stream, item.SourcePath);
+        BinaryCodec.WriteString(stream, item.SourceBlobSha);
+        var entries = item.SourceSectionIds.OrderBy(pair => pair.Key, StringComparer.Ordinal).ToArray();
+        BinaryCodec.WriteInt32(stream, entries.Length);
+        foreach (var entry in entries)
+        {
+            BinaryCodec.WriteString(stream, entry.Key);
+            BinaryCodec.WriteGuid(stream, entry.Value);
+        }
+    }
+
+    private static CompositionManifestProvenance ReadCompositionManifestProvenance(IBinaryStream stream)
+    {
+        var schemaVersion = BinaryCodec.ReadInt32(stream);
+        var id = BinaryCodec.ReadGuid(stream);
+        var manuscriptId = BinaryCodec.ReadGuid(stream);
+        var sourcePath = BinaryCodec.ReadRequiredString(stream, nameof(CompositionManifestProvenance.SourcePath));
+        var sourceBlobSha = BinaryCodec.ReadRequiredString(stream, nameof(CompositionManifestProvenance.SourceBlobSha));
+        var count = BinaryCodec.ReadInt32(stream);
+        if (count < 0 || count > 100000)
+            throw new InvalidDataException("The composition-manifest source identity count is invalid.");
+        var sourceSectionIds = new Dictionary<string, Guid>(StringComparer.Ordinal);
+        for (var index = 0; index < count; index++)
+        {
+            var sourceId = BinaryCodec.ReadRequiredString(stream, "SourceSectionId");
+            var sectionId = BinaryCodec.ReadGuid(stream);
+            if (!sourceSectionIds.TryAdd(sourceId, sectionId))
+                throw new InvalidDataException($"Duplicate composition-manifest source identity '{sourceId}'.");
+        }
+
+        return new CompositionManifestProvenance
+        {
+            SchemaVersion = schemaVersion,
+            Id = id,
+            ManuscriptId = manuscriptId,
+            SourcePath = sourcePath,
+            SourceBlobSha = sourceBlobSha,
+            SourceSectionIds = sourceSectionIds
+        };
+    }
 
     private static void WriteAdventure(IBinaryStream stream, AdventureRecord item)
     {
