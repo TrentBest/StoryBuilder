@@ -72,7 +72,7 @@ public static class PublicationSnapshotExporter
         if (storedEdition.SectionIds is null || !storedEdition.SectionIds.SequenceEqual(orderedSectionIds))
             throw new InvalidDataException("The current manuscript section identities or order differ from the published edition.");
         if (orderedSections.Any(section =>
-            !string.Equals(section.Body, NormalizeLineEndings(section.Body).Trim(), StringComparison.Ordinal) ||
+            !string.Equals(section.Body, section.Body.Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n').Trim(), StringComparison.Ordinal) ||
             !string.Equals(section.Title,
                 string.IsNullOrWhiteSpace(section.Title) ? $"Section {section.Sequence}" : section.Title.Trim(),
                 StringComparison.Ordinal)))
