@@ -67,13 +67,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <div class="eyebrow">05 / Continuity and consequence</div><h2>What changed—and who knows?</h2>
 <p class="lead">Claims, citations, canon status, cause-and-consequence links, timeline branches, and continuity findings help keep a world coherent.</p>
 <p class="copy">Review findings are advisory. They can point out contradictions or missing support; they do not silently rewrite authored records. Observer knowledge can differ from world history, and a proposal remains distinct from an accepted decision.</p>
-<div class="lab" aria-label="Illustrative review-state experiment">
-<label for="decision">Try a review decision on this teaching example</label>
-<select id="decision"><option value="proposed">Keep as proposal</option><option value="accepted">Accept with attribution</option><option value="rejected">Reject the claim</option></select>
-<div class="ledger"><div><b>Record</b><span id="record-state">Proposal</span></div><div><b>Canon</b><span id="canon-state">Unchanged</span></div><div><b>History</b><span id="history-state">Decision pending</span></div></div>
-<p class="note">Illustrative teaching model only—not a live StoryBuilder session or a persisted domain operation.</p>
+<div class="lab" aria-label="Implemented continuity and observer-knowledge boundaries">
+<div class="eyebrow">Two separate inspections</div>
+<div class="ledger"><div><b>World history</b><span>Inspect StoryEvent identity, status, timeline, causes, consequences, and sources</span></div><div><b>Observer knowledge</b><span>Inspect what a particular observer is accepted to know, how, and when</span></div><div><b>Continuity review</b><span>Recompute advisory structural findings; records are not silently repaired</span></div></div>
+<p class="note">These are implemented WebDemo/domain behaviors. The static Pages journey does not connect to a live workspace.</p>
 </div>
-<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_DOMAIN_CONTRACT.md">Story domain contract</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/TIMELINE_AUTHORING_MODEL.md">Timeline model</a></p>
+<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_DOMAIN_CONTRACT.md">Story domain contract</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/samples/StoryBuilder.WebDemo/Components/Pages/Continuity.md">Continuity Review behavior</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/samples/StoryBuilder.WebDemo/README.md">Run the actual WebDemo</a></p>
 <div class="actions"><button class="btn primary next">Compose a publication →</button></div>
 </section>
 <section class="scene" data-title="Publication">
@@ -106,7 +105,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
  function show(index){active=Math.max(0,Math.min(scenes.length-1,index));scenes.forEach((s,i)=>{s.classList.toggle("active",i===active);s.setAttribute("aria-hidden",String(i!==active))});dots.forEach((d,i)=>{if(i===active)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});fill.style.width=((active+1)/scenes.length*100)+"%";count.textContent=String(active+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");}
  document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>show(active+1)));dots.forEach((d,i)=>d.addEventListener("click",()=>show(i)));
  document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("select,input,textarea,button,a"))return;if(e.key==="ArrowRight")show(active+1);if(e.key==="ArrowLeft")show(active-1)});
- const decision=document.getElementById("decision");decision.addEventListener("change",()=>{const v=decision.value;document.getElementById("record-state").textContent=v==="proposed"?"Proposal":v==="accepted"?"Accepted with attribution":"Rejected";document.getElementById("canon-state").textContent=v==="accepted"?"Explicitly updated":v==="rejected"?"Not adopted":"Unchanged";document.getElementById("history-state").textContent=v==="proposed"?"Decision pending":v==="accepted"?"Decision recorded in example":"Rejection recorded in example"});
+
  show(0);
 })();
 </script>
