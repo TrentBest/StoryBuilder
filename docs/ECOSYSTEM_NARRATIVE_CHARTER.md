@@ -191,3 +191,38 @@ A green Pages workflow is evidence that the site artifact built; it is not proof
 
 The destination register is a narrative index. It must not become a competing dependency manifest or silently take ownership of another repository's roadmap.
 
+
+
+## 12. Experience-first scene contract
+
+**A Workshop Pages destination is an experience, not a webpage.** Treat the browser as the visitor's window into a place, instrument, or unfolding event. Conventional website structure may provide accessibility and fallback, but it must not define the visitor's mental model.
+
+Each repository chooses a setting that expresses its actual technology. The shared scene grammar is:
+
+1. **Threshold:** establish where the visitor has arrived, what they can do here, and how to return to the Workshop. Do not begin with a README-like explanation.
+2. **Encounter:** let the visitor see or try the distinctive capability in its natural context. The first meaningful interaction should reveal the product's purpose.
+3. **Understanding:** progressively expose what happened, why it happened, which domain records or algorithms caused it, and which repository owns each part.
+4. **Experiment:** provide safe, bounded controls to alter inputs, rules, parameters, choices, or authored content and observe the consequences. Prefer a real implementation path; label deterministic fixtures and illustrative models honestly.
+5. **Adaptation:** show how a creator or developer can take the capability, configure it, extend it, combine it with other Workshop instruments, and apply it to a different intention. Give a concrete starting point, not merely a source link.
+6. **Passage:** offer a diegetic transition to a complementary destination. Preserve the sense of place, explain why the next instrument is relevant, and provide a clear return route.
+
+A scene should teach in layers rather than dump all documentation at once. Keep the visitor oriented: current place, available actions, relevant status/evidence, and a way back must remain discoverable. Keyboard, touch, responsive layout, readable contrast, and reduced-motion support are part of the experience, not optional polish. Sound, voice, cinematic transitions, and animation may enrich the scene but never gate comprehension or operation.
+
+### Learning outcomes are the acceptance test
+
+For every destination, its owning repository should be able to answer:
+
+- What did the visitor experience or change?
+- What did that reveal about the technology?
+- Why does this capability exist, and what problem does it solve?
+- Which parts are implemented, illustrative, partial, or planned?
+- What can the visitor now modify, reuse, compose, or build?
+- What is the next meaningful place to explore, and why?
+
+A visually impressive scene that does not teach or invite creation is incomplete. A technically accurate catalogue that offers no encounter or experimentation is also incomplete.
+
+### Cross-repository passages
+
+The visitor may cross a repository boundary without experiencing a narrative reset. Use contextual destination names, consistent Workshop identity, shared arrival/return affordances, and a short explanation of the connection. Do not require a single-page application, shared JavaScript runtime, common visual theme, or direct package dependency to achieve continuity. Each repository remains independently buildable, deployable through its approved gate, and authoritative for its own technology.
+
+For example, **FSM_Dungeon — The Descent** should feel like entering an underground expedition. The visitor explores, examines formations and passages, changes a bridge or other safe world condition, observes how traversability/objectives respond, and then opens an in-context explanation of the Dungeon domain, SURPS inhabitants, Physics, Renderer, and Visualize boundaries. The teaching experience must distinguish authored teaching geometry from authoritative generated world facts, and browser presentation from verified Renderer/Visualize output. The visitor should leave understanding how to create or adapt an underground environment—not merely having toured a decorative cave.
