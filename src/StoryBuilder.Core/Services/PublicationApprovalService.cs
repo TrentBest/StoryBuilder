@@ -62,6 +62,41 @@ public static class PublicationApprovalService
     }
 
     /// <summary>
+    /// Returns the most recently appended decision for this exact snapshot, if one exists.
+    /// Append order is authoritative within the workspace; timestamps are evidence, not ordering keys.
+    /// </summary>
+    public static PublicationApprovalAttestation? GetLatestDecision(
+        StoryWorkspace workspace,
+        PublicationSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(workspace);
+        ValidateSnapshotBinding(snapshot);
+        return workspace.PublicationApprovalAttestations
+            .LastOrDefault(item =>
+                item.PublishedEditionId == snapshot.Source.PublishedEditionId &&
+                string.Equals(item.PublishedEditionContentSha256,
+                    snapshot.Source.PublishedEditionContentSha256, StringComparison.OrdinalIgnoreCase) &&
+                item.PublicationSnapshotId == snapshot.Id &&
+                string.Equals(item.PublicationSnapshotContentSha256,
+                    snapshot.ContentSha256, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// Serializes the current workspace decision for this candidate. A later rejection therefore
+    /// supersedes an earlier approval rather than leaving an old approval usable through this path.
+    /// </summary>
+    public static string SerializeApprovedHandoff(
+        StoryWorkspace workspace,
+        PublicationSnapshot snapshot)
+    {
+        var latest = GetLatestDecision(workspace, snapshot)
+            ?? throw new InvalidDataException("This publication candidate has no recorded author decision.");
+        if (latest.Decision != PublicationApprovalDecision.Approved)
+            throw new InvalidDataException("The latest workspace decision does not approve this publication candidate.");
+        return SerializeApprovedHandoff(snapshot, latest);
+    }
+
+    /// <summary>
     /// Serializes a handoff only when its approval attestation says Approved and still matches
     /// the exact snapshot identity and content digest.
     /// </summary>
