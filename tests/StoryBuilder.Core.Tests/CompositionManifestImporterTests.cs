@@ -68,6 +68,11 @@ public sealed class CompositionManifestImporterTests
             Assert.InRange(composition.ImageRegion.X + composition.ImageRegion.Width, 0, 1);
         });
         Assert.Single(session.Workspace.Sources);
+        var provenance = Assert.Single(session.Workspace.CompositionManifestProvenance);
+        Assert.Equal(manuscript.Id, provenance.ManuscriptId);
+        Assert.Equal(import.SourcePath, provenance.SourcePath);
+        Assert.Equal(import.SourceBlobSha, provenance.SourceBlobSha);
+        Assert.Equal(import.SourceSectionIds, provenance.SourceSectionIds);
     }
 
     [Fact]
