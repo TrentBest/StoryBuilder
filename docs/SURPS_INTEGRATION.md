@@ -62,7 +62,7 @@ The two Pages destinations have complementary roles:
 
 Each repository owns its own Pages artifact and technical claims. The StoryBuilder site is a public static guide, not its interactive authoring server. SURPS Pages is a public static publication surface, not a trusted runtime. Neither site may expose referee-only facts, private workspace data, credentials, or other secrets to the browser.
 
-The repositories' existing Pages workflows remain authoritative. Pull requests may build and validate artifacts, but publication/deployment occurs only through the owning repository's approved Actions/CiAi path and its existing authorization gates. This integration proposal does not authorize a merge, release, or deployment.
+The repositories' existing Pages workflows remain authoritative. Both repositories use the same pinned CiAi artifact deployer and require an explicit manual dispatch on `development` with `deploy=true`; ordinary pushes and pull requests build and validate but do not publish. The build job has read-only repository permissions; Pages write/OIDC permissions belong only to the deploy job. This integration proposal does not authorize a merge, release, or deployment.
 
 ## Related contracts
 
