@@ -102,6 +102,41 @@ GitHub Pages should publish from GitHub Actions using the repository's supported
 
 **Publication gate:** an author-approved immutable edition is the only input eligible for public deployment. A push to an authoring branch must not automatically turn unreviewed work into the public book. Deployment configuration can be prepared and tested as a preview artifact before enabling a public production release.
 
+## Immutable cross-repository publication handoff
+
+The Little Lenny threshold now exists on Experiences `development`, but it is a navigation/presentation layer. It is not the immutable public book and does not close the publication identity contract.
+
+### StoryBuilder's authority
+
+Reuse the existing StoryBuilder authoring model; do not create a second Lenny story schema:
+
+- One `ManuscriptEdition` with one ordered `ManuscriptSection` per printed story page, preserving the author's exact text and the 33-page order.
+- Stable StoryBuilder section IDs link each page to its scenes, beats, places, characters, and provenance.
+- `PublishedBookEdition` is the immutable StoryBuilder publication snapshot. It already records its own edition ID, manuscript ID, title/author metadata, frozen Markdown, SHA-256, publication/source timestamps, ordered section IDs, scene/event references, and correction lineage.
+- The current test proves `ContentSha256` is SHA-256 over the UTF-8 bytes of the frozen Markdown, that later manuscript edits do not mutate an earlier edition, and that correction lineage survives binary persistence.
+
+### Handoff contract to Experiences
+
+The cross-repository handoff should be an explicit export/provenance contract, not a runtime dependency:
+
+1. StoryBuilder freezes an author-approved `PublishedBookEdition`. A mutable workspace or current manuscript draft is never a reader input.
+2. The export must preserve the ordered page/section boundary, exact page text, stable StoryBuilder section ID, and any approved asset references needed by the reader. The current `PublishedBookEdition` freezes the complete Markdown and ordered section IDs; it does not yet expose a first-class immutable per-section payload. That is a concrete export-contract gap to close before claiming page-level round-trip fidelity.
+3. Experiences keeps its existing stable reader page IDs (for example, `lenny-page-01`) and owns an explicit mapping from each reader page ID to its StoryBuilder section ID. Do not assume the two repositories' identifiers are interchangeable.
+4. The Experiences composition manifest records the source StoryBuilder edition ID and source edition SHA-256 as provenance. The source Git blob SHA remains source-file provenance only.
+5. Experiences separately defines its immutable runnable artifact identity: BundleId, artifact version, and SHA-256 over its precisely specified deterministic canonical artifact bytes. That artifact hash is not the StoryBuilder Markdown hash and is not the Git blob SHA.
+6. A trusted resolver supplies the Experiences artifact identity to MyVR. MyVR must not derive or invent it from StoryBuilder's edition ID/hash or from a Git commit/blob.
+
+### Ownership and non-goals
+
+- StoryBuilder owns manuscript content, author approval, section/scene identity, source provenance, immutable authored editions, and correction lineage.
+- Experiences owns the reader composition, stable reader-page IDs, deterministic public artifact bytes, BundleId/version/hash, and reader publication.
+- MyVR owns immersive reader manifestation only.
+- No repository should copy the other's mutable workspace or claim the other's identity namespace.
+- The public reader remains static and independently runnable; StoryBuilder is not a runtime service dependency.
+- The threshold page is not an edition, a Bundle, or evidence that the reader artifact has been frozen or deployed.
+
+The smallest next implementation slice is therefore: freeze the approved StoryBuilder edition; add the immutable ordered section payload/crosswalk to the export boundary; let Experiences validate and canonicalize its own artifact; then resolve that artifact identity for MyVR. Keep the two SHA-256 identities distinct and traceable.
+
 ## Implementation sequence
 
 ### Slice 1 — Composition bridge (next)
