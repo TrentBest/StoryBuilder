@@ -8,9 +8,9 @@ StoryWorkspaceBinaryDocument defines the single current StoryBuilder workspace b
 
 ## Current development contract
 
-The payload begins with the four-byte `SBW1` marker followed by schema version `6`. Version 5 added author-accepted narration snapshots to manuscript sections, including accepted text, request/scene identity, author and provider/model attribution, source-beat text ranges, and event claims. Version 6 appends an ordered collection of immutable publication approval attestations bound to published edition and publication snapshot identities/digests.
+The payload begins with the four-byte `SBW1` marker followed by schema version `7`. Version 5 added author-accepted narration snapshots to manuscript sections, including accepted text, request/scene identity, author and provider/model attribution, source-beat text ranges, and event claims. Version 6 appends an ordered collection of immutable publication approval attestations bound to published edition and publication snapshot identities/digests. Version 7 appends durable composition-manifest provenance: manuscript identity, exact source path, Git blob SHA-1, and the source-ID-to-section-ID map.
 
-The writer emits version 6. The reader accepts versions 4, 5, and 6. Version-4/5 workspaces restore with an empty publication-approval collection; version-4 manuscript sections also restore with no narration-acceptance history. The version-6 approval collection is appended after the unchanged version-5 workspace body. When the workspace model changes, update the writer, reader, fixtures, tests, and every in-repository consumer together.
+The writer emits version 7. The reader accepts versions 4, 5, 6, and 7. Version-4/5/6 workspaces restore with empty publication-approval and composition-provenance collections as appropriate; version-4 manuscript sections also restore with no narration-acceptance history. The version-6 approval collection remains in place, and the version-7 provenance collection is appended after it, leaving the prior bodies unchanged. When the workspace model changes, update the writer, reader, fixtures, tests, and every in-repository consumer together.
 
 This is an internal persistence contract, not a released interchange format. A future public release can establish its own compatibility policy based on actual published data and consumers.
 
