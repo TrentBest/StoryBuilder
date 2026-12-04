@@ -68,6 +68,7 @@ jobs:
               encoding="utf-8",
           )
           PY
+          python tools/validate-destinations.py site/destinations.json
           python tools/validate-pages.py _site
           test -s _site/index.html
           test -s _site/build.json
