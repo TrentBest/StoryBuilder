@@ -48,9 +48,7 @@ public static class PublicationSnapshotExporter
     public static PublicationSnapshot Export(StoryBuilderSession session, Guid manuscriptId)
     {
         ArgumentNullException.ThrowIfNull(session);
-        var provenance = session.Workspace.CompositionManifestProvenance
-            .SingleOrDefault(item => item.ManuscriptId == manuscriptId)
-            ?? throw new InvalidDataException($"Manuscript '{manuscriptId}' has no stored composition-manifest provenance.");
+        var provenance = RequireSingleProvenance(session, manuscriptId);
 
         return Export(
             session,
@@ -70,9 +68,7 @@ public static class PublicationSnapshotExporter
     {
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(edition);
-        var provenance = session.Workspace.CompositionManifestProvenance
-            .SingleOrDefault(item => item.ManuscriptId == edition.ManuscriptId)
-            ?? throw new InvalidDataException($"Manuscript '{edition.ManuscriptId}' has no stored composition-manifest provenance.");
+        var provenance = RequireSingleProvenance(session, edition.ManuscriptId);
 
         return Export(
             session,
@@ -386,6 +382,25 @@ public static class PublicationSnapshotExporter
         Width = region.Width,
         Height = region.Height
     };
+
+    private static CompositionManifestProvenance RequireSingleProvenance(
+        StoryBuilderSession session,
+        Guid manuscriptId)
+    {
+        var matches = session.Workspace.CompositionManifestProvenance
+            .Where(item => item.ManuscriptId == manuscriptId)
+            .Take(2)
+            .ToArray();
+
+        return matches.Length switch
+        {
+            0 => throw new InvalidDataException(
+                $"Manuscript '{manuscriptId}' has no stored composition-manifest provenance."),
+            1 => matches[0],
+            _ => throw new InvalidDataException(
+                $"Manuscript '{manuscriptId}' has ambiguous composition-manifest provenance.")
+        };
+    }
 
     private static bool IsGitBlobSha1(string value) =>
         value.Length == 40 && value.All(Uri.IsHexDigit);
