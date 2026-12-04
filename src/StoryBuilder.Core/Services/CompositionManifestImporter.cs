@@ -140,11 +140,20 @@ public static class CompositionManifestImporter
             });
         }
 
+        var identityMap = new ReadOnlyDictionary<string, Guid>(sections);
+        session.Workspace.AddCompositionManifestProvenance(new CompositionManifestProvenance
+        {
+            ManuscriptId = manuscript.Id,
+            SourcePath = sourcePath,
+            SourceBlobSha = sourceSha,
+            SourceSectionIds = new Dictionary<string, Guid>(sections, StringComparer.Ordinal)
+        });
+
         return new CompositionManifestImportResult(
             session,
             sourcePath,
             sourceSha,
-            new ReadOnlyDictionary<string, Guid>(sections));
+            identityMap);
     }
 
     private static void AddMappedSection(
