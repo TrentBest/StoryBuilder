@@ -299,6 +299,59 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
+    public void BinaryFormatSevenRoundTripsCompositionManifestProvenance()
+    {
+        var session = new StoryBuilderSession("Manifest provenance");
+        var manuscript = session.CreateManuscript("Imported manuscript");
+        var section = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Scene, "Page 1");
+        var sectionId = section.Sections[0].Id;
+        var provenance = new CompositionManifestProvenance
+        {
+            ManuscriptId = manuscript.Id,
+            SourcePath = "experiences/Lenny/SourceManuscript.md",
+            SourceBlobSha = "0123456789012345678901234567890123456789",
+            SourceSectionIds = new Dictionary<string, Guid>(StringComparer.Ordinal)
+            {
+                ["lenny-page-01"] = sectionId
+            }
+        };
+        session.Workspace.AddCompositionManifestProvenance(provenance);
+
+        using var output = new MemoryBinaryStream();
+        StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
+        using var input = new MemoryBinaryStream(output.ToArray());
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        var actual = Assert.Single(restored.Workspace.CompositionManifestProvenance);
+        Assert.Equal(provenance.Id, actual.Id);
+        Assert.Equal(provenance.ManuscriptId, actual.ManuscriptId);
+        Assert.Equal(provenance.SourcePath, actual.SourcePath);
+        Assert.Equal(provenance.SourceBlobSha, actual.SourceBlobSha);
+        Assert.Equal(sectionId, actual.SourceSectionIds["lenny-page-01"]);
+    }
+
+    [Fact]
+    public void CompositionManifestProvenanceRejectsMappingsOutsideItsManuscript()
+    {
+        var session = new StoryBuilderSession("Invalid provenance");
+        var manuscript = session.CreateManuscript("Manuscript");
+        var otherManuscript = session.CreateManuscript("Other manuscript");
+        var foreignSection = session.AddManuscriptSection(otherManuscript.Id, ManuscriptSectionKind.Scene, "Foreign page").Sections[0];
+
+        var provenance = new CompositionManifestProvenance
+        {
+            ManuscriptId = manuscript.Id,
+            SourcePath = "source.md",
+            SourceBlobSha = "0123456789012345678901234567890123456789",
+            SourceSectionIds = new Dictionary<string, Guid> { ["source-page"] = foreignSection.Id }
+        };
+
+        Assert.Throws<ArgumentException>(() => session.Workspace.AddCompositionManifestProvenance(provenance));
+        Assert.Empty(session.Workspace.CompositionManifestProvenance);
+    }
+
+    [Fact]
     public void BinaryDocumentRejectsBrokenCrossRecordReferencesBeforeWriting()
     {
         var workspace = new StoryWorkspace { Name = "Broken workspace" };
