@@ -226,6 +226,58 @@ public sealed class PublicationSnapshotExporterTests
         Assert.Equal("lenny-dedication", Assert.Single(snapshot.Sections).SourceId);
     }
 
+
+    [Fact]
+    public void Export_binds_page_records_to_the_exact_frozen_publication_edition()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+        var edition = fixture.Session.PublishManuscript(fixture.ManuscriptId);
+
+        var snapshot = PublicationSnapshotExporter.Export(
+            fixture.Session, edition, "manifest.json", SourceManifestBlobSha, fixture.SourceIds);
+
+        Assert.Equal(edition.Id, snapshot.Source.PublishedEditionId);
+        Assert.Equal(edition.ContentSha256, snapshot.Source.PublishedEditionContentSha256);
+        Assert.Equal("A story page.", Assert.Single(snapshot.Sections).Body);
+        var restored = PublicationSnapshotExporter.Deserialize(PublicationSnapshotExporter.Serialize(snapshot));
+        Assert.Equal(edition.Id, restored.Source.PublishedEditionId);
+        Assert.Equal(edition.ContentSha256, restored.Source.PublishedEditionContentSha256);
+    }
+
+    [Fact]
+    public void Export_rejects_a_manuscript_mutated_after_its_publication_edition()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+        var edition = fixture.Session.PublishManuscript(fixture.ManuscriptId);
+        fixture.Session.UpdateManuscriptSection(
+            fixture.ManuscriptId, fixture.SectionId, "Page 01", "Changed after publication.");
+
+        Assert.Throws<InvalidDataException>(() => PublicationSnapshotExporter.Export(
+            fixture.Session, edition, "manifest.json", SourceManifestBlobSha, fixture.SourceIds));
+    }
+
+    [Fact]
+    public void Export_rejects_an_edition_from_another_manuscript_or_a_tampered_edition_copy()
+    {
+        var fixture = CreateComposedStory();
+        fixture.Session.ReviewVisualAssetRevision(
+            fixture.AssetId, fixture.RevisionId, VisualAssetReviewDecision.Approved, "Author");
+        var edition = fixture.Session.PublishManuscript(fixture.ManuscriptId);
+        var other = fixture.Session.CreateManuscript("Other manuscript");
+        fixture.Session.AddManuscriptSection(other.Id, ManuscriptSectionKind.FrontMatter, "Other");
+
+        Assert.Throws<InvalidDataException>(() => PublicationSnapshotExporter.Export(
+            fixture.Session, edition with { Markdown = edition.Markdown + "tampered" },
+            "manifest.json", SourceManifestBlobSha, fixture.SourceIds));
+        Assert.Throws<InvalidDataException>(() => PublicationSnapshotExporter.Export(
+            fixture.Session, edition with { ManuscriptId = other.Id },
+            "manifest.json", SourceManifestBlobSha, fixture.SourceIds));
+    }
+
     private static Fixture CreateComposedStory()
     {
         var session = new StoryBuilderSession("Lenny");
