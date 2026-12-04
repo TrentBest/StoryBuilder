@@ -65,6 +65,37 @@ public sealed class PublicationApprovalServiceTests
         Assert.Equal(snapshot.ContentSha256, persisted.PublicationSnapshotContentSha256);
     }
 
+    [Fact]
+    public void Later_rejection_supersedes_an_earlier_workspace_approval()
+    {
+        var snapshot = CreateEditionBoundSnapshot(out var workspace);
+        PublicationApprovalService.RecordDecisionAndAppend(
+            workspace, snapshot, "Author",
+            PublicationApprovalDecision.Approved,
+            DateTimeOffset.Parse("2026-12-04T02:00:00Z"));
+        PublicationApprovalService.RecordDecisionAndAppend(
+            workspace, snapshot, "Author",
+            PublicationApprovalDecision.Rejected,
+            DateTimeOffset.Parse("2026-12-04T02:01:00Z"),
+            "Review found a required correction.");
+
+        var latest = PublicationApprovalService.GetLatestDecision(workspace, snapshot);
+        Assert.NotNull(latest);
+        Assert.Equal(PublicationApprovalDecision.Rejected, latest.Decision);
+        Assert.Throws<InvalidDataException>(() =>
+            PublicationApprovalService.SerializeApprovedHandoff(workspace, snapshot));
+    }
+
+    [Fact]
+    public void Workspace_handoff_requires_a_recorded_decision()
+    {
+        var snapshot = CreateEditionBoundSnapshot(out var workspace);
+
+        Assert.Null(PublicationApprovalService.GetLatestDecision(workspace, snapshot));
+        Assert.Throws<InvalidDataException>(() =>
+            PublicationApprovalService.SerializeApprovedHandoff(workspace, snapshot));
+    }
+
     private static PublicationSnapshot CreateEditionBoundSnapshot(out StoryWorkspace workspace)
     {
         var session = new StoryBuilderSession("Approval test");
