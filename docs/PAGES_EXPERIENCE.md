@@ -11,8 +11,8 @@ The site is built from `site/` and published as one Pages artifact. The reposito
 1. A push to `development` or a pull request targeting `development` runs the Pages build.
 2. The build copies `site/` into the output directory, writes `build.json` with repository/ref/full SHA/workflow/run/attempt identity, and validates the entry point and provenance record.
 3. The build uploads the complete artifact using a pinned GitHub Action.
-4. Only a push to `development`, or a manual dispatch explicitly targeting `development`, calls CiAi's reusable `deploy-pages.yml` workflow.
-5. Pull requests build and validate but do not deploy.
+4. Only a manual dispatch on `development` with the explicit boolean input `deploy=true` calls CiAi's reusable `deploy-pages.yml` workflow.
+5. Pull requests and ordinary pushes build and validate but do not deploy. A manual dispatch with `deploy=false` also builds and validates without deploying.
 
 The reusable workflow is pinned to CiAi commit `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. At the time this integration was added, the reusable workflow existed on CiAi `development`, not `master`. The pin is immutable and must be deliberately reviewed/updated when CiAi publishes a newer approved contract.
 
