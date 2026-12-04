@@ -1,37 +1,76 @@
-# AnyApp GUI Interaction Contract
+# StoryBuilder and GUI Interaction Contract
 
 ## Purpose
 
-This note records the verified seam between StoryBuilder's host-neutral authoring model, the Workshop semantic GUI tree, and AnyApp's native WPF host. It is an implementation contract; StoryBuilder's semantic surface exists, but the end-to-end desktop integration is not yet complete.
+This document records the verified boundary between StoryBuilder's host-neutral authoring domain, the Workshop semantic GUI tree, and a native host such as AnyApp. It distinguishes the implemented StoryBuilder projection from host integration that is still outstanding.
 
-## Verified boundaries
+## Ownership
 
-- `StoryBuilder.Core` owns authoring records and operations. Its domain state must not depend on WPF or AnyApp.
-- `StoryBuilder.MicroBundle` implements `IMicroBundle` and declares StoryBuilder capabilities. `StoryBuilderAuthoringSurface` now projects a session into a fresh `GuiNode` snapshot and routes the explicit authoring command vocabulary through `StoryBuilderAuthoringController`.
-- `TheSingularityWorkshop.GUI.Core` represents a GUI as a recursive `GuiNode` tree built with `GuiBuilders`. The tree describes controls and stable command metadata; it does not execute domain actions itself.
-- AnyApp's `MicroBundleGuiSurface.TryGetRoot` discovers a public `Root` property whose type is `GuiNode`. The StoryBuilder surface is a separate adapter and has not yet been selected and bound by AnyApp.
-- The current GUI development branch has `WpfGuiRenderer.Render(node, commandDispatcher)` for host-supplied command dispatch. AnyApp still calls the non-dispatching overload in its generic Experience path.
-- AnyApp's current Moniker/Forge interactions include host-specific wiring. Those paths are not a general interaction contract for arbitrary MicroBundles.
+- **StoryBuilder.Core** owns story records, identity, authoring operations, provenance, and workspace semantics. It must not depend on WPF, AnyApp, or a GUI renderer.
+- **StoryBuilder.MicroBundle** exposes StoryBuilder capabilities through MicroBundleDomain and provides the semantic authoring adapter.
+- **GUI.Core** owns the platform-neutral recursive `GuiNode` model and builders. It represents controls and stable interaction metadata; it does not execute StoryBuilder operations.
+- **GUI.WPF** owns native WPF manifestation and host-supplied dispatch. The renderer does not own story meaning or persistence.
+- **AnyApp** owns composition, authorization, command dispatch, persistence, and refreshing the rendered surface.
 
-## Required interaction path
+## Implemented StoryBuilder surface
 
-1. StoryBuilder produces a semantic view from real StoryBuilder session/workspace data. **Implemented in `StoryBuilderAuthoringSurface`.**
-2. Each actionable node carries a stable, host-neutral command identifier; editable nodes carry stable field identifiers. Display labels must not double as command identities. **The four create buttons now carry stable `onClickCommand` IDs; editable fields are not yet implemented.**
-3. The host maps supported command identifiers to explicit StoryBuilder operations. Unknown commands are rejected without mutation by the StoryBuilder controller. AnyApp's dispatcher integration remains outstanding.
-4. Domain changes trigger a refreshed semantic projection. The surface's `Root` getter rebuilds its snapshot from the current workspace; the host must request and render that snapshot after execution.
-5. The GUI.SVG documentation view should derive from the same domain records/projection, rather than a separately maintained mockup. The new surface has not yet been wired to the existing SVG projection.
-6. Automated tests cover stable node IDs, command metadata, command dispatch, updated counts after mutation, and unsupported-command safety. AnyApp renderer/host integration tests remain outstanding.
+`StoryBuilderAuthoringSurface` wraps one `StoryBuilderSession`. Its `Root` getter creates a fresh `GuiNode` snapshot from the current workspace; it does not maintain a second copy of story state.
 
-## Integration choices
+The current root contains stable node IDs and eight actionable controls:
 
-- Keep the MicroBundleDomain contract and StoryBuilder.Core free of AnyApp/WPF dependencies.
-- Reuse GUI.Core and GUI.WPF rather than introducing a second UI tree or a new manifest system.
-- Prefer a small, explicit command contract over reflection-based invocation or arbitrary command strings.
-- Keep AnyApp's repository-source integration conditional. A development integration must not make a new NuGet package dependency mandatory for ordinary builds before a release is authorized.
-- A rendered control is not considered end-to-end functional until the host dispatches the action, the domain changes, and the refreshed projection is visible.
+| Control | Command |
+|---|---|
+| Create timeline | `storybuilder.timeline.create` |
+| Create character | `storybuilder.character.create` |
+| Create scene | `storybuilder.scene.create` |
+| Create manuscript | `storybuilder.manuscript.create` |
+| Create timeline event | `storybuilder.event.create` |
+| Create manuscript passage | `storybuilder.manuscript.section.create` |
+| Link latest event to latest passage | `storybuilder.manuscript.section.link-latest-event` |
+| Create publication outlet | `storybuilder.publication.outlet.create` |
 
-## Current status
+The controller accepts these explicit command IDs and rejects unknown IDs without mutation. The link operation requires an event and a passage and reports failure without changing the workspace when either is absent.
 
-The StoryBuilder semantic projection and bounded command adapter are implemented on StoryBuilder `development`; tests and UML/use-case documentation have been added but have not yet been verified by CI. AnyApp is not yet wired to create the surface for a composed StoryBuilder bundle, route button events to it, and refresh the rendered tree. The GUI repository's new WPF dispatcher overload is committed on its `development` branch, but StoryBuilder's GUI submodule pin predates that change. StoryBuilder is therefore **not release-ready** on the strength of this increment alone.
+In-world publication issuance is a separate typed operation: `IssuePublicationEdition(StoryBuilderPublicationEditionDraft)`. The draft carries outlet identity, edition number, title/content, authored in-world publication time, intended audience, access scope, content format, provenance references, and optional correction lineage. StoryBuilder computes the SHA-256 content hash. Issuance does not imply delivery, receipt, distribution, or observer knowledge.
 
-No NuGet package was published, no PR was merged, no branch was deleted, and no deployment was performed.
+## Required host interaction path
+
+1. Construct or select the StoryBuilder session belonging to the composed bundle.
+2. Obtain `StoryBuilderAuthoringSurface.Root` and render that semantic snapshot through the shared GUI adapter.
+3. Bind each actionable node's `onClickCommand` to an explicit host dispatcher. The host must not invoke arbitrary method names or use reflection.
+4. Dispatch the command to `StoryBuilderAuthoringSurface.Execute`; display the result to the author.
+5. After a successful mutation, request `Root` again and render the new snapshot. A stale visual tree is not evidence of a completed interaction.
+6. Persist the changed workspace through the host's selected persistence boundary.
+7. Verify the complete path with host-level tests: activation, domain mutation, refreshed projection, save, process exit, and reopen.
+
+The current surface is a useful semantic proof, not a complete authoring application. It currently exposes create/link actions and publication summaries; it does not yet provide stable editable field definitions or full record-selection/editing workflows.
+
+## GUI renderer integration
+
+The GUI `development` branch provides a WPF renderer overload with host-supplied command dispatch, as well as a separate typed control-change dispatcher for editable text, selection, and toggle definitions. StoryBuilder's current semantic surface uses button command metadata only; it does not yet emit those editable control definitions.
+
+StoryBuilder pins GUI as a Git submodule at `b2102b263780d78d30f614cb6b2411a15b0613b5`. At the time of this document review, GUI `development` is `6c782decfbec1cc9f050d3cd788614453909bf7f`, 598 commits ahead of that pin. Do not silently replace the pinned dependency with a moving branch reference or assume the newer renderer API is present in the pinned checkout. Review and validate an exact source revision before changing the submodule pointer.
+
+A source-mode host that already builds GUI.Core should override `WorkshopGuiCoreProject` to the same absolute GUI.Core project path used by the host. This avoids compiling parallel copies of the semantic assembly. It does not, by itself, complete bundle materialization, surface selection, dispatch, refresh, or persistence integration.
+
+## Current verification
+
+The StoryBuilder authoring-surface tests currently cover:
+
+- Stable root identity and command metadata for the timeline, character, scene, and manuscript controls.
+- A successful command changing the next semantic snapshot.
+- Publication-outlet and issued-edition records appearing in the refreshed projection.
+- Rejection of an unsupported command without workspace mutation.
+
+These tests do not yet prove native host dispatch, editable control changes, GUI renderer integration, or a full AnyApp create/edit/save/exit/reopen journey. The browser persistence tests are a separate WebDemo host proof and must not be presented as native AnyApp integration evidence.
+
+## Remaining work
+
+1. Select and materialize the StoryBuilder surface for a real AnyApp-composed bundle.
+2. Consume a reviewed, exact GUI source revision that includes the required renderer dispatch contract.
+3. Wire button dispatch and refreshed-root rendering through the actual host.
+4. Add typed editable controls and stable field-change command IDs for the authoring operations that need editing.
+5. Add host-level tests for dispatch, mutation, refresh, and persistence across restart.
+6. Keep the SVG view derived from the same workspace/session records; it remains a projection, not a second source of canon.
+
+No package publication, release, merge, branch deletion, force-push, or deployment is authorized by this interaction contract.
