@@ -17,7 +17,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 .stage{min-height:510px;display:flex;flex-direction:column;justify-content:center;position:relative}.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:800}.scene{display:none;animation:arrive .35s ease both}.scene.active{display:block}.scene h1{font-size:clamp(2.7rem,7vw,6.3rem);line-height:.98;letter-spacing:-.06em;margin:.8rem 0 1.2rem;max-width:900px}.scene h1 em{font-style:normal;color:var(--cyan)}.scene h2{font-size:clamp(2rem,4vw,3.7rem);line-height:1.05;letter-spacing:-.04em;margin:.65rem 0 1rem}.lead{font-size:clamp(1.08rem,1.8vw,1.35rem);color:#c8d5e0;max-width:760px}.copy{color:var(--muted);max-width:760px}.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.7rem 0}.fact{border:1px solid var(--line);background:#101a25;padding:.45rem .7rem;border-radius:999px;font-size:.82rem;color:#c9d8e3}
 .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}.btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.72rem 1.05rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn.primary{background:var(--cyan);color:#0b171b;border-color:var(--cyan)}.btn:hover{border-color:var(--cyan)}
 .aside{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:1.2rem;padding:1.25rem;align-self:center}.aside h3{margin:.2rem 0 .8rem;font-size:1rem}.aside p,.aside li{color:var(--muted);font-size:.88rem}.aside ul{padding-left:1.2rem}.aside li{margin:.45rem 0}.signal{display:block;border-left:2px solid var(--gold);padding:.2rem 0 .2rem .8rem;margin:1rem 0;color:#d9e3eb;font-size:.9rem}
-.progress{display:flex;align-items:center;gap:.8rem;margin-top:2rem}.track{height:3px;background:var(--line);flex:1;border-radius:4px;overflow:hidden}.fill{height:100%;width:16.66%;background:var(--cyan);transition:width .25s}.count{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.4rem;text-align:right}
+.progress{display:flex;align-items:center;gap:.8rem;margin-top:2rem}.track{height:3px;background:var(--line);flex:1;border-radius:4px;overflow:hidden}.fill{height:100%;width:12.5%;background:var(--cyan);transition:width .25s}.count{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.4rem;text-align:right}
 .stepnav{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1rem}.dot{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.dot[aria-current=true]{background:var(--cyan);color:#0b171b;border-color:var(--cyan);font-weight:800}
 .lab{margin:1.5rem 0;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:#101a25;max-width:690px}.lab label{display:block;font-size:.83rem;color:var(--muted);margin-bottom:.45rem}.lab select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:.55rem;padding:.65rem;font:inherit;max-width:100%}.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.ledger div{border:1px solid var(--line);border-radius:.6rem;padding:.65rem}.ledger b{display:block;font-size:.76rem;color:var(--cyan)}.ledger span{font-size:.8rem;color:var(--muted)}
 .note{font-size:.8rem;color:var(--gold);margin-top:.7rem}
@@ -44,7 +44,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <p class="lead">A premise can begin as a sentence, a question, a scene fragment, or a rough description.</p>
 <p class="copy">Narrator helps turn that material into editable proposals. The important boundary is deliberate: generated language is a suggestion, not accepted story truth. The author chooses what to keep, change, or discard.</p>
 <div class="signal">A proposal is not canon simply because a tool produced it.</div>
-<p class="copy">Explore the <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/NARRATOR_EXPERIENCE.md">Narrator experience contract</a> and <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_COMPOSER.md">Scene Composer</a>.</p>
+<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/NARRATOR_EXPERIENCE.md">Narrator experience contract</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_COMPOSER.md">Scene Composer</a></p>
 <div class="actions"><button class="btn primary next">Give it a world →</button></div>
 </section>
 <section class="scene" data-title="World & cast">
@@ -74,10 +74,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <p class="note">Illustrative teaching model only—not a live StoryBuilder session or a persisted domain operation.</p>
 </div>
 <p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_DOMAIN_CONTRACT.md">Story domain contract</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/TIMELINE_AUTHORING_MODEL.md">Timeline model</a></p>
-<div class="actions"><button class="btn primary next">Compose a publication →</button></div>
+<div class="actions"><button class="btn primary next">Explore the rules behind the world →</button></div>
+</section>
+<section class="scene" data-title="Rules & worlds">
+<div class="eyebrow">06 / Roleplaying system</div><h2>A world needs history—and rules that let people inhabit it.</h2>
+<p class="lead">StoryBuilder preserves the world's narrative continuity. SURPS supplies the reusable roleplaying ontology: entities, capabilities, attributes, behavior, interactions, sourcebooks, and the tabletop and digital adapters that make a world playable.</p>
+<p class="copy">The systems are complementary, not competing authorities. StoryBuilder owns campaign history, authored claims, scenes, and participant choices. SURPS owns roleplaying semantics, canonical MicroBundles, and rulebook views. A campaign can reference the exact SURPS material it uses without copying those records into a second source of truth.</p>
+<div class="facts"><span class="fact">StoryBuilder · narrative archive</span><span class="fact">SURPS · roleplaying system</span><span class="fact">Shared Workshop · composed experiences</span></div>
+<div class="signal">This is an architectural and narrative handoff. A Pages link does not claim a completed StoryBuilder-to-SURPS runtime integration.</div>
+<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SURPS_INTEGRATION.md">Read the integration boundary</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/architecture.md">Inspect SURPS architecture</a></p>
+<div class="actions"><a class="btn primary" href="https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/">Enter SURPS — The Living Game ↗</a><button class="btn next">Continue to publication →</button></div>
 </section>
 <section class="scene" data-title="Publication">
-<div class="eyebrow">06 / Publication</div><h2>Compose the work. Preserve its lineage.</h2>
+<div class="eyebrow">07 / Publication</div><h2>Compose the work. Preserve its lineage.</h2>
 <p class="lead">Select exact visual-asset revisions, arrange page regions, compose manuscripts, and generate deterministic editions.</p>
 <p class="copy">Publication is a deliberate boundary. A frozen edition records what was published; later corrections add lineage rather than silently changing the earlier artifact. Reader presentation consumes a composition—it does not become the authoring authority.</p>
 <div class="facts"><span class="fact">Deterministic Markdown</span><span class="fact">Immutable editions</span><span class="fact">Append-only correction lineage</span></div>
@@ -85,15 +94,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <div class="actions"><button class="btn primary next">Let the reader in →</button></div>
 </section>
 <section class="scene" data-title="Reader">
-<div class="eyebrow">07 / Reader experience</div><h2>The reader enters a world—not an editor.</h2>
+<div class="eyebrow">08 / Reader experience</div><h2>The reader enters a world—not an editor.</h2>
 <p class="lead">The Reader renders the authored composition in read-only mode. It can present the work without taking ownership of its canon, persistence, or runtime delivery.</p>
 <p class="copy">A Little Lenny threshold in Experiences demonstrates the navigation-first handoff: visitors discover a story through its place in the Workshop, then enter the reader manifestation owned by Experiences and its host.</p>
 <div class="signal">StoryBuilder owns authored manuscripts and publication editions. Experiences owns reader composition and artifact identity. Hosts own manifestation.</div>
 <p class="copy"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/74">Immutable reader artifact contract</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76">Warehouse Studio workstream</a></p>
 <div class="actions"><a class="btn primary" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Explore the workbench source</a><a class="btn" href="./archive.html">Visit the Workshop archive</a></div>
 </section>
-<div class="progress" aria-label="Journey progress"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">01 / 07</span></div>
-<div class="stepnav" aria-label="Choose a journey scene"><button class="dot" aria-label="Arrival" aria-current="true">1</button><button class="dot" aria-label="Premise">2</button><button class="dot" aria-label="World and cast">3</button><button class="dot" aria-label="The Stage">4</button><button class="dot" aria-label="Continuity">5</button><button class="dot" aria-label="Publication">6</button><button class="dot" aria-label="Reader">7</button></div>
+<div class="progress" aria-label="Journey progress"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">01 / 08</span></div>
+<div class="stepnav" aria-label="Choose a journey scene"><button class="dot" aria-label="Arrival" aria-current="true">1</button><button class="dot" aria-label="Premise">2</button><button class="dot" aria-label="World and cast">3</button><button class="dot" aria-label="The Stage">4</button><button class="dot" aria-label="Continuity">5</button><button class="dot" aria-label="Rules and worlds">6</button><button class="dot" aria-label="Publication">7</button><button class="dot" aria-label="Reader">8</button></div>
 </div>
 <aside class="aside"><div class="eyebrow">The governing idea</div><h3>Keep the chain intact.</h3><p>Each stage adds capability without erasing the provenance of what came before.</p><ul><li>Source records remain distinct from generated prose.</li><li>Proposals remain distinct from accepted decisions.</li><li>Authored history remains distinct from observer knowledge.</li><li>Publication remains distinct from mutable workspace state.</li><li>Reader manifestation remains distinct from authoring authority.</li></ul><span class="signal">A successful Pages build proves this experience was assembled. It does not prove every product capability or neighboring integration.</span><p><a href="https://github.com/TrentBest/StoryBuilder/issues/21">Follow the shared Workshop coordination ↗</a></p></aside>
 </main>
