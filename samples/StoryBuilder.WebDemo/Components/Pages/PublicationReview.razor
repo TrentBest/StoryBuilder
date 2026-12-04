@@ -172,12 +172,12 @@
                 decisionNotes);
             await Persistence.SaveAsync();
             latestDecision = attestation;
-            handoffJson = decision == PublicationApprovalDecision.Approved
+            handoffJson = decision == PublicationApprovalDecision.Approved && Persistence.SaveError is null
                 ? PublicationApprovalService.SerializeApprovedHandoff(Session.Workspace, candidate)
                 : null;
             decisionMessage = Persistence.SaveError is null
-                ? $"Recorded {decision} for snapshot {candidate.Id}."
-                : $"Recorded {decision} in the current workspace, but the host save reported: {Persistence.SaveError}";
+                ? $"Recorded {decision} for snapshot {candidate.Id} and saved the workspace."
+                : $"Recorded {decision} in the current workspace, but the host save reported: {Persistence.SaveError} No approved handoff is offered until the workspace save succeeds.";
         }
         catch (Exception exception) when (exception is InvalidDataException or ArgumentException or InvalidOperationException)
         {
