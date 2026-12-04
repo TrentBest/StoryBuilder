@@ -4,12 +4,13 @@
 
 ## Contract
 
-- The manifest's source path and Git blob SHA become a `SourceRecord`.
+- The manifest's source path and Git blob SHA become a `SourceRecord` and a durable `CompositionManifestProvenance` record.
 - The dedication, 33 numbered story pages, and closing page become 35 ordered `ManuscriptSection` records.
 - Page numbers must be contiguous and ordered from 1 through 33. Missing, empty, or out-of-order pages fail closed.
 - Cast records represent only identities and story roles supported by the manuscript. Appearance remains unspecified; generated designs are explicitly provisional.
 - Beach and underwater locations become `PlaceRecord` records.
 - Character, environment, and page-illustration targets become `VisualAssetRecord` records linked to their character, section, and source where applicable.
+- The durable provenance record retains the exact source path, Git blob SHA-1, manuscript ID, and complete source-ID-to-section-ID map. Workspace binary format 7 persists this record; readers of formats 4–6 restore without it.
 - The importer does not create image bytes, approve artwork, publish an edition, or deploy a reader.
 
 ## Usage
@@ -19,7 +20,7 @@ var session = CompositionManifestImporter.Import(File.ReadAllText(manifestPath))
 var workspace = session.Workspace;
 ```
 
-The imported workspace can then be saved through the existing persistence adapter. The manifest remains the canonical source for transcription and page order; re-importing it creates a fresh workspace rather than mutating an existing one.
+The imported workspace can then be saved through the existing persistence adapter. The manifest remains the canonical source for transcription and page order; the workspace preserves its exact source identity map across save and restore. The current importer still creates a fresh `StoryBuilderSession`; importing into an already-open workspace is a separate, not-yet-implemented operation. Duplicate source identities and conflicting provenance are rejected when provenance is attached.
 
 ## Lenny pilot
 
