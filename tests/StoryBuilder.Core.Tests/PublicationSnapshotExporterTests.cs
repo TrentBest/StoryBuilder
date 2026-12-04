@@ -365,6 +365,32 @@ public sealed class PublicationSnapshotExporterTests
             "manifest.json", SourceManifestBlobSha, fixture.SourceIds));
     }
 
+    [Fact]
+    public void Export_fails_closed_when_workspace_contains_ambiguous_manifest_provenance()
+    {
+        var fixture = CreateComposedStory();
+        var provenance = new CompositionManifestProvenance
+        {
+            ManuscriptId = fixture.ManuscriptId,
+            SourcePath = "manifest.json",
+            SourceBlobSha = SourceManifestBlobSha,
+            SourceSectionIds = new Dictionary<string, Guid>(StringComparer.Ordinal)
+            {
+                ["lenny-page-01"] = fixture.SectionId
+            }
+        };
+        fixture.Session.Workspace.AddCompositionManifestProvenance(provenance);
+
+        var field = typeof(StoryWorkspace).GetField(
+            "_compositionManifestProvenance",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+        var records = Assert.IsType<List<CompositionManifestProvenance>>(field?.GetValue(fixture.Session.Workspace));
+        records.Add(provenance with { Id = Guid.NewGuid() });
+
+        Assert.Throws<InvalidDataException>(() =>
+            PublicationSnapshotExporter.Export(fixture.Session, fixture.ManuscriptId));
+    }
+
     private static Fixture CreateComposedStory()
     {
         var session = new StoryBuilderSession("Lenny");
