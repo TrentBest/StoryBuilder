@@ -68,6 +68,28 @@
       "handoff": "Benchmark repository owns measurements, methodology, and interpretation"
     },
     {
+      "id": "serialization-heist",
+      "name": "FSM_Serialization — The Byte Crossing",
+      "owner": "TrentBest/TheSingularityWorkshop.FSM_Serialization",
+      "narrativeRole": "A playable systems mission about preserving domain meaning across an explicit byte boundary and reconstructing it at a receiver.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/",
+      "relatedRoutes": [
+        "https://trentbest.github.io/TheSingularityWorkshop.FSM_Serialization/serialization-heist.html"
+      ],
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/blob/development/docs/SERIALIZATION_HEIST_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/issues/13",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The interactive mission is a browser-side pedagogical simulation using browser byte primitives; it does not execute the .NET package.",
+        "The new mission route is committed to development and awaits the repository's Pages build/deployment evidence.",
+        "StoryBuilder has been asked to review the scene grammar and destination placement; that review is not yet recorded."
+      ],
+      "handoff": "StoryBuilder owns mission narrative and continuity; FSM_Serialization owns byte semantics, implementation, tests, and technical evidence"
+    },
+    {
       "id": "gauntlet",
       "name": "Gauntlet",
       "owner": "TrentBest/TheSingularityWorkshop.Gauntlet",
