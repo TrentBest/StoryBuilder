@@ -41,8 +41,8 @@ Use stable IDs and links rather than copying story facts into disconnected docum
 | Page-specific visual action | Scene records and ordered SceneBeat records | Break a page into compositional beats only when useful; do not create new plot events. |
 | Story events that recur across pages | Canonical timeline events | One event may be portrayed by multiple scene beats and manuscript sections. |
 | Author manuscript and author-approved visual references | Source records / provenance | Record source text, author feedback, asset revision, and which approved reference supports each design decision. Exclude the informal concept illustrations. |
-| Character turnaround, environment guide, page illustration | Visual asset records (to be added) | Stable asset ID, revision, role, source, approval state, and file path. |
-| Camera, movement, expression, transition, timing | Animation/gesture track (to be added) | Keep animation as portrayal of an existing scene, not a new story event. |
+| Character turnaround, environment guide, page illustration | Existing visual asset records, immutable revisions, and review decisions | Stable asset ID, revision, role, source, approval state, and durable asset location; actual media ingestion/preview remains incomplete. |
+| Camera, movement, expression, transition, timing | Future animation/gesture track | Keep animation as portrayal of an existing scene, not a new story event. |
 | Public reading edition | Immutable publication edition | Publish only the reviewed snapshot and its referenced assets. |
 
 ### Canon and visual interpretation
@@ -59,7 +59,7 @@ Approval should be attached to a specific asset revision and its source/provenan
 
 ## Visual production pipeline
 
-StoryBuilder already has first-class visual asset records, immutable revisions, prompt/production metadata, and review decisions tied to exact revisions. The Visual Assets workbench can create records, append revisions, and record author decisions. It does not itself generate images or provide a complete page-layout composition surface. Those are the gaps this pilot should prove and help implement.
+StoryBuilder already has first-class visual asset records, immutable revisions, prompt/production metadata, review decisions tied to exact revisions, and a page-composition model for text/image regions, focal point, crop/fit, optional discovery region, and an explicitly selected visual revision. The Visual Assets workbench can create records, append revisions, and record author decisions. The publication snapshot exporter can serialize a composed page only when its exact visual revision has an unambiguous latest approval. It does not itself generate images, ingest/verify the actual media bytes, or provide a complete creator-facing page-layout preview and public-reader parity workflow. Those remain the gaps this pilot should prove and help implement.
 
 The first art pass should be deliberately small:
 
@@ -160,8 +160,8 @@ The smallest next implementation slice is therefore: freeze the approved StoryBu
 
 ### Slice 3 — Living page composition
 
-- Add a first-class page composition model: text region, image region, focal point, crop/fit, and optional layered assets.
-- Preview the same page model in the authoring surface and public reader.
+- Reuse the existing `PageComposition` model: text region, image region, focal point, crop/fit, optional discovery region, and exact visual revision selection.
+- Complete the creator-facing composition editor and preview the same page model in the authoring surface and public reader.
 - Validate contrast, text readability, alt text, and mobile layouts.
 - Preserve a clear separation between generated image pixels and the author's selectable manuscript text.
 
