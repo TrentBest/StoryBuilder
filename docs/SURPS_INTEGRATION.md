@@ -35,7 +35,7 @@ This is a target flow, not a claim that all six steps are currently connected en
 
 ## First practical proving ground
 
-Use SURPS's existing [CORE Spying sourcebook](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/books/core-spying.md) and [The Missing Ledger experience](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tree/development/docs/experiences/missing-ledger) as the first shared reference scenario.
+Use SURPS's existing [CORE Spying sourcebook](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/books/core-spying.md) and [The Missing Ledger experience](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tree/development/docs/experiences/missing-ledger) as the first shared reference scenario.
 
 The first integration proof should be deliberately small:
 
