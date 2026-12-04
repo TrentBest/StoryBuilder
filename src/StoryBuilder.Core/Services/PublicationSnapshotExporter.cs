@@ -35,6 +35,68 @@ public static class PublicationSnapshotExporter
             import.SourceSectionIds);
     }
 
+
+    /// <summary>
+    /// Exports only when the current manuscript still renders byte-for-byte to the supplied
+    /// immutable publication edition. This binds page records to a frozen edition without
+    /// pretending that the edition itself carries a separate author-approval record.
+    /// </summary>
+    public static PublicationSnapshot Export(
+        StoryBuilderSession session,
+        PublishedBookEdition edition,
+        string sourceManifestPath,
+        string sourceManifestBlobSha,
+        IReadOnlyDictionary<string, Guid> sourceSectionIds)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        ArgumentNullException.ThrowIfNull(edition);
+
+        var storedEdition = session.Workspace.PublishedEditions
+            .SingleOrDefault(item => item.Id == edition.Id)
+            ?? throw new InvalidDataException($"Published edition '{edition.Id}' is not stored in this workspace.");
+        if (storedEdition.ManuscriptId != edition.ManuscriptId ||
+            !string.Equals(storedEdition.ContentSha256, edition.ContentSha256, StringComparison.OrdinalIgnoreCase) ||
+            !string.Equals(storedEdition.Markdown, edition.Markdown, StringComparison.Ordinal))
+            throw new InvalidDataException("The supplied publication edition does not match its immutable workspace record.");
+
+        if (storedEdition.Id == Guid.Empty || storedEdition.ManuscriptId == Guid.Empty ||
+            string.IsNullOrWhiteSpace(storedEdition.Markdown) ||
+            !IsSha256(storedEdition.ContentSha256) ||
+            !string.Equals(Sha256(Encoding.UTF8.GetBytes(storedEdition.Markdown)), storedEdition.ContentSha256, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("The published edition identity or content digest is invalid.");
+
+        var manuscript = session.Workspace.Manuscripts.SingleOrDefault(item => item.Id == storedEdition.ManuscriptId)
+            ?? throw new InvalidDataException($"Manuscript '{storedEdition.ManuscriptId}' does not exist.");
+        var orderedSectionIds = manuscript.Sections.OrderBy(item => item.Sequence).Select(item => item.Id).ToArray();
+        if (storedEdition.SectionIds is null || !storedEdition.SectionIds.SequenceEqual(orderedSectionIds))
+            throw new InvalidDataException("The current manuscript section identities or order differ from the published edition.");
+
+        var rendered = new BookProductRenderer().Render(session.Workspace, manuscript.Id);
+        if (!string.Equals(rendered.Markdown, storedEdition.Markdown, StringComparison.Ordinal) ||
+            !string.Equals(rendered.Title, storedEdition.Title, StringComparison.Ordinal) ||
+            !string.Equals(rendered.Subtitle, storedEdition.Subtitle, StringComparison.Ordinal) ||
+            !string.Equals(rendered.Author, storedEdition.Author, StringComparison.Ordinal))
+            throw new InvalidDataException("The current manuscript content no longer matches the frozen published edition.");
+
+        var snapshot = Export(session, manuscript.Id, sourceManifestPath, sourceManifestBlobSha, sourceSectionIds);
+        var source = snapshot.Source with
+        {
+            PublishedEditionId = storedEdition.Id,
+            PublishedEditionContentSha256 = storedEdition.ContentSha256
+        };
+        var bound = snapshot with { Source = source, ContentSha256 = string.Empty };
+        var hash = Sha256(JsonSerializer.SerializeToUtf8Bytes(bound, JsonOptions));
+        return bound with { ContentSha256 = hash };
+    }
+
+    public static PublicationSnapshot Export(
+        CompositionManifestImportResult import,
+        PublishedBookEdition edition)
+    {
+        ArgumentNullException.ThrowIfNull(import);
+        return Export(import.Session, edition, import.SourcePath, import.SourceBlobSha, import.SourceSectionIds);
+    }
+
     public static PublicationSnapshot Export(
         StoryBuilderSession session,
         Guid manuscriptId,
@@ -162,6 +224,11 @@ public static class PublicationSnapshotExporter
             throw new InvalidDataException("Publication snapshot source provenance is incomplete or invalid.");
         if (snapshot.Source.SourceSectionIds is null)
             throw new InvalidDataException("Publication snapshot source identity map is missing.");
+        if (snapshot.Source.PublishedEditionId is Guid editionId && editionId == Guid.Empty)
+            throw new InvalidDataException("Publication snapshot published edition ID is invalid.");
+        if ((snapshot.Source.PublishedEditionId is null) != (snapshot.Source.PublishedEditionContentSha256 is null) ||
+            (snapshot.Source.PublishedEditionContentSha256 is not null && !IsSha256(snapshot.Source.PublishedEditionContentSha256)))
+            throw new InvalidDataException("Publication snapshot published edition provenance is incomplete or invalid.");
         if (snapshot.Sections.Count == 0 ||
             snapshot.Sections.Any(section => section is null ||
                 string.IsNullOrWhiteSpace(section.SourceId) ||
