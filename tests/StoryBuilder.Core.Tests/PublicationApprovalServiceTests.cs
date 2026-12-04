@@ -11,7 +11,7 @@ public sealed class PublicationApprovalServiceTests
     [Fact]
     public void Approved_handoff_round_trips_and_binds_exact_snapshot_and_edition()
     {
-        var snapshot = CreateEditionBoundSnapshot();
+        var snapshot = CreateEditionBoundSnapshot(out _);
         var attestation = PublicationApprovalService.RecordDecision(
             snapshot, "Author", PublicationApprovalDecision.Approved,
             DateTimeOffset.Parse("2026-12-04T02:00:00Z"));
@@ -28,7 +28,7 @@ public sealed class PublicationApprovalServiceTests
     [Fact]
     public void Rejected_candidate_cannot_be_serialized_as_an_approved_handoff()
     {
-        var snapshot = CreateEditionBoundSnapshot();
+        var snapshot = CreateEditionBoundSnapshot(out _);
         var attestation = PublicationApprovalService.RecordDecision(
             snapshot, "Author", PublicationApprovalDecision.Rejected,
             DateTimeOffset.Parse("2026-12-04T02:00:00Z"), "Needs revision.");
@@ -40,7 +40,7 @@ public sealed class PublicationApprovalServiceTests
     [Fact]
     public void Attestation_cannot_be_reused_for_a_different_snapshot()
     {
-        var snapshot = CreateEditionBoundSnapshot();
+        var snapshot = CreateEditionBoundSnapshot(out _);
         var attestation = PublicationApprovalService.RecordDecision(
             snapshot, "Author", PublicationApprovalDecision.Approved,
             DateTimeOffset.Parse("2026-12-04T02:00:00Z"));
@@ -50,7 +50,22 @@ public sealed class PublicationApprovalServiceTests
             PublicationApprovalService.SerializeApprovedHandoff(changedSnapshot, attestation));
     }
 
-    private static PublicationSnapshot CreateEditionBoundSnapshot()
+    [Fact]
+    public void Record_decision_appends_attestation_to_the_owning_workspace()
+    {
+        var snapshot = CreateEditionBoundSnapshot(out var workspace);
+
+        var attestation = PublicationApprovalService.RecordDecisionAndAppend(
+            workspace, snapshot, "Author", PublicationApprovalDecision.Approved,
+            DateTimeOffset.Parse("2026-12-04T02:00:00Z"));
+
+        var persisted = Assert.Single(workspace.PublicationApprovalAttestations);
+        Assert.Equal(attestation.Id, persisted.Id);
+        Assert.Equal(snapshot.Id, persisted.PublicationSnapshotId);
+        Assert.Equal(snapshot.ContentSha256, persisted.PublicationSnapshotContentSha256);
+    }
+
+    private static PublicationSnapshot CreateEditionBoundSnapshot(out StoryWorkspace workspace)
     {
         var session = new StoryBuilderSession("Approval test");
         var manuscript = session.CreateManuscript("Approval test", author: "Author");
@@ -77,6 +92,7 @@ public sealed class PublicationApprovalServiceTests
         };
         session.Workspace.AddPublishedEdition(edition);
 
+        workspace = session.Workspace;
         return PublicationSnapshotExporter.Export(
             session,
             edition,
