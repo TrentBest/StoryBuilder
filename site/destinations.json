@@ -84,13 +84,16 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47266776487",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/issues/13",
         "https://github.com/TrentBest/StoryBuilder/issues/21",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47260038330"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47260038330",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/tree/development/samples/SerializationHeist",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/commit/ad2a8b1ce42288517d0844469b114b26720ecfea",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Serialization/actions/runs/47271901128"
       ],
       "limitations": [
         "The interactive mission is a browser-side pedagogical simulation using browser byte primitives; it does not execute the .NET package.",
         "StoryBuilder has been asked to review the scene grammar and destination placement; that review is not yet recorded."
       ],
-      "handoff": "StoryBuilder owns mission narrative and continuity; FSM_Serialization owns byte semantics, implementation, tests, and technical evidence. Serialization is not publication authority: parent Workshop admission belongs to the Workshop Experience; child ecosystems retain their own namespaces."
+      "handoff": "StoryBuilder owns mission narrative and continuity; FSM_Serialization owns byte semantics, implementation, tests, and technical evidence. The browser mission is a pedagogical simulation; the package-backed test fixture and runnable .NET sample are separate executable proof. Serialization is not publication authority: parent Workshop admission belongs to the Workshop Experience; child ecosystems retain their own namespaces."
     },
     {
       "id": "gauntlet",
