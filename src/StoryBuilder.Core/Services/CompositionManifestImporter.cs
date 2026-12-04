@@ -27,6 +27,12 @@ public static class CompositionManifestImporter
 
         using var document = JsonDocument.Parse(manifestJson);
         var root = document.RootElement;
+        if (!root.TryGetProperty("schemaVersion", out var schemaVersion) ||
+            schemaVersion.ValueKind != JsonValueKind.Number ||
+            !schemaVersion.TryGetInt32(out var version) ||
+            version != 1)
+            throw new InvalidDataException("The composition manifest must declare supported schemaVersion 1.");
+
         var title = RequiredString(root, "title");
         var session = new StoryBuilderSession(title);
         var sourceElement = root.GetProperty("source");
