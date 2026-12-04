@@ -26,7 +26,14 @@ The imported workspace can then be saved through the existing persistence adapte
 var snapshot = PublicationSnapshotExporter.Export(session, manuscriptId);
 ```
 
-The overload fails closed when the manuscript has no stored composition-manifest provenance. The current importer still creates a fresh `StoryBuilderSession`; importing into an already-open workspace is a separate, not-yet-implemented operation. Duplicate source identities and conflicting provenance are rejected when provenance is attached.
+For a frozen publication edition, the corresponding overload also resolves the same durable provenance and verifies that the current manuscript still matches the immutable edition:
+
+```csharp
+var edition = session.PublishManuscript(manuscriptId);
+var editionSnapshot = PublicationSnapshotExporter.Export(session, edition);
+```
+
+Both overloads fail closed when the manuscript has no stored composition-manifest provenance. The edition overload additionally enforces the existing frozen-edition content and section-identity checks. The current importer still creates a fresh `StoryBuilderSession`; importing into an already-open workspace is a separate, not-yet-implemented operation. Duplicate source identities and conflicting provenance are rejected when provenance is attached.
 
 ## Lenny pilot
 
