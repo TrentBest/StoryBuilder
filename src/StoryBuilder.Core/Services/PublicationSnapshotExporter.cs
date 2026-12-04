@@ -67,9 +67,16 @@ public static class PublicationSnapshotExporter
 
         var manuscript = session.Workspace.Manuscripts.SingleOrDefault(item => item.Id == storedEdition.ManuscriptId)
             ?? throw new InvalidDataException($"Manuscript '{storedEdition.ManuscriptId}' does not exist.");
-        var orderedSectionIds = manuscript.Sections.OrderBy(item => item.Sequence).Select(item => item.Id).ToArray();
+        var orderedSections = manuscript.Sections.OrderBy(item => item.Sequence).ToArray();
+        var orderedSectionIds = orderedSections.Select(item => item.Id).ToArray();
         if (storedEdition.SectionIds is null || !storedEdition.SectionIds.SequenceEqual(orderedSectionIds))
             throw new InvalidDataException("The current manuscript section identities or order differ from the published edition.");
+        if (orderedSections.Any(section =>
+            !string.Equals(section.Body, NormalizeLineEndings(section.Body).Trim(), StringComparison.Ordinal) ||
+            !string.Equals(section.Title,
+                string.IsNullOrWhiteSpace(section.Title) ? $"Section {section.Sequence}" : section.Title.Trim(),
+                StringComparison.Ordinal)))
+            throw new InvalidDataException("The current section text or titles require renderer normalization and cannot be represented as exact frozen page payloads.");
 
         var rendered = new BookProductRenderer().Render(session.Workspace, manuscript.Id);
         if (!string.Equals(rendered.Markdown, storedEdition.Markdown, StringComparison.Ordinal) ||
