@@ -63,6 +63,11 @@ public sealed class PublicationApprovalServiceTests
         Assert.Equal(attestation.Id, persisted.Id);
         Assert.Equal(snapshot.Id, persisted.PublicationSnapshotId);
         Assert.Equal(snapshot.ContentSha256, persisted.PublicationSnapshotContentSha256);
+
+        var handoff = PublicationApprovalService.DeserializeApprovedHandoff(
+            PublicationApprovalService.SerializeApprovedHandoff(workspace, snapshot));
+        Assert.Equal(snapshot.Id, handoff.Snapshot.Id);
+        Assert.Equal(attestation.Id, handoff.Approval.Id);
     }
 
     [Fact]
