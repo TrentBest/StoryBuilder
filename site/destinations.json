@@ -200,6 +200,28 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76"
       ],
       "handoff": "Experiences must supply the authored fixture and canonical host destination before this entry is promoted"
+    },
+    {
+      "id": "little-lenny-threshold",
+      "name": "Little Lenny — Shoreline Threshold",
+      "owner": "TrentBest/TheSingularityWorkshop.Experiences",
+      "narrativeRole": "Navigation-first arrival into the Little Lenny reading experience; the reader remains an Experiences-owned manifestation.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/site/lenny/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/LENNY_EXPERIENCE_NAVIGATION.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/74",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/LENNY_COMPOSITION_PILOT.md",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The threshold is committed on Experiences development; a public Pages destination has not been verified as deployed.",
+        "The threshold is a navigation/presentation layer, not the immutable 33-page reader artifact.",
+        "The current StoryBuilder publication edition freezes Markdown and ordered section IDs; a first-class immutable per-section export payload and page-ID crosswalk remain to be defined.",
+        "Experiences owns BundleId, artifact version, and canonical artifact SHA-256; neither the StoryBuilder edition hash nor a Git blob SHA substitutes for that identity."
+      ],
+      "handoff": "StoryBuilder owns authored manuscript and immutable publication editions; Experiences owns reader composition and immutable artifact identity; MyVR owns reader manifestation."
     }
   ]
 }
