@@ -68,6 +68,19 @@ public sealed class StoryBuilderAuthoringSurfaceTests
     }
 
     [Fact]
+    public void RootExposesPublicationOutletCommand()
+    {
+        var surface = new StoryBuilderAuthoringSurface(new StoryBuilderSession("Publication outlet surface"));
+
+        var outletButton = surface.Root.Children.Single(node => node.Id == "storybuilder-create-publication-outlet");
+
+        Assert.Equal("Button", outletButton.Kind);
+        Assert.Equal(
+            StoryBuilderAuthoringCommands.CreatePublicationOutlet,
+            outletButton.Properties["onClickCommand"]);
+    }
+
+    [Fact]
     public void UnsupportedCommandLeavesProjectionUnchanged()
     {
         var surface = new StoryBuilderAuthoringSurface(new StoryBuilderSession("Safe surface"));
