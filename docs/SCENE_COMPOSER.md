@@ -15,6 +15,20 @@
 
 The composer is a text transformation, not a canon acceptance service. The Stage can use `ComposeNarrationBeat` to seed independently editable text blocks, then construct a `NarrationDraftProposal` whose text ranges cite only the corresponding source beat and its linked event IDs. The proposal validator and `StoryBuilderSession.AcceptNarrationDraft` remain responsible for validation, stale-source rejection, and explicit acceptance.
 
+## Native authoring workflow
+
+The native `StoryBuilderAuthoringSurface` exposes the deterministic path from a selected scene to a selected manuscript passage:
+
+1. Select a scene, manuscript, and passage.
+2. Compose a preview from the scene's recorded beats in sequence.
+3. Review the preview; composition does not mutate the manuscript.
+4. Supply an author identity and explicitly accept the preview.
+5. Acceptance stores the text, scene link, linked event IDs, and an immutable `NarrationAcceptanceRecord` in one manuscript replacement.
+
+The authoring controller builds a `NarrationDraftRequest` from the exact selected beat snapshot and constructs one provenance segment per emitted beat line. The deterministic composer identifies itself as `storybuilder.scene-composer`; this is not an external model/provider call. If a source beat changes before acceptance, the session rejects the stale request. AnyApp explicitly allow-lists scene selection, preview, author-draft input, and acceptance; preview and author-draft input do not save manuscript changes.
+
+The accepted passage records the source scene in `SceneIds` and unions the referenced event IDs into `EventIds`. Editing the passage later does not erase its append-only narration acceptance history.
+
 ## Example
 
 ```csharp
