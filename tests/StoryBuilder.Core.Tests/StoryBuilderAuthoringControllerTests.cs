@@ -255,7 +255,7 @@ public sealed class StoryBuilderAuthoringControllerTests
 
         Assert.True(accepted.Succeeded);
         var saved = session.Workspace.Manuscripts.Single().Sections.Single();
-        Assert.Equal(controller.NarrationPreview, saved.Body);
+        Assert.Equal("Mara raises the lantern.", saved.Body);
         Assert.Contains(scene.Id, saved.SceneIds);
         Assert.Contains(storyEvent.Id, saved.EventIds);
         var provenance = Assert.Single(saved.NarrationAcceptances);
