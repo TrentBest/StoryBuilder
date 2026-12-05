@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "928945d2f9d7138f8bd8172844c3f79b6bb5aa71",
+  "checkedRevision": "d4e88120bfaaf3672826d256598c5bb251c488b6",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -264,6 +264,29 @@
         "The browser viewport does not yet consume the verified Renderer frames; the RendererFrameAdapter handoff remains open."
       ],
       "handoff": "FSM_Dungeon owns underground environment identity/topology; SURPS, Physics, Renderer, Visualize, and the host retain their stated boundaries"
+    },
+    {
+      "id": "datawarehouse-memory-observatory",
+      "name": "DataWarehouse — Memory Observatory",
+      "owner": "TrentBest/TheSingularityWorkshop.DataWarehouse",
+      "narrativeRole": "A source-grounded observatory for shared memory regions, typed shelves, fixed-size slots, generation-checked handles, and side-band alive/dirty tracking.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.DataWarehouse/",
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse",
+        "https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/docs/Architecture-and-Domain.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/tree/development/tests",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The Memory Observatory is a conceptual browser visualization, not live process telemetry or a byte-accurate memory map.",
+        "Its public Pages route is declared by the DataWarehouse README but was not independently verified as deployed during this coordination pass.",
+        "The destination documents DataWarehouse-owned storage semantics; it does not claim GPU interop, persistence, concurrent mutation, or runtime integration with another repository."
+      ],
+      "handoff": "DataWarehouse owns allocation, record storage, handle lifetime, tests, and performance evidence. StoryBuilder owns only the shared visitor narrative and destination index; navigation does not imply a package or runtime dependency."
     },
     {
       "id": "warehouse-studio",
