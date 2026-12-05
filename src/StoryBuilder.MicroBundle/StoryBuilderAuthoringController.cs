@@ -220,7 +220,8 @@ public sealed class StoryBuilderAuthoringController
 
     private StoryBuilderCommandResult CreateManuscriptSection(string name)
     {
-        var manuscript = Session.Workspace.Manuscripts.FirstOrDefault()
+        var manuscript = Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == _selectedManuscriptId)
+            ?? Session.Workspace.Manuscripts.FirstOrDefault()
             ?? Session.CreateManuscript("Untitled Book");
         var updated = Session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, name);
         var section = updated.Sections.OrderByDescending(item => item.Sequence).First();
