@@ -372,7 +372,8 @@ public sealed class StoryBuilderAuthoringController
         try
         {
             var acceptedRequest = _narrationRequest;
-            Session.AcceptNarrationDraft(acceptedRequest, _narrationProposal, author);
+            var acceptedProposal = _narrationProposal;
+            Session.AcceptNarrationDraft(acceptedRequest, acceptedProposal, author);
             var section = Session.Workspace.Manuscripts.Single(item => item.Id == acceptedRequest.ManuscriptId)
                 .Sections.Single(item => item.Id == acceptedRequest.SectionId);
             LoadPassageDraft(section);
