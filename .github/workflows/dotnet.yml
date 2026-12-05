@@ -52,7 +52,7 @@ jobs:
     name: Validate CiAi repository manifest
     uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
     with:
-      ciai-ref: 1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
+      ciai-ref: e46c2b22676fcf0f04e6b832931d4f5ae4d92509
 
   ciai-progress-contract:
     name: Validate CiAi progress declaration
