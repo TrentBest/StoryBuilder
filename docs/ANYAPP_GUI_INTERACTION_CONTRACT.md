@@ -84,7 +84,12 @@ The implementation described above has completed these repository workflow check
 - [GUI Package GUI workflow 47468326239](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47468326239) completed successfully, including WPF tests and package-consumer verification. NuGet publication was skipped.
 - [AnyApp .NET workflow 47468796945](https://github.com/TrentBest/AnyApp/actions/runs/47468796945) completed successfully. The repository-source build passed, all 107 AnyApp tests passed, and the Windows x64 self-contained single-file executable was published and uploaded as a workflow artifact. The StoryBuilder persistence test verified the edited passage body and event link across a two-process restart.
 
-The Sith Policy checks still report additional branches outside the two-branch policy. Those branches are listed for human review below; they were not deleted.
+The Sith Policy checks still report additional branches outside the two-branch policy. They were not deleted:
+
+- StoryBuilder: `feature/surps-storybuilder-pages` (owned by the separate Pages workstream).
+- AnyApp: `fix/bridge-origin-allowlist` and `integration/ciai-repository-contract`.
+
+The human owner should review these branches and decide when to delete them.
 
 ## Verification and remaining boundaries
 
