@@ -263,6 +263,45 @@ public sealed class StoryBuilderAuthoringControllerTests
     }
 
     [Fact]
+    public void AcceptedSceneNarrationProvenanceSurvivesBinarySaveAndReopen()
+    {
+        var session = new StoryBuilderSession("Scene provenance persistence");
+        var scene = session.CreateScene("The North Gate");
+        var captured = scene.AddBeat(new SceneBeat
+        {
+            Kind = SceneBeatKind.Dialogue,
+            ActorLabel = "Mara",
+            Dialogue = "The gate is open"
+        });
+        session.UpdateScene(captured);
+        var manuscript = session.CreateManuscript("The Atlas");
+        var section = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Arrival");
+        var controller = new StoryBuilderAuthoringController(session);
+        controller.Execute(StoryBuilderAuthoringCommands.SelectManuscript, manuscript.Id.ToString("D"));
+        controller.Execute(StoryBuilderAuthoringCommands.SelectPassage, section.Sections.Single().Id.ToString("D"));
+        controller.Execute(StoryBuilderAuthoringCommands.SelectScene, scene.Id.ToString("D"));
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.ComposeSceneNarration).Succeeded);
+        controller.Execute(StoryBuilderAuthoringCommands.SetNarrationAuthorDraft, "Author");
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.AcceptSceneNarration).Succeeded);
+
+        using var output = new MemoryBinaryStream();
+        StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
+        using var input = new MemoryBinaryStream(output.ToArray());
+        var restoredDocument = new StoryWorkspaceBinaryDocument();
+        restoredDocument.Unpack(input);
+        var reopened = new StoryBuilderSession("temporary");
+        restoredDocument.RestoreInto(reopened);
+
+        var restoredScene = Assert.Single(reopened.Workspace.Scenes);
+        var restoredSection = Assert.Single(Assert.Single(reopened.Workspace.Manuscripts).Sections);
+        var acceptance = Assert.Single(restoredSection.NarrationAcceptances);
+        Assert.Contains(restoredScene.Id, restoredSection.SceneIds);
+        Assert.Equal(restoredScene.Id, acceptance.SceneId);
+        Assert.Equal(captured.Beats.Single().Id, Assert.Single(acceptance.Segments.Single().SourceBeatIds));
+        Assert.Equal(acceptance.AcceptedText, restoredSection.Body);
+    }
+
+    [Fact]
     public void SceneNarrationAcceptanceRejectsStaleBeatSnapshot()
     {
         var session = new StoryBuilderSession("Stale scene composition");
