@@ -35,7 +35,7 @@
       "limitations": [
         "The actual Blazor WebAssembly host now has a governed GitHub Pages artifact workflow on development; the public route remains unverified because no deployment dispatch was made.",
         "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed.",
-        "A legacy Azure Static Web Apps workflow remains separately configured with automatic master-push, tagged-development-push, and non-closed master-PR deployment conditions. It has not been retired or reconciled with the manual CiAi-gated GitHub Pages path; no Azure cutover is authorized."
+        "A legacy Azure Static Web Apps workflow remains separately configured: master pushes deploy production, tagged development pushes publish a branch environment, and non-closed pull requests targeting master create/update preview environments. It has not been retired or reconciled with the manual CiAi-gated GitHub Pages path; no Azure cutover is authorized."
       ]
     },
     {
