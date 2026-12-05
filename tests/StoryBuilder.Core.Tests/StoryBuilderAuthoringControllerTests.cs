@@ -259,7 +259,7 @@ public sealed class StoryBuilderAuthoringControllerTests
         Assert.Equal("Author", provenance.Author);
         Assert.Equal("storybuilder.scene-composer", provenance.ProviderId);
         Assert.Single(provenance.Segments);
-        Assert.Equal(scene.Beats.Single().Id, Assert.Single(provenance.Segments.Single().SourceBeatIds));
+        Assert.Equal(session.Workspace.Scenes.Single().Beats.Single().Id, Assert.Single(provenance.Segments.Single().SourceBeatIds));
     }
 
     [Fact]
