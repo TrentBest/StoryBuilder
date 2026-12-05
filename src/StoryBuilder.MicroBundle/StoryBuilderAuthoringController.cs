@@ -32,6 +32,7 @@ public static class StoryBuilderAuthoringCommands
     public const string SelectScene = "storybuilder.scene.select";
     public const string ComposeSceneNarration = "storybuilder.scene.narration.compose";
     public const string AcceptSceneNarration = "storybuilder.scene.narration.accept";
+    public const string SetNarrationAuthorDraft = "storybuilder.scene.narration.author.set";
 }
 
 /// <summary>Reports the outcome of an explicit StoryBuilder authoring command.</summary>
@@ -69,6 +70,7 @@ public sealed class StoryBuilderAuthoringController
     private NarrationDraftRequest? _narrationRequest;
     private NarrationDraftProposal? _narrationProposal;
     private string _narrationPreview = string.Empty;
+    private string _narrationAuthorDraft = string.Empty;
 
     public StoryBuilderAuthoringController(StoryBuilderSession session)
     {
@@ -108,7 +110,8 @@ public sealed class StoryBuilderAuthoringController
             StoryBuilderAuthoringCommands.SavePassage => SavePassage(),
             StoryBuilderAuthoringCommands.SelectScene => SelectScene(value),
             StoryBuilderAuthoringCommands.ComposeSceneNarration => ComposeSceneNarration(),
-            StoryBuilderAuthoringCommands.AcceptSceneNarration => AcceptSceneNarration(value),
+            StoryBuilderAuthoringCommands.AcceptSceneNarration => AcceptSceneNarration(_narrationAuthorDraft),
+            StoryBuilderAuthoringCommands.SetNarrationAuthorDraft => SetNarrationAuthorDraft(value),
             StoryBuilderAuthoringCommands.CreateTimeline => CreateTimeline(name ?? DraftNameOrDefault($"Timeline {Session.Workspace.Timelines.Count + 1}")),
             StoryBuilderAuthoringCommands.CreateCharacter => CreateCharacter(name ?? DraftNameOrDefault($"Character {Session.Workspace.Characters.Count + 1}")),
             StoryBuilderAuthoringCommands.CreateScene => CreateScene(name ?? DraftNameOrDefault($"Scene {Session.Workspace.Scenes.Count + 1}")),
@@ -352,6 +355,12 @@ public sealed class StoryBuilderAuthoringController
             _narrationPreview = string.Empty;
             return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, exception.Message);
         }
+    }
+
+    private StoryBuilderCommandResult SetNarrationAuthorDraft(string? value)
+    {
+        _narrationAuthorDraft = value?.Trim() ?? string.Empty;
+        return new(true, StoryBuilderAuthoringCommands.SetNarrationAuthorDraft, "Updated narration author draft.");
     }
 
     private StoryBuilderCommandResult AcceptSceneNarration(string? author)
