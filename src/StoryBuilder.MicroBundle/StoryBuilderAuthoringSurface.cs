@@ -32,11 +32,17 @@ public sealed class StoryBuilderAuthoringSurface
                 .Property("padding", "24")
                 .Property("margin", "12")
                 .Child(GuiBuilders.Text("storybuilder-title", "STORYBUILDER").Property("fontSize", "28"))
-                .Child(GuiBuilders.Text("storybuilder-subtitle", "Create the cast, timeline events, and manuscript passages that make a story." ))
+                .Child(GuiBuilders.Text("storybuilder-subtitle", "Create the cast, timeline events, and manuscript passages that make a story."))
                 .Child(GuiBuilders.Text("storybuilder-workspace", $"Workspace: {workspace.Name}"))
                 .Child(GuiBuilders.Text(
                     "storybuilder-counts",
                     $"Timelines: {workspace.Timelines.Count}  |  Characters: {workspace.Characters.Count}  |  Scenes: {workspace.Scenes.Count}  |  Events: {workspace.Events.Count}  |  Manuscripts: {workspace.Manuscripts.Count}  |  Passages: {sectionCount}  |  Publication outlets: {workspace.PublicationOutlets.Count}  |  In-world editions: {workspace.InWorldPublicationEditions.Count}"))
+                .Child(GuiBuilders.TextInput(
+                    "storybuilder-name-draft",
+                    new TextInputDefinition(
+                        _controller.DraftName,
+                        StoryBuilderAuthoringCommands.SetDraftName,
+                        placeholder: "Name the next item")))
                 .Child(GuiBuilders.Button("storybuilder-create-timeline", "＋ Create timeline")
                     .Property("onClickCommand", StoryBuilderAuthoringCommands.CreateTimeline))
                 .Child(GuiBuilders.Button("storybuilder-create-character", "＋ Create character")
