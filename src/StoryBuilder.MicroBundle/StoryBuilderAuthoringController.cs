@@ -14,6 +14,7 @@ namespace StoryBuilder.MicroBundle;
 /// </remarks>
 public static class StoryBuilderAuthoringCommands
 {
+    public const string SetDraftName = "storybuilder.draft.name.set";
     public const string CreateTimeline = "storybuilder.timeline.create";
     public const string CreateCharacter = "storybuilder.character.create";
     public const string CreateScene = "storybuilder.scene.create";
@@ -51,6 +52,8 @@ public sealed record StoryBuilderPublicationEditionDraft(
 /// <summary>Applies a bounded set of host-originated commands to one isolated authoring session.</summary>
 public sealed class StoryBuilderAuthoringController
 {
+    private string? _draftName;
+
     public StoryBuilderAuthoringController(StoryBuilderSession session)
     {
         Session = session ?? throw new ArgumentNullException(nameof(session));
@@ -59,9 +62,12 @@ public sealed class StoryBuilderAuthoringController
     /// <summary>The session owned by this controller.</summary>
     public StoryBuilderSession Session { get; }
 
+    /// <summary>The current name draft shared by the semantic authoring surface.</summary>
+    public string DraftName => _draftName ?? string.Empty;
+
     /// <summary>
-    /// Executes a supported command. The optional value supplies the new record's display name.
-    /// Unknown commands are rejected without mutating the workspace.
+    /// Executes a supported command. The optional value supplies a record name or updates the
+    /// current name draft. Unknown commands are rejected without mutating the workspace.
     /// </summary>
     public StoryBuilderCommandResult Execute(string commandId, string? value = null)
     {
@@ -70,19 +76,29 @@ public sealed class StoryBuilderAuthoringController
 
         return commandId switch
         {
-            StoryBuilderAuthoringCommands.CreateTimeline => CreateTimeline(name),
-            StoryBuilderAuthoringCommands.CreateCharacter => CreateCharacter(name),
-            StoryBuilderAuthoringCommands.CreateScene => CreateScene(name),
-            StoryBuilderAuthoringCommands.CreateManuscript => CreateManuscript(name),
-            StoryBuilderAuthoringCommands.CreateEvent => CreateEvent(name),
-            StoryBuilderAuthoringCommands.CreateManuscriptSection => CreateManuscriptSection(name),
+            StoryBuilderAuthoringCommands.SetDraftName => SetDraftName(value),
+            StoryBuilderAuthoringCommands.CreateTimeline => CreateTimeline(name ?? DraftNameOrDefault($"Timeline {Session.Workspace.Timelines.Count + 1}")),
+            StoryBuilderAuthoringCommands.CreateCharacter => CreateCharacter(name ?? DraftNameOrDefault($"Character {Session.Workspace.Characters.Count + 1}")),
+            StoryBuilderAuthoringCommands.CreateScene => CreateScene(name ?? DraftNameOrDefault($"Scene {Session.Workspace.Scenes.Count + 1}")),
+            StoryBuilderAuthoringCommands.CreateManuscript => CreateManuscript(name ?? DraftNameOrDefault($"Book {Session.Workspace.Manuscripts.Count + 1}")),
+            StoryBuilderAuthoringCommands.CreateEvent => CreateEvent(name ?? DraftNameOrDefault($"Event {Session.Workspace.Events.Count + 1}")),
+            StoryBuilderAuthoringCommands.CreateManuscriptSection => CreateManuscriptSection(name ?? DraftNameOrDefault($"Passage {Session.Workspace.Manuscripts.FirstOrDefault()?.Sections.Count + 1 ?? 1}")),
             StoryBuilderAuthoringCommands.LinkLatestEventToLatestSection => LinkLatestEventToLatestSection(),
-            StoryBuilderAuthoringCommands.CreatePublicationOutlet => CreatePublicationOutlet(name),
+            StoryBuilderAuthoringCommands.CreatePublicationOutlet => CreatePublicationOutlet(name ?? DraftNameOrDefault($"Publication Outlet {Session.Workspace.PublicationOutlets.Count + 1}")),
             _ => new StoryBuilderCommandResult(
                 false, commandId,
                 $"Unsupported StoryBuilder command '{commandId}'. No changes were made.")
         };
     }
+
+    private StoryBuilderCommandResult SetDraftName(string? value)
+    {
+        _draftName = value?.Trim() ?? string.Empty;
+        return new(true, StoryBuilderAuthoringCommands.SetDraftName, "Updated the authoring name draft.");
+    }
+
+    private string DraftNameOrDefault(string fallback) =>
+        string.IsNullOrWhiteSpace(_draftName) ? fallback : _draftName;
 
     /// <summary>Creates a stable issuing identity for later in-world publication editions.</summary>
     public StoryBuilderCommandResult CreatePublicationOutlet(
@@ -141,53 +157,48 @@ public sealed class StoryBuilderAuthoringController
             $"Issued edition {edition.EditionNumber}: '{edition.Title}'.", edition.Id);
     }
 
-    private StoryBuilderCommandResult CreateTimeline(string? name)
+    private StoryBuilderCommandResult CreateTimeline(string name)
     {
-        var timeline = Session.CreateTimeline(name ?? $"Timeline {Session.Workspace.Timelines.Count + 1}");
+        var timeline = Session.CreateTimeline(name);
         return new(true, StoryBuilderAuthoringCommands.CreateTimeline,
             $"Created timeline '{timeline.Name}'.", timeline.Id);
     }
 
-    private StoryBuilderCommandResult CreateCharacter(string? name)
+    private StoryBuilderCommandResult CreateCharacter(string name)
     {
-        var character = Session.CreateCharacter(name ?? $"Character {Session.Workspace.Characters.Count + 1}");
+        var character = Session.CreateCharacter(name);
         return new(true, StoryBuilderAuthoringCommands.CreateCharacter,
             $"Created character '{character.Name}'.", character.Id);
     }
 
-    private StoryBuilderCommandResult CreateScene(string? name)
+    private StoryBuilderCommandResult CreateScene(string name)
     {
-        var scene = Session.CreateScene(name ?? $"Scene {Session.Workspace.Scenes.Count + 1}");
+        var scene = Session.CreateScene(name);
         return new(true, StoryBuilderAuthoringCommands.CreateScene,
             $"Created scene '{scene.Title}'.", scene.Id);
     }
 
-    private StoryBuilderCommandResult CreateManuscript(string? name)
+    private StoryBuilderCommandResult CreateManuscript(string name)
     {
-        var manuscript = Session.CreateManuscript(name ?? $"Book {Session.Workspace.Manuscripts.Count + 1}");
+        var manuscript = Session.CreateManuscript(name);
         return new(true, StoryBuilderAuthoringCommands.CreateManuscript,
             $"Created manuscript '{manuscript.Title}'.", manuscript.Id);
     }
 
-    private StoryBuilderCommandResult CreateEvent(string? name)
+    private StoryBuilderCommandResult CreateEvent(string name)
     {
         var timeline = Session.Workspace.Timelines.FirstOrDefault()
             ?? Session.CreateTimeline("Main Timeline");
-        var storyEvent = Session.CreateTimelineEvent(
-            timeline.Id,
-            name ?? $"Event {Session.Workspace.Events.Count + 1}");
+        var storyEvent = Session.CreateTimelineEvent(timeline.Id, name);
         return new(true, StoryBuilderAuthoringCommands.CreateEvent,
             $"Created event '{storyEvent.Title}' on timeline '{timeline.Name}'.", storyEvent.Id);
     }
 
-    private StoryBuilderCommandResult CreateManuscriptSection(string? name)
+    private StoryBuilderCommandResult CreateManuscriptSection(string name)
     {
         var manuscript = Session.Workspace.Manuscripts.FirstOrDefault()
             ?? Session.CreateManuscript("Untitled Book");
-        var updated = Session.AddManuscriptSection(
-            manuscript.Id,
-            ManuscriptSectionKind.Passage,
-            name ?? $"Passage {manuscript.Sections.Count + 1}");
+        var updated = Session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, name);
         var section = updated.Sections.OrderByDescending(item => item.Sequence).First();
         return new(true, StoryBuilderAuthoringCommands.CreateManuscriptSection,
             $"Created passage '{section.Title}' in '{updated.Title}'.", section.Id);
