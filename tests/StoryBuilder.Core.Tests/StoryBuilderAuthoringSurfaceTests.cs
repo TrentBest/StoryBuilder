@@ -29,19 +29,25 @@ public sealed class StoryBuilderAuthoringSurfaceTests
         Assert.Equal(
             StoryBuilderAuthoringCommands.CreateManuscript,
             root.Children.Single(node => node.Id == "storybuilder-create-manuscript").Properties["onClickCommand"]);
+        var nameInput = root.Children.Single(node => node.Id == "storybuilder-name-draft");
+        Assert.IsType<TextInputDefinition>(nameInput.Control);
+        Assert.Equal(StoryBuilderAuthoringCommands.SetDraftName, nameInput.Control.ChangeCommandId);
     }
 
     [Fact]
-    public void ExecutingCommandUpdatesNextSemanticSnapshot()
+    public void EditingNameDraftAndCreatingRecordUsesTheDraftAndRefreshesProjection()
     {
-        var surface = new StoryBuilderAuthoringSurface(new StoryBuilderSession("Refresh test"));
+        var surface = new StoryBuilderAuthoringSurface(new StoryBuilderSession("Draft test"));
 
-        var result = surface.Execute(StoryBuilderAuthoringCommands.CreateTimeline, "Branch history");
+        var draftResult = surface.Execute(StoryBuilderAuthoringCommands.SetDraftName, "Branch history");
+        Assert.True(draftResult.Succeeded);
+        Assert.Equal("Branch history", Assert.IsType<TextInputDefinition>(
+            surface.Root.Children.Single(node => node.Id == "storybuilder-name-draft").Control).Value);
 
-        Assert.True(result.Succeeded);
-        Assert.Contains(
-            "Timelines: 1",
-            surface.Root.Children.Single(node => node.Id == "storybuilder-counts").Text ?? string.Empty);
+        var createResult = surface.Execute(StoryBuilderAuthoringCommands.CreateTimeline);
+        Assert.True(createResult.Succeeded);
+        Assert.Equal("Branch history", surface.Session.Workspace.Timelines.Single().Name);
+        Assert.Contains("Timelines: 1", surface.Root.Children.Single(node => node.Id == "storybuilder-counts").Text ?? string.Empty);
     }
 
     [Fact]
