@@ -335,6 +335,31 @@ public sealed class StoryBuilderAuthoringControllerTests
     }
 
     [Fact]
+    public void SceneNarrationPreviewIsInvalidatedWhenPassageDraftChanges()
+    {
+        var session = new StoryBuilderSession("Passage draft invalidation");
+        var scene = session.CreateScene("The North Gate");
+        session.UpdateScene(scene.AddBeat(new SceneBeat { ActorLabel = "Mara", Action = "waits" }));
+        var manuscript = session.CreateManuscript("The Atlas");
+        var section = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Arrival");
+        var controller = new StoryBuilderAuthoringController(session);
+        controller.Execute(StoryBuilderAuthoringCommands.SelectManuscript, manuscript.Id.ToString("D"));
+        controller.Execute(StoryBuilderAuthoringCommands.SelectPassage, section.Sections.Single().Id.ToString("D"));
+        controller.Execute(StoryBuilderAuthoringCommands.SelectScene, scene.Id.ToString("D"));
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.ComposeSceneNarration).Succeeded);
+
+        controller.Execute(StoryBuilderAuthoringCommands.SetPassageBodyDraft, "Author's separate draft");
+        controller.Execute(StoryBuilderAuthoringCommands.SetNarrationAuthorDraft, "Author");
+        var accepted = controller.Execute(StoryBuilderAuthoringCommands.AcceptSceneNarration);
+
+        Assert.False(accepted.Succeeded);
+        Assert.Contains("changed after composition", accepted.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Empty(session.Workspace.Manuscripts.Single().Sections.Single().NarrationAcceptances);
+        Assert.Empty(session.Workspace.Manuscripts.Single().Sections.Single().Body);
+        Assert.Equal("Author's separate draft", controller.DraftPassageBody);
+    }
+
+    [Fact]
     public void PassageEditorRejectsPassageFromAnotherManuscript()
     {
         var session = new StoryBuilderSession("Passage editor");
