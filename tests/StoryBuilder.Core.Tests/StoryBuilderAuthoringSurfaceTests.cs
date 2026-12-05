@@ -113,7 +113,7 @@ public sealed class StoryBuilderAuthoringSurfaceTests
         Assert.Contains(nodes, node => node.Id == "storybuilder-manuscript-select" && node.Control is SelectDefinition);
         Assert.Contains(nodes, node => node.Id == "storybuilder-passage-select" && node.Control is SelectDefinition);
         Assert.Contains(nodes, node => node.Id == "storybuilder-passage-title" && node.Control is TextInputDefinition);
-        var body = Assert.Single(nodes.Where(node => node.Id == "storybuilder-passage-body"));
+        var body = Assert.Single(nodes, node => node.Id == "storybuilder-passage-body");
         Assert.IsType<TextInputDefinition>(body.Control);
         Assert.True(((TextInputDefinition)body.Control!).IsMultiline);
         Assert.Contains(nodes, node => node.Id == "storybuilder-passage-save");
