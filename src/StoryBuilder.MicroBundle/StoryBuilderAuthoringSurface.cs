@@ -128,7 +128,7 @@ public sealed class StoryBuilderAuthoringSurface
                         "storybuilder-scene-narration-author",
                         new TextInputDefinition(
                             string.Empty,
-                            StoryBuilderAuthoringCommands.AcceptSceneNarration,
+                            StoryBuilderAuthoringCommands.SetNarrationAuthorDraft,
                             placeholder: "Author identity required to accept")));
                     root.Child(GuiBuilders.Button("storybuilder-scene-narration-accept", "Accept into selected passage")
                         .Property("onClickCommand", StoryBuilderAuthoringCommands.AcceptSceneNarration));
