@@ -2,24 +2,25 @@
 
 ## Purpose
 
-This document records the verified boundary between StoryBuilder's host-neutral authoring domain, the Workshop semantic GUI tree, and a native host such as AnyApp. It distinguishes implemented source integration from interaction and verification gaps that remain.
+This document records the implemented boundary between StoryBuilder's authoring domain, the Workshop semantic GUI tree, GUI renderer adapters, and a native host such as AnyApp. It distinguishes domain state from UI projection, host authorization, and persistence.
 
 ## Ownership
 
-- **StoryBuilder.Core** owns story records, identity, authoring operations, provenance, and workspace semantics. It must not depend on WPF, AnyApp, or a GUI renderer.
-- **StoryBuilder.MicroBundle** exposes StoryBuilder capabilities through MicroBundleDomain and provides the semantic authoring adapter.
-- **GUI.Core** owns the platform-neutral recursive `GuiNode` model, builders, and typed value-control definitions. It represents controls and stable interaction metadata; it does not execute StoryBuilder operations.
-- **GUI.WPF** owns native WPF manifestation and host-supplied dispatch. The renderer does not own story meaning or persistence.
-- **AnyApp** owns composition, authorization, command dispatch, persistence, and refreshing the rendered surface.
+- **StoryBuilder.Core** owns story records, identity, authoring operations, provenance, and workspace semantics. It has no dependency on WPF, AnyApp, or a GUI renderer.
+- **StoryBuilder.MicroBundle** exposes StoryBuilder capabilities through MicroBundleDomain and projects one StoryBuilder session into a semantic authoring surface.
+- **GUI.Core** owns the platform-neutral recursive `GuiNode` model, semantic builders, and typed control definitions for text input, selection, and toggles. Text input can explicitly declare multiline behavior without introducing a platform dependency.
+- **GUI.WPF** manifests semantic nodes as native WPF controls and forwards value changes and activation commands to host-supplied dispatchers.
+- **AnyApp** owns composition, authorization, command allow-listing, dispatch, workspace persistence, and refreshing the rendered surface.
 
-## Implemented StoryBuilder surface
+## Implemented authoring workflow
 
-`StoryBuilderAuthoringSurface` wraps one `StoryBuilderSession`. Its `Root` getter creates a fresh `GuiNode` snapshot from the current workspace; it does not maintain a second copy of story state.
+`StoryBuilderAuthoringSurface` wraps one `StoryBuilderSession`. Its `Root` getter creates a fresh `GuiNode` snapshot from the current workspace. The semantic tree is a projection, not a second source of story state.
 
-The current root contains stable node IDs and eight actionable controls:
+The surface currently exposes:
 
-| Control | Command |
+| Capability | Semantic identity / command |
 |---|---|
+| Name draft | `storybuilder-name-draft` / `storybuilder.draft.name.set` |
 | Create timeline | `storybuilder.timeline.create` |
 | Create character | `storybuilder.character.create` |
 | Create scene | `storybuilder.scene.create` |
@@ -28,70 +29,64 @@ The current root contains stable node IDs and eight actionable controls:
 | Create manuscript passage | `storybuilder.manuscript.section.create` |
 | Link latest event to latest passage | `storybuilder.manuscript.section.link-latest-event` |
 | Create publication outlet | `storybuilder.publication.outlet.create` |
+| Select manuscript | `storybuilder-manuscript-select` / `storybuilder.manuscript.select` |
+| Select passage | `storybuilder-passage-select` / `storybuilder.manuscript.passage.select` |
+| Edit passage title | `storybuilder-passage-title` / `storybuilder.manuscript.passage.title.set` |
+| Edit passage body | `storybuilder-passage-body` / `storybuilder.manuscript.passage.body.set` |
+| Save passage | `storybuilder-passage-save` / `storybuilder.manuscript.passage.save` |
 
-The controller accepts these explicit command IDs and rejects unknown IDs without mutation. The link operation requires an event and a passage and reports failure without changing the workspace when either is absent.
+Manuscript and passage selectors use stable GUID identities rather than display labels. The controller verifies that a selected passage belongs to the selected manuscript. Invalid or foreign IDs fail closed without changing workspace state.
 
-In-world publication issuance is a separate typed operation: `IssuePublicationEdition(StoryBuilderPublicationEditionDraft)`. The draft carries outlet identity, edition number, title/content, authored in-world publication time, intended audience, access scope, content format, provenance references, and optional correction lineage. StoryBuilder computes the SHA-256 content hash. Issuance does not imply delivery, receipt, distribution, or observer knowledge.
+Passage title and body edits are held as controller drafts until the explicit Save passage command. Saving calls `StoryBuilderSession.UpdateManuscriptSection`, so the domain session remains the mutation boundary and emits its normal change notification. The body control uses the semantic multiline text-input option. The surface then projects the updated manuscript and passage from the same session.
+
+The controller still exposes only a bounded set of known command IDs. Unknown commands and invalid selections are rejected; arbitrary method names and reflection dispatch are not supported.
+
+In-world publication issuance remains a typed operation: `IssuePublicationEdition(StoryBuilderPublicationEditionDraft)`. The draft carries outlet identity, edition number, title/content, authored in-world publication time, intended audience, access scope, content format, provenance references, and optional correction lineage. StoryBuilder computes the SHA-256 content hash. Issuance does not imply delivery, receipt, distribution, or observer knowledge; publication-edition issuance is not yet a native surface control.
 
 ## Native AnyApp integration
 
-AnyApp's opt-in source-mode launch path is implemented:
+The opt-in source-mode launch path is:
 
 ```powershell
 dotnet run --project AnyApp.csproj -p:WorkshopUseRepositorySources=true -- --storybuilder
 ```
 
-When the StoryBuilder source checkout is present, AnyApp references the MicroBundle and Persistence projects and passes its shared GUI.Core project path into StoryBuilder's MicroBundle project. This preserves one semantic GUI assembly identity rather than compiling a parallel GUI.Core copy.
+When the StoryBuilder source checkout is present, AnyApp references the MicroBundle and Persistence projects and supplies its shared GUI.Core project path. This preserves one semantic GUI assembly identity rather than compiling a parallel GUI.Core copy.
 
-The native host currently:
+The native host:
 
-1. Creates a StoryBuilder session and attempts to restore its host-local workspace.
+1. Creates a StoryBuilder session and restores its host-local workspace when a save exists.
 2. Preserves an unreadable existing save and disables persistence for that session rather than silently replacing the file with an empty workspace.
-3. Renders `StoryBuilderAuthoringSurface.Root` through `WpfGuiRenderer.Render`.
-4. Dispatches the explicit authoring command IDs through a host allow-list.
-5. Saves successful edits through `FSM_Serialization` using a temporary file and atomic replacement.
-6. Rebuilds the rendered tree from the current domain session after a successful command.
+3. Renders `StoryBuilderAuthoringSurface.Root` through the combined `WpfGuiRenderer.Render(root, commandDispatcher, controlDispatcher)` entry point.
+4. Allows only the known StoryBuilder button commands and semantic control IDs.
+5. Routes selection and text changes to the matching StoryBuilder controller command.
+6. Refreshes the tree after selection changes and after successful save commands.
+7. Does not rebuild the visual tree on each text change, preserving native text-box focus while typing.
+8. Saves successful domain edits through `FSM_Serialization` using a temporary file and atomic replacement.
 
-The host allow-list includes the eight commands exposed by the current surface, including publication-outlet creation. Publication-edition issuance remains a typed domain operation; it is not currently exposed as a native GUI control.
+The host-local binary save is `%LOCALAPPDATA%/TheSingularityWorkshop/AnyApp/StoryBuilder.workspace.bin`. The process-restart persistence probe now writes an event-to-passage link, edits the passage title and body, saves in one AnyApp process, and verifies the link and exact edited body after reopening in a second process.
 
-The host-local binary save is `%LOCALAPPDATA%/TheSingularityWorkshop/AnyApp/StoryBuilder.workspace.bin`. The persistence store has isolated round-trip tests, a corrupt-save preservation test, and a two-process probe that creates an event and passage, links them, saves in one AnyApp process, and verifies the restored link in a second process.
+## GUI dependency pin
 
-This is an implemented integration slice, not a claim that StoryBuilder is a complete authoring application or that the entire AnyApp test suite is green. The latest inspected AnyApp .NET workflow (`46820615192`, commit `c67b4708`) built and published the Windows executable but its test step failed. The available workflow summary did not expose the failing test details, so the cause remains unresolved and the process-restart test must not be described as passing CI evidence.
+StoryBuilder pins GUI as a Git submodule at the exact validated commit:
 
-## GUI renderer integration
+`78d8f314343726a2a119d2c380cc5aa6b05ede88`
 
-GUI.Core provides typed semantic definitions for text input, selection, and toggle controls. GUI.WPF has a command-dispatch render overload and a separate value-control-dispatch render overload. StoryBuilder's current semantic surface uses button command metadata only; it does not yet emit editable control definitions.
+That GUI revision adds opt-in multiline behavior to `TextInputDefinition`, renders it as a wrapping WPF text box with return-key and vertical-scroll support, and includes Core and WPF regression coverage. The GUI package workflow for this exact revision completed successfully; package publication was skipped. Do not replace the submodule with a moving branch reference. Validate an exact source revision before changing the pin.
 
-StoryBuilder pins GUI as a Git submodule at `b2102b263780d78d30f614cb6b2411a15b0613b5`. AnyApp source mode supplies the shared GUI.Core project path from its own source checkout. Do not silently replace the pinned dependency with a moving branch reference or assume that every GUI development API exists in the pinned checkout. Review and validate an exact source revision before changing the submodule pointer.
+AnyApp source mode separately checks out its source dependencies and supplies the shared GUI.Core project path. The host must continue to use the combined renderer overload so button activation and value-change dispatch coexist in one tree.
 
-The current WPF renderer exposes separate button and value-control dispatcher overloads. A combined dispatcher contract is still needed before a single StoryBuilder tree can use editable value controls and actionable buttons together without a host-side composition workaround.
+## Verification and remaining boundaries
 
-## Current verification
+Automated coverage now includes:
 
-StoryBuilder authoring-surface tests cover:
+- StoryBuilder controller tests for selection, draft editing, save-through-session behavior, and rejection of a passage that belongs to another manuscript.
+- StoryBuilder surface tests for stable manuscript/passage selectors, title input, multiline body input, and the explicit save command.
+- Existing authoring, lifecycle, composition, publication, and persistence tests.
+- GUI Core tests for multiline semantic input definitions.
+- GUI WPF tests for multiline rendering, return-key support, wrapping, scrolling, and the combined command/value dispatcher.
+- AnyApp process-level persistence verification for edited passage content and event links across application restart.
 
-- Stable root identity and explicit command metadata for the timeline, character, scene, and manuscript controls.
-- Publication-outlet button identity and command metadata.
-- A successful command changing the next semantic snapshot.
-- Publication-outlet and issued-edition records appearing in the refreshed projection.
-- Rejection of an unsupported command without workspace mutation.
+The native authoring increment is intentionally narrow: it edits the title and body of an existing passage. It does not yet provide rich-text composition, passage reordering, scene-to-passage composition, direct event provenance editing, or publication-edition issuance through the native GUI. Event linking remains the existing explicit latest-event/latest-passage action; it is not a substitute for a full provenance editor.
 
-AnyApp's StoryBuilder persistence tests cover:
-
-- Workspace round-trip with stable event, manuscript, and section identities and preserved event-to-section links.
-- A two-process native application persistence probe.
-- Preservation of an unreadable existing save.
-
-These source tests and workflow declarations do not establish that the latest AnyApp CI test step passed. They also do not yet prove interactive native value editing, record selection/edit workflows, publication-edition issuance through the GUI, or the full composition-package path through FSM_COS.
-
-## Remaining work
-
-1. Add a combined GUI.WPF dispatch entry point so buttons and typed value controls can be rendered and dispatched in one semantic tree.
-2. Add stable editable field definitions and field-change command IDs to StoryBuilder without creating a second source of story state.
-3. Extend the AnyApp host to dispatch and validate those field changes, then refresh from the same session.
-4. Add host-level tests for button dispatch, value changes, refreshed projection, save, process exit, and reopen; diagnose the failing AnyApp test workflow before treating the native proof as verified.
-5. Expose typed publication-edition issuance through an intentional authoring workflow, including provenance and correction lineage.
-6. Keep the SVG view derived from the same workspace/session records; it remains a projection, not a second source of canon.
-7. Validate the exact GUI dependency revision before updating StoryBuilder's submodule pointer.
-
-No package publication, release, merge, branch deletion, force-push, or deployment is authorized by this interaction contract.
+The StoryBuilder Pages build remains owned by the separate Pages workstream. This implementation does not modify Pages deployment behavior. No package release, NuGet publication, merge, branch deletion, or deployment is performed by this integration work.
