@@ -93,7 +93,8 @@ public sealed class StoryBuilderAuthoringSurface
                         new TextInputDefinition(
                             _controller.DraftPassageBody,
                             StoryBuilderAuthoringCommands.SetPassageBodyDraft,
-                            placeholder: "Passage body")));
+                            placeholder: "Write the passage…",
+                            isMultiline: true)));
                     root.Child(GuiBuilders.Button("storybuilder-passage-save", "Save passage")
                         .Property("onClickCommand", StoryBuilderAuthoringCommands.SavePassage));
                 }
