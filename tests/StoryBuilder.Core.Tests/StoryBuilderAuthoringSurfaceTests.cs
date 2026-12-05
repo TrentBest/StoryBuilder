@@ -1,3 +1,4 @@
+using StoryBuilder.Core.Models;
 using StoryBuilder.Core.Services;
 using StoryBuilder.MicroBundle;
 using TheSingularityWorkshop.Workshop.Gui;
