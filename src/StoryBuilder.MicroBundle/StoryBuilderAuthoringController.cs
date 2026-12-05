@@ -239,6 +239,7 @@ public sealed class StoryBuilderAuthoringController
         var manuscript = Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == _selectedManuscriptId)
             ?? Session.Workspace.Manuscripts.FirstOrDefault()
             ?? Session.CreateManuscript("Untitled Book");
+        InvalidateNarrationPreview();
         var updated = Session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, name);
         var section = updated.Sections.OrderByDescending(item => item.Sequence).First();
         _selectedManuscriptId = updated.Id;
@@ -254,6 +255,7 @@ public sealed class StoryBuilderAuthoringController
         var manuscript = Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == manuscriptId);
         if (manuscript is null)
             return new(false, StoryBuilderAuthoringCommands.SelectManuscript, "The selected manuscript does not exist.");
+        InvalidateNarrationPreview();
         _selectedManuscriptId = manuscript.Id;
         var passage = manuscript.Sections.OrderBy(item => item.Sequence).FirstOrDefault();
         if (passage is null)
@@ -389,9 +391,8 @@ public sealed class StoryBuilderAuthoringController
             var section = Session.Workspace.Manuscripts.Single(item => item.Id == acceptedRequest.ManuscriptId)
                 .Sections.Single(item => item.Id == acceptedRequest.SectionId);
             LoadPassageDraft(section);
-            var acceptedId = _narrationRequest.SceneId;
-            _narrationRequest = null;
-            _narrationProposal = null;
+            var acceptedId = acceptedRequest.SceneId;
+            InvalidateNarrationPreview();
             return new(true, StoryBuilderAuthoringCommands.AcceptSceneNarration,
                 $"Accepted narration into '{section.Title}' with immutable scene-beat provenance.", acceptedId);
         }
