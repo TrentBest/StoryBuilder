@@ -12,7 +12,7 @@
   ],
   "branch_count": 3,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-05T23:26:56Z",
-  "workflow_run": "https://github.com/TrentBest/StoryBuilder/actions/runs/47582459602",
-  "triggering_commit": "6d21374475558a44b2c2397b394d76c44f2be7e7"
+  "evaluated_at": "2026-12-05T23:29:57Z",
+  "workflow_run": "https://github.com/TrentBest/StoryBuilder/actions/runs/47582724524",
+  "triggering_commit": "91c153a568446c2036d6cc316c288908595ba2a2"
 }
