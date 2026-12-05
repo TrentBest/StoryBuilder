@@ -28,12 +28,14 @@
         "https://github.com/TrentBest/WebPage/blob/development/docs/PAGES_EXPERIENCE.md",
         "https://github.com/TrentBest/WebPage/commit/b28f04d400ab44a24334be45d11dda93c5cc44ca",
         "https://github.com/TrentBest/WebPage/blob/development/AgentOnboarding.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/e46c2b22676fcf0f04e6b832931d4f5ae4d92509/.github/workflows/ciai-contracts.yml"
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/e46c2b22676fcf0f04e6b832931d4f5ae4d92509/.github/workflows/ciai-contracts.yml",
+        "https://github.com/TrentBest/WebPage/blob/79418832a32c81091c150b7e1b1c0e443a235b27/docs/PAGES_EXPERIENCE.md"
       ],
       "handoff": "WebPage owns the browser host, manifest intake, and browser presentation; FSM_COS owns composition; domain repositories retain their own runtime truth. StoryBuilder owns shared narrative continuity, and CiAi owns the reusable Pages deployment boundary.",
       "limitations": [
         "The actual Blazor WebAssembly host now has a governed GitHub Pages artifact workflow on development; the public route remains unverified because no deployment dispatch was made.",
-        "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed."
+        "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed.",
+        "A legacy Azure Static Web Apps workflow remains separately configured with automatic master-push, tagged-development-push, and non-closed master-PR deployment conditions. It has not been retired or reconciled with the manual CiAi-gated GitHub Pages path; no Azure cutover is authorized."
       ]
     },
     {
