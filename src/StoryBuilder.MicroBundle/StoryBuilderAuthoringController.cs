@@ -371,9 +371,10 @@ public sealed class StoryBuilderAuthoringController
             return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration, "An author identity is required to accept narration.");
         try
         {
-            var edition = Session.AcceptNarrationDraft(_narrationRequest, _narrationProposal, author);
-            var section = Session.Workspace.Manuscripts.Single(item => item.Id == edition.ManuscriptId)
-                .Sections.Single(item => item.Id == edition.SectionId);
+            var acceptedRequest = _narrationRequest;
+            Session.AcceptNarrationDraft(acceptedRequest, _narrationProposal, author);
+            var section = Session.Workspace.Manuscripts.Single(item => item.Id == acceptedRequest.ManuscriptId)
+                .Sections.Single(item => item.Id == acceptedRequest.SectionId);
             LoadPassageDraft(section);
             var acceptedId = _narrationRequest.SceneId;
             _narrationRequest = null;
