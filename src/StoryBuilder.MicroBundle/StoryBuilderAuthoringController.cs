@@ -216,6 +216,7 @@ public sealed class StoryBuilderAuthoringController
     private StoryBuilderCommandResult CreateManuscript(string name)
     {
         var manuscript = Session.CreateManuscript(name);
+        InvalidateNarrationPreview();
         _selectedManuscriptId = manuscript.Id;
         _selectedPassageId = null;
         _draftPassageTitle = string.Empty;
@@ -273,18 +274,21 @@ public sealed class StoryBuilderAuthoringController
             .Sections.FirstOrDefault(item => item.Id == passageId);
         if (passage is null)
             return new(false, StoryBuilderAuthoringCommands.SelectPassage, "The selected passage does not belong to the selected manuscript.");
+        InvalidateNarrationPreview();
         LoadPassageDraft(passage);
         return new(true, StoryBuilderAuthoringCommands.SelectPassage, $"Selected passage '{passage.Title}'.", passage.Id);
     }
 
     private StoryBuilderCommandResult SetPassageTitleDraft(string? value)
     {
+        InvalidateNarrationPreview();
         _draftPassageTitle = value ?? string.Empty;
         return new(true, StoryBuilderAuthoringCommands.SetPassageTitleDraft, "Updated passage title draft.", _selectedPassageId);
     }
 
     private StoryBuilderCommandResult SetPassageBodyDraft(string? value)
     {
+        InvalidateNarrationPreview();
         _draftPassageBody = value ?? string.Empty;
         return new(true, StoryBuilderAuthoringCommands.SetPassageBodyDraft, "Updated passage body draft.", _selectedPassageId);
     }
@@ -367,6 +371,14 @@ public sealed class StoryBuilderAuthoringController
     {
         if (_narrationRequest is null || _narrationProposal is null)
             return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration, "Compose and review a narration preview before accepting it.");
+        if (_selectedManuscriptId != _narrationRequest.ManuscriptId ||
+            _selectedPassageId != _narrationRequest.SectionId ||
+            !string.Equals(_draftPassageBody, _narrationRequest.ExistingSectionText, StringComparison.Ordinal))
+        {
+            InvalidateNarrationPreview();
+            return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration,
+                "The selected passage or its unsaved text changed after composition. Compose a fresh preview.");
+        }
         if (string.IsNullOrWhiteSpace(author))
             return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration, "An author identity is required to accept narration.");
         try
@@ -406,6 +418,13 @@ public sealed class StoryBuilderAuthoringController
         _selectedManuscriptId = manuscript.Id;
         var passage = manuscript.Sections.OrderBy(item => item.Sequence).FirstOrDefault();
         if (passage is not null) LoadPassageDraft(passage);
+    }
+
+    private void InvalidateNarrationPreview()
+    {
+        _narrationRequest = null;
+        _narrationProposal = null;
+        _narrationPreview = string.Empty;
     }
 
     private void LoadPassageDraft(ManuscriptSection passage)
