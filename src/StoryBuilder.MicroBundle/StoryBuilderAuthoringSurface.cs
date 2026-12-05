@@ -104,6 +104,37 @@ public sealed class StoryBuilderAuthoringSurface
                 }
             }
 
+            if (workspace.Scenes.Count > 0)
+            {
+                root.Child(GuiBuilders.Text("storybuilder-scene-composer-heading", "SCENE → MANUSCRIPT"));
+                root.Child(GuiBuilders.Select(
+                    "storybuilder-scene-select",
+                    new SelectDefinition(
+                        workspace.Scenes.Select(item => new GuiSelectOption(item.Id.ToString("D"), item.Title)),
+                        (_controller.SelectedSceneId ?? workspace.Scenes[0].Id).ToString("D"),
+                        StoryBuilderAuthoringCommands.SelectScene)));
+                var selectedScene = workspace.Scenes.FirstOrDefault(item => item.Id == _controller.SelectedSceneId)
+                    ?? workspace.Scenes[0];
+                root.Child(GuiBuilders.Text(
+                    "storybuilder-scene-beat-summary",
+                    $"{selectedScene.Title}: {selectedScene.Beats.OrderBy(item => item.Sequence).Count()} recorded beats · {selectedScene.Beats.Sum(item => item.EventIds.Count)} linked event references"));
+                root.Child(GuiBuilders.Button("storybuilder-scene-narration-compose", "Compose narration preview")
+                    .Property("onClickCommand", StoryBuilderAuthoringCommands.ComposeSceneNarration));
+                if (!string.IsNullOrWhiteSpace(_controller.NarrationPreview))
+                {
+                    root.Child(GuiBuilders.Text("storybuilder-scene-narration-preview-label", "PREVIEW · NOT YET SAVED"));
+                    root.Child(GuiBuilders.Text("storybuilder-scene-narration-preview", _controller.NarrationPreview));
+                    root.Child(GuiBuilders.TextInput(
+                        "storybuilder-scene-narration-author",
+                        new TextInputDefinition(
+                            string.Empty,
+                            StoryBuilderAuthoringCommands.AcceptSceneNarration,
+                            placeholder: "Author identity required to accept")));
+                    root.Child(GuiBuilders.Button("storybuilder-scene-narration-accept", "Accept into selected passage")
+                        .Property("onClickCommand", StoryBuilderAuthoringCommands.AcceptSceneNarration));
+                }
+            }
+
             foreach (var outlet in workspace.PublicationOutlets)
                 root.Child(GuiBuilders.Text(
                     $"storybuilder-publication-outlet-{outlet.Id:N}",
