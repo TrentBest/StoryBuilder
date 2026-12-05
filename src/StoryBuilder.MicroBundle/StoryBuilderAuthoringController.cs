@@ -29,6 +29,9 @@ public static class StoryBuilderAuthoringCommands
     public const string LinkLatestEventToLatestSection = "storybuilder.manuscript.section.link-latest-event";
     public const string CreatePublicationOutlet = "storybuilder.publication.outlet.create";
     public const string IssuePublicationEdition = "storybuilder.publication.edition.issue";
+    public const string SelectScene = "storybuilder.scene.select";
+    public const string ComposeSceneNarration = "storybuilder.scene.narration.compose";
+    public const string AcceptSceneNarration = "storybuilder.scene.narration.accept";
 }
 
 /// <summary>Reports the outcome of an explicit StoryBuilder authoring command.</summary>
@@ -62,6 +65,10 @@ public sealed class StoryBuilderAuthoringController
     private Guid? _selectedPassageId;
     private string _draftPassageTitle = string.Empty;
     private string _draftPassageBody = string.Empty;
+    private Guid? _selectedSceneId;
+    private NarrationDraftRequest? _narrationRequest;
+    private NarrationDraftProposal? _narrationProposal;
+    private string _narrationPreview = string.Empty;
 
     public StoryBuilderAuthoringController(StoryBuilderSession session)
     {
@@ -79,6 +86,8 @@ public sealed class StoryBuilderAuthoringController
     public Guid? SelectedPassageId => _selectedPassageId;
     public string DraftPassageTitle => _draftPassageTitle;
     public string DraftPassageBody => _draftPassageBody;
+    public Guid? SelectedSceneId => _selectedSceneId;
+    public string NarrationPreview => _narrationPreview;
 
     /// <summary>
     /// Executes a supported command. The optional value supplies a record name or updates the
@@ -97,6 +106,9 @@ public sealed class StoryBuilderAuthoringController
             StoryBuilderAuthoringCommands.SetPassageTitleDraft => SetPassageTitleDraft(value),
             StoryBuilderAuthoringCommands.SetPassageBodyDraft => SetPassageBodyDraft(value),
             StoryBuilderAuthoringCommands.SavePassage => SavePassage(),
+            StoryBuilderAuthoringCommands.SelectScene => SelectScene(value),
+            StoryBuilderAuthoringCommands.ComposeSceneNarration => ComposeSceneNarration(),
+            StoryBuilderAuthoringCommands.AcceptSceneNarration => AcceptSceneNarration(value),
             StoryBuilderAuthoringCommands.CreateTimeline => CreateTimeline(name ?? DraftNameOrDefault($"Timeline {Session.Workspace.Timelines.Count + 1}")),
             StoryBuilderAuthoringCommands.CreateCharacter => CreateCharacter(name ?? DraftNameOrDefault($"Character {Session.Workspace.Characters.Count + 1}")),
             StoryBuilderAuthoringCommands.CreateScene => CreateScene(name ?? DraftNameOrDefault($"Scene {Session.Workspace.Scenes.Count + 1}")),
@@ -272,6 +284,98 @@ public sealed class StoryBuilderAuthoringController
     {
         _draftPassageBody = value ?? string.Empty;
         return new(true, StoryBuilderAuthoringCommands.SetPassageBodyDraft, "Updated passage body draft.", _selectedPassageId);
+    }
+
+    private StoryBuilderCommandResult SelectScene(string? value)
+    {
+        if (!Guid.TryParse(value, out var sceneId))
+            return new(false, StoryBuilderAuthoringCommands.SelectScene, "A valid scene ID is required.");
+        var scene = Session.Workspace.Scenes.FirstOrDefault(item => item.Id == sceneId);
+        if (scene is null)
+            return new(false, StoryBuilderAuthoringCommands.SelectScene, "The selected scene does not exist.");
+        _selectedSceneId = scene.Id;
+        _narrationRequest = null;
+        _narrationProposal = null;
+        _narrationPreview = string.Empty;
+        return new(true, StoryBuilderAuthoringCommands.SelectScene, $"Selected scene '{scene.Title}'.", scene.Id);
+    }
+
+    private StoryBuilderCommandResult ComposeSceneNarration()
+    {
+        if (_selectedSceneId is not Guid sceneId)
+            return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, "Select a scene before composing narration.");
+        if (_selectedManuscriptId is not Guid manuscriptId || _selectedPassageId is not Guid sectionId)
+            return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, "Select a manuscript passage before composing narration.");
+        var scene = Session.Workspace.Scenes.FirstOrDefault(item => item.Id == sceneId);
+        if (scene is null)
+            return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, "The selected scene no longer exists.");
+        var selectedBeats = scene.Beats.OrderBy(item => item.Sequence).ToArray();
+        if (selectedBeats.Length == 0)
+            return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, "The selected scene has no beats to compose.");
+        try
+        {
+            var request = new NarrationDraftRequestBuilder().Build(
+                Session, sceneId, selectedBeats.Select(item => item.Id), manuscriptId, sectionId);
+            var composer = new SceneComposer();
+            var chunks = selectedBeats.Select(beat => composer.ComposeNarrationBeat(beat))
+                .Where(line => !string.IsNullOrWhiteSpace(line)).ToArray();
+            if (chunks.Length == 0)
+                return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, "The selected beats contain no narratable recorded fields.");
+            var text = string.Join(Environment.NewLine + Environment.NewLine, chunks);
+            var segments = new List<NarrationDraftSegment>();
+            var cursor = 0;
+            foreach (var beat in selectedBeats)
+            {
+                var line = composer.ComposeNarrationBeat(beat);
+                if (string.IsNullOrWhiteSpace(line)) continue;
+                segments.Add(new NarrationDraftSegment(cursor, line.Length, [beat.Id], beat.EventIds.ToArray()));
+                cursor += line.Length + Environment.NewLine.Length * 2;
+            }
+            _narrationRequest = request;
+            _narrationProposal = new NarrationDraftProposal
+            {
+                RequestId = request.RequestId,
+                Text = text,
+                ProviderId = "storybuilder.scene-composer",
+                ModelId = "deterministic-recorded-beat-composer",
+                Segments = segments
+            };
+            NarrationDraftProposalValidator.Validate(request, _narrationProposal);
+            _narrationPreview = text;
+            return new(true, StoryBuilderAuthoringCommands.ComposeSceneNarration,
+                $"Composed a preview from {segments.Count} recorded scene beats. Nothing has been saved.", sceneId);
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or KeyNotFoundException)
+        {
+            _narrationRequest = null;
+            _narrationProposal = null;
+            _narrationPreview = string.Empty;
+            return new(false, StoryBuilderAuthoringCommands.ComposeSceneNarration, exception.Message);
+        }
+    }
+
+    private StoryBuilderCommandResult AcceptSceneNarration(string? author)
+    {
+        if (_narrationRequest is null || _narrationProposal is null)
+            return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration, "Compose and review a narration preview before accepting it.");
+        if (string.IsNullOrWhiteSpace(author))
+            return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration, "An author identity is required to accept narration.");
+        try
+        {
+            var edition = Session.AcceptNarrationDraft(_narrationRequest, _narrationProposal, author);
+            var section = Session.Workspace.Manuscripts.Single(item => item.Id == edition.ManuscriptId)
+                .Sections.Single(item => item.Id == edition.SectionId);
+            LoadPassageDraft(section);
+            var acceptedId = _narrationRequest.SceneId;
+            _narrationRequest = null;
+            _narrationProposal = null;
+            return new(true, StoryBuilderAuthoringCommands.AcceptSceneNarration,
+                $"Accepted narration into '{section.Title}' with immutable scene-beat provenance.", acceptedId);
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or KeyNotFoundException)
+        {
+            return new(false, StoryBuilderAuthoringCommands.AcceptSceneNarration, exception.Message);
+        }
     }
 
     private StoryBuilderCommandResult SavePassage()
