@@ -348,9 +348,14 @@ public sealed class StoryBuilderSession
             if (!linkedEventIds.Contains(eventId))
                 linkedEventIds.Add(eventId);
 
+        var linkedSceneIds = section.SceneIds.ToList();
+        if (!linkedSceneIds.Contains(scene.Id))
+            linkedSceneIds.Add(scene.Id);
+
         var updatedSection = section with
         {
             Body = proposal.Text,
+            SceneIds = linkedSceneIds,
             EventIds = linkedEventIds,
             NarrationAcceptances = [.. section.NarrationAcceptances, acceptance]
         };
