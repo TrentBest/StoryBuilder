@@ -353,7 +353,7 @@ public sealed class StoryBuilderAuthoringControllerTests
         var accepted = controller.Execute(StoryBuilderAuthoringCommands.AcceptSceneNarration);
 
         Assert.False(accepted.Succeeded);
-        Assert.Contains("changed after composition", accepted.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("preview before accepting", accepted.Message, StringComparison.OrdinalIgnoreCase);
         Assert.Empty(session.Workspace.Manuscripts.Single().Sections.Single().NarrationAcceptances);
         Assert.Empty(session.Workspace.Manuscripts.Single().Sections.Single().Body);
         Assert.Equal("Author's separate draft", controller.DraftPassageBody);
