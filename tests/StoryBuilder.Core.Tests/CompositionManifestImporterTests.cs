@@ -80,7 +80,7 @@ public sealed class CompositionManifestImporterTests
     [InlineData(2)]
     public void RejectsUnsupportedCompositionManifestSchemaVersion(int schemaVersion)
     {
-        var json = $"""
+        var json = $$"""
         {
           "schemaVersion": {{schemaVersion}},
           "title": "Lenny",
