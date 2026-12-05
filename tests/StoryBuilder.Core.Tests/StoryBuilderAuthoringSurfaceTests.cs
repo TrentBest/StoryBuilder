@@ -119,6 +119,26 @@ public sealed class StoryBuilderAuthoringSurfaceTests
         Assert.Contains(nodes, node => node.Id == "storybuilder-passage-save");
     }
 
+    [Fact]
+    public void RootExposesSceneToPassageNarrationWorkflow()
+    {
+        var session = new StoryBuilderSession("Scene composition surface");
+        session.CreateScene("The North Gate");
+        var manuscript = session.CreateManuscript("The Atlas");
+        session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Arrival");
+        var surface = new StoryBuilderAuthoringSurface(session);
+
+        var nodes = Flatten(surface.Root).ToArray();
+
+        Assert.Contains(nodes, node => node.Id == "storybuilder-scene-select" && node.Control is SelectDefinition);
+        Assert.Equal(
+            StoryBuilderAuthoringCommands.ComposeSceneNarration,
+            nodes.Single(node => node.Id == "storybuilder-scene-narration-compose").Properties["onClickCommand"]);
+        var selected = surface.Execute(StoryBuilderAuthoringCommands.SelectScene, session.Workspace.Scenes.Single().Id.ToString("D"));
+        Assert.True(selected.Succeeded);
+        Assert.Contains(Flatten(surface.Root), node => node.Id == "storybuilder-scene-beat-summary");
+    }
+
     private static IEnumerable<GuiNode> Flatten(GuiNode root)
     {
         yield return root;
