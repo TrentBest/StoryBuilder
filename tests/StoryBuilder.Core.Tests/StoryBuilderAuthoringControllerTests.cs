@@ -237,4 +237,24 @@ public sealed class StoryBuilderAuthoringControllerTests
         Assert.Empty(session.Workspace.Manuscripts.Single(item => item.Id == firstManuscript.Id).Sections);
     }
 
+
+    [Fact]
+    public void CreatingPassageTargetsTheSelectedManuscript()
+    {
+        var session = new StoryBuilderSession("Selected manuscript");
+        var first = session.CreateManuscript("First book");
+        var second = session.CreateManuscript("Second book");
+        var controller = new StoryBuilderAuthoringController(session);
+
+        var selected = controller.Execute(StoryBuilderAuthoringCommands.SelectManuscript, second.Id.ToString("D"));
+        var created = controller.Execute(StoryBuilderAuthoringCommands.CreateManuscriptSection, "Second book passage");
+
+        Assert.True(selected.Succeeded);
+        Assert.True(created.Succeeded);
+        Assert.Empty(session.Workspace.Manuscripts.Single(item => item.Id == first.Id).Sections);
+        var passage = Assert.Single(session.Workspace.Manuscripts.Single(item => item.Id == second.Id).Sections);
+        Assert.Equal(created.RecordId, passage.Id);
+        Assert.Equal(passage.Id, controller.SelectedPassageId);
+    }
+
 }
