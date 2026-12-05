@@ -58,8 +58,8 @@ The native host:
 1. Creates a StoryBuilder session and restores its host-local workspace when a save exists.
 2. Preserves an unreadable existing save and disables persistence for that session rather than silently replacing the file with an empty workspace.
 3. Renders `StoryBuilderAuthoringSurface.Root` through the combined `WpfGuiRenderer.Render(root, commandDispatcher, controlDispatcher)` entry point.
-4. Allows only the known StoryBuilder button commands and semantic control IDs.
-5. Routes selection and text changes to the matching StoryBuilder controller command.
+4. Allows only the known StoryBuilder button commands and semantic value-change command IDs.
+5. Routes selection and text changes by the stable `ChangeCommandId` declared on each typed GUI control.
 6. Refreshes the tree after selection changes and after successful save commands.
 7. Does not rebuild the visual tree on each text change, preserving native text-box focus while typing.
 8. Saves successful domain edits through `FSM_Serialization` using a temporary file and atomic replacement.
