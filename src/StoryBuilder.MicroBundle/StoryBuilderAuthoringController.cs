@@ -15,6 +15,11 @@ namespace StoryBuilder.MicroBundle;
 public static class StoryBuilderAuthoringCommands
 {
     public const string SetDraftName = "storybuilder.draft.name.set";
+    public const string SelectManuscript = "storybuilder.manuscript.select";
+    public const string SelectPassage = "storybuilder.manuscript.passage.select";
+    public const string SetPassageTitleDraft = "storybuilder.manuscript.passage.title.set";
+    public const string SetPassageBodyDraft = "storybuilder.manuscript.passage.body.set";
+    public const string SavePassage = "storybuilder.manuscript.passage.save";
     public const string CreateTimeline = "storybuilder.timeline.create";
     public const string CreateCharacter = "storybuilder.character.create";
     public const string CreateScene = "storybuilder.scene.create";
@@ -53,10 +58,15 @@ public sealed record StoryBuilderPublicationEditionDraft(
 public sealed class StoryBuilderAuthoringController
 {
     private string? _draftName;
+    private Guid? _selectedManuscriptId;
+    private Guid? _selectedPassageId;
+    private string _draftPassageTitle = string.Empty;
+    private string _draftPassageBody = string.Empty;
 
     public StoryBuilderAuthoringController(StoryBuilderSession session)
     {
         Session = session ?? throw new ArgumentNullException(nameof(session));
+        SelectFirstAvailablePassage();
     }
 
     /// <summary>The session owned by this controller.</summary>
@@ -64,6 +74,11 @@ public sealed class StoryBuilderAuthoringController
 
     /// <summary>The current name draft shared by the semantic authoring surface.</summary>
     public string DraftName => _draftName ?? string.Empty;
+
+    public Guid? SelectedManuscriptId => _selectedManuscriptId;
+    public Guid? SelectedPassageId => _selectedPassageId;
+    public string DraftPassageTitle => _draftPassageTitle;
+    public string DraftPassageBody => _draftPassageBody;
 
     /// <summary>
     /// Executes a supported command. The optional value supplies a record name or updates the
@@ -77,6 +92,11 @@ public sealed class StoryBuilderAuthoringController
         return commandId switch
         {
             StoryBuilderAuthoringCommands.SetDraftName => SetDraftName(value),
+            StoryBuilderAuthoringCommands.SelectManuscript => SelectManuscript(value),
+            StoryBuilderAuthoringCommands.SelectPassage => SelectPassage(value),
+            StoryBuilderAuthoringCommands.SetPassageTitleDraft => SetPassageTitleDraft(value),
+            StoryBuilderAuthoringCommands.SetPassageBodyDraft => SetPassageBodyDraft(value),
+            StoryBuilderAuthoringCommands.SavePassage => SavePassage(),
             StoryBuilderAuthoringCommands.CreateTimeline => CreateTimeline(name ?? DraftNameOrDefault($"Timeline {Session.Workspace.Timelines.Count + 1}")),
             StoryBuilderAuthoringCommands.CreateCharacter => CreateCharacter(name ?? DraftNameOrDefault($"Character {Session.Workspace.Characters.Count + 1}")),
             StoryBuilderAuthoringCommands.CreateScene => CreateScene(name ?? DraftNameOrDefault($"Scene {Session.Workspace.Scenes.Count + 1}")),
