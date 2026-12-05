@@ -282,6 +282,45 @@
         "The destination link and Pages deployment do not prove a runtime integration with Forge or FSM_COS."
       ],
       "handoff": "The Ingestor owns contract acquisition, parsing, capability compilation, and semantic port hints. Forge/FSM_COS owns composition; the host owns execution and security enforcement. StoryBuilder owns shared narrative continuity and destination navigation."
+    },
+    {
+      "id": "physics-observatory",
+      "name": "Physics Observatory",
+      "owner": "TrentBest/TheSingularityWorkshop.Physics",
+      "narrativeRole": "A scientific instrumentarium for exploring deterministic physical models, running bounded experiments, and tracing observations to source-generated evidence.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/tree/development/site",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/PHYSICS_PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/.github/workflows/physics-pages.yml",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/53"
+      ],
+      "limitations": [
+        "The static Physics observatory and evidence-validation workflow exist on development, but the public route and current live deployment were not independently verified in this coordination pass.",
+        "The current site reads checked-in run records generated and validated against Physics source; its browser presentation is not itself the authoritative solver.",
+        "Browser/device validation remains an outstanding check in the Physics experience documentation."
+      ],
+      "handoff": "Physics owns physical model semantics, numerical assumptions, source-generated records, tests, and scientific limits; StoryBuilder owns narrative placement and continuity. Continue to Renderer/Visualize only where their own output and integration evidence is verified."
+    },
+    {
+      "id": "fsm-api-behavior-laboratory",
+      "name": "FSM_API — Behavior Laboratory",
+      "owner": "TrentBest/FSM_API",
+      "narrativeRole": "A focused instrument for modeling, advancing, and inspecting explicit state transitions, lifecycle timing, forced transitions, and independent machine instances.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/FSM_API/pull/51",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The Behavior Laboratory is an open, unmerged pull-request candidate; its public Pages route has not been verified.",
+        "The browser demonstrations are pedagogical models and do not execute the .NET FSM_API runtime or constitute performance benchmarks.",
+        "The candidate Pages and .NET validation evidence belongs to the exact PR head and must be rechecked after integration."
+      ],
+      "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, and technical evidence. StoryBuilder owns shared visitor placement and narrative continuity; the Performance Laboratory owns measured benchmark claims."
     }
   ]
 }
