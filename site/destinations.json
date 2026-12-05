@@ -57,9 +57,17 @@
       "readiness": "unverified",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity",
-        "https://github.com/TrentBest/StoryBuilder/issues/19"
+        "https://github.com/TrentBest/StoryBuilder/issues/19",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/.github/workflows/pages.yml",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/.ciai/repository.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/.ciai/progress.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/commit/87e9c183151823356eaf7cc73a99f69e3872e52b"
       ],
-      "handoff": "City-owned visitor experience and civic journey"
+      "handoff": "City-owned visitor experience and civic journey",
+      "limitations": [
+        "City now declares its CiAi repository/progress contracts and routes publication through an explicit manual deploy gate; the new contract-validation run has not yet been observed passing."
+      ]
     },
     {
       "id": "performance-laboratory",
@@ -111,9 +119,17 @@
       "readiness": "unverified",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet",
-        "https://github.com/TrentBest/StoryBuilder/issues/18"
+        "https://github.com/TrentBest/StoryBuilder/issues/18",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/.github/workflows/pages.yml",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/.ciai/repository.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/.ciai/progress.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Gauntlet/commit/73e9489ee4165f2fb00aed0fae582f8ad1bc2054"
       ],
-      "handoff": "Gauntlet-owned demonstrations and evidence"
+      "handoff": "Gauntlet-owned demonstrations and evidence",
+      "limitations": [
+        "Gauntlet now declares its CiAi repository/progress contracts and requires manual publication; the new reusable contract-validation run has not yet been observed passing."
+      ]
     },
     {
       "id": "ciai",
@@ -138,9 +154,17 @@
       "readiness": "unverified",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.Profiles",
-        "https://github.com/TrentBest/StoryBuilder/issues/20"
+        "https://github.com/TrentBest/StoryBuilder/issues/20",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/.github/workflows/pages.yml",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/.ciai/repository.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/.ciai/progress.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Profiles/commit/ee51d10969eda257d39d00144477a7c30d938ade"
       ],
-      "handoff": "Profiles-owned identity and presentation experience"
+      "handoff": "Profiles-owned identity and presentation experience",
+      "limitations": [
+        "Profiles now declares its CiAi repository/progress contracts and requires manual publication; the new reusable contract-validation run has not yet been observed passing."
+      ]
     },
     {
       "id": "assembly-hall",
