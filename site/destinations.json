@@ -327,6 +327,29 @@
         "The candidate Pages and .NET validation evidence belongs to the exact PR head and must be rechecked after integration."
       ],
       "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, and technical evidence. StoryBuilder owns shared visitor placement and narrative continuity; the Performance Laboratory owns measured benchmark claims."
+    },
+    {
+      "id": "execution-workbench",
+      "name": "FSM_Execution — Workbench",
+      "owner": "TrentBest/TheSingularityWorkshop.FSM_Execution",
+      "narrativeRole": "The execution chamber where explicit work is validated, workflow lifecycle is coordinated, and outcomes are made inspectable without confusing evidence with authority.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/site/validate.py",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/.github/workflows/pages.yml",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/src/Execution.FoxSheepdog/Program.cs"
+      ],
+      "limitations": [
+        "The fixed-stage workbench and governed Pages/CiAi workflow are on development, but the new Pages artifact has not yet been observed passing and no deployment was performed.",
+        "The lifecycle simulator uses synthetic data; the fox/sheepdog trace is the separate source-backed C# demonstration.",
+        "The approval panel is disconnected on static GitHub Pages; it requires an authenticated same-origin host and cannot approve or reject from this preview.",
+        "CODE RED artifact receipt/retrieval and remote provider acknowledgement remain documented contracts, not live integrations."
+      ],
+      "handoff": "Execution owns workflow lifecycle, task leases, correlation, cancellation, audit, handoff, and authoritative outcomes. FSM_API owns FSM mechanics; FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics."
     }
   ]
 }
