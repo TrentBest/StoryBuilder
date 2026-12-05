@@ -186,4 +186,55 @@ public sealed class StoryBuilderAuthoringControllerTests
         Assert.True(result.Succeeded);
         Assert.Equal("Timeline 1", Assert.Single(session.Workspace.Timelines).Name);
     }
+
+    [Fact]
+    public void PassageEditorSelectsDraftsAndSavesThroughSessionProjection()
+    {
+        var session = new StoryBuilderSession("Passage editor");
+        var manuscript = session.CreateManuscript("The Atlas");
+        var first = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Opening");
+        session.UpdateManuscriptSection(manuscript.Id, first.Sections.Single().Id, "Opening", "The old text.");
+        var second = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "The Crossing");
+        var controller = new StoryBuilderAuthoringController(session);
+
+        var selectManuscript = controller.Execute(StoryBuilderAuthoringCommands.SelectManuscript, manuscript.Id.ToString("D"));
+        var selectPassage = controller.Execute(StoryBuilderAuthoringCommands.SelectPassage, second.Sections.Last().Id.ToString("D"));
+        var titleDraft = controller.Execute(StoryBuilderAuthoringCommands.SetPassageTitleDraft, "Across the River");
+        var bodyDraft = controller.Execute(StoryBuilderAuthoringCommands.SetPassageBodyDraft, "Rain filled the crossing.");
+
+        Assert.True(selectManuscript.Succeeded);
+        Assert.True(selectPassage.Succeeded);
+        Assert.True(titleDraft.Succeeded);
+        Assert.True(bodyDraft.Succeeded);
+        Assert.Equal("The Crossing", session.Workspace.Manuscripts.Single().Sections.Last().Title);
+        Assert.Equal(string.Empty, session.Workspace.Manuscripts.Single().Sections.Last().Body);
+
+        var save = controller.Execute(StoryBuilderAuthoringCommands.SavePassage);
+
+        Assert.True(save.Succeeded);
+        var saved = session.Workspace.Manuscripts.Single().Sections.Last();
+        Assert.Equal("Across the River", saved.Title);
+        Assert.Equal("Rain filled the crossing.", saved.Body);
+        Assert.Equal(saved.Id, controller.SelectedPassageId);
+        Assert.Equal(saved.Title, controller.DraftPassageTitle);
+        Assert.Equal(saved.Body, controller.DraftPassageBody);
+    }
+
+    [Fact]
+    public void PassageEditorRejectsPassageFromAnotherManuscript()
+    {
+        var session = new StoryBuilderSession("Passage editor");
+        var firstManuscript = session.CreateManuscript("First");
+        var secondManuscript = session.CreateManuscript("Second");
+        var foreignPassage = session.AddManuscriptSection(secondManuscript.Id, ManuscriptSectionKind.Passage, "Foreign");
+        var controller = new StoryBuilderAuthoringController(session);
+
+        var result = controller.Execute(StoryBuilderAuthoringCommands.SelectPassage,
+            foreignPassage.Sections.Single().Id.ToString("D"));
+
+        Assert.False(result.Succeeded);
+        Assert.Contains("does not belong", result.Message);
+        Assert.Empty(session.Workspace.Manuscripts.Single(item => item.Id == firstManuscript.Id).Sections);
+    }
+
 }
