@@ -201,6 +201,10 @@ public sealed class StoryBuilderAuthoringController
     private StoryBuilderCommandResult CreateManuscript(string name)
     {
         var manuscript = Session.CreateManuscript(name);
+        _selectedManuscriptId = manuscript.Id;
+        _selectedPassageId = null;
+        _draftPassageTitle = string.Empty;
+        _draftPassageBody = string.Empty;
         return new(true, StoryBuilderAuthoringCommands.CreateManuscript,
             $"Created manuscript '{manuscript.Title}'.", manuscript.Id);
     }
@@ -220,8 +224,79 @@ public sealed class StoryBuilderAuthoringController
             ?? Session.CreateManuscript("Untitled Book");
         var updated = Session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, name);
         var section = updated.Sections.OrderByDescending(item => item.Sequence).First();
+        _selectedManuscriptId = updated.Id;
+        LoadPassageDraft(section);
         return new(true, StoryBuilderAuthoringCommands.CreateManuscriptSection,
             $"Created passage '{section.Title}' in '{updated.Title}'.", section.Id);
+    }
+
+    private StoryBuilderCommandResult SelectManuscript(string? value)
+    {
+        if (!Guid.TryParse(value, out var manuscriptId))
+            return new(false, StoryBuilderAuthoringCommands.SelectManuscript, "A valid manuscript ID is required.");
+        var manuscript = Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == manuscriptId);
+        if (manuscript is null)
+            return new(false, StoryBuilderAuthoringCommands.SelectManuscript, "The selected manuscript does not exist.");
+        _selectedManuscriptId = manuscript.Id;
+        var passage = manuscript.Sections.OrderBy(item => item.Sequence).FirstOrDefault();
+        if (passage is null)
+        {
+            _selectedPassageId = null;
+            _draftPassageTitle = string.Empty;
+            _draftPassageBody = string.Empty;
+        }
+        else LoadPassageDraft(passage);
+        return new(true, StoryBuilderAuthoringCommands.SelectManuscript, $"Selected manuscript '{manuscript.Title}'.", manuscript.Id);
+    }
+
+    private StoryBuilderCommandResult SelectPassage(string? value)
+    {
+        if (!Guid.TryParse(value, out var passageId) || _selectedManuscriptId is not Guid manuscriptId)
+            return new(false, StoryBuilderAuthoringCommands.SelectPassage, "Select a manuscript and a valid passage ID first.");
+        var passage = Session.Workspace.Manuscripts.FirstOrDefault(item => item.Id == manuscriptId)?
+            .Sections.FirstOrDefault(item => item.Id == passageId);
+        if (passage is null)
+            return new(false, StoryBuilderAuthoringCommands.SelectPassage, "The selected passage does not belong to the selected manuscript.");
+        LoadPassageDraft(passage);
+        return new(true, StoryBuilderAuthoringCommands.SelectPassage, $"Selected passage '{passage.Title}'.", passage.Id);
+    }
+
+    private StoryBuilderCommandResult SetPassageTitleDraft(string? value)
+    {
+        _draftPassageTitle = value ?? string.Empty;
+        return new(true, StoryBuilderAuthoringCommands.SetPassageTitleDraft, "Updated passage title draft.", _selectedPassageId);
+    }
+
+    private StoryBuilderCommandResult SetPassageBodyDraft(string? value)
+    {
+        _draftPassageBody = value ?? string.Empty;
+        return new(true, StoryBuilderAuthoringCommands.SetPassageBodyDraft, "Updated passage body draft.", _selectedPassageId);
+    }
+
+    private StoryBuilderCommandResult SavePassage()
+    {
+        if (_selectedManuscriptId is not Guid manuscriptId || _selectedPassageId is not Guid passageId)
+            return new(false, StoryBuilderAuthoringCommands.SavePassage, "Select a manuscript passage before saving.");
+        var updated = Session.UpdateManuscriptSection(manuscriptId, passageId, _draftPassageTitle, _draftPassageBody);
+        var passage = updated.Sections.Single(item => item.Id == passageId);
+        LoadPassageDraft(passage);
+        return new(true, StoryBuilderAuthoringCommands.SavePassage, $"Saved passage '{passage.Title}'.", passage.Id);
+    }
+
+    private void SelectFirstAvailablePassage()
+    {
+        var manuscript = Session.Workspace.Manuscripts.FirstOrDefault();
+        if (manuscript is null) return;
+        _selectedManuscriptId = manuscript.Id;
+        var passage = manuscript.Sections.OrderBy(item => item.Sequence).FirstOrDefault();
+        if (passage is not null) LoadPassageDraft(passage);
+    }
+
+    private void LoadPassageDraft(ManuscriptSection passage)
+    {
+        _selectedPassageId = passage.Id;
+        _draftPassageTitle = passage.Title;
+        _draftPassageBody = passage.Body;
     }
 
     private StoryBuilderCommandResult LinkLatestEventToLatestSection()
