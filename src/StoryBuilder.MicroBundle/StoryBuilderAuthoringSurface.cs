@@ -60,6 +60,49 @@ public sealed class StoryBuilderAuthoringSurface
                 .Child(GuiBuilders.Button("storybuilder-create-publication-outlet", "＋ Create publication outlet")
                     .Property("onClickCommand", StoryBuilderAuthoringCommands.CreatePublicationOutlet));
 
+            if (workspace.Manuscripts.Count > 0)
+            {
+                var selectedManuscript = workspace.Manuscripts.FirstOrDefault(item => item.Id == _controller.SelectedManuscriptId)
+                    ?? workspace.Manuscripts[0];
+                root.Child(GuiBuilders.Text("storybuilder-manuscript-editor-heading", "MANUSCRIPT WORKSPACE"));
+                root.Child(GuiBuilders.Select(
+                    "storybuilder-manuscript-select",
+                    new SelectDefinition(
+                        workspace.Manuscripts.Select(item => new GuiSelectOption(item.Id.ToString("D"), item.Title)),
+                        selectedManuscript.Id.ToString("D"),
+                        StoryBuilderAuthoringCommands.SelectManuscript)));
+                if (selectedManuscript.Sections.Count > 0)
+                {
+                    var selectedPassage = selectedManuscript.Sections.FirstOrDefault(item => item.Id == _controller.SelectedPassageId)
+                        ?? selectedManuscript.Sections.OrderBy(item => item.Sequence).First();
+                    root.Child(GuiBuilders.Select(
+                        "storybuilder-passage-select",
+                        new SelectDefinition(
+                            selectedManuscript.Sections.OrderBy(item => item.Sequence)
+                                .Select(item => new GuiSelectOption(item.Id.ToString("D"), $"{item.Sequence}. {item.Title}")),
+                            selectedPassage.Id.ToString("D"),
+                            StoryBuilderAuthoringCommands.SelectPassage)));
+                    root.Child(GuiBuilders.TextInput(
+                        "storybuilder-passage-title",
+                        new TextInputDefinition(
+                            _controller.DraftPassageTitle,
+                            StoryBuilderAuthoringCommands.SetPassageTitleDraft,
+                            placeholder: "Passage title")));
+                    root.Child(GuiBuilders.TextInput(
+                        "storybuilder-passage-body",
+                        new TextInputDefinition(
+                            _controller.DraftPassageBody,
+                            StoryBuilderAuthoringCommands.SetPassageBodyDraft,
+                            placeholder: "Passage body")));
+                    root.Child(GuiBuilders.Button("storybuilder-passage-save", "Save passage")
+                        .Property("onClickCommand", StoryBuilderAuthoringCommands.SavePassage));
+                }
+                else
+                {
+                    root.Child(GuiBuilders.Text("storybuilder-passage-empty", "This manuscript has no passages yet. Create one to begin writing."));
+                }
+            }
+
             foreach (var outlet in workspace.PublicationOutlets)
                 root.Child(GuiBuilders.Text(
                     $"storybuilder-publication-outlet-{outlet.Id:N}",
