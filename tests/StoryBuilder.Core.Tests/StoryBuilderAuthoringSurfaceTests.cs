@@ -97,4 +97,33 @@ public sealed class StoryBuilderAuthoringSurfaceTests
         Assert.False(result.Succeeded);
         Assert.Equal(before, surface.Root.Children.Single(node => node.Id == "storybuilder-counts").Text);
     }
+
+    [Fact]
+    public void RootExposesSelectedManuscriptAndMultilinePassageEditor()
+    {
+        var session = new StoryBuilderSession("Surface editor");
+        var manuscript = session.CreateManuscript("Field Notes");
+        session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "First Contact");
+        var surface = new StoryBuilderAuthoringSurface(session);
+
+        var root = surface.Root;
+        var nodes = Flatten(root).ToArray();
+
+        Assert.Contains(nodes, node => node.Id == "storybuilder-manuscript-select" && node.Control is SelectDefinition);
+        Assert.Contains(nodes, node => node.Id == "storybuilder-passage-select" && node.Control is SelectDefinition);
+        Assert.Contains(nodes, node => node.Id == "storybuilder-passage-title" && node.Control is TextInputDefinition);
+        var body = Assert.Single(nodes.Where(node => node.Id == "storybuilder-passage-body"));
+        Assert.IsType<TextInputDefinition>(body.Control);
+        Assert.True(((TextInputDefinition)body.Control!).IsMultiline);
+        Assert.Contains(nodes, node => node.Id == "storybuilder-passage-save");
+    }
+
+    private static IEnumerable<GuiNode> Flatten(GuiNode root)
+    {
+        yield return root;
+        foreach (var child in root.Children)
+            foreach (var descendant in Flatten(child))
+                yield return descendant;
+    }
+
 }
