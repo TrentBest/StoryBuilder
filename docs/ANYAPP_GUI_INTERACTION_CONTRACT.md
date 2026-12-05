@@ -76,6 +76,16 @@ That GUI revision adds opt-in multiline behavior to `TextInputDefinition`, rende
 
 AnyApp source mode separately checks out its source dependencies and supplies the shared GUI.Core project path. The host must continue to use the combined renderer overload so button activation and value-change dispatch coexist in one tree.
 
+## Latest CI evidence
+
+The implementation described above has completed these repository workflow checks:
+
+- [StoryBuilder .NET workflow 47469102686](https://github.com/TrentBest/StoryBuilder/actions/runs/47469102686) completed successfully. It built the domain, FSM_API adapter, MicroBundle adapter, FSM_COS adapter, persistence adapter, Story Forge, Quickstart, and WebDemo. Test results: 212 StoryBuilder Core tests passed, 21 Story Forge tests passed, and 2 WebDemo browser tests passed. The browser reload and host-restart verification step also completed successfully.
+- [GUI Package GUI workflow 47468326239](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/47468326239) completed successfully, including WPF tests and package-consumer verification. NuGet publication was skipped.
+- [AnyApp .NET workflow 47468796945](https://github.com/TrentBest/AnyApp/actions/runs/47468796945) completed successfully. The repository-source build passed, all 107 AnyApp tests passed, and the Windows x64 self-contained single-file executable was published and uploaded as a workflow artifact. The StoryBuilder persistence test verified the edited passage body and event link across a two-process restart.
+
+The Sith Policy checks still report additional branches outside the two-branch policy. Those branches are listed for human review below; they were not deleted.
+
 ## Verification and remaining boundaries
 
 Automated coverage now includes:
