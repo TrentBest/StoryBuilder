@@ -224,12 +224,15 @@ public sealed class StoryBuilderAuthoringControllerTests
     public void SceneNarrationPreviewRequiresExplicitAcceptanceAndPersistsProvenance()
     {
         var session = new StoryBuilderSession("Scene composition");
+        var timeline = session.CreateTimeline("North Gate Timeline");
+        var storyEvent = session.CreateTimelineEvent(timeline.Id, "The gate opens");
         var scene = session.CreateScene("The North Gate", "North Gate");
         session.UpdateScene(scene.AddBeat(new SceneBeat
         {
             Kind = SceneBeatKind.Action,
             ActorLabel = "Mara",
-            Action = "raises the lantern"
+            Action = "raises the lantern",
+            EventIds = [storyEvent.Id]
         }));
         var manuscript = session.CreateManuscript("The Atlas");
         var section = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Arrival");
@@ -254,6 +257,7 @@ public sealed class StoryBuilderAuthoringControllerTests
         var saved = session.Workspace.Manuscripts.Single().Sections.Single();
         Assert.Equal(controller.NarrationPreview, saved.Body);
         Assert.Contains(scene.Id, saved.SceneIds);
+        Assert.Contains(storyEvent.Id, saved.EventIds);
         var provenance = Assert.Single(saved.NarrationAcceptances);
         Assert.Equal(scene.Id, provenance.SceneId);
         Assert.Equal("Author", provenance.Author);
