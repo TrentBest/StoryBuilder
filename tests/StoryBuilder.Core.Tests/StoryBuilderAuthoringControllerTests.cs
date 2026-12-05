@@ -221,6 +221,77 @@ public sealed class StoryBuilderAuthoringControllerTests
     }
 
     [Fact]
+    public void SceneNarrationPreviewRequiresExplicitAcceptanceAndPersistsProvenance()
+    {
+        var session = new StoryBuilderSession("Scene composition");
+        var scene = session.CreateScene("The North Gate", "North Gate");
+        session.UpdateScene(scene.AddBeat(new SceneBeat
+        {
+            Kind = SceneBeatKind.Action,
+            ActorLabel = "Mara",
+            Action = "raises the lantern"
+        }));
+        var manuscript = session.CreateManuscript("The Atlas");
+        var section = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Arrival");
+        var controller = new StoryBuilderAuthoringController(session);
+
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.SelectManuscript, manuscript.Id.ToString("D")).Succeeded);
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.SelectPassage, section.Sections.Single().Id.ToString("D")).Succeeded);
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.SelectScene, scene.Id.ToString("D")).Succeeded);
+        var preview = controller.Execute(StoryBuilderAuthoringCommands.ComposeSceneNarration);
+
+        Assert.True(preview.Succeeded);
+        Assert.Contains("Mara raises the lantern.", controller.NarrationPreview);
+        var unchanged = session.Workspace.Manuscripts.Single().Sections.Single();
+        Assert.Empty(unchanged.Body);
+        Assert.Empty(unchanged.SceneIds);
+        Assert.Empty(unchanged.NarrationAcceptances);
+
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.SetNarrationAuthorDraft, "Author").Succeeded);
+        var accepted = controller.Execute(StoryBuilderAuthoringCommands.AcceptSceneNarration);
+
+        Assert.True(accepted.Succeeded);
+        var saved = session.Workspace.Manuscripts.Single().Sections.Single();
+        Assert.Equal(controller.NarrationPreview, saved.Body);
+        Assert.Contains(scene.Id, saved.SceneIds);
+        var provenance = Assert.Single(saved.NarrationAcceptances);
+        Assert.Equal(scene.Id, provenance.SceneId);
+        Assert.Equal("Author", provenance.Author);
+        Assert.Equal("storybuilder.scene-composer", provenance.ProviderId);
+        Assert.Single(provenance.Segments);
+        Assert.Equal(scene.Beats.Single().Id, Assert.Single(provenance.Segments.Single().SourceBeatIds));
+    }
+
+    [Fact]
+    public void SceneNarrationAcceptanceRejectsStaleBeatSnapshot()
+    {
+        var session = new StoryBuilderSession("Stale scene composition");
+        var scene = session.CreateScene("The North Gate");
+        var withBeat = scene.AddBeat(new SceneBeat { ActorLabel = "Mara", Action = "waits" });
+        session.UpdateScene(withBeat);
+        var manuscript = session.CreateManuscript("The Atlas");
+        var section = session.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Passage, "Arrival");
+        var controller = new StoryBuilderAuthoringController(session);
+        controller.Execute(StoryBuilderAuthoringCommands.SelectManuscript, manuscript.Id.ToString("D"));
+        controller.Execute(StoryBuilderAuthoringCommands.SelectPassage, section.Sections.Single().Id.ToString("D"));
+        controller.Execute(StoryBuilderAuthoringCommands.SelectScene, scene.Id.ToString("D"));
+        Assert.True(controller.Execute(StoryBuilderAuthoringCommands.ComposeSceneNarration).Succeeded);
+        controller.Execute(StoryBuilderAuthoringCommands.SetNarrationAuthorDraft, "Author");
+
+        session.UpdateScene(withBeat with
+        {
+            Beats = withBeat.Beats.Select(beat => beat with { Action = "runs" }).ToList()
+        });
+        var accepted = controller.Execute(StoryBuilderAuthoringCommands.AcceptSceneNarration);
+
+        Assert.False(accepted.Succeeded);
+        Assert.Contains("stale", accepted.Message, StringComparison.OrdinalIgnoreCase);
+        var unchanged = session.Workspace.Manuscripts.Single().Sections.Single();
+        Assert.Empty(unchanged.Body);
+        Assert.Empty(unchanged.NarrationAcceptances);
+    }
+
+    [Fact]
     public void PassageEditorRejectsPassageFromAnotherManuscript()
     {
         var session = new StoryBuilderSession("Passage editor");
