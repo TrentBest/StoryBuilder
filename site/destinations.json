@@ -19,13 +19,19 @@
       "name": "The Workshop",
       "owner": "TrentBest/WebPage",
       "narrativeRole": "Shared Workshop arrival point and orientation.",
-      "canonicalRoute": "https://trentbest.github.io/WebPage/",
-      "readiness": "unverified",
+      "canonicalRoute": null,
+      "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/WebPage",
-        "https://github.com/TrentBest/StoryBuilder/blob/development/site/index.html"
+        "https://github.com/TrentBest/StoryBuilder/blob/development/site/index.html",
+        "https://github.com/TrentBest/WebPage/blob/development/.github/workflows/pages.yml",
+        "https://github.com/TrentBest/WebPage/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/WebPage/commit/b28f04d400ab44a24334be45d11dda93c5cc44ca"
       ],
-      "handoff": "StoryBuilder Archive"
+      "handoff": "WebPage owns the browser host, manifest intake, and browser presentation; FSM_COS owns composition; domain repositories retain their own runtime truth. StoryBuilder owns shared narrative continuity, and CiAi owns the reusable Pages deployment boundary.",
+      "limitations": [
+        "The actual Blazor WebAssembly host now has a governed GitHub Pages artifact workflow on development; the public route remains unverified because no deployment dispatch was made."
+      ]
     },
     {
       "id": "storybuilder-archive",
