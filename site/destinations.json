@@ -323,6 +323,28 @@
       "handoff": "ServerApp owns hosting/operations; Experiences and domain repositories own hosted content and semantics"
     },
     {
+      "id": "server-sc2-simulation-control-deck",
+      "name": "ServerSC2 — Simulation Control Deck",
+      "owner": "TrentBest/TheSingularityWorkshop.ServerSC2",
+      "narrativeRole": "The Match Operations Deck: a StarCraft II-specific session operations cockpit for inspecting match topology, lifecycle, process supervision, participant/observer evidence, and replay handoff.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.ServerSC2",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ServerSC2/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ServerSC2/blob/development/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ServerSC2/actions/runs/47693758876",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7463717067"
+      ],
+      "limitations": [
+        "The Simulation Control Deck is an interactive source experience, not live telemetry.",
+        "The pinned live-SC2 handshake, three-client topology, PortSet layout, observer perspective, terminal/replay behavior, and cleanup remain unproven pending a pinned-install integration run.",
+        "The exact-head workflow is queued; no successful current artifact, Pages deployment, or live public route is claimed.",
+        "ServerSC2 owns SC2-specific session configuration, process supervision, bot attachment, readiness, termination, replay capture, and result evidence. ServerApp owns generic competition/session coordination; SingularityBot owns bot strategy."
+      ],
+      "handoff": "Place: Match Operations Deck. Scene: Simulation Control Deck. StoryBuilder owns the destination record, Archive placement, and return continuity; ServerSC2 owns its source scene and technical truth. Links do not imply a package or runtime dependency."
+    },
+    {
       "id": "subterranean-world-lab",
       "name": "FSM_Dungeon — The Descent",
       "owner": "TrentBest/FSM_Dungeon",
@@ -379,6 +401,29 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76"
       ],
       "handoff": "Experiences must supply the authored fixture and canonical host destination before this entry is promoted"
+    },
+    {
+      "id": "experiences-observatory",
+      "name": "Experiences — The Observatory",
+      "owner": "TrentBest/TheSingularityWorkshop.Experiences",
+      "narrativeRole": "The Workshop's discovery institution for authored games, puzzles, laboratories, learning journeys, and worlds. The root Observatory introduces the collection; individual exhibits retain their own domain rules and visitor scenes.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/site/sudoku/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47693854083",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7463755917"
+      ],
+      "limitations": [
+        "The Observatory and Holiday Sudoku exhibit overtures are source implementations. Exact-head build verification is pending at the recorded revision.",
+        "The root catalogue is responsive and vertically scrolling; the cinematic is a threshold, not a complete fixed-stage/no-scroll observatory.",
+        "No new Pages deployment or live public-route observation is claimed. The Pages workflow requires its explicit manual deployment gate.",
+        "Experiences owns puzzle rules, solving/uniqueness, candidate state, player sessions, and playable manifestations. StoryBuilder owns narrative canon, provenance, authored clues, and destination continuity."
+      ],
+      "handoff": "The Observatory is a destination in the shared Workshop map; StoryBuilder owns Archive placement and return continuity. Experiences owns the implementation, playable domain contracts, exhibit content, tests, and technical evidence. Navigation does not imply a StoryBuilder runtime dependency."
     },
     {
       "id": "little-lenny-threshold",
