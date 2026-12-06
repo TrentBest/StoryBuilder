@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "60cf84f9af83d39663f808c92ea017f832c3bf82",
+  "checkedRevision": "5b582705b6ff7162f4500cbdc4e2618cce67d48c",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -474,6 +474,32 @@
         "The destination link and Pages deployment do not prove a runtime integration with Forge or FSM_COS."
       ],
       "handoff": "The Ingestor owns contract acquisition, parsing, capability compilation, and semantic port hints. Forge/FSM_COS owns composition; the host owns execution and security enforcement. StoryBuilder owns shared narrative continuity and destination navigation."
+    },
+    {
+      "id": "microbundle-repository-artifact-exchange",
+      "name": "MicroBundleRepository — Artifact Exchange",
+      "owner": "TrentBest/TheSingularityWorkshop.MicroBundleRepository",
+      "narrativeRole": "Candidate technical destination for immutable MicroBundle and Experience artifact identity, integrity, storage, and publication. It is not the ingestion authority, composition engine, or runtime executor.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/DOMAIN_MAP.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/coordination/StoryBuilderExperienceBrief.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/18dbe6b5e601963565ba782383d980954a33c43d",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47696314817",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/43"
+      ],
+      "limitations": [
+        "The exact-head Pages run 47696314817 is queued for source revision 18dbe6b5e601963565ba782383d980954a33c43d; no artifact build or public route is yet verified for this revision.",
+        "The exact-head Build/Test, Package, and CiAi Observation runs are queued; the typed Experience publisher and Local lifecycle tests are implemented in source but not yet CI-verified.",
+        "Live Azure execution, deterministic cross-repository dependency-hash resolution, end-to-end composition, and host activation remain open.",
+        "The repository currently has eight branches. Four are owner-deletion candidates and two remain retained pending unique-content decisions. Sith is a pre-publication gate, not a development constraint.",
+        "No package publication, Pages deployment, branch deletion, or master modification has been performed."
+      ],
+      "handoff": "MicroBundleRepository owns immutable artifact bytes, portable identity, integrity verification, and Experience publication pointers. MicroBundleIngestor owns ingestion. ConstructorBots is a potential producer of opaque Experience artifacts, not yet integrated. FSM_COS owns capability composition; FSM_Execution owns general workflow execution authority; StoryBuilder owns narrative continuity and visitor coordination."
     },
     {
       "id": "physics-observatory",
