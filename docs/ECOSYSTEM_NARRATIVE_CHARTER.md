@@ -91,7 +91,8 @@ This is a starting orientation, not an exhaustive inventory or a replacement for
 | Application and interaction | AnyApp, WebApp, WebPage, GUI | Turn capabilities into usable applications and interfaces |
 | Visual expression | Renderer, Visualize, GUI.SVG | Present structured information and create visual experiences |
 | Creation and authorship | StoryBuilder, SURPS, Workshop, Gestures, SFX Studio | StoryBuilder composes narrative canon, history, and campaigns; SURPS supplies reusable roleplaying ontology, rules, sourcebooks, and adapters; the other studios contribute their owned creative capabilities |
-| Intelligence and participation | Hermit, SingularityBot, ServerApp | Build agents and interactive systems with bounded responsibilities |
+| Intelligence and participation | Hermit, SingularityBot | Build agents and interactive systems with bounded responsibilities |
+| Operations and hosting | ServerApp | Turn approved server-role intent into observable, governed hosted capabilities with bounded lifecycle and persistence |
 | Simulation and experiences | Physics, raWWar, FSM_Dungeon, SimpleDemos | Demonstrate systems in action through tangible experiences |
 | Governance and delivery | CiAi and ADP | Verify changes, coordinate development, and preserve human authority |
 
