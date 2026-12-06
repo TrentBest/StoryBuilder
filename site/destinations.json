@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "cac09b9bacdb061e86c1703a2c545c4c053186b7",
+  "checkedRevision": "2f7d25b7bb268ffbb3932cea247c83537f5cc897",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -76,6 +76,40 @@
         "City now declares its CiAi repository/progress contracts and routes publication through an explicit manual deploy gate; the new contract-validation run has not yet been observed passing.",
         "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed."
       ]
+    },
+    {
+      "id": "fsm-userio-interaction-threshold",
+      "name": "FSM_UserIO — The Interaction Threshold",
+      "owner": "TrentBest/FSM_UserIO",
+      "narrativeRole": "A source-grounded interaction observatory where a person's capability, observation, expression, semantic intent, context, payload, and feedback are kept distinct from host policy, authorization, and execution.",
+      "canonicalRoute": "https://trentbest.github.io/FSM_UserIO/",
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/FSM_UserIO",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/EXPERIENCE_BRIEF.md",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/API_CONTRACTS.md",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/PROJECT_OVERVIEW.md",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/interaction-studio.html",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/audio-capture-lab.html",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/SemanticInteraction.cs",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/AudioCaptureSourceStatus.cs",
+        "https://github.com/TrentBest/FSM_UserIO/tree/development/src/FSM_UserIO.WindowsAudio",
+        "https://github.com/TrentBest/FSM_UserIO/tree/development/tests",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/.github/workflows/windows-audio.yml",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47019183942",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The published 0.1.0-alpha.1 NuGet package contains only SemanticIntent; the expanded interaction contracts remain development source and are not yet published.",
+        "Habitat 07 and the Audio Capture Lab are browser-side demonstrations. They do not execute the .NET package or implement production host authorization.",
+        "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work; no native microphone adapter is claimed.",
+        "The last confirmed Pages deployment is run #68 from an earlier documentation revision. The current Pages workflow builds on push/pull request but deploys only after manual dispatch on development with deploy=true; no new deployment is authorized.",
+        "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted."
+      ],
+      "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
+      "checkedRevision": "3a060379b1e3da5b0552e29b5e5c1edb7d5bc6cc"
     },
     {
       "id": "performance-laboratory",
