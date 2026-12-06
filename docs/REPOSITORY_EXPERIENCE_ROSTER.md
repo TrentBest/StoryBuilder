@@ -15,6 +15,16 @@ This roster is a coordination index, not a claim that the listed experiences or 
 | raWWar | Arrive at a starbase / cockpit environment and inspect the flight or landing mission | Domain-specific cockpit controls | Candidate only; not a generic FPS/RPG target | Owning repository must confirm autopilot, flight controls, approach corridor, pad interaction, and live-versus-illustrative elements |
 | SURPS | Enter a roleplaying world through its rules, sourcebooks, and playable scenario | Domain-specific tabletop / immersive scene controls | Documented cross-repository handoff; end-to-end runtime exchange unverified | See [SURPS Integration Boundary](SURPS_INTEGRATION.md); first proof is traceable sourcebook and campaign-event provenance |
 
+## Archived destinations
+
+Archived repositories remain discoverable as historical Workshop material, but they are not active visitor destinations or implementation workstreams.
+
+| Repository | Historical identity | Archive treatment | Visitor guidance |
+|---|---|---|---|
+| [DoctorFSM](https://github.com/TrentBest/DoctorFSM) | Early Unity-oriented FSM experiment | Intentionally retired; source preserved | Present as a closed chapter, not a live demo, supported package, or current architecture example. Use the shared [Abandoned Mine marker](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/ABANDONED_REPOSITORY_MARKER.md). |
+
+Do not infer a successor from an archived repository's name or implementation. A replacement link belongs here only when the owning domain has identified and verified that relationship.
+
 ## Shared visitor grammar
 
 1. A repository introduces its own purpose and identity.
