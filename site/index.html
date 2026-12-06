@@ -36,9 +36,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 </head>
 <body>
 <div class="shell">
-<header><a class="brand" href="./index.html">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><div class="toplinks"><a href="./project-record.html">Project record</a><a href="./archive.html">Workshop archive</a><a href="https://trentbest.github.io/WebPage/">Workshop front door</a></div></header>
+<header><a class="brand" href="./index.html">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><div class="toplinks"><a href="./project-record.html">Project record</a><a href="./archive.html">Workshop archive</a><a href="https://trentbest.github.io/WebPage/">Workshop front door</a><button class="btn" id="replayJourney" type="button">Replay journey ↺</button><a class="btn primary" href="./archive.html" aria-label="Skip the authoring journey and explore the Workshop archive">Skip / Explore now ↗</a></div></header>
 <main>
-<div class="stage" aria-live="polite">
+<div class="stage" id="journey-stage" tabindex="-1" aria-live="polite">
 <section class="scene active" data-title="Arrival">
 <div class="eyebrow">A workbench for worlds · 01 / Arrival</div>
 <h1>Every world begins with <em>a possibility.</em></h1>
@@ -113,6 +113,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
  let active=0;
  function show(index){active=Math.max(0,Math.min(scenes.length-1,index));scenes.forEach((s,i)=>{s.classList.toggle("active",i===active);s.setAttribute("aria-hidden",String(i!==active))});dots.forEach((d,i)=>{if(i===active)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});fill.style.width=((active+1)/scenes.length*100)+"%";count.textContent=String(active+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");}
  document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>show(active+1)));dots.forEach((d,i)=>d.addEventListener("click",()=>show(i)));
+ const replay=document.getElementById("replayJourney");replay.addEventListener("click",()=>{show(0);document.getElementById("journey-stage").focus()});
  document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("select,input,textarea,button,a"))return;if(e.key==="ArrowRight")show(active+1);if(e.key==="ArrowLeft")show(active-1)});
  const decision=document.getElementById("decision");decision.addEventListener("change",()=>{const v=decision.value;document.getElementById("record-state").textContent=v==="proposed"?"Proposal":v==="accepted"?"Accepted with attribution":"Rejected";document.getElementById("canon-state").textContent=v==="accepted"?"Explicitly updated":v==="rejected"?"Not adopted":"Unchanged";document.getElementById("history-state").textContent=v==="proposed"?"Decision pending":v==="accepted"?"Decision recorded in example":"Rejection recorded in example"});
  show(0);
