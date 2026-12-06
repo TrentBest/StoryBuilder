@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "ea67c3b6a27e33e11d0a0367ae980edc316b7160",
+  "checkedRevision": "c663338907d62a65f77eb1517559fc99e8d4f68d",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -487,21 +487,21 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/REST_RELEASE_READINESS.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/coordination/StoryBuilderExperienceBrief.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/site/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/565538b909b4303dba60dfd4fc30440f363781f2",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792241",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792214",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792269",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792639",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/f8a5c3ca8f029421e6e691f247314ce79ac24608",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703383935",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703384058",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703383934",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703384291",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/43"
       ],
       "limitations": [
-        "Exact-head Build/Test #769 passed 180 standard tests and 190 source-integrated tests with zero failures; Package verification #757, CiAi observation #305, and Pages artifact/contract validation #68 also passed at source 565538b909b4303dba60dfd4fc30440f363781f2.",
+        "Exact-head Build/Test #773 passed 180 standard tests and 193 source-integrated tests with zero failures; Package verification #761, CiAi observation #309, and Pages artifact/contract validation #72 also passed at source f8a5c3ca8f029421e6e691f247314ce79ac24608.",
         "The Pages artifact was built and uploaded, but deployment was skipped; canonicalRoute remains null and no public destination is claimed.",
         "Live Azure execution, deterministic cross-repository dependency-hash resolution, end-to-end composition, and host activation remain open.",
-        "The repository has eight branches. Four are owner-deletion candidates and two are retained pending unique-content decisions. Sith #511 is a pre-publication branch-gate failure, not a development blocker.",
+        "The repository has eight branches. Four are owner-deletion candidates and two are retained pending unique-content decisions. Sith #515 is a pre-publication branch-gate failure, not a development blocker.",
         "No package publication, Pages deployment, branch deletion, or master modification has been performed."
       ],
-      "handoff": "MicroBundleRepository owns immutable artifact bytes, portable identity, integrity verification, Experience artifact storage, and publication pointers. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its actual output contract is defined; no integration is claimed. FSM_COS owns capability composition; FSM_Execution owns general workflow execution authority; StoryBuilder owns narrative continuity and visitor coordination."
+      "handoff": "MicroBundleRepository owns immutable artifact bytes, portable identity, integrity verification, Experience artifact storage, publication pointers, and the Local cache-repair boundary. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its actual output contract is defined; its primary domain is RTS construction simulation and no integration is claimed. FSM_COS owns capability composition; FSM_Execution owns general workflow execution authority; StoryBuilder owns narrative continuity and visitor coordination."
     },
     {
       "id": "physics-observatory",
