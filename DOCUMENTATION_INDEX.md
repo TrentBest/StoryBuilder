@@ -2,6 +2,8 @@
 
 - [Pages Experience](docs/PAGES_EXPERIENCE.md) — public site architecture, CiAi artifact deployment, source provenance, and evidence semantics.
 - [Repository Cinematic and Navigation Contract](docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) — repository-specific cinematic openings, FPS/RPG interaction conventions, media ownership, accessibility, and cross-repository visitor continuity.
+- [Repository Experience Roster](docs/REPOSITORY_EXPERIENCE_ROSTER.md) — StoryBuilder's coordination index for repository-specific introductions, navigation pilots, ownership, and evidence-backed readiness.
+- [Repository Experience Brief Template](docs/REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.md) — owner-reviewed brief for each repository's cinematic, controls, accessibility, technical truth, and Pages evidence.
 - [Ecosystem Story Vision](docs/ECOSYSTEM_STORY_VISION.md) — comprehensive review draft for the shared Workshop universe, repository roles, visitor journey, evidence boundaries, and cross-repository coordination.
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
 
