@@ -650,16 +650,18 @@
         "https://github.com/TrentBest/StoryBuilder/issues/25",
         "https://github.com/TrentBest/StoryBuilder/issues/26",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702376961",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/53b3773a8cd8e0687b72fe7c9b86c325570565ae",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47702469789"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/fc8b3942555601a2380068a4537616a6e277182d",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261915"
       ],
       "limitations": [
         "The Pages artifact passed for source revision f17423715f6ac6cd43fbfc672556d976dc52a858, but its deployment job was skipped; no public deployment or live-route observation is claimed.",
         "The browser Dense + ReLU fixture is a teaching calculator and does not invoke the .NET evaluator, a GPU backend, or Hermit.",
         "No GPU backend, training engine, recurrent/stateful evaluator, imported armature, physical simulation, or live Hermit controller is implemented.",
         "FSM_COS composition, FSM_Execution lifecycle, Hermit authority, Gestures embodiment, and Physics outcomes are architectural boundaries or future handoffs, not verified end-to-end integrations.",
-        "The joint-target proposal fixture and graph fan-out test passed 15/15 .NET tests at exact code checkpoint 7cd2be0e4dcfb6dff02f177c200f4b8fb4cb7ea0 (run 47702376961). The proposal fixture is numerical conformance data, not inverse kinematics, physical simulation, or a live controller."
+        "The current CPU reference operation set is Input, Dense, ReLU, and element-wise Add. Add supports only its explicit two-input same-width merge; arbitrary multi-input operators, broadcasting, dynamic shapes, and recurrence are not implemented.",
+        "The joint-target proposal fixture is numerical conformance data, not inverse kinematics, physical simulation, or a live controller."
       ],
       "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. FSM_COS may compose it; FSM_Execution may coordinate an actual evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures and Physics own any future embodiment and physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation."
     }
