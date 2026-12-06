@@ -1,0 +1,80 @@
+# SURPS Integration Boundary
+
+**Status:** Coordinated architecture and visitor handoff; end-to-end runtime integration is not verified.  
+**Owners:** StoryBuilder owns narrative records and campaign continuity. SURPS owns shared roleplaying ontology, rules, MicroBundles, and book views. Experiences owns portable Experience identity and the runnable-world composition boundary.
+
+## Why these systems belong together
+
+StoryBuilder gives a world continuity: history, places, people, institutions, claims, scenes, campaigns, participant choices, and consequences. SURPS gives roleplaying worlds reusable semantics for entities, capabilities, attributes, behavior, interactions, environments, and rules. Experiences supplies the portable identity and composition boundary for a runnable world.
+
+The goal is a world that is narratively coherent and governed by explicit, inspectable roleplaying semantics—without merging their authority or identity models.
+
+## Authority boundaries
+
+| Concern | Authority | Boundary |
+|---|---|---|
+| Historical canon, claims, sources, chronology, and continuity decisions | StoryBuilder | SURPS scenarios may reference accepted facts and campaign context |
+| Campaigns, adventures, quests, scenes, participant choices, and manuscript composition | StoryBuilder | SURPS supplies selected roleplaying rules and domain views |
+| Shared roleplaying ontology, entity semantics, capabilities, attributes, behavior, and interaction rules | SURPS | StoryBuilder references definitions; it does not redefine them |
+| MicroBundle identity, ownership, revisions, book/view selection, and LOD semantics | SURPS and each owning domain repository | StoryBuilder records exact selected identities and revisions |
+| Portable Experience identity/definition and runnable-world composition boundary | Experiences | StoryBuilder and SURPS declare narrative/rule content and capability needs against that contract |
+| Artifact storage, admission/ingestion, and repository-level composition | MicroBundleRepository and ingestion owners | Other systems reference admitted artifacts; they do not take over storage/admission authority |
+| Composition/execution machinery | FSM_COS / FSM_Execution and selected host | Host assembles admitted capabilities and enforces runtime authorization |
+| Physical laws and simulation | Physics | Other systems consume domain-owned contracts without creating a competing physics model |
+| Narration companion | Hermit, within bounded permissions | May assist or narrate; does not adjudicate rules or accept consequential outcomes |
+
+StoryBuilder's local `ExperienceDefinition` is a design record for an Experience or tool being built; it is not the canonical portable Experience definition. FSM_COS / FSM_Execution provide execution machinery, but do not own portable Experience identity or domain content.
+
+A StoryBuilder character is a narrative record with a StoryBuilder identity. A SURPS entity/character definition supplies roleplaying semantics. A future integration may link those records explicitly; it must not silently merge identity namespaces or duplicate canonical rules.
+
+## Intended campaign handoff
+
+1. An author creates the world, history, places, characters, and campaign in StoryBuilder.
+2. The campaign declares whether it uses SURPS and selects applicable SURPS book views and domain MicroBundles.
+3. Those views resolve to canonical, owner-maintained records. StoryBuilder stores references and exact revision/provenance information rather than copying them into a competing authority.
+4. An Experiences definition identifies the portable Experience and its required composition boundary.
+5. MicroBundleRepository admits and resolves referenced artifacts; FSM_COS / FSM_Execution and the selected host assemble and execute required capabilities.
+6. During play, the host presents only the participant-authorized view. StoryBuilder records participant choices and narrative consequences; SURPS rules and domain providers govern the semantics and outcomes they own.
+7. Accepted campaign events can inform later scenes and continuity while remaining distinguishable from proposals, rumors, observer beliefs, and unresolved claims.
+
+This is a target flow, not a claim that all seven steps are connected end to end.
+
+## First practical proving ground
+
+Use SURPS's existing [CORE Spying sourcebook](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/books/core-spying.md) and [The Missing Ledger experience](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tree/development/docs/experiences/missing-ledger) as the first shared reference scenario.
+
+Keep the first proof deliberately small:
+
+- StoryBuilder records a campaign premise, cast, locations, and narrative continuity.
+- The campaign references the exact CORE Spying book/view and source revision.
+- A participant choice is recorded as a StoryBuilder campaign event.
+- The record distinguishes authored scenario, SURPS rule source, participant action, and accepted consequence.
+- The portable Experience definition and composition boundary are identified by their owning contract.
+- Pages links visitors between the narrative archive and the SURPS rulebook/play experience.
+
+Initially, a traceable cross-reference is sufficient. Do not claim live runtime composition until a test or running host proves the complete handoff.
+
+## Current implementation truth
+
+- StoryBuilder implements character/place authoring, scene and manuscript composition, campaign records, participant-choice proposals, continuity review, and local workspace persistence. See the [README](../README.md), [Campaign Builder and GM Workbench](CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md), and [Story Domain Contract](STORY_DOMAIN_CONTRACT.md).
+- SURPS has a playable CORE Spying tabletop module, a Missing Ledger scenario, MicroBundle-owned records, audience-specific book views, and a provenance-bearing projection. Cross-repository record federation and complete portable Experience-manifest execution remain separate work.
+- No end-to-end StoryBuilder-to-SURPS runtime exchange is asserted here. A navigation link is discoverability, not integration evidence.
+
+## Pages and publication boundary
+
+The destinations have complementary roles:
+
+- [StoryBuilder — The Archive](https://trentbest.github.io/StoryBuilder/) introduces shared narrative, world history, campaign continuity, and the creator journey.
+- [SURPS — The Living Game](https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/) introduces the roleplaying system, sourcebooks, rules, and playable demonstrations.
+
+Each repository owns its Pages artifact and technical claims. StoryBuilder Pages is a public static guide, not its interactive authoring server. SURPS Pages is a public static publication surface, not a trusted runtime. Neither site may expose referee-only facts, private workspace data, credentials, or secrets to the browser.
+
+The repositories' Pages workflows remain authoritative. This coordination does not authorize a merge, release, or deployment.
+
+## Related contracts
+
+- [SURPS architecture](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/architecture.md)
+- [SURPS MicroBundles and rulebook views](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/microbundles-and-views.md)
+- [SURPS Experience composition](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/experience-composition.md)
+- [SURPS immersive scene experiences](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/immersive-scene-experiences.md)
+- [StoryBuilder ecosystem narrative charter](ECOSYSTEM_NARRATIVE_CHARTER.md)
