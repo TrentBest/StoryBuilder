@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "b5715a4a2e71319a4777658504b6ac411fe45b88",
+  "checkedRevision": "60cf84f9af83d39663f808c92ea017f832c3bf82",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -277,6 +277,8 @@
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/index.html",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/destination.json",
         "https://github.com/TrentBest/StoryBuilder/issues/30",
+        "https://github.com/TrentBest/ConstructorBots/commit/9219b31d5d18327ee486689c0545a61c5dc70ace",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/47695522385",
         "https://github.com/TrentBest/ConstructorBots/commit/939cd61c600679efeb2da44be1d154fa1d194070",
         "https://github.com/TrentBest/ConstructorBots/actions/runs/47694549010"
       ],
@@ -284,8 +286,8 @@
         "The repository is public and has exactly the development and master branches. Execution / Fabrication Yard remains a candidate pending source-backed domain discovery.",
         "Execution is scoped to the bounded construction journey from specification to artifact; FSM_Execution retains general workflow execution authority. Visitor copy must preserve this distinction.",
         "The site is a conceptual five-station orientation model. No constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
-        "The latest exact-head build-only Pages run 47694549010 is pending at source revision 939cd61c600679efeb2da44be1d154fa1d194070; no successful artifact, deployment, or public Pages route is verified.",
-        "The exact-head Pages run 47694549010 succeeded for source revision 939cd61c600679efeb2da44be1d154fa1d194070 and uploaded the static artifact; deploy and Sith gate were skipped on the ordinary push.",
+        "No Pages deployment or public route has been verified. The manual CiAi deployer and Sith pre-publication gate exist on development only; dispatch availability is unverified while master remains the default branch.",
+        "The latest candidate source revision 9219b31d5d18327ee486689c0545a61c5dc70ace has Pages run 47695522385 queued. The prior source revision 939cd61c600679efeb2da44be1d154fa1d194070 passed run 47694549010 and uploaded its static artifact.",
         "No Pages deployment or public route has been verified. The manual CiAi deployer and Sith pre-publication gate exist on development only; dispatch availability is unverified while master remains the default branch."
       ],
       "handoff": "ConstructorBots owns domain discovery, implementation, tests, Pages source/workflow, and technical claims. StoryBuilder coordinates narrative continuity and visitor vocabulary. Workshop Forge introduces artifact/capability composition; FSM_COS composes declared capabilities; FSM_Execution owns general workflow execution authority. Navigation does not imply runtime dependencies."
