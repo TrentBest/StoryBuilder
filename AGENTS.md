@@ -21,6 +21,9 @@ Work directly on development. Do not create feature or handoff branches. Preserv
 
 ## Documentation and verification
 
-Follow the shared [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/master/DOCUMENTATION_STANDARD.md). Every maintained C# source file should have a companion Markdown page; maintained types should have source-grounded UML class diagrams and use cases. Keep README claims evidence-based and distinguish implemented behavior from intended integration.
+Follow the shared [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md). Every maintained C# source file should have a companion Markdown page; maintained types should have source-grounded UML class diagrams and use cases. Keep README claims evidence-based and distinguish implemented behavior from intended integration.
 
 Run tests/builds when the environment permits. If execution is unavailable, say so explicitly and rely on CI evidence before calling a workflow verified.
+## Shared Workshop experience contract
+
+Follow the canonical [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md) on the active development branch. StoryBuilder coordinates shared visitor continuity and reusable experience patterns across Workshop repositories, but each repository owns its own domain story, feature priorities, technical truth, and evidence. Shared Workshop identity must connect distinct experiences—not flatten them into one template. Pages experiences should make the repository's real capability visible early, explain what/why/how and ownership boundaries, provide direct routes to evidence and next steps, and preserve skip/replay, keyboard access, captions or text equivalents, reduced-motion support, and a usable no-audio path. Never represent a built artifact as a published deployment without deployment evidence.
