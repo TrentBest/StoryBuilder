@@ -653,10 +653,12 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/53b3773a8cd8e0687b72fe7c9b86c325570565ae",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/fc8b3942555601a2380068a4537616a6e277182d",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261594",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261915"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703261915",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/927ea12652c2c1a45e80c2a60e238dd9ed90f59f",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703873251"
       ],
       "limitations": [
-        "The Pages artifact passed for source revision f17423715f6ac6cd43fbfc672556d976dc52a858, but its deployment job was skipped; no public deployment or live-route observation is claimed.",
+        "The latest documentation-aligned Pages artifact passed at source revision 927ea12652c2c1a45e80c2a60e238dd9ed90f59f in run 47703873251; deployment was skipped, so no public route is claimed.",
         "The browser Dense + ReLU fixture is a teaching calculator and does not invoke the .NET evaluator, a GPU backend, or Hermit.",
         "No GPU backend, training engine, recurrent/stateful evaluator, imported armature, physical simulation, or live Hermit controller is implemented.",
         "FSM_COS composition, FSM_Execution lifecycle, Hermit authority, Gestures embodiment, and Physics outcomes are architectural boundaries or future handoffs, not verified end-to-end integrations.",
