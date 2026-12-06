@@ -73,3 +73,10 @@ A successful Pages build alone does not make an experience Verified or Published
 ## Per-repository record
 
 Use [Repository Experience Brief Template](REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.md) for each participating repository. Link the completed brief here only after the owning repository has reviewed it.
+
+
+## Branch-policy and evidence checkpoint
+
+- StoryBuilder development revision `388b586f3e17355c9ee0e8d6baf4f6ae9d1140f5` passed .NET/browser-test workflow [#1578](https://github.com/TrentBest/StoryBuilder/actions/runs/47704681833) and Pages artifact workflow [#313](https://github.com/TrentBest/StoryBuilder/actions/runs/47704682034). The Pages deploy job remains subject to its own authorization gate; an artifact pass is not a deployment.
+- StoryBuilder Sith Policy [#825](https://github.com/TrentBest/StoryBuilder/actions/runs/47704681503) fails closed because `feature/surps-storybuilder-pages` remains in addition to `development` and `master`. Repository owner controls branch deletion; no branch was deleted by this work.
+- ServerApp's corresponding policy failure is recorded in its owner brief: five noncanonical branches remain. StoryBuilder coordinates the visitor journey but does not override either repository's branch ownership or implementation evidence.
