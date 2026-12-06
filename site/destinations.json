@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "c663338907d62a65f77eb1517559fc99e8d4f68d",
+  "checkedRevision": "2a24c6263da0290bbde32225d8ccbf50beb04e75",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -266,7 +266,7 @@
       "id": "constructorbots-execution",
       "name": "ConstructorBots — Execution / Fabrication Yard",
       "owner": "TrentBest/ConstructorBots",
-      "narrativeRole": "Owner-established RTS construction-simulation domain: equip and dispatch constructor bots, complete tooling-gated world jobs, protect worksites with constructed defenses, and expand toward factories and war production.",
+      "narrativeRole": "Owner-established RTS construction-and-logistics simulation: customize battery-powered vehicles and plan constrained track networks that move tangible resources from mines through dumps and freight interchanges to refineries and warehouses. Bridges unlock vertical crossings; broader progression includes construction jobs, defenses, factories, and war-bot production.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -274,21 +274,23 @@
         "https://github.com/TrentBest/ConstructorBots/blob/development/README.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/DOMAIN_DISCOVERY.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/ARCHITECTURE.md",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/docs/IMPLEMENTATION_DOCUMENTATION_MATRIX.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/index.html",
-        "https://github.com/TrentBest/ConstructorBots/commit/3790b6457444f46f5ab9eb9db707374e3d97bf86",
-        "https://github.com/TrentBest/ConstructorBots/actions/runs/47700806530",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/site/destination.json",
+        "https://github.com/TrentBest/ConstructorBots/issues/1",
+        "https://github.com/TrentBest/ConstructorBots/commit/a7f6f3a0ed59afecb3a7e9b3d818ea5360945b63",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/47703953504",
         "https://github.com/TrentBest/StoryBuilder/issues/30"
       ],
       "limitations": [
-        "The owner-established RTS construction direction is documented, but detailed rules and the first playable vertical slice remain open.",
-        "No authoritative world/job/resource model, constructor loadout, tooling eligibility, construction-progress system, defensive-structure behavior, opposing-side simulation, or automated domain tests are implemented or verified.",
-        "The five-station Fabrication Yard site is a conceptual orientation model, not a playable simulation.",
-        "Pages artifact run 47700806530 passed at source 3790b6457444f46f5ab9eb9db707374e3d97bf86; the artifact was uploaded, while deployment and the Sith gate were skipped on push. No public route is claimed.",
-        "MicroBundleRepository and Experience-manifest authoring remain optional exploratory integration paths, not the primary RTS domain and not implemented dependencies. Define the actual game output contract before choosing an artifact handoff.",
-        "Exactly development and master branches exist. Manual deployment dispatch availability remains unverified while master is the default branch."
+        "The owner-established mine-to-warehouse logistics chain is documented, but no track-network runtime, vehicle simulation, cargo accounting, battery model, refinery, warehouse, bridge construction, or automated domain tests are implemented or verified.",
+        "The first playable proof is specified as a deterministic headless mine-to-warehouse scenario. Route topology, traffic/occupancy, energy, cargo granularity, facility throughput, recipes, and bridge geometry/cost rules remain open and must not be hidden in arbitrary global constants.",
+        "Pages artifact run #30 passed assembly/upload at source a7f6f3a0ed59afecb3a7e9b3d818ea5360945b63. The five stations are conceptual; deployment was skipped and no public route is claimed.",
+        "Exactly development and master branches exist.",
+        "MicroBundleRepository is only a possible future opaque artifact transport if an actual game output contract requires it; no integration, payload schema, or dependency is claimed."
       ],
-      "handoff": "ConstructorBots owns the RTS construction-simulation domain, world rules, constructor customization, job/tooling eligibility, worksite progress, defense, tests, and gameplay evidence. MicroBundleRepository may later transport a defined opaque artifact but does not own gameplay semantics. FSM_COS owns declared capability composition; FSM_Execution retains general workflow execution authority. StoryBuilder owns shared visitor narrative and destination coordination."
+      "handoff": "ConstructorBots owns the construction-and-logistics simulation: track topology, battery-powered vehicles, cargo and material transfers, facilities, bridge construction, scenario fixtures, deterministic simulation, tests, and source-backed visualizations. MicroBundleRepository may later store a defined opaque artifact but does not own game semantics. FSM_COS owns capability composition; FSM_Execution retains general workflow execution authority. StoryBuilder owns shared visitor narrative and destination coordination."
     },
     {
       "id": "exchange-market-hall",
