@@ -261,10 +261,10 @@
       ]
     },
     {
-      "id": "construction-foundry",
-      "name": "ConstructorBots — Construction Foundry",
+      "id": "constructorbots-execution",
+      "name": "ConstructorBots — Execution",
       "owner": "TrentBest/ConstructorBots",
-      "narrativeRole": "Candidate construction domain exploring how bounded requests might become inspectable, validated artifacts through specialized responsibilities.",
+      "narrativeRole": "Candidate execution and construction instrument: investigate bounded transformations into inspectable artifacts while keeping FSM_Execution's general workflow authority distinct.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -285,7 +285,7 @@
         "The exact-head Pages run 47693797067 is pending for source revision 620760abf5698276eff5f9fee6715571214fbd3d; no successful artifact build or deployment is yet verified.",
         "The workflow's manual CiAi deployment gate exists on development only. GitHub manual-dispatch availability is unverified while master remains the default branch."
       ],
-      "handoff": "ConstructorBots owns domain discovery, implementation, tests, Pages source/workflow, and technical claims. StoryBuilder coordinates narrative continuity and visitor vocabulary. Handoffs to Workshop Forge, FSM_COS, and FSM_Execution are navigation only, not evidence of runtime dependencies."
+      "handoff": "ConstructorBots owns its construction contract and visitor experience; FSM_Execution remains the separate general workflow execution authority."
     },
     {
       "id": "exchange-market-hall",
