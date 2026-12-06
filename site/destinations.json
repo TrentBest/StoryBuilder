@@ -264,9 +264,9 @@
     },
     {
       "id": "constructorbots-execution",
-      "name": "ConstructorBots — Execution",
+      "name": "ConstructorBots — Execution / Fabrication Yard",
       "owner": "TrentBest/ConstructorBots",
-      "narrativeRole": "Candidate execution and construction instrument: investigate bounded transformations into inspectable artifacts while keeping FSM_Execution's general workflow authority distinct.",
+      "narrativeRole": "Candidate domain for the bounded journey from a declared construction specification to an inspectable artifact. The owner explicitly distinguishes this from general workflow execution, which remains FSM_Execution's authority.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -275,19 +275,18 @@
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/DOMAIN_DISCOVERY.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/index.html",
-        "https://github.com/TrentBest/StoryBuilder/issues/30",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/destination.json",
-        "https://github.com/TrentBest/ConstructorBots/blob/development/.github/workflows/pages-build.yml",
         "https://github.com/TrentBest/ConstructorBots/commit/939cd61c600679efeb2da44be1d154fa1d194070",
-        "https://github.com/TrentBest/ConstructorBots/actions/runs/47694549010"
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/47694549010",
+        "https://github.com/TrentBest/StoryBuilder/issues/30"
       ],
       "limitations": [
+        "The repository is public and has exactly the development and master branches. Execution / Fabrication Yard remains a candidate pending source-backed domain discovery.",
+        "Execution is scoped to the bounded construction journey from specification to artifact; FSM_Execution retains general workflow execution authority. Visitor copy must preserve this distinction.",
         "The site is a conceptual five-station orientation model. No constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
-        "The Execution identity remains a candidate pending source-backed domain discovery. The site is a conceptual five-station orientation model; no constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
-        "The exact-head Pages run 47694549010 is pending for source revision 939cd61c600679efeb2da44be1d154fa1d194070; no successful artifact build or deployment is yet verified.",
-        "The workflow's manual CiAi deployer and Sith pre-publication gate exist on development only. GitHub manual-dispatch availability is unverified while master remains the default branch."
+        "The latest exact-head build-only Pages run 47694549010 is pending at source revision 939cd61c600679efeb2da44be1d154fa1d194070; no successful artifact, deployment, or public Pages route is verified."
       ],
-      "handoff": "ConstructorBots owns its construction contract and visitor experience; FSM_Execution remains the separate general workflow execution authority."
+      "handoff": "ConstructorBots owns domain discovery, implementation, tests, Pages source/workflow, and technical claims. StoryBuilder coordinates narrative continuity and visitor vocabulary. Workshop Forge introduces artifact/capability composition; FSM_COS composes declared capabilities; FSM_Execution owns general workflow execution authority. Navigation does not imply runtime dependencies."
     },
     {
       "id": "exchange-market-hall",
