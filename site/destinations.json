@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "bfecd50b491df70aadcf941e37a6f7a37c15c536",
+  "checkedRevision": "ea67c3b6a27e33e11d0a0367ae980edc316b7160",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -487,18 +487,18 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/REST_RELEASE_READINESS.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/coordination/StoryBuilderExperienceBrief.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/site/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/b2b96de17b9f76bb7136674665a9045d802d6694",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702009394",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702009081",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702009159",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702009423",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/565538b909b4303dba60dfd4fc30440f363781f2",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792241",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792214",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792269",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47702792639",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/43"
       ],
       "limitations": [
-        "Exact-head Build/Test #765, Package verification #753 (including clean-consumer validation), CiAi observation #301, and Pages artifact/contract validation #64 passed at source b2b96de17b9f76bb7136674665a9045d802d6694.",
+        "Exact-head Build/Test #769 passed 180 standard tests and 190 source-integrated tests with zero failures; Package verification #757, CiAi observation #305, and Pages artifact/contract validation #68 also passed at source 565538b909b4303dba60dfd4fc30440f363781f2.",
         "The Pages artifact was built and uploaded, but deployment was skipped; canonicalRoute remains null and no public destination is claimed.",
         "Live Azure execution, deterministic cross-repository dependency-hash resolution, end-to-end composition, and host activation remain open.",
-        "The repository has eight branches. Four are owner-deletion candidates and two are retained pending unique-content decisions. Sith #507 is a pre-publication branch-gate failure, not a development blocker.",
+        "The repository has eight branches. Four are owner-deletion candidates and two are retained pending unique-content decisions. Sith #511 is a pre-publication branch-gate failure, not a development blocker.",
         "No package publication, Pages deployment, branch deletion, or master modification has been performed."
       ],
       "handoff": "MicroBundleRepository owns immutable artifact bytes, portable identity, integrity verification, Experience artifact storage, and publication pointers. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its actual output contract is defined; no integration is claimed. FSM_COS owns capability composition; FSM_Execution owns general workflow execution authority; StoryBuilder owns narrative continuity and visitor coordination."
