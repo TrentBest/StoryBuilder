@@ -111,7 +111,7 @@
         "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "6026d462125025f6f4a1db7d96a2793550c23563"
+      "checkedRevision": "af61604e5b6ef35caa490f1b3fea332047af09b3"
     },
     {
       "id": "performance-laboratory",
