@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "36c7ab1a6da0fe105f41b3300f36a4bf943b6e4e",
+  "checkedRevision": "95695765189a61ca5c9480febf0626bb918f6c18",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -276,16 +276,16 @@
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/index.html",
         "https://github.com/TrentBest/StoryBuilder/issues/30",
-        "https://github.com/TrentBest/ConstructorBots/commit/620760abf5698276eff5f9fee6715571214fbd3d",
-        "https://github.com/TrentBest/ConstructorBots/actions/runs/47693797067",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/destination.json",
-        "https://github.com/TrentBest/ConstructorBots/blob/development/.github/workflows/pages-build.yml"
+        "https://github.com/TrentBest/ConstructorBots/blob/development/.github/workflows/pages-build.yml",
+        "https://github.com/TrentBest/ConstructorBots/commit/939cd61c600679efeb2da44be1d154fa1d194070",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/47694549010"
       ],
       "limitations": [
-        "The repository is public and has exactly the development and master branches. Its Construction Foundry identity remains a candidate pending source-backed domain discovery.",
         "The site is a conceptual five-station orientation model. No constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
-        "The exact-head Pages run 47693797067 is pending for source revision 620760abf5698276eff5f9fee6715571214fbd3d; no successful artifact build or deployment is yet verified.",
-        "The workflow's manual CiAi deployment gate exists on development only. GitHub manual-dispatch availability is unverified while master remains the default branch."
+        "The Execution identity remains a candidate pending source-backed domain discovery. The site is a conceptual five-station orientation model; no constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
+        "The exact-head Pages run 47694549010 is pending for source revision 939cd61c600679efeb2da44be1d154fa1d194070; no successful artifact build or deployment is yet verified.",
+        "The workflow's manual CiAi deployer and Sith pre-publication gate exist on development only. GitHub manual-dispatch availability is unverified while master remains the default branch."
       ],
       "handoff": "ConstructorBots owns its construction contract and visitor experience; FSM_Execution remains the separate general workflow execution authority."
     },
