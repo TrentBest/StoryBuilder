@@ -100,7 +100,8 @@
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47019183942",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925",
-        "https://github.com/TrentBest/StoryBuilder/issues/21"
+        "https://github.com/TrentBest/StoryBuilder/issues/21",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/fourfold-signal.html"
       ],
       "limitations": [
         "The Interaction Observatory is an implemented browser-side teaching prototype with a silent five-beat opening, Skip/Replay, semantic lifecycle inspection, local host-policy simulation, and simulated audio-source states. It does not execute the .NET assembly, access real devices, or authorize real operations; exact Pages artifact and browser validation are pending.",
@@ -108,10 +109,12 @@
         "Habitat 07 and the Audio Capture Lab are browser-side demonstrations. They do not execute the .NET package or implement production host authorization.",
         "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work; no native microphone adapter is claimed.",
         "The last confirmed Pages deployment is run #68 from an earlier documentation revision. The current Pages workflow builds on push/pull request but deploys only after manual dispatch on development with deploy=true; no new deployment is authorized.",
-        "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted."
+        "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted.",
+        "The Fourfold Signal is a self-contained browser game and source-to-semantic teaching exhibit; it does not load the compiled FSM_UserIO assembly or prove production adapter integration.",
+        "The exact-head Pages artifact and core build/test checks are still running for the new exhibit revision; no deployment is authorized."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "566ba21f816d3ed6d75b8ebfc4554525079c75e7"
+      "checkedRevision": "461537235803af82a94d8e67ff80802b9bc16000"
     },
     {
       "id": "performance-laboratory",
