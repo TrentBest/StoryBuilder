@@ -628,6 +628,33 @@
       ],
       "handoff": "SURPS owns sourcebook identities, roleplaying semantics, campaign composition, and shop interactions. StoryBuilder owns the shared narrative spine, continuity, and destination register; the browser page owns its local camera/caption/skip/replay behavior. Visualize and Renderer claims remain limited to independently demonstrated scene and representation paths.",
       "checkedRevision": "874bfbb81e6423c5e4b5f968c8fb60109138a02e"
+    },
+    {
+      "id": "neural-computation-lab",
+      "name": "NeuralNetworks — Neural Computation Lab",
+      "owner": "TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks",
+      "narrativeRole": "A specialist neural-computation instrument for inspecting bounded inference, numerical graph semantics, execution traces, and the boundary between computation and embodied authority.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Experience/EXPERIENCE_BRIEF.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/f17423715f6ac6cd43fbfc672556d976dc52a858",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47690866150",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/efb2b9557c624484ab04e9e4c977e0b2a89c3956",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/45781809556",
+        "https://github.com/TrentBest/StoryBuilder/issues/25",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
+      ],
+      "limitations": [
+        "The Pages artifact passed for source revision f17423715f6ac6cd43fbfc672556d976dc52a858, but its deployment job was skipped; no public deployment or live-route observation is claimed.",
+        "The browser Dense + ReLU fixture is a teaching calculator and does not invoke the .NET evaluator, a GPU backend, or Hermit.",
+        "The initial .NET evaluator passed 14 tests at efb2b9557c624484ab04e9e4c977e0b2a89c3956; the later joint-target proposal fixture is present in source but still needs exact-head .NET verification.",
+        "No GPU backend, training engine, recurrent/stateful evaluator, imported armature, physical simulation, or live Hermit controller is implemented.",
+        "FSM_COS composition, FSM_Execution lifecycle, Hermit authority, Gestures embodiment, and Physics outcomes are architectural boundaries or future handoffs, not verified end-to-end integrations."
+      ],
+      "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. FSM_COS may compose it; FSM_Execution may coordinate an actual evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures and Physics own any future embodiment and physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation."
     }
   ]
 }
