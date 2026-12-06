@@ -101,7 +101,9 @@
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47473013685",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47472947925",
         "https://github.com/TrentBest/StoryBuilder/issues/21",
-        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/fourfold-signal.html"
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/fourfold-signal.html",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47718817557",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47718817854"
       ],
       "limitations": [
         "The Interaction Observatory is an implemented browser-side teaching prototype with a silent five-beat opening, Skip/Replay, semantic lifecycle inspection, local host-policy simulation, and simulated audio-source states. It does not execute the .NET assembly, access real devices, or authorize real operations; exact Pages artifact and browser validation are pending.",
@@ -111,10 +113,11 @@
         "The last confirmed Pages deployment is run #68 from an earlier documentation revision. The current Pages workflow builds on push/pull request but deploys only after manual dispatch on development with deploy=true; no new deployment is authorized.",
         "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted.",
         "The Fourfold Signal is a self-contained browser game and source-to-semantic teaching exhibit; it does not load the compiled FSM_UserIO assembly or prove production adapter integration.",
-        "The exact-head Pages artifact and core build/test checks are still running for the new exhibit revision; no deployment is authorized."
+        "The exact-head Pages artifact and core build/test checks are still running for the new exhibit revision; no deployment is authorized.",
+        "At the recorded source revision d08777db2adba695f6ccdd6e55cfb50a6b3385fa, core build/test run #631 is still executing and Pages artifact run #107 is queued; these are candidate evidence links, not passing results."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "461537235803af82a94d8e67ff80802b9bc16000"
+      "checkedRevision": "d08777db2adba695f6ccdd6e55cfb50a6b3385fa"
     },
     {
       "id": "performance-laboratory",
