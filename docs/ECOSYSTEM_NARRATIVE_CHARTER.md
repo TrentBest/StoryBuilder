@@ -199,6 +199,8 @@ The destination register is a narrative index. It must not become a competing de
 
 Each repository chooses a setting that expresses its actual technology. The shared scene grammar is:
 
+The repository-specific opening cinematic and FPS/RPG navigation conventions are specified in the [Repository Cinematic and Navigation Contract](REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md). That contract complements this charter: StoryBuilder coordinates the narrative and visitor expectations; each repository owns its implementation and technical truth.
+
 1. **Threshold:** establish where the visitor has arrived, what they can do here, and how to return to the Workshop. Do not begin with a README-like explanation.
 2. **Encounter:** let the visitor see or try the distinctive capability in its natural context. The first meaningful interaction should reveal the product's purpose.
 3. **Understanding:** progressively expose what happened, why it happened, which domain records or algorithms caused it, and which repository owns each part.
