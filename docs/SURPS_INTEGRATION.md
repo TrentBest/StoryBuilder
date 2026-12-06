@@ -22,6 +22,7 @@ The goal is a world that is narratively coherent and governed by explicit, inspe
 | Composition/execution machinery | FSM_COS / FSM_Execution and selected host | Host assembles admitted capabilities and enforces runtime authorization |
 | Physical laws and simulation | Physics | Other systems consume domain-owned contracts without creating a competing physics model |
 | Narration companion | Hermit, within bounded permissions | May assist or narrate; does not adjudicate rules or accept consequential outcomes |
+| World facts, authorization, persistence, and consequential outcomes | The relevant domain and trusted host | StoryBuilder and SURPS record or reference outcomes within their respective authority |
 
 StoryBuilder's local `ExperienceDefinition` is a design record for an Experience or tool being built; it is not the canonical portable Experience definition. FSM_COS / FSM_Execution provide execution machinery, but do not own portable Experience identity or domain content.
 
@@ -68,6 +69,8 @@ The destinations have complementary roles:
 - [SURPS — The Living Game](https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/) introduces the roleplaying system, sourcebooks, rules, and playable demonstrations.
 
 Each repository owns its Pages artifact and technical claims. StoryBuilder Pages is a public static guide, not its interactive authoring server. SURPS Pages is a public static publication surface, not a trusted runtime. Neither site may expose referee-only facts, private workspace data, credentials, or secrets to the browser.
+
+StoryBuilder's Pages workflow builds and validates on ordinary pushes and pull requests. Its deployment job runs only for a manual dispatch on `development` with the explicit boolean input `deploy=true`; build permissions remain read-only, while Pages write and OIDC permissions are scoped to the deploy job.
 
 The repositories' Pages workflows remain authoritative. This coordination does not authorize a merge, release, or deployment.
 
