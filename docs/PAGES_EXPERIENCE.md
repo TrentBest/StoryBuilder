@@ -20,6 +20,10 @@ StoryBuilder also declares `.ciai/repository.json` using CiAi manifest v2. It re
 
 This is a consumer of CiAi's existing reusable artifact deployer. It is not evidence that the broader CiAi `WithPages` composition API, host adapter, exact deployment evidence, or durable last-known-good retention is complete. Those capabilities are tracked in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
 
+## Shared cinematic and navigation expectations
+
+Repository-specific opening cinematics and FPS/RPG interaction conventions are coordinated through the [Repository Cinematic and Navigation Contract](REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md). This static Pages artifact is not itself proof of a live 3D runtime, pathfinding, pointer capture, CreatorNetwork media playback, or Visualize/Renderer integration. Any such capability must be demonstrated and verified by its owning implementation.
+
 ## Evidence semantics
 
 The generated `build.json` identifies the exact source commit and Actions run that assembled the Pages artifact. It proves the provenance of this static site build. It does not prove:
