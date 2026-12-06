@@ -13,6 +13,7 @@ This roster is a coordination index, not a claim that the listed experiences or 
 | FSM_Dungeon | Enter a dungeon as a first-person visitor and learn the state-driven world by exploring it | FPS pilot candidate | Candidate only; not verified in this roster | Owning repository must confirm scene, controls, collision, interaction, build, and Pages evidence |
 | RPG pilot | Explore a traversable world and approach meaningful interactables | RPG / point-and-click | Repository and scene not selected | Select a world with real navigation and interaction semantics; prove reachable approach positions, no teleporting, and blocked-path feedback |
 | raWWar | Arrive at a starbase / cockpit environment and inspect the flight or landing mission | Domain-specific cockpit controls | Candidate only; not a generic FPS/RPG target | Owning repository must confirm autopilot, flight controls, approach corridor, pad interaction, and live-versus-illustrative elements |
+| SURPS | Enter a roleplaying world through its rules, sourcebooks, and playable scenario | Domain-specific tabletop / immersive scene controls | Documented cross-repository handoff; end-to-end runtime exchange unverified | See [SURPS Integration Boundary](SURPS_INTEGRATION.md); first proof is traceable sourcebook and campaign-event provenance |
 
 ## Shared visitor grammar
 
