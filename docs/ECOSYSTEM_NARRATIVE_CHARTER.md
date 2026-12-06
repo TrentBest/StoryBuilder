@@ -90,7 +90,7 @@ This is a starting orientation, not an exhaustive inventory or a replacement for
 | Data and persistence | FSM_Serialization, DataWarehouse | Preserve, organize, and retrieve structured state |
 | Application and interaction | AnyApp, WebApp, WebPage, GUI | Turn capabilities into usable applications and interfaces |
 | Visual expression | Renderer, Visualize, GUI.SVG | Present structured information and create visual experiences |
-| Creation and authorship | StoryBuilder, SURPS, Workshop, Gestures, SFX Studio | Author worlds, rules, interactions, and creative assets |
+| Creation and authorship | StoryBuilder, SURPS, Workshop, Gestures, SFX Studio | StoryBuilder composes narrative canon, history, and campaigns; SURPS supplies reusable roleplaying ontology, rules, sourcebooks, and adapters; the other studios contribute their owned creative capabilities |
 | Intelligence and participation | Hermit, SingularityBot, ServerApp | Build agents and interactive systems with bounded responsibilities |
 | Simulation and experiences | Physics, raWWar, FSM_Dungeon, SimpleDemos | Demonstrate systems in action through tangible experiences |
 | Governance and delivery | CiAi and ADP | Verify changes, coordinate development, and preserve human authority |
@@ -158,7 +158,7 @@ StoryBuilder issue [#21 — Shared coordination index / unified Workshop univers
 The canonical visitor journey is:
 
 1. **WebPage — The Workshop front door:** establish the overall identity and offer a small number of meaningful entrances.
-2. **StoryBuilder — The Archive:** explain the shared world, preserve continuity and provenance, and orient the visitor to the instruments.
+2. **StoryBuilder — The Archive:** explain the shared world, preserve continuity and provenance, and orient the visitor to the instruments, including the distinct SURPS roleplaying system.
 3. **Domain destinations:** visit the relevant city, studio, service, application, or laboratory. Each destination remains responsible for its own technical truth.
 4. **Gauntlet — The proving grounds:** inspect demonstrations and challenge claims with observable behavior.
 5. **CiAi — The evidence and governance layer:** inspect build, test, policy, and approval evidence that supports responsible change.
