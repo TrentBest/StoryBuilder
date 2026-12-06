@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "08325a5ef46283833d8552313339dc3135c6f4e2",
+  "checkedRevision": "992f2947819179f960df03619a6d201a3d3a75d5",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -111,7 +111,7 @@
         "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "271e09ba60f8fa0c761dabbb89f2f3b71cbb3ada"
+      "checkedRevision": "566ba21f816d3ed6d75b8ebfc4554525079c75e7"
     },
     {
       "id": "performance-laboratory",
