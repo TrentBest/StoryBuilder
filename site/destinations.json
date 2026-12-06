@@ -288,7 +288,8 @@
         "Its public Pages route is declared by the DataWarehouse README but was not independently verified as deployed during this coordination pass.",
         "The destination documents DataWarehouse-owned storage semantics; it does not claim GPU interop, persistence, concurrent mutation, or runtime integration with another repository."
       ],
-      "handoff": "DataWarehouse owns allocation, record storage, handle lifetime, tests, and performance evidence. StoryBuilder owns only the shared visitor narrative and destination index; navigation does not imply a package or runtime dependency."
+      "handoff": "DataWarehouse owns allocation, record storage, handle lifetime, tests, and performance evidence. StoryBuilder owns only the shared visitor narrative and destination index; navigation does not imply a package or runtime dependency.",
+      "checkedRevision": "e03ba27258c135eaf2f2f33dc96e86d0c42ef2be"
     },
     {
       "id": "warehouse-studio",
