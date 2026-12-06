@@ -609,15 +609,24 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/d83b411ae1f642e3a7407219508d4c703c6c88a0",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47628386310",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47628386512",
-        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7454460540"
+        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7454460540",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/d356ce0bfd3b8316fe9ffa078930fcba9e36ef4f",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/470c4172f25dd84833b0ca024153938666a4afc0",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/46637b0a8e65239e6aaaa092e9cb8f281c5d5e11",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/874bfbb81e6423c5e4b5f968c8fb60109138a02e",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47700881187",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47700881408",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47700881106",
+        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7464816345"
       ],
       "limitations": [
         "The silent 24-second 2D browser opening is implemented on development with five timed caption beats, skip/enter links, replay, and a reduced-motion fallback. Exact-head build/test run #294 and Pages artifact run #491 passed; deployment was skipped and the public route remains unverified.",
         "The opening uses the existing illustrated SVG with CSS pan/zoom. It is not a Visualize/Renderer-backed 3D or GPU cinematic, has no audio, and does not provide walkable 3D navigation.",
-        "The miniature/terrain display remains illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented."
+        "The miniature/terrain display remains illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented.",
+        "The latest development revision adds catalogue-derived filters for every category in the 103-entry, 15-category projection, removes literal escaped-newline artifacts from the SURPS landing page, and documents the browser-local tabletop draft lifecycle. Regression coverage and exact-head Build/Test, Pages artifact, and CiAi evidence runs are pending; the earlier verified revision remains d83b411ae1f642e3a7407219508d4c703c6c88a0."
       ],
       "handoff": "SURPS owns sourcebook identities, roleplaying semantics, campaign composition, and shop interactions. StoryBuilder owns the shared narrative spine, continuity, and destination register; the browser page owns its local camera/caption/skip/replay behavior. Visualize and Renderer claims remain limited to independently demonstrated scene and representation paths.",
-      "checkedRevision": "d83b411ae1f642e3a7407219508d4c703c6c88a0"
+      "checkedRevision": "874bfbb81e6423c5e4b5f968c8fb60109138a02e"
     }
   ]
 }
