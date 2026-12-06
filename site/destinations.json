@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "a17c9c906dddc68e926748f91d4245a5a827b243",
+  "checkedRevision": "352f2a49013b5761d7f415ad3d39afa9b0d28882",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -429,12 +429,18 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/54",
         "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7453591308",
         "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47622110695",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47622110947"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47622110947",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/pull/55",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47626308863",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47626308664",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47626308599",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47626308601",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47624684832"
       ],
       "limitations": [
         "The Primitive Lab is an interactive browser JavaScript/SVG experiment, not execution of the C# Visualize backend.",
-        "The indexed-instancing pixel proof is software Vulkan on Mesa llvmpipe only; it does not establish physical-GPU performance, depth testing, compute-to-render, AnyApp presentation, or a live Renderer-driven scene.",
-        "The cinematic and 3D exploration scene are proposed, not implemented. Pages artifact build/upload passed, but deployment was skipped and the public route is unverified."
+        "Indexed-instancing and depth-tested pixel proofs pass on Mesa llvmpipe software Vulkan; they do not establish physical-GPU performance, compute-to-render, AnyApp presentation, or a live Renderer-driven scene.",
+        "The five-beat Visualization Laboratory cinematic is implemented in open draft PR #55 and its Pages artifact passed exact-head validation, but it is not merged or deployed. The public route remains unverified; a 3D exploration runtime is not implemented."
       ],
       "handoff": "Visualize owns its domain-specific instrument/cockpit interaction and scene; Renderer owns upstream representation selection and resolved draw work. StoryBuilder owns shared beat vocabulary, continuity, and return-to-atlas semantics. Navigation is not runtime integration."
     },
