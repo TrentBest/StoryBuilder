@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "a2cf47f35b99ffcabb501c559a82d5d5438b3478",
+  "checkedRevision": "cac09b9bacdb061e86c1703a2c545c4c053186b7",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -239,13 +239,17 @@
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/DOMAIN_DISCOVERY.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/docs/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/ConstructorBots/blob/development/site/index.html",
-        "https://github.com/TrentBest/ConstructorBots/actions/runs/47693443334",
-        "https://github.com/TrentBest/StoryBuilder/issues/30"
+        "https://github.com/TrentBest/StoryBuilder/issues/30",
+        "https://github.com/TrentBest/ConstructorBots/commit/620760abf5698276eff5f9fee6715571214fbd3d",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/47693797067",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/site/destination.json",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/.github/workflows/pages-build.yml"
       ],
       "limitations": [
         "The repository is public and has exactly the development and master branches. Its Construction Foundry identity remains a candidate pending source-backed domain discovery.",
         "The site is a conceptual five-station orientation model. No constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
-        "The latest build-only Pages workflow is queued at development revision 66dacd853d4084f42d02d35ceae2b2b96cd41b05. Earlier attempts were cancelled; no successful artifact, deployment, or public Pages route is verified."
+        "The exact-head Pages run 47693797067 is pending for source revision 620760abf5698276eff5f9fee6715571214fbd3d; no successful artifact build or deployment is yet verified.",
+        "The workflow's manual CiAi deployment gate exists on development only. GitHub manual-dispatch availability is unverified while master remains the default branch."
       ],
       "handoff": "ConstructorBots owns domain discovery, implementation, tests, Pages source/workflow, and technical claims. StoryBuilder coordinates narrative continuity and visitor vocabulary. Handoffs to Workshop Forge, FSM_COS, and FSM_Execution are navigation only, not evidence of runtime dependencies."
     },
