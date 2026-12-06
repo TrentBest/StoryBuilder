@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "c6e4bde735aca946c3f7ad3ee221e08c2556fbc8",
+  "checkedRevision": "bfecd50b491df70aadcf941e37a6f7a37c15c536",
   "destinations": [
     {
       "id": "workshop-front-door",
