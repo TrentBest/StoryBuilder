@@ -542,7 +542,7 @@
         "The Behavior Control Room and cinematic source are integrated on FSM_API development; PRs #53 and #54 remain open/draft review records and are not merge records for the integrated source.",
         "The exact integrated .NET and Pages artifact validation passed at source checkpoint 900e0960297cf4faec05812e5c68e2a811d9ca92: 505/505 .NET 10 tests, zero build warnings/errors, all six target frameworks compiled, and zero DocFX InvalidFileLink warnings.",
         "Browser stations are pedagogical teaching models and do not execute the .NET FSM_API runtime or constitute benchmark evidence.",
-        "The current branch inventory has 34 refs: 23 are open-PR head branches and nine surplus branches have no open PR head reference. The exact-two-branch publication gate fails closed; no branches were deleted. No Pages deployment or live-route observation is claimed."
+        "The current branch inventory has 34 refs: 22 are open-PR head branches and 10 surplus branches have no open PR head reference. The superseded `fix/docfx-static-assets-and-source-links` branch is included in that unpaired set; PR #60 is closed, but the branch remains for owner-controlled cleanup. The exact-two-branch publication gate fails closed; no branches were deleted. No Pages deployment or live-route observation is claimed."
       ],
       "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, the local Control Room, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement, roster, and narrative continuity; the Performance Laboratory owns measured benchmark claims."
     },
