@@ -87,6 +87,9 @@ This is a starting orientation, not an exhaustive inventory or a replacement for
 |---|---|---|
 | State and deterministic behavior | FSM_API | Model and execute explicit state transitions |
 | Composition and system boundaries | FSM_COS, MicroBundleDomain | Compose independent capabilities without collapsing their ownership |
+| Remote capability exchange | FSM_REST | Describe and observe reusable REST operations while domain owners retain remote application meaning |
+| Construction and artifact formation (candidate) | ConstructorBots (provisional) | Investigate bounded, inspectable construction; the domain contract and first vertical slice remain unaccepted |
+| Private operator control plane | The (private) | Inspect and govern the repository estate behind the public Workshop; not a visitor destination or an implied execution/deployment authority |
 | Data and persistence | FSM_Serialization, DataWarehouse | Preserve, organize, and retrieve structured state |
 | Application and interaction | AnyApp, WebApp, WebPage, GUI | Turn capabilities into usable applications and interfaces |
 | Visual expression | Renderer, Visualize, GUI.SVG | Present structured information and create visual experiences |
