@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define the evidence boundary between a frozen manuscript edition, its visual/composition set, author approval, and the publication handoff. The code provides an explicit snapshot-bound decision attestation, an approved-handoff envelope, append-only workspace storage, and binary format-6 persistence. An interactive author review workflow and authenticated principal source remain outstanding.
+Define the evidence boundary between a frozen manuscript edition, its visual/composition set, author approval, and the publication handoff. The code provides an explicit snapshot-bound decision attestation, an approved-handoff envelope, append-only workspace storage, and binary format-7 persistence. The WebDemo now provides a first usable author-review desk; in-page candidate generation and an authenticated principal source remain outstanding.
 
 ## Existing guarantees
 
