@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sith-policy-${{ github.repository }}
@@ -155,14 +155,7 @@ jobs:
           </svg>
           SVG
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          event_deleted="$(jq -r '.deleted // false' "$GITHUB_EVENT_PATH")"
-          git add assets/sith-policy.svg assets/sith-policy.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh Sith policy evidence [skip ci]"
-            git push origin "HEAD:$TARGET_BRANCH"
-          fi
+          echo "This policy report is read-only; publication/deployment jobs perform their own fresh branch check."
 
           {
             echo "## Sith Policy: $status"
