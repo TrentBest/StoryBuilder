@@ -88,6 +88,7 @@
         "https://github.com/TrentBest/FSM_UserIO",
         "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/API_CONTRACTS.md",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/interaction-observatory.html",
         "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/PROJECT_OVERVIEW.md",
         "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/interaction-studio.html",
         "https://github.com/TrentBest/FSM_UserIO/blob/development/docs/demos/audio-capture-lab.html",
@@ -102,6 +103,7 @@
         "https://github.com/TrentBest/StoryBuilder/issues/21"
       ],
       "limitations": [
+        "The Interaction Observatory is an implemented browser-side teaching prototype with a silent five-beat opening, Skip/Replay, semantic lifecycle inspection, local host-policy simulation, and simulated audio-source states. It does not execute the .NET assembly, access real devices, or authorize real operations; exact Pages artifact and browser validation are pending.",
         "The published 0.1.0-alpha.1 NuGet package contains only SemanticIntent; the expanded interaction contracts remain development source and are not yet published.",
         "Habitat 07 and the Audio Capture Lab are browser-side demonstrations. They do not execute the .NET package or implement production host authorization.",
         "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work; no native microphone adapter is claimed.",
@@ -109,7 +111,7 @@
         "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "3a060379b1e3da5b0552e29b5e5c1edb7d5bc6cc"
+      "checkedRevision": "6026d462125025f6f4a1db7d96a2793550c23563"
     },
     {
       "id": "performance-laboratory",
