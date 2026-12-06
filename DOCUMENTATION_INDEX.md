@@ -9,8 +9,8 @@
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
 
 | If you want to... | Start here |
-| Learn the craft of composing a story, with examples and exercises | [Storycraft Workshop](docs/STORYCRAFT_WORKSHOP.md) |
 |---|---|
+| Learn the craft of composing a story, with examples and exercises | [Storycraft Workshop](docs/STORYCRAFT_WORKSHOP.md) |
 | Get a concise phone-friendly status review | [Phone Review Guide](docs/PHONE_REVIEW.md) |
 | Prepare the first public Alpha responsibly | [Alpha Release Checklist](docs/ALPHA_RELEASE_CHECKLIST.md) |
 | Understand the purpose and boundary | [README](README.md) |
