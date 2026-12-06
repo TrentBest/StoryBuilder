@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "d4e88120bfaaf3672826d256598c5bb251c488b6",
+  "checkedRevision": "a17c9c906dddc68e926748f91d4245a5a827b243",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -374,21 +374,22 @@
     },
     {
       "id": "fsm-api-behavior-laboratory",
-      "name": "FSM_API — Behavior Laboratory",
+      "name": "FSM_API — Behavior Control Room",
       "owner": "TrentBest/FSM_API",
-      "narrativeRole": "A focused instrument for modeling, advancing, and inspecting explicit state transitions, lifecycle timing, forced transitions, and independent machine instances.",
+      "narrativeRole": "The behavior engine control room for explicit state transitions, lifecycle timing, independent machine instances, and host-controlled ticks.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
-        "https://github.com/TrentBest/FSM_API/pull/51",
-        "https://github.com/TrentBest/StoryBuilder/issues/21"
+        "https://github.com/TrentBest/FSM_API/pull/53",
+        "https://github.com/TrentBest/FSM_API/pull/54",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
       ],
       "limitations": [
-        "The Behavior Laboratory is an open, unmerged pull-request candidate; its public Pages route has not been verified.",
-        "The browser demonstrations are pedagogical models and do not execute the .NET FSM_API runtime or constitute performance benchmarks.",
-        "The candidate Pages and .NET validation evidence belongs to the exact PR head and must be rechecked after integration."
+        "The Behavior Control Room and cinematic are open draft pull-request candidates; neither is merged or deployed.",
+        "Browser stations are pedagogical teaching models and do not execute the .NET FSM_API runtime or constitute benchmark evidence.",
+        "The candidate Pages and .NET validation evidence belongs to exact PR heads and must be rechecked after integration."
       ],
-      "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, and technical evidence. StoryBuilder owns shared visitor placement and narrative continuity; the Performance Laboratory owns measured benchmark claims."
+      "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement and narrative continuity; the Performance Laboratory owns measured benchmark claims."
     },
     {
       "id": "execution-workbench",
@@ -415,6 +416,45 @@
         "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed."
       ],
       "handoff": "Execution owns workflow lifecycle, task leases, correlation, cancellation, audit, handoff, and authoritative outcomes. FSM_API owns FSM mechanics; FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics."
+    },
+    {
+      "id": "visualization-laboratory",
+      "name": "Visualize — Visualization Laboratory",
+      "owner": "TrentBest/TheSingularityWorkshop.Visualize",
+      "narrativeRole": "A domain-specific instrument for inspecting structured geometry, instances, presentation backends, and bounded rendering evidence.",
+      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.Visualize/",
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/docs/STORYBUILDER_HANDOFF.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/54",
+        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7453591308",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47622110695",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47622110947"
+      ],
+      "limitations": [
+        "The Primitive Lab is an interactive browser JavaScript/SVG experiment, not execution of the C# Visualize backend.",
+        "The indexed-instancing pixel proof is software Vulkan on Mesa llvmpipe only; it does not establish physical-GPU performance, depth testing, compute-to-render, AnyApp presentation, or a live Renderer-driven scene.",
+        "The cinematic and 3D exploration scene are proposed, not implemented. Pages artifact build/upload passed, but deployment was skipped and the public route is unverified."
+      ],
+      "handoff": "Visualize owns its domain-specific instrument/cockpit interaction and scene; Renderer owns upstream representation selection and resolved draw work. StoryBuilder owns shared beat vocabulary, continuity, and return-to-atlas semantics. Navigation is not runtime integration."
+    },
+    {
+      "id": "surps-game-shop",
+      "name": "SURPS — The Adventure Is Waiting",
+      "owner": "TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem",
+      "narrativeRole": "An illustrated sourcebook shop and tabletop preparation experience where visitors discover authored worlds and assemble a tabletop draft.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/game-shop-cinematic-opening.md",
+        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7453600461"
+      ],
+      "limitations": [
+        "The shop has an illustrated interior, catalogue projection, shelf filtering, sourcebook inspection, and tabletop draft; the shop-specific cinematic is only an authored production brief.",
+        "The proposed opening is a 2D composition target, not a walkable 3D or GPU-rendered cinematic.",
+        "The miniature/terrain display is a future-facing visual glimpse, not selectable inventory; commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented."
+      ],
+      "handoff": "SURPS owns sourcebook identities, roleplaying semantics, campaign composition, and shop interactions. StoryBuilder owns the narrative spine and continuity; the experience host owns camera/input lifecycle and handoff. Visualize and Renderer capabilities must be claimed only when their scene and representation paths are demonstrated."
     }
   ]
 }
