@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "c4e58b23e3b2480d0c782873df2f99fa727fa6ae",
+  "checkedRevision": "a2cf47f35b99ffcabb501c559a82d5d5438b3478",
   "destinations": [
     {
       "id": "workshop-front-door",
@@ -186,12 +186,20 @@
       "owner": "TrentBest/TheSingularityWorkshop.FSM_COS",
       "narrativeRole": "The composition boundary that resolves and validates MicroBundle capabilities into a dependency-ordered RuntimeAssembly for a host.",
       "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/",
-      "readiness": "unverified",
+      "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS",
-        "https://github.com/TrentBest/StoryBuilder/issues/21"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development/docs/site",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/DOMAIN.md",
+        "https://github.com/TrentBest/StoryBuilder/issues/28",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47479133486"
       ],
-      "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation"
+      "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation",
+      "limitations": [
+        "A repository-owned static composition portal exists on development; the earlier Pages artifact build passed, but no current live public route or deployment was verified in this review.",
+        "The portal is explanatory; a cinematic and live RuntimeAssembly demonstration remain unverified.",
+        "Current development source is 99197eb9d7c49b1013595b38c9f6a03fbcaba73b; Sith policy currently fails because an additional fix branch remains."
+      ]
     },
     {
       "id": "capability-exchange",
@@ -199,7 +207,7 @@
       "owner": "TrentBest/TheSingularityWorkshop.FSM_REST",
       "narrativeRole": "Remote-operation boundary for describing REST operations, request bindings, transport, and responses.",
       "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.FSM_REST/",
-      "readiness": "implemented",
+      "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_REST",
         "https://github.com/TrentBest/StoryBuilder/issues/21",
@@ -211,7 +219,35 @@
       "relatedRoutes": [
         "https://trentbest.github.io/TheSingularityWorkshop.FSM_REST/operation.html",
         "https://trentbest.github.io/TheSingularityWorkshop.FSM_REST/composition.html"
+      ],
+      "limitations": [
+        "The owner-maintained site contains an offline teaching console, Operation Lab, Provider Hall, and Evidence Bench; this is not a live .NET runtime or live remote API demonstration.",
+        "An earlier Pages artifact build passed at source bf40c9ecb929caaee718a2754ce97269d2fedce3; the latest development revision cee062e3f0a8bffded0a900659b21aaf9b6e89d0 has a queued Pages build at run 47693193556. No deployment or live public-route verification is claimed.",
+        "The current branch inventory contains five branches. Package-consumer and Sith policy evidence remain unresolved; the current exact-revision workflows are still running."
       ]
+    },
+    {
+      "id": "construction-foundry",
+      "name": "ConstructorBots — Construction Foundry",
+      "owner": "TrentBest/ConstructorBots",
+      "narrativeRole": "Candidate construction domain exploring how bounded requests might become inspectable, validated artifacts through specialized responsibilities.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/ConstructorBots",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/README.md",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/docs/DOMAIN_DISCOVERY.md",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/docs/EXPERIENCE_BRIEF.md",
+        "https://github.com/TrentBest/ConstructorBots/blob/development/site/index.html",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/47693443334",
+        "https://github.com/TrentBest/StoryBuilder/issues/30"
+      ],
+      "limitations": [
+        "The repository is public and has exactly the development and master branches. Its Construction Foundry identity remains a candidate pending source-backed domain discovery.",
+        "The site is a conceptual five-station orientation model. No constructor API, construction runtime, automated test suite, autonomous fleet, or production artifact pipeline is verified.",
+        "The latest build-only Pages workflow is queued at development revision 66dacd853d4084f42d02d35ceae2b2b96cd41b05. Earlier attempts were cancelled; no successful artifact, deployment, or public Pages route is verified."
+      ],
+      "handoff": "ConstructorBots owns domain discovery, implementation, tests, Pages source/workflow, and technical claims. StoryBuilder coordinates narrative continuity and visitor vocabulary. Handoffs to Workshop Forge, FSM_COS, and FSM_Execution are navigation only, not evidence of runtime dependencies."
     },
     {
       "id": "exchange-market-hall",
