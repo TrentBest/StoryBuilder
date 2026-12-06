@@ -33,6 +33,12 @@ Archived repositories remain discoverable as historical Workshop material, but t
 
 Do not infer a successor from an archived repository's name or implementation. A replacement link belongs here only when the owning domain has identified and verified that relationship.
 
+## Shared worksite visual language
+
+GUI owns two reusable repository-state markers: the [Operational Mine](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/OPERATIONAL_REPOSITORY_MARKER.md) for active workstreams and the [Abandoned Mine](https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/ABANDONED_REPOSITORY_MARKER.md) for intentionally retired repositories. The Operational Mine is an identity/experience illustration, not a live health signal; exact-head build, test, deployment, and integration evidence must remain separate and explicit. The Abandoned Mine denotes preserved history, not a broken build.
+
+Use these as a coherent visual pair in the Workshop journey: active worksite doors feel alive and in motion; archived destinations feel quiet and sealed. StoryBuilder coordinates their placement and narrative meaning, while each repository owns its technical truth and status evidence.
+
 ## Shared visitor grammar
 
 1. A repository introduces its own purpose and identity.
