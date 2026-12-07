@@ -586,17 +586,17 @@
         "https://github.com/TrentBest/FSM_API/pull/54",
         "https://github.com/TrentBest/StoryBuilder/issues/26",
         "https://github.com/TrentBest/FSM_API/commit/ea20f90e7d4192644aaeb6e9f6752a58d249e871",
+        "https://github.com/TrentBest/FSM_API/commit/83ce7ac1109bfd9f4c655820aac1aec7c414f218",
         "https://github.com/TrentBest/FSM_API/actions/runs/47752285243",
         "https://github.com/TrentBest/FSM_API/actions/runs/47752285598",
         "https://github.com/TrentBest/FSM_API/actions/runs/47752285232"
       ],
       "limitations": [
         "The Behavior Control Room and five-beat cinematic are integrated on FSM_API development. PRs #53 and #54 remain open/draft review records, not merge records for the integrated source.",
-        "Exact-head .NET build/test/package and documentation jobs passed at ea20f90e7d4192644aaeb6e9f6752a58d249e871 (run #47752285243); no numeric test total is asserted. NuGet publication was skipped.",
-        "Exact-head Pages interactive behavior, DocFX, provenance, Jazz Hands, and artifact upload passed (run #47752285598). Publication and deployment were skipped; this is not a live-route observation.",
         "Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime or constitute benchmark evidence.",
-        "The live branch inventory is 28 refs: 22 open-PR heads and four unpaired historical refs in addition to development and master. Exact-two-branch publication remains blocked; the four unpaired refs are AddingUnitTests, RefactoringToHashBacking, WindowsFormsEditor, and fix/context-validity-execution-gate.",
-        "The integer runtime remains a separate implementation, but definition replacement is synchronous and removes existing handles; tick-atomic replacement and integer movement are not integrated. Draft PR #42 is divergent and is not a safe wholesale integration candidate."
+        "The validated source/evidence checkpoint ea20f90e7d4192644aaeb6e9f6752a58d249e871 passed exact-head .NET and Pages artifact validation (runs #47752285243 and #47752285598); a later documentation-only follow-up at 83ce7ac1109bfd9f4c655820aac1aec7c414f218 is committed and its exact-head workflows are pending. No numeric test total is asserted.",
+        "The live branch inventory is 28 refs: 22 open-PR heads and four unpaired historical refs in addition to development and master. The Sith evaluator completed, but the policy remains non-compliant; no deployment is authorized by that result.",
+        "The integer runtime remains a separate implementation, but definition replacement is synchronous and removes existing handles; tick-atomic replacement and integer movement are not integrated. Draft PR #42 is divergent (140 commits ahead / 134 behind the current development branch) and is not a safe wholesale integration candidate."
       ],
       "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, the local Control Room, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement, roster, and narrative continuity; the Performance Laboratory owns measured benchmark claims."
     },
