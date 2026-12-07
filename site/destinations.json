@@ -853,6 +853,12 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/edac4e207718c49ccbef6300d522fe9e4767ceef",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737503142",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/assets/neural-network-lesson.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/tests/neural-network-lesson.test.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/de30a272111ba6c1ea95f0ebcd6cd48b5efc8fb0",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47941888019",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/src/FsmNeuralNetworks/NeuralGraph.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/tests/FsmNeuralNetworks.Tests/EvaluatorTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/assets/neural-network-lesson.mjs",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/tests/neural-network-lesson.test.mjs"
       ],
       "limitations": [
@@ -864,10 +870,12 @@
         "The CPU reference operation set is Input, Dense, ReLU, Sigmoid, Tanh, and element-wise Add. Sigmoid/Tanh are inference-only; no gradients, backpropagation, or training are implemented.",
         "Sigmoid uses a sign-split logistic calculation to avoid exponential overflow for large finite inputs; Tanh uses binary64 Math.Tanh. Both consume/produce same-width tensors and are included in finite work, cancellation, duration, and trace budgets.",
         "The browser Dense + ReLU teaching calculator includes a separate JavaScript activation lens for ReLU, Sigmoid, and Tanh; its Node tests are independent of the .NET evaluator and do not prove .NET runtime execution.",
-        "Pages artifact run #102 passed source revision edac4e207718c49ccbef6300d522fe9e4767ceef, including browser activation tests and activation-lens artifact checks; deployment was skipped."
+        "Pages artifact run #102 passed source revision edac4e207718c49ccbef6300d522fe9e4767ceef, including browser activation tests and activation-lens artifact checks; deployment was skipped.",
+        "The CPU reference now includes SoftmaxNode as a fixed-width whole-vector operation using max-shifted exponentiation and three-pass work accounting. Exact .NET run #23 passed 23/23 tests at de30a272111ba6c1ea95f0ebcd6cd48b5efc8fb0; coverage includes uniform and extreme finite logits, normalization, trace consistency, and budget rejection.",
+        "The browser activation lens now includes a separate JavaScript Softmax probability comparison with Node tests. It is a teaching calculation, not execution of the .NET SoftmaxNode."
       ],
       "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. FSM_COS may compose it; FSM_Execution may coordinate an actual evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures and Physics own any future embodiment and physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation.",
-      "checkedRevision": "b7f8385688c72aeb7ab5d95e182bc69455ea0ca6"
+      "checkedRevision": "de30a272111ba6c1ea95f0ebcd6cd48b5efc8fb0"
     },
     {
       "id": "grammarai-structure-engine",
