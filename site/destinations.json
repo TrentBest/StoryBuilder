@@ -737,16 +737,28 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47764003476",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47764003751",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47764003481",
-        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7473857689"
+        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7473857689",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/d8d4eef3e9398321215e4c2486cc5ceccaafb85a",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/tree/d8d4eef3e9398321215e4c2486cc5ceccaafb85a/samples/SurpsCatalogueSceneProof",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/d8d4eef3e9398321215e4c2486cc5ceccaafb85a/docs/catalogue-driven-shop-scene.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47767268303",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47767268065",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47766381766",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Renderer/commit/139cfc934d973fb3537734ef7e4d8b64e42d68c3",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/commit/2b733080cf2821082e55af81bcc173954f3c1dc7",
+        "https://github.com/TrentBest/FSM_API/commit/c4c8d6a626b6f94ee170a7ce31775c50d8339368",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/fb7000bcc3cddbc6c457140ee981efee1bf4de44",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/15c86ce6956af52f9f6070a2096fb19cf46f020f"
       ],
       "limitations": [
         "The silent 24-second illustrated 2D browser opening remains implemented with five timed caption beats, skip/enter links, replay, and reduced-motion fallback. It is not a Visualize/Renderer-backed 3D or GPU cinematic, has no audio, and does not provide walkable 3D navigation.",
         "The 103-entry, 15-category catalogue now generates its filters from the canonical projection. The tabletop draft remains browser-local and JSON-exportable; save failures are surfaced, and restore rehydrates selected books by canonical catalogue ID rather than trusting stale stored presentation data.",
-        "Exact-head validation at 22a0d138a302c510521ff66335000fbeb62d3f5b passed Build/Test #303, Pages artifact assembly #507, and CiAi evidence #626. The Pages deploy job was skipped; the public route remains unverified. The generated artifact includes the existing Visualize tactical-map proof, but SURPS does not yet own a catalogue-backed Renderer/Visualize shop-scene integration.",
-        "Miniature/terrain displays remain illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented. The public Pages route remains unverified because deployment was skipped."
+        "Exact-head Pages artifact run 47767268303 at SURPS revision d8d4eef3e9398321215e4c2486cc5ceccaafb85a and CiAi evidence run 47767268065 passed. The generated exhibit contains 103 sourcebook entities, 104 typed resources, and 103 ordered draw commands. Its manifest records exact SURPS, Renderer, Visualize, FSM_API, ProtocolAi, and MicroBundleDomain commits. The Pages deploy job was skipped; the public route remains unverified.",
+        "Miniature/terrain displays remain illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented. The public Pages route remains unverified because deployment was skipped.",
+        "The catalogue-driven shop scene uses Visualize SvgVisualizerBackend (CPU/static SVG). It is not a GPU proof, walkable 3D shop, or interactive spatial host; rendering sourcebooks does not imply purchase, stock, ownership, or rule activation."
       ],
-      "handoff": "SURPS owns sourcebook identities, roleplaying semantics, campaign composition, and shop interactions. StoryBuilder owns the shared narrative spine, continuity, and destination register; the browser page owns its local camera/caption/skip/replay behavior. The existing Renderer → Visualize adapter proof is a verified Workshop pattern, but SURPS has not yet generated its own catalogue-backed scene through that path. Visualize output remains CPU/static SVG unless a separate device-backed proof is cited.",
-      "checkedRevision": "22a0d138a302c510521ff66335000fbeb62d3f5b"
+      "handoff": "SURPS owns sourcebook identities, roleplaying semantics, campaign composition, shop interactions, and the process-local SceneSession authority. The generated exhibit now maps the canonical catalogue through Renderer RenderSceneSnapshot/RenderFrame and Visualize RendererFrameAdapter to a CPU/static SVG backend, preserving entity/resource provenance. StoryBuilder owns the shared narrative spine, continuity, and destination register; navigation is not a runtime integration or deployment claim.",
+      "checkedRevision": "d8d4eef3e9398321215e4c2486cc5ceccaafb85a"
     },
     {
       "id": "neural-computation-lab",
