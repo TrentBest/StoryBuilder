@@ -18,10 +18,18 @@ StoryBuilder owns story semantics and authoring. Experiences owns reusable Exper
 
 ## Verification
 
-The `StoryBuilder.StoryForge.Tests` project carries the temporal-model and query-engine tests migrated from the former Experiences placement. The source migration is additive at this stage: the original project remains in Experiences until the StoryBuilder-owned build/test path is green and downstream references have been reconciled.
+The implementation and tests have been relocated to `src/StoryBuilder.StoryForge` and `tests/StoryBuilder.StoryForge.Tests`. The former Experiences project and tests have been removed from its solution and CI; `src/StoryForge/README.md` in Experiences is only a migration pointer. The ownership migration is complete, but the end-to-end product integration is not. See [Story Forge ownership and migration](../../docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md) for the remaining acceptance gates.
 
 ## Canonical workspace integration
 
-StoryBuilder.Core remains the canonical owner of event, timeline, manuscript, character, scene, and source records. `StoryWorkspaceTemporalProjection` builds a read-only query index from canonical workspace events using an explicit coordinate resolver; it does not persist a second event graph. Unresolved and approximate textual dates are not guessed. Workspace persistence remains in StoryBuilder.Persistence using FSM_Serialization.
+StoryBuilder.Core remains the canonical owner of event, timeline, manuscript, character, scene, and source records. `StoryWorkspaceTemporalProjection` builds a read-only query index from canonical workspace events using an explicit coordinate resolver; it does not persist a second event graph. Unresolved and approximate textual dates are not guessed. The projection currently covers canonical workspace events only; standalone Story Forge `EntityStateFact` and `PublishedEdition` records are not yet part of the workspace persistence model. Workspace persistence remains in StoryBuilder.Persistence using FSM_Serialization.
+
+## Current integration boundary
+
+- The temporal model and query engine are StoryBuilder-owned and tested as a separate net10.0 project.
+- The canonical workspace projection is read-only and requires the host to supply a reliable numeric coordinate mapping.
+- Story Forge's standalone temporal records and publication-coverage snapshots are not yet serialized by `StoryWorkspaceBinaryDocument`.
+- The native AnyApp dispatcher is not yet wired to the expanded event/passage command IDs; complete create → link → save → restart → query verification remains an open integration gate.
+- Do not describe repository relocation, a query index, or a passing package test as a complete AnyApp runtime workflow.
 
 See [StoryWorkspaceTemporalProjection](StoryWorkspaceTemporalProjection.md) and its tests.
