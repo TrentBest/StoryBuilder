@@ -55,6 +55,12 @@ The `Author` properties on `ManuscriptEdition` and `PublishedBookEdition` are cu
 
 Profiles disclosure is not authorization. Workspace access, editing, campaign participation, and publication require independent host authorization. Private claims, canonical identity links, external identity bindings, credentials, and access records must remain outside StoryBuilder workspaces and published editions. Core, persistence, MicroBundle, and standalone consumers remain Profiles-independent. See [Profiles Integration Boundary](PROFILES_INTEGRATION_BOUNDARY.md) for the host contract and currently unimplemented integration gates.
 
+## Story Forge temporal query boundary
+
+StoryBuilder.StoryForge is a separate, StoryBuilder-owned temporal query package. It provides named story-time coordinates and half-open ranges, provenance- and certainty-aware event/state assertions, exact-coordinate queries, proposal filtering, and conflict reporting. Its `StoryWorkspaceTemporalProjection` reads canonical `StoryWorkspace.Events` into a derived query index only when the host supplies an explicit numeric coordinate resolver for an existing timeline. Human-authored or approximate date text is not parsed or guessed.
+
+This projection currently includes canonical workspace events, participants, and source provenance; it does not project workspace entity-state facts. The standalone Story Forge `EntityStateFact`, `PublicationCoverage`, and `PublishedEdition` records are not currently members of `StoryWorkspace` and are not serialized by the `SBW1` workspace document. The query index is not a second canonical store. Persistence round-trip coverage for these standalone temporal records and the complete AnyApp command-dispatch workflow remain open integration work; see [Story Forge ownership and migration](STORY_FORGE_OWNERSHIP_AND_MIGRATION.md).
+
 ## Identity and persistence
 
 Relationships are stored as stable record IDs, not as copied prose. A section's `EventIds` and a beat's event references let tools inspect where an event is portrayed without making the manuscript the authority on world history. Timeline IDs likewise identify timeline records; presentation order and approximate placement should not be mistaken for a precise global chronology.
