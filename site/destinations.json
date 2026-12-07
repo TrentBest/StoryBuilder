@@ -576,14 +576,16 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Physics/tree/development/site",
         "https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/docs/PHYSICS_PAGES_EXPERIENCE.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/.github/workflows/physics-pages.yml",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/53"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/53",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/actions/runs/47722016623",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Physics/actions/runs/47722016819"
       ],
       "limitations": [
-        "The static Physics observatory and evidence-validation workflow exist on development, but the public route and current live deployment were not independently verified in this coordination pass.",
-        "The current site reads checked-in run records generated and validated against Physics source; its browser presentation is not itself the authoritative solver.",
-        "Browser/device validation remains an outstanding check in the Physics experience documentation."
+        "The five-beat arrival and exact-head source/Pages checks passed at source head 918da66, but later documentation-only updates to inventory the single-bristle cantilever and mass-accounted deposition observation await fresh CI.",
+        "The browser visual is conceptual observatory artwork, not a live 3D scene or browser-side physical solver; the proof beat links to a source-generated vertical-cannon run.",
+        "The public route and current live deployment have not been independently verified; browser/device validation remains open."
       ],
-      "handoff": "Physics owns physical model semantics, numerical assumptions, source-generated records, tests, and scientific limits; StoryBuilder owns narrative placement and continuity. Continue to Renderer/Visualize only where their own output and integration evidence is verified."
+      "handoff": "Physics owns physical model semantics, numerical assumptions, source-generated records, tests, and scientific limits. StoryBuilder owns narrative placement and visitor continuity; continue to Renderer/Visualize only where their output and integration evidence is verified. No deployment is claimed."
     },
     {
       "id": "fsm-api-behavior-laboratory",
