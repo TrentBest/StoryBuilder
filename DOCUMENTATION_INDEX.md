@@ -7,7 +7,7 @@
 - [Repository Experience Brief Template](docs/REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.md) — owner-reviewed brief for each repository's cinematic, controls, accessibility, technical truth, and Pages evidence.
 - [Ecosystem Story Vision](docs/ECOSYSTEM_STORY_VISION.md) — comprehensive review draft for the shared Workshop universe, repository roles, visitor journey, evidence boundaries, and cross-repository coordination.
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
-- [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md) and [StoryForge package guide](src/StoryBuilder.StoryForge/README.md) — temporal records, explicit-coordinate projection, query semantics, migration status, and remaining persistence/AnyApp integration gates.
+- [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), and [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md) — temporal records, exact-coordinate queries, versioned temporal-record persistence, and the remaining workspace/AnyApp integration gates.
 
 | If you want to... | Start here |
 |---|---|
