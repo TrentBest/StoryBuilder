@@ -45,11 +45,14 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/45644fa18fd90a13700d00a86aaabe5a0dc20ffb/recipes/loadout.recipe.json",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/45644fa18fd90a13700d00a86aaabe5a0dc20ffb/src/SingularityWorkshop.GameSystems/Recipes/RecipeManifestValidator.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47755264339",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47755264402"
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47755264402",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/commit/91d47f2a0131fdcdf001b4d467e6833b6b01c3f4",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47939237763",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47939237721"
       ],
       "limitations": [
         "The loadout interaction in the browser is a teaching fixture; it does not execute the C# runtime or mutate an Experience's authoritative state.",
-        "Previous exact-head CI passed 42/42 tests and Pages artifact validation passed at bc61574369fabf48b52d2bf962865565cabb3d4b. Latest source revision 45644fa18fd90a13700d00a86aaabe5a0dc20ffb adds the 1.0.0 recipe schema, structural validator, and three concrete manifests; exact-head CI is queued and Pages artifact validation is pending, so no pass is claimed for this revision.",
+        "The current exact-head revision 91d47f2a0131fdcdf001b4d467e6833b6b01c3f4 passes .NET CI with 50/50 tests and Pages artifact validation; the 6,876-byte gamesystems-pages artifact is available from run 47939237721 and expires 2026-12-14. Artifact validation is not deployment.",
         "Implemented mechanics currently cover inventory stacks and identified instances, shared mass/volume capacity, inventory transfers, equipment slots with tag-intersection compatibility, identity-aware assignments, and atomic local loadout transitions.",
         "Warlords Unit Composition, richer equipment constraints (handedness, size, training, ammunition), functional modifiers, cosmetic separation, derived-stat provenance, and an Experience-owned adapter remain unimplemented.",
         "Experiences PR #63 is an open draft for the Warlords domain and is not merged; no GameSystems-to-Experiences runtime integration is claimed.",
@@ -57,7 +60,7 @@
         "The repository is currently public although GameSystems issue #1 retains a private-for-now repository guardrail; visibility has not been changed."
       ],
       "handoff": "GameSystems owns reusable mechanics, recipe contracts, deterministic behavior, and tests. Experiences owns world-specific rules, balance, narrative, and authoritative composition. StoryBuilder owns shared narrative continuity and destination placement. Gauntlet owns adversarial proving trials. The Playfield Gate links these institutions but does not claim runtime integration or shared ownership.",
-      "checkedRevision": "45644fa18fd90a13700d00a86aaabe5a0dc20ffb"
+      "checkedRevision": "91d47f2a0131fdcdf001b4d467e6833b6b01c3f4"
     },
     {
       "id": "workshop-front-door",
