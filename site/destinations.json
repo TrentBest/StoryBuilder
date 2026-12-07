@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "c9e74e761a8fd181b293e37d7741cb1480af49d7",
+  "checkedRevision": "06f36b7029dd776f9f13edcc2d2fab8d8c0c44df",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -788,7 +788,15 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/3204fdc2f683cfedb1b8be33ee5b53bd63e52725",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47930990382",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47931080964",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47931082185"
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47931082185",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/06f36b7029dd776f9f13edcc2d2fab8d8c0c44df",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/06f36b7029dd776f9f13edcc2d2fab8d8c0c44df/src/TheSingularityWorkshop.SURPS.Core/SceneSession.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/06f36b7029dd776f9f13edcc2d2fab8d8c0c44df/tests/TheSingularityWorkshop.SURPS.Tests/SceneSessionTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/06f36b7029dd776f9f13edcc2d2fab8d8c0c44df/docs/interactive-tabletop-lifecycle.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/06f36b7029dd776f9f13edcc2d2fab8d8c0c44df/docs/nested-map-experiences.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47939345863",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47939346346",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47939345914"
       ],
       "limitations": [
         "The silent 24-second illustrated 2D browser opening remains implemented with five timed caption beats, skip/enter links, replay, and reduced-motion fallback. It is not a Visualize/Renderer-backed 3D or GPU cinematic, has no audio, and does not provide walkable 3D navigation.",
@@ -796,10 +804,11 @@
         "Exact-head validation at SURPS revision 396cba2f5fd10da77353a37089c7db740d4c44de passed Build/Test run 47767983492, Pages artifact run 47767984072, and CiAi evidence run 47767983457. The generated exhibit contains 103 sourcebook entities, 104 typed resources, and 103 ordered draw commands. Its manifest records exact SURPS, Renderer, Visualize, FSM_API, ProtocolAi, and MicroBundleDomain commits. SceneSession construction rejects cyclic parent graphs while allowing self-parented world roots. The Pages deploy job was skipped; the public route remains unverified.",
         "Miniature/terrain displays remain illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented. The public Pages route remains unverified because deployment was skipped.",
         "The catalogue-driven shop scene uses Visualize SvgVisualizerBackend (CPU/static SVG). It is not a GPU proof, walkable 3D shop, or interactive spatial host; rendering sourcebooks does not imply purchase, stock, ownership, or rule activation.",
-        "A new in-memory HostedMapGraph now gives maps stable IDs, preserves child-map feature detail and coordinate space, and keeps parent-surface placement on a separate hosted-map link. It rejects duplicate identities, missing references, self-hosting, recursive nesting, and invalid placements. Source commit 5b26648293ec0fb5f1999b63c59d80c40a444755 passed the .NET build/test workflow (run 47930990382); the exact final documentation head 3204fdc2f683cfedb1b8be33ee5b53bd63e52725 is still undergoing exact-head validation. The graph is not yet connected to an active map-navigation host, durable persistence, miniature selection/placement, character-sheet editing, or physical book handling."
+        "At SURPS revision 06f36b7029dd776f9f13edcc2d2fab8d8c0c44df, SceneSession now supports adjudicated take/place, book open/close, and forward/backward paired-page turning with revision checks and observer-scoped projections. The .NET build/test workflow run 47939345863 passed after correcting the test to respect hidden-inventory projection. This remains an in-memory scene authority; durable persistence, transport, physical hand tracking, page content/assets, miniature selection/placement, and full inventory/equipment remain future work.",
+        "The exact-head Pages artifact run 47939346346 did not complete: its K-17 scene-flow generation failed while compiling the checked-out Visualize/FSM_API development dependency because FSMHandle lacks HasExitedCurrentState. This is a cross-repository dependency compatibility failure, not a SURPS SceneSession test failure. No deployment is claimed; canonical route remains null."
       ],
-      "handoff": "SURPS owns sourcebook and character-sheet semantics, map identities, nested-map relationships, campaign composition, and revisioned scene interaction authority. HostedMapGraph separates a child's complete map data from the compact placement and label by which its parent presents that child; the child ID remains the navigation/inspection key. SceneSession remains the in-memory scene-intent authority. The current Renderer/Visualize catalogue exhibit is a CPU/static SVG proof, not an interactive 3D tabletop host. StoryBuilder owns shared narrative continuity, visitor journey, and destination placement; navigation is not runtime integration or deployment evidence.",
-      "checkedRevision": "3204fdc2f683cfedb1b8be33ee5b53bd63e52725"
+      "handoff": "SURPS owns sourcebook and character-sheet semantics, map identities, nested-map relationships, campaign composition, and revisioned scene interaction authority. HostedMapGraph preserves child-map identity and detail behind parent-surface placement. SceneSession now adjudicates take/place and book open/close/paired-page turns, while the host retains persistence, transport, and purchase authority. The current Renderer/Visualize catalogue exhibit remains a CPU/static SVG proof, not an interactive 3D tabletop host. StoryBuilder owns shared narrative continuity, visitor journey, and destination placement; navigation is not runtime integration or deployment evidence.",
+      "checkedRevision": "06f36b7029dd776f9f13edcc2d2fab8d8c0c44df"
     },
     {
       "id": "neural-computation-lab",
