@@ -752,9 +752,10 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/STRUCTURAL_SCHEMA.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/OBSERVER_GRAMMAR.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/AI_EXCHANGE.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/c08faa4131b02b2cb345d332f2df357aa9f9dfb0",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/22",
-        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_STORY_VISION.md"
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_STORY_VISION.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/a5712120247fac608aea2a2be2a7cd3ddd654cc5"
       ],
       "limitations": [
         "The GrammarAi portal is a static, interactive teaching surface. Its accepted/rejected shapes are illustrative structural examples, not a live parser, compiler, provider adapter, or execution path.",
@@ -763,7 +764,7 @@
         "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration."
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural validation. ProtocolAi owns vocabulary identity and meaning; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host and FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns the destination's narrative placement and continuity; navigation is not integration.",
-      "checkedRevision": "c08faa4131b02b2cb345d332f2df357aa9f9dfb0"
+      "checkedRevision": "ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331"
     }
   ]
 }
