@@ -58,7 +58,7 @@
       ],
       "limitations": [
         "The loadout interaction in the browser is a teaching fixture; it does not execute the C# runtime or mutate an Experience's authoritative state.",
-        "The catalog resolver implementation at a3d5074f0b9c584a2e9bf1a0875fc51816600138 passes .NET CI with 55/55 tests and Pages artifact validation (6,877-byte gamesystems-pages artifact). Documentation-only follow-up d15e94737628c8d2c7e171b1e42869c7fc0b1871 aligns the StoryBuilder coordination record; exact-head CI and Pages checks for that documentation revision are pending.",
+        "The current exact-head revision d15e94737628c8d2c7e171b1e42869c7fc0b1871 passes .NET CI with 55/55 tests and Pages artifact validation; the 6,872-byte gamesystems-pages artifact is available from run 47939897139 and expires 2026-12-14. Artifact validation is not deployment.",
         "Implemented mechanics currently cover inventory stacks and identified instances, shared mass/volume capacity, inventory transfers, equipment slots with tag-intersection compatibility, identity-aware assignments, and atomic local loadout transitions.",
         "Warlords Unit Composition, richer equipment constraints (handedness, size, training, ammunition), functional modifiers, cosmetic separation, derived-stat provenance, and an Experience-owned adapter remain unimplemented.",
         "Experiences PR #63 is an open draft for the Warlords domain and is not merged; no GameSystems-to-Experiences runtime integration is claimed.",
