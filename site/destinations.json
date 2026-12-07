@@ -582,21 +582,21 @@
       "evidence": [
         "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/FSM_API/blob/development/Documentation/FSM_API_2.0.0_EVIDENCE.md",
-        "https://github.com/TrentBest/FSM_API/commit/5a01f2db3a34cbf90fbba236d9206787219eff37",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47721467245",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47721467661",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47721467390",
         "https://github.com/TrentBest/FSM_API/pull/53",
         "https://github.com/TrentBest/FSM_API/pull/54",
-        "https://github.com/TrentBest/StoryBuilder/issues/26"
+        "https://github.com/TrentBest/StoryBuilder/issues/26",
+        "https://github.com/TrentBest/FSM_API/commit/ea20f90e7d4192644aaeb6e9f6752a58d249e871",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47752285243",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47752285598",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47752285232"
       ],
       "limitations": [
-        "The Behavior Control Room and cinematic source are integrated on FSM_API development. PRs #53 and #54 remain open/draft review records, not merge records for the integrated source.",
-        "Exact-head .NET build/test/package validation #47721467245 and Pages artifact validation #47721467661 passed on 5a01f2db3a34cbf90fbba236d9206787219eff37. No numeric test total is asserted in the refreshed evidence because the accessible run summary did not expose one.",
-        "The Pages artifact passed DocFX and artifact validation; the deployment job and exact-two-branch publication check were skipped. This is not a deployment or live-route observation.",
+        "The Behavior Control Room and five-beat cinematic are integrated on FSM_API development. PRs #53 and #54 remain open/draft review records, not merge records for the integrated source.",
+        "Exact-head .NET build/test/package and documentation jobs passed at ea20f90e7d4192644aaeb6e9f6752a58d249e871 (run #47752285243); no numeric test total is asserted. NuGet publication was skipped.",
+        "Exact-head Pages interactive behavior, DocFX, provenance, Jazz Hands, and artifact upload passed (run #47752285598). Publication and deployment were skipped; this is not a live-route observation.",
         "Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime or constitute benchmark evidence.",
-        "The live branch inventory has 34 refs: 22 open-PR head branches and 10 unpaired refs in addition to development and master. The exact-two-branch publication gate remains closed; no branches were deleted.",
-        "The integer runtime is implemented as a separate representation, but definition replacement is currently immediate rather than tick-atomic. The fuller mutation contract in draft PR #42 has not been integrated or validated against current development."
+        "The live branch inventory is 28 refs: 22 open-PR heads and four unpaired historical refs in addition to development and master. Exact-two-branch publication remains blocked; the four unpaired refs are AddingUnitTests, RefactoringToHashBacking, WindowsFormsEditor, and fix/context-validity-execution-gate.",
+        "The integer runtime remains a separate implementation, but definition replacement is synchronous and removes existing handles; tick-atomic replacement and integer movement are not integrated. Draft PR #42 is divergent and is not a safe wholesale integration candidate."
       ],
       "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, the local Control Room, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement, roster, and narrative continuity; the Performance Laboratory owns measured benchmark claims."
     },
