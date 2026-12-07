@@ -649,16 +649,23 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47700881187",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47700881408",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47700881106",
-        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7464816345"
+        "https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7464816345",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/ed9b7f7b196d234c392e9b52139c423f5ea356d9",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/ccc2e63c6d5ea9b3baff3b4c851d62624fefc343",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/commit/89dd253230b2288f8326c81cd169d7e890e9fd42",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47726636265",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47726636060",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47726631176",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/actions/runs/47726631177"
       ],
       "limitations": [
-        "The silent 24-second 2D browser opening is implemented on development with five timed caption beats, skip/enter links, replay, and a reduced-motion fallback. Exact-head build/test run #294 and Pages artifact run #491 passed; deployment was skipped and the public route remains unverified.",
-        "The opening uses the existing illustrated SVG with CSS pan/zoom. It is not a Visualize/Renderer-backed 3D or GPU cinematic, has no audio, and does not provide walkable 3D navigation.",
-        "The miniature/terrain display remains illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented.",
-        "The latest development revision adds catalogue-derived filters for every category in the 103-entry, 15-category projection, removes literal escaped-newline artifacts from the SURPS landing page, and documents the browser-local tabletop draft lifecycle. Regression coverage and exact-head Build/Test, Pages artifact, and CiAi evidence runs are pending; the earlier verified revision remains d83b411ae1f642e3a7407219508d4c703c6c88a0."
+        "The silent 24-second illustrated 2D browser opening remains implemented with five timed caption beats, skip/enter links, replay, and reduced-motion fallback. It is not a Visualize/Renderer-backed 3D or GPU cinematic, has no audio, and does not provide walkable 3D navigation.",
+        "The 103-entry, 15-category catalogue now generates its filters from the canonical projection. The tabletop draft remains browser-local and JSON-exportable; save failures are surfaced, and restore rehydrates selected books by canonical catalogue ID rather than trusting stale stored presentation data.",
+        "Exact-head validation at 874bfbb81e6423c5e4b5f968c8fb281c5d5e11? The catalogue/filter/docs revision 874bfbb81e6423c5e4b5f968c8fb281c5d5e11 passed Build/Test, Pages artifact assembly, and CiAi evidence; deploy was skipped. The subsequent defensive draft-storage revision 89dd253230b2288f8326c81cd169d7e890e9fd42 has fresh Build/Test, Pages, and CiAi workflows running; do not promote this later revision to verified until those runs complete.",
+        "Miniature/terrain displays remain illustrative, not selectable inventory. Commerce, checkout, ownership, multiplayer, and persistent shared campaigns are not implemented. The public Pages route remains unverified because deployment was skipped."
       ],
       "handoff": "SURPS owns sourcebook identities, roleplaying semantics, campaign composition, and shop interactions. StoryBuilder owns the shared narrative spine, continuity, and destination register; the browser page owns its local camera/caption/skip/replay behavior. Visualize and Renderer claims remain limited to independently demonstrated scene and representation paths.",
-      "checkedRevision": "874bfbb81e6423c5e4b5f968c8fb60109138a02e"
+      "checkedRevision": "89dd253230b2288f8326c81cd169d7e890e9fd42"
     },
     {
       "id": "neural-computation-lab",
