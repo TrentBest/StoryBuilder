@@ -105,7 +105,7 @@
       "id": "singularity-city",
       "name": "Singularity City",
       "owner": "TrentBest/TheSingularityWorkshop.SingularityCity",
-      "narrativeRole": "The Workshop's civic and inhabited-world destination.",
+      "narrativeRole": "Enter a spatial civic world: witness the illustrative Genesis arrival, then explore connected city systems, districts, places, and independently manifested first-person and isometric views.",
       "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.SingularityCity/",
       "readiness": "unverified",
       "evidence": [
@@ -117,13 +117,23 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/docs/PAGES_EXPERIENCE.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/commit/87e9c183151823356eaf7cc73a99f69e3872e52b",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/AgentOnboarding.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/e46c2b22676fcf0f04e6b832931d4f5ae4d92509/.github/workflows/ciai-contracts.yml"
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/e46c2b22676fcf0f04e6b832931d4f5ae4d92509/.github/workflows/ciai-contracts.yml",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/commit/4f95a5ed7755401f00b8b56b9fc83b9af2781b53",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/isometric.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/assets/js/isometric-city.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/tests/isometric-city.test.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47757972165",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47757971798"
       ],
-      "handoff": "City-owned visitor experience and civic journey",
+      "handoff": "StoryBuilder owns shared narrative continuity and destination placement. City owns spatial identity, civic relationships, visitor navigation, and City implementation evidence. Physics owns physical terrain evolution; Renderer/Visualize own representation; destination Experiences own their internal runtime state. The isometric and first-person browser views are manifestations of the same synthetic Civic Quarter fixture, not production simulation or surveyed geography.",
       "limitations": [
-        "City now declares its CiAi repository/progress contracts and routes publication through an explicit manual deploy gate; the new contract-validation run has not yet been observed passing.",
-        "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed."
-      ]
+        "Readiness remains unverified until the exact current Pages artifact and CiAi checks pass, the reusable deployment succeeds, and the public route is independently observed.",
+        "The Pages workflow now permits a development push to deploy only after the City artifact build and CiAi repository/progress contract job pass; pull requests do not publish.",
+        "Genesis and the Civic Quarter are authored synthetic presentations. The district fixture is not surveyed geography, live utility data, real resident data, or a validated engineering model.",
+        "The first-person and isometric views are browser-side manifestations of the synthetic fixture. They do not claim authoritative world simulation, persistent multiplayer, or direct execution of the .NET runtime.",
+        "The isometric entrance is now included in the Pages artifact contract; keyboard navigation and reduced-motion behavior are covered by a dedicated regression test. Exact-head checks are pending."
+      ],
+      "checkedRevision": "4f95a5ed7755401f00b8b56b9fc83b9af2781b53"
     },
     {
       "id": "fsm-userio-interaction-threshold",
