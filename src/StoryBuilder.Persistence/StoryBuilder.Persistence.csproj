@@ -9,6 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../StoryBuilder.Core/StoryBuilder.Core.csproj" />
+    <ProjectReference Include="../StoryBuilder.StoryForge/StoryBuilder.StoryForge.csproj" />
     <PackageReference Include="TheSingularityWorkshop.FSM_Serialization" Version="1.0.0" />
   </ItemGroup>
 </Project>
