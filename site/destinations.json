@@ -144,20 +144,24 @@
         "https://github.com/TrentBest/FSM_UserIO/commit/fb7dbaa44b1e67b9c4c944aaf430aecee5cb7399",
         "https://github.com/TrentBest/FSM_UserIO/commit/a1da8deef26ba86d73a6f643febe3aff7380b40f",
         "https://github.com/TrentBest/FSM_UserIO/commit/f247d58c28f1ee59afe6026c24b1102db947acd5",
-        "https://github.com/TrentBest/FSM_UserIO/commit/a667f30ab285d6b8f111b69818c60501e5be071f"
+        "https://github.com/TrentBest/FSM_UserIO/commit/a667f30ab285d6b8f111b69818c60501e5be071f",
+        "https://github.com/TrentBest/FSM_UserIO/commit/eefde6535a1fca8c7e9b82320fae452822edbe25",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757785757",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757785809",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757735543"
       ],
       "limitations": [
         "BLACKOUT PROTOCOL is a browser WebGL teaching model. It does not load or execute the compiled FSM_UserIO .NET assembly, and its local host-policy simulation is not a production security or authorization boundary.",
         "The Repository Projection Chamber uses browser-generated geometry and authored repository descriptions. Orbital placement is a navigation metaphor, not a live dependency graph or proof of integration.",
         "The eight repository panels are sourced from FSM_UserIO's ownership matrix and coordination records. They distinguish current relationships from possible future uses; no direct runtime dependency is claimed where one is not declared.",
         "The alternate voice path is a labelled transcript fixture, not microphone recognition. The experience is silent and contains no audio assets.",
-        "The exact development candidate is c86f24a86f810d515be17c82e42ba2473b94d267. Core build/test/package, Sith Policy, and exact-head Pages validation/deployment are not yet recorded as passing for this revision; the previously deployed route reflects an earlier source revision until the new Pages workflow completes.",
         "Browser acceptance for pointer lock, keyboard focus, responsive layout, touch controls, reduced motion, and package selection remains open.",
         "The published NuGet package remains 0.1.0-alpha.1 and exposes only SemanticIntent; the expanded development contracts and browser projection are not published package features.",
-        "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work."
+        "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work.",
+        "The latest FSM_UserIO candidate is eefde6535a1fca8c7e9b82320fae452822edbe25. Core build/test/package and Sith Policy passed on the preceding implementation revision c86f24a86f810d515be17c82e42ba2473b94d267 (runs 47757785757 and 47757785809); Pages artifact validation and deployment passed on preceding HTML revision ff57f9490f57db2333821ed504781999637cc984 (run 47757735543). Exact-head checks for eefde6535a1fca8c7e9b82320fae452822edbe25 remain pending; the public route has not yet been independently rechecked against this newest metadata revision."
       ],
       "handoff": "StoryBuilder owns destination identity, shared narrative continuity, and the return-to-atlas journey. FSM_UserIO owns semantic contract truth, implementation, tests, and technical evidence. The three-relay mission and repository chamber are browser teaching models; the orbiting repositories are not asserted to be direct runtime integrations.",
-      "checkedRevision": "c86f24a86f810d515be17c82e42ba2473b94d267",
+      "checkedRevision": "eefde6535a1fca8c7e9b82320fae452822edbe25",
       "relatedRoutes": [
         "https://trentbest.github.io/FSM_UserIO/",
         "https://trentbest.github.io/FSM_UserIO/demos/blackout-protocol.html",
