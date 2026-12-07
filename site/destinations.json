@@ -131,17 +131,21 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758259755",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/commit/0fd40a19a84e845a27370df4b9dca662b11e72e3",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758321309",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758321178"
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758321178",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/commit/de39282c9b685bcf042a1ec5832099ebb5531e95",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758483988",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758483638"
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. City owns spatial identity, civic relationships, visitor navigation, and City implementation evidence. Physics owns physical terrain evolution; Renderer/Visualize own representation; destination Experiences own their internal runtime state. The isometric and first-person browser views are manifestations of the same synthetic Civic Quarter fixture, not production simulation or surveyed geography.",
       "limitations": [
         "Readiness remains unverified until exact current Pages artifact and CiAi checks pass, the reusable deployment succeeds, and the public route is independently observed.",
         "The owner-authorized City-specific development-push policy deploys only after the City artifact build and CiAi repository/progress contract job pass; pull requests do not publish.",
+        "A prior Pages build failed because an existing street-explorer test expected the old HTML copy command; the test was corrected to include and assert the isometric artifact. Exact-head rerun is pending.",
         "The artifact stamps the StoryBuilder Jazz Hands return mark onto every HTML page, including nested Visualize lab pages; regression tests cover all-page injection, idempotence, and reduced-motion styling. Exact-head verification is pending.",
-        "Genesis and the Civic Quarter are authored synthetic presentations, not surveyed geography, live utility/resident data, or validated engineering models.",
+        "Genesis and Civic Quarter are authored synthetic presentations, not surveyed geography, live utility/resident data, or validated engineering models.",
         "First-person and isometric browser views are manifestations of the synthetic fixture, not authoritative world simulation, persistent multiplayer, or direct execution of the .NET runtime."
       ],
-      "checkedRevision": "0fd40a19a84e845a27370df4b9dca662b11e72e3"
+      "checkedRevision": "de39282c9b685bcf042a1ec5832099ebb5531e95"
     },
     {
       "id": "fsm-userio-interaction-threshold",
