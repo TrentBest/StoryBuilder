@@ -729,17 +729,22 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47703873251",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/b7f8385688c72aeb7ab5d95e182bc69455ea0ca6",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737078429",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737078590"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737078590",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/edac4e207718c49ccbef6300d522fe9e4767ceef",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47737503142",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/assets/neural-network-lesson.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/tests/neural-network-lesson.test.mjs"
       ],
       "limitations": [
         "The latest documentation-aligned Pages artifact passed at source revision 927ea12652c2c1a45e80c2a60e238dd9ed90f59f in run 47703873251; deployment was skipped, so no public route is claimed.",
-        "The browser Dense + ReLU fixture is a teaching calculator and does not invoke the .NET evaluator, a GPU backend, or Hermit.",
         "No GPU backend, training engine, recurrent/stateful evaluator, imported armature, physical simulation, or live Hermit controller is implemented.",
         "FSM_COS composition, FSM_Execution lifecycle, Hermit authority, Gestures embodiment, and Physics outcomes are architectural boundaries or future handoffs, not verified end-to-end integrations.",
         "The joint-target proposal fixture is numerical conformance data, not inverse kinematics, physical simulation, or a live controller.",
         "The exact-head .NET 10 run #20 passed 20/20 tests at b7f8385688c72aeb7ab5d95e182bc69455ea0ca6; Pages artifact run #88 passed for the same revision and deployment was skipped.",
         "The CPU reference operation set is Input, Dense, ReLU, Sigmoid, Tanh, and element-wise Add. Sigmoid/Tanh are inference-only; no gradients, backpropagation, or training are implemented.",
-        "Sigmoid uses a sign-split logistic calculation to avoid exponential overflow for large finite inputs; Tanh uses binary64 Math.Tanh. Both consume/produce same-width tensors and are included in finite work, cancellation, duration, and trace budgets."
+        "Sigmoid uses a sign-split logistic calculation to avoid exponential overflow for large finite inputs; Tanh uses binary64 Math.Tanh. Both consume/produce same-width tensors and are included in finite work, cancellation, duration, and trace budgets.",
+        "The browser Dense + ReLU teaching calculator includes a separate JavaScript activation lens for ReLU, Sigmoid, and Tanh; its Node tests are independent of the .NET evaluator and do not prove .NET runtime execution.",
+        "Pages artifact run #102 passed source revision edac4e207718c49ccbef6300d522fe9e4767ceef, including browser activation tests and activation-lens artifact checks; deployment was skipped."
       ],
       "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. FSM_COS may compose it; FSM_Execution may coordinate an actual evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures and Physics own any future embodiment and physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation.",
       "checkedRevision": "b7f8385688c72aeb7ab5d95e182bc69455ea0ca6"
