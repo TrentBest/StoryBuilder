@@ -737,6 +737,33 @@
         "The joint-target proposal fixture is numerical conformance data, not inverse kinematics, physical simulation, or a live controller."
       ],
       "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. FSM_COS may compose it; FSM_Execution may coordinate an actual evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures and Physics own any future embodiment and physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation."
+    },
+    {
+      "id": "grammarai-structure-engine",
+      "name": "GrammarAi — The Structure Engine",
+      "owner": "TrentBest/TheSingularityWorkshop.GrammarAi",
+      "narrativeRole": "A specialist language-and-structure instrument where visitors explore how stable vocabulary identities become typed, bounded relationships without transferring semantic or execution authority.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/PROBLEM_DOMAIN.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/STRUCTURAL_SCHEMA.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/OBSERVER_GRAMMAR.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/AI_EXCHANGE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/c08faa4131b02b2cb345d332f2df357aa9f9dfb0",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/22",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_STORY_VISION.md"
+      ],
+      "limitations": [
+        "The GrammarAi portal is a static, interactive teaching surface. Its accepted/rejected shapes are illustrative structural examples, not a live parser, compiler, provider adapter, or execution path.",
+        "The production grammar and typed knowledge-map models are implemented separately; neither claims semantic truth, authorization, or execution authority.",
+        "The Pages source has been updated, but exact-head artifact validation and owner-authorized deployment have not been confirmed. The public canonical route therefore remains null.",
+        "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration."
+      ],
+      "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural validation. ProtocolAi owns vocabulary identity and meaning; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host and FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns the destination's narrative placement and continuity; navigation is not integration.",
+      "checkedRevision": "c08faa4131b02b2cb345d332f2df357aa9f9dfb0"
     }
   ]
 }
