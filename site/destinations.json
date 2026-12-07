@@ -107,7 +107,11 @@
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47718992856",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013812",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013419",
-        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013409"
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719013409",
+        "https://github.com/TrentBest/FSM_UserIO/blob/development/samples/SemanticInteractionHostSample/README.md",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719685902",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719878065",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47719878365"
       ],
       "limitations": [
         "The Interaction Observatory is an implemented browser-side teaching prototype with a silent five-beat opening, Skip/Replay, semantic lifecycle inspection, local host-policy simulation, and simulated audio-source states. It does not execute the .NET assembly, access real devices, or authorize real operations; exact Pages artifact and browser validation are pending.",
@@ -118,10 +122,10 @@
         "No direct runtime dependency from FSM_UserIO to ProtocolAi, GrammarAi, GUI, FSM_COS, Foundry, or other Workshop packages is asserted.",
         "The Fourfold Signal is a self-contained browser game and source-to-semantic teaching exhibit; it does not load the compiled FSM_UserIO assembly or prove production adapter integration.",
         "The exact-head Pages artifact and core build/test checks are still running for the new exhibit revision; no deployment is authorized.",
-        "Exact-head core build/test/package #634, Pages artifact #110, and Sith Policy #227 all passed at source revision 01ff85cfe764d934f00b9ab64e6b853d5aa75c78. Pages deployment was skipped. Browser acceptance and real-device Windows loopback verification remain open."
+        "Core run #648 passed at source 6721f7a2f09cf5d7afeaecdf0c8a67745c72f56c and compiled/exercised the development-source consumer sample: keyboard and voice-transcript fixtures map to one intent; host feedback does not execute an operation. Latest docs revision 5cac8a9fcdacc9d68846050ef46609b9e28bdccf is being revalidated by core run #651 and Pages artifact run #118. Pages deployment was skipped. Browser acceptance and real-device Windows loopback verification remain open."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "01ff85cfe764d934f00b9ab64e6b853d5aa75c78"
+      "checkedRevision": "5cac8a9fcdacc9d68846050ef46609b9e28bdccf"
     },
     {
       "id": "performance-laboratory",
