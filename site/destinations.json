@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "2a24c6263da0290bbde32225d8ccbf50beb04e75",
+  "checkedRevision": "c754c64d8f462ba9e279eedb6f5fb2dc39e6c316",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -79,16 +79,19 @@
       "id": "storybuilder-archive",
       "name": "StoryBuilder Archive",
       "owner": "TrentBest/StoryBuilder",
-      "narrativeRole": "Narrative continuity, authored worlds, provenance, and the shared destination index.",
+      "narrativeRole": "StoryBuilder owns narrative continuity, authored worlds and campaigns, provenance-aware publication, and the Workshop's shared destination index.",
       "canonicalRoute": "https://trentbest.github.io/StoryBuilder/",
       "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/StoryBuilder/tree/development/site",
-        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/47021648001",
+        "https://github.com/TrentBest/StoryBuilder/blob/c754c64d8f462ba9e279eedb6f5fb2dc39e6c316/site/index.html",
+        "https://github.com/TrentBest/StoryBuilder/blob/c754c64d8f462ba9e279eedb6f5fb2dc39e6c316/README.md",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47738070797",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47738070651",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47738070350",
         "https://github.com/TrentBest/StoryBuilder/issues/21"
       ],
-      "handoff": "Relevant domain destination; return to the Workshop"
+      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. This is an intended Pages destination; the exact-head artifact passed, but public deployment of this revision has not been verified."
     },
     {
       "id": "singularity-city",
