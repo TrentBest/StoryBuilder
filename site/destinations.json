@@ -147,13 +147,14 @@
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47753452526",
         "https://github.com/TrentBest/FSM_UserIO/commit/b4f50544b81973809e2844cffae5914e61625887",
         "https://github.com/TrentBest/FSM_UserIO/commit/bdaddeada73b1cf593f52f9802aec26f0662ab34",
-        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47755474644"
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47755474644",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47754761030"
       ],
       "limitations": [
         "BLACKOUT PROTOCOL is a WebGL browser teaching model. It does not load or execute the compiled FSM_UserIO .NET assembly, and its local host-policy simulation is not a production security or authorization boundary.",
         "The FPS uses browser-generated geometry and local mission fixtures; no Renderer/Visualize runtime integration or GPU compute pipeline is claimed.",
         "The alternate voice path is a labelled transcript fixture, not microphone recognition. This pilot is silent and contains no audio assets.",
-        "The last exact implementation candidate (cb10c56c8dfc74e91f9f2804398cee45037c01ae) passed core CI, Sith Policy, and Pages artifact validation; deployment was queued. A documentation-only refresh at source revision bdaddeada73b1cf593f52f9802aec26f0662ab34 is now building in Pages run 47755474644; the new subroute must be observed after deployment.",
+        "The implementation candidate cb10c56c8dfc74e91f9f2804398cee45037c01ae passed Pages build and deployment in run 47754761030; BLACKOUT PROTOCOL is deployed at its related route. A documentation-only refresh at current source revision bdaddeada73b1cf593f52f9802aec26f0662ab34 is awaiting Pages run 47755474644.",
         "Browser acceptance for pointer lock, keyboard focus, responsive layout, touch controls, and reduced-motion behavior remains open; the reduced-motion path now holds the cinematic camera still while captions progress.",
         "The published NuGet package remains 0.1.0-alpha.1 and exposes only SemanticIntent; development contracts are not yet published.",
         "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work."
