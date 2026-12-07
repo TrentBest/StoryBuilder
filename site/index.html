@@ -93,8 +93,24 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SURPS_INTEGRATION.md">Read the integration boundary</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/architecture.md">Inspect SURPS architecture</a></p>
 <div class="actions"><a class="btn primary" href="https://trentbest.github.io/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/">Enter SURPS — The Living Game ↗</a><button class="btn next">Continue to publication →</button></div>
 </section>
+<section class="scene" data-title="Campaign Room">
+<div class="eyebrow">07 / Campaign Room</div><h2>Turn a world into a shared campaign.</h2>
+<p class="lead">Campaigns connect authored settings, source material, participants, and the choices that shape what happens next.</p>
+<p class="copy">StoryBuilder can create campaigns and record participant choices as proposals. A proposal becomes an accepted campaign decision only through an explicit authoring action. This preserves the difference between what someone suggested, what the campaign accepted, and what the world now records.</p>
+<div class="signal">The Campaign Room is the foundation of a GM workbench—not yet a live GM console or an autonomous rules adjudicator.</div>
+<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md">Campaign Builder and GM Workbench</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SURPS_INTEGRATION.md">SURPS integration boundary</a></p>
+<div class="actions"><a class="btn" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Inspect the Campaign Room workbench source ↗</a><button class="btn primary next">Shape the visual experience →</button></div>
+</section>
+<section class="scene" data-title="Visual Studio">
+<div class="eyebrow">08 / Visual assets and page composition</div><h2>Give the page a form. Keep its provenance.</h2>
+<p class="lead">Visual assets are revisioned domain records—with sources, prompts, content hashes, and review evidence—not anonymous files attached to a story.</p>
+<p class="copy">Page Compositions let an author choose an exact approved asset revision, arrange portrait, landscape, or square layouts, tune image and text regions, focal point, fit, and layer order, then preview through the same renderer used by the Reader.</p>
+<div class="signal">Publication export resolves the selected revision and requires its latest review to be unambiguously Approved. A newer image does not silently replace the one an author selected.</div>
+<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/VISUAL_ASSET_RECORDS.md">Visual asset records</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/IN_WORLD_PUBLICATION_EDITIONS.md">In-world publication editions</a></p>
+<div class="actions"><button class="btn primary next">Freeze the work →</button></div>
+</section>
 <section class="scene" data-title="Publication">
-<div class="eyebrow">07 / Publication</div><h2>Compose the work. Preserve its lineage.</h2>
+<div class="eyebrow">09 / Publication</div><h2>Freeze the work. Preserve its lineage.</h2>
 <p class="lead">Select exact visual-asset revisions, arrange page regions, compose manuscripts, and generate deterministic editions.</p>
 <p class="copy">Publication is a deliberate boundary. A frozen edition records what was published; later corrections add lineage rather than silently changing the earlier artifact. Reader presentation consumes a composition—it does not become the authoring authority.</p>
 <div class="facts"><span class="fact">Deterministic Markdown</span><span class="fact">Immutable editions</span><span class="fact">Append-only correction lineage</span></div>
@@ -102,7 +118,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <div class="actions"><button class="btn primary next">Let the reader in →</button></div>
 </section>
 <section class="scene" data-title="Reader">
-<div class="eyebrow">08 / Reader experience</div><h2>The reader enters a world—not an editor.</h2>
+<div class="eyebrow">10 / Reader experience</div><h2>The reader enters a world—not an editor.</h2>
 <p class="lead">The Reader renders the authored composition in read-only mode. It can present the work without taking ownership of its canon, persistence, or runtime delivery.</p>
 <p class="copy">A Little Lenny threshold in Experiences demonstrates the navigation-first handoff: visitors discover a story through its place in the Workshop, then enter the reader manifestation owned by Experiences and its host.</p>
 <div class="signal">StoryBuilder owns authored manuscripts and publication editions. Experiences owns reader composition and artifact identity. Hosts own manifestation.</div>
@@ -110,7 +126,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <div class="actions"><a class="btn primary" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Explore the workbench source</a><a class="btn" href="./archive.html">Visit the Workshop archive</a></div>
 </section>
 <div class="progress" aria-label="Journey progress"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">01 / 08</span></div>
-<div class="stepnav" aria-label="Choose a journey scene"><button class="dot" aria-label="Arrival" aria-current="true">1</button><button class="dot" aria-label="Premise">2</button><button class="dot" aria-label="World and cast">3</button><button class="dot" aria-label="The Stage">4</button><button class="dot" aria-label="Continuity">5</button><button class="dot" aria-label="Rules and worlds">6</button><button class="dot" aria-label="Publication">7</button><button class="dot" aria-label="Reader">8</button></div>
+<div class="stepnav" aria-label="Choose a journey scene"><button class="dot" aria-label="Arrival" aria-current="true">1</button><button class="dot" aria-label="Premise">2</button><button class="dot" aria-label="World and cast">3</button><button class="dot" aria-label="The Stage">4</button><button class="dot" aria-label="Continuity">5</button><button class="dot" aria-label="Rules and worlds">6</button><button class="dot" aria-label="Campaign Room">7</button><button class="dot" aria-label="Visual assets and page composition">8</button><button class="dot" aria-label="Publication">9</button><button class="dot" aria-label="Reader">10</button></div>
 </div>
 <aside class="aside"><div class="eyebrow">The governing idea</div><h3>Keep the chain intact.</h3><p>Each stage adds capability without erasing the provenance of what came before.</p><ul><li>Source records remain distinct from generated prose.</li><li>Proposals remain distinct from accepted decisions.</li><li>Authored history remains distinct from observer knowledge.</li><li>Publication remains distinct from mutable workspace state.</li><li>Reader manifestation remains distinct from authoring authority.</li></ul><span class="signal">A successful Pages build proves this experience was assembled. It does not prove every product capability or neighboring integration.</span><p><a href="https://github.com/TrentBest/StoryBuilder/issues/21">Follow the shared Workshop coordination ↗</a></p></aside>
 </main>
