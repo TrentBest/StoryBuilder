@@ -624,7 +624,7 @@
       "id": "fsm-api-behavior-laboratory",
       "name": "FSM_API — Behavior Control Room",
       "owner": "TrentBest/FSM_API",
-      "narrativeRole": "The behavior engine control room for explicit state transitions, lifecycle timing, independent machine instances, and host-controlled ticks.",
+      "narrativeRole": "The behavior engine control room for lifecycle timing, guarded and forced transitions, independent instances, host-controlled ticks, and safe callback-requested structural changes at the tick boundary.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -661,14 +661,18 @@
         "https://github.com/TrentBest/FSM_API/pull/48",
         "https://github.com/TrentBest/FSM_API/pull/52",
         "https://github.com/TrentBest/FSM_API/pull/55",
-        "https://github.com/TrentBest/FSM_API/pull/56"
+        "https://github.com/TrentBest/FSM_API/pull/56",
+        "https://github.com/TrentBest/FSM_API/commit/963d72a7b39e8433e1ca9938563932e8a3a20099",
+        "https://github.com/TrentBest/FSM_API/commit/42a5f1660cb0a6a4c8ddc6b7ba21c54f377448a6",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47939331641",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47939237351"
       ],
       "limitations": [
         "The Behavior Control Room and five-beat cinematic are integrated source. Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime and are not benchmark evidence.",
-        "FSM_API development head b842d00c1e3ea29487693eff5d864b55f0cd7476 passed exact-head .NET (#47758800796), Pages artifact validation/upload (#47758801060), and Sith evaluation (#47758800772). Sith correctly reports verified non-compliance because 28 branches remain; deployment and NuGet publication were skipped.",
-        "The implementation/test checkpoint 4f5e972ebc0d430885e3c1b574adbfd7c2c0f5d5 passed 513/513 tests (#47758362223). Integer error-accounting characterization is not complete string/integer diagnostic parity; issue #61 remains open.",
-        "Integer definition replacement and unregistration remain synchronous. Tick-boundary replacement, handle-preserving rebind, integer MoveInstance, and full callback re-entrancy protection are not integrated. PR #42 is a divergent design donor and must be reviewed selectively, not merged wholesale.",
-        "After owner authorization, PRs #23, #39, #40, #41, #44, #48, #52, #55, and #56 were closed unmerged with rationale recorded. Live inventory is 28 branches and 13 open PRs; closed-PR refs still exist and require owner deletion. Four unpaired historical refs remain preserved.",
+        "The latest integer-runtime slice queues callback-requested registration/replacement, unregistration, and instance removal for FIFO end-of-tick application. The active callback handle is marked pending immediately so its current step stops, while sibling instances selected at tick start can finish. Exit-callback state is tracked to avoid duplicate teardown callbacks. Latest exact-head .NET validation is pending.",
+        "The Pages artifact workflow passed at source commit 42a5f1660cb0a6a4c8ddc6b7ba21c54f377448a6; the subsequent 963d72a7b39e8433e1ca9938563932e8a3a20099 commit adds a nested-update regression test. The .NET 10 workflow for that latest test commit is queued; do not treat the code slice as validated until it completes.",
+        "Handle-preserving replacement, integer instance movement, complete string/integer API and diagnostic parity, and equivalent-workload performance evidence remain open. PR #42 is a divergent design donor and must not be merged wholesale.",
+        "The live FSM_API branch inventory remains 28 refs rather than the required development/master pair; no branch was deleted by this work.",
         "StoryBuilder must keep this destination unverified with canonicalRoute null until owner-authorized deployment and independent live-route observation."
       ],
       "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, the local Control Room, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement, roster, and narrative continuity; the Performance Laboratory owns measured benchmark claims."
