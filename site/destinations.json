@@ -190,7 +190,11 @@
         "https://github.com/TrentBest/FSM_UserIO/commit/eefde6535a1fca8c7e9b82320fae452822edbe25",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757785757",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757785809",
-        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757735543"
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47757735543",
+        "https://github.com/TrentBest/FSM_UserIO/commit/cb10c56c8dfc74e91f9f2804398cee45037c01ae",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47754760755",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47754760791",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47754761030"
       ],
       "limitations": [
         "BLACKOUT PROTOCOL is a browser WebGL teaching model. It does not load or execute the compiled FSM_UserIO .NET assembly, and its local host-policy simulation is not a production security or authorization boundary.",
@@ -200,10 +204,10 @@
         "Browser acceptance for pointer lock, keyboard focus, responsive layout, touch controls, reduced motion, and package selection remains open.",
         "The published NuGet package remains 0.1.0-alpha.1 and exposes only SemanticIntent; the expanded development contracts and browser projection are not published package features.",
         "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work.",
-        "The latest FSM_UserIO candidate is eefde6535a1fca8c7e9b82320fae452822edbe25. Core build/test/package and Sith Policy passed on the preceding implementation revision c86f24a86f810d515be17c82e42ba2473b94d267 (runs 47757785757 and 47757785809); Pages artifact validation and deployment passed on preceding HTML revision ff57f9490f57db2333821ed504781999637cc984 (run 47757735543). Exact-head checks for eefde6535a1fca8c7e9b82320fae452822edbe25 remain pending; the public route has not yet been independently rechecked against this newest metadata revision."
+        "The exact candidate cb10c56c8dfc74e91f9f2804398cee45037c01ae passed core build/test/package (run 47754760755), Sith Policy (run 47754760791), and Pages artifact build plus deployment (run 47754761030). The deployment job completed successfully. Browser acceptance and real-device Windows loopback verification remain open; the published NuGet package remains 0.1.0-alpha.1."
       ],
       "handoff": "StoryBuilder owns destination identity, shared narrative continuity, and the return-to-atlas journey. FSM_UserIO owns semantic contract truth, implementation, tests, and technical evidence. The three-relay mission and repository chamber are browser teaching models; the orbiting repositories are not asserted to be direct runtime integrations.",
-      "checkedRevision": "eefde6535a1fca8c7e9b82320fae452822edbe25",
+      "checkedRevision": "cb10c56c8dfc74e91f9f2804398cee45037c01ae",
       "relatedRoutes": [
         "https://trentbest.github.io/FSM_UserIO/",
         "https://trentbest.github.io/FSM_UserIO/demos/blackout-protocol.html",
