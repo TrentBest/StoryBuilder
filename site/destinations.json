@@ -138,20 +138,20 @@
         "https://github.com/TrentBest/StoryBuilder/issues/26",
         "https://github.com/TrentBest/FSM_UserIO/actions/runs/47753452526",
         "https://github.com/TrentBest/FSM_UserIO/commit/b4f50544b81973809e2844cffae5914e61625887",
-        "https://github.com/TrentBest/FSM_UserIO/commit/fdef017094f2c0ff0cbc2d1fa44ee441f465bca9",
-        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47754541648"
+        "https://github.com/TrentBest/FSM_UserIO/commit/cb10c56c8dfc74e91f9f2804398cee45037c01ae",
+        "https://github.com/TrentBest/FSM_UserIO/actions/runs/47754761030"
       ],
       "limitations": [
         "BLACKOUT PROTOCOL is a WebGL browser teaching model. It does not load or execute the compiled FSM_UserIO .NET assembly, and its local host-policy simulation is not a production security or authorization boundary.",
         "The FPS uses browser-generated geometry and local mission fixtures; no Renderer/Visualize runtime integration or GPU compute pipeline is claimed.",
         "The alternate voice path is a labelled transcript fixture, not microphone recognition. This pilot is silent and contains no audio assets.",
-        "Exact-head Pages validation and deployment for source revision fdef017094f2c0ff0cbc2d1fa44ee441f465bca9 are pending in run 47754541648; the new subroute must be observed after deployment. The root route was previously deployed at revision 30ce078984c922945d8985b16e47d8ec7a7ab1e8.",
+        "Exact-head Pages validation and deployment for source revision cb10c56c8dfc74e91f9f2804398cee45037c01ae are pending in run 47754761030; the new subroute must be observed after deployment. The root route was previously deployed at revision 30ce078984c922945d8985b16e47d8ec7a7ab1e8.",
         "Browser acceptance for pointer lock, keyboard focus, responsive layout, touch controls, and reduced-motion behavior remains open; the reduced-motion path now holds the cinematic camera still while captions progress.",
         "The published NuGet package remains 0.1.0-alpha.1 and exposes only SemanticIntent; development contracts are not yet published.",
         "The Windows adapter implements system-output loopback only. Real-device capture, endpoint-change, and hardware-specific behavior remain verification work."
       ],
       "handoff": "StoryBuilder owns destination identity, narrative continuity, and the return-to-atlas journey. FSM_UserIO owns semantic contract truth, the WebGL browser exhibit, adapters, tests, and technical evidence. The FPS's input and host-policy logic is illustrative; the browser scene is not a .NET runtime integration.",
-      "checkedRevision": "fdef017094f2c0ff0cbc2d1fa44ee441f465bca9",
+      "checkedRevision": "cb10c56c8dfc74e91f9f2804398cee45037c01ae",
       "relatedRoutes": [
         "https://trentbest.github.io/FSM_UserIO/demos/blackout-protocol.html",
         "https://trentbest.github.io/FSM_UserIO/signal-frontier.html",
