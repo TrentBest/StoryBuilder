@@ -26,26 +26,30 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/README.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/pages-experience.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/recipe-contract.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/warlords-consumer-boundary.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/docs/storybuilder-coordination.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/development/site/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/f94b255d0b180c9b3c67d64b4a2185bd32c9b19a/site/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/commit/f94b255d0b180c9b3c67d64b4a2185bd32c9b19a",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727423398",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47727423388",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/blob/bc61574369fabf48b52d2bf962865565cabb3d4b/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/commit/bc61574369fabf48b52d2bf962865565cabb3d4b",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47728092015",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/actions/runs/47728091992",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/issues/1",
         "https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/issues/2",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/pull/63",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/68",
         "https://github.com/TrentBest/StoryBuilder/issues/21"
       ],
       "limitations": [
         "The loadout interaction in the browser is a teaching fixture; it does not execute the C# runtime or mutate an Experience's authoritative state.",
+        "Exact-head GameSystems CI passed 42/42 tests and Pages artifact validation passed at source revision bc61574369fabf48b52d2bf962865565cabb3d4b; the artifact workflow does not deploy.",
         "Implemented mechanics currently cover inventory stacks and identified instances, shared mass/volume capacity, inventory transfers, equipment slots with tag-intersection compatibility, identity-aware assignments, and atomic local loadout transitions.",
         "Warlords Unit Composition, richer equipment constraints (handedness, size, training, ammunition), functional modifiers, cosmetic separation, derived-stat provenance, and an Experience-owned adapter remain unimplemented.",
-        "Exact-head CI and Pages artifact validation for the latest source revision are pending; deployment is not performed by the artifact workflow.",
+        "Experiences PR #63 is an open draft for the Warlords domain and is not merged; no GameSystems-to-Experiences runtime integration is claimed.",
         "The canonical route remains null until an authorized deployment and independent live-route observation exist.",
         "The repository is currently public although GameSystems issue #1 retains a private-for-now repository guardrail; visibility has not been changed."
       ],
       "handoff": "GameSystems owns reusable mechanics, recipe contracts, deterministic behavior, and tests. Experiences owns world-specific rules, balance, narrative, and authoritative composition. StoryBuilder owns shared narrative continuity and destination placement. Gauntlet owns adversarial proving trials. The Playfield Gate links these institutions but does not claim runtime integration or shared ownership.",
-      "checkedRevision": "f94b255d0b180c9b3c67d64b4a2185bd32c9b19a"
+      "checkedRevision": "bc61574369fabf48b52d2bf962865565cabb3d4b"
     },
     {
       "id": "workshop-front-door",
