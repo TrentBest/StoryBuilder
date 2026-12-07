@@ -123,17 +123,22 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/assets/js/isometric-city.mjs",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/tests/isometric-city.test.mjs",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47757972165",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47757971798"
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47757971798",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/commit/645f4382b89bb6b38a661d6d1c28bff5228fa234",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/scripts/stamp-jazz-hands.py",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/blob/development/tests/jazz-hands-pages.test.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758244841",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/actions/runs/47758259755"
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. City owns spatial identity, civic relationships, visitor navigation, and City implementation evidence. Physics owns physical terrain evolution; Renderer/Visualize own representation; destination Experiences own their internal runtime state. The isometric and first-person browser views are manifestations of the same synthetic Civic Quarter fixture, not production simulation or surveyed geography.",
       "limitations": [
-        "Readiness remains unverified until the exact current Pages artifact and CiAi checks pass, the reusable deployment succeeds, and the public route is independently observed.",
-        "The Pages workflow now permits a development push to deploy only after the City artifact build and CiAi repository/progress contract job pass; pull requests do not publish.",
-        "Genesis and the Civic Quarter are authored synthetic presentations. The district fixture is not surveyed geography, live utility data, real resident data, or a validated engineering model.",
-        "The first-person and isometric views are browser-side manifestations of the synthetic fixture. They do not claim authoritative world simulation, persistent multiplayer, or direct execution of the .NET runtime.",
-        "The isometric entrance is now included in the Pages artifact contract; keyboard navigation and reduced-motion behavior are covered by a dedicated regression test. Exact-head checks are pending."
+        "Readiness remains unverified until exact current Pages artifact and CiAi checks pass, the reusable deployment succeeds, and the public route is independently observed.",
+        "The owner-authorized City-specific development-push policy deploys only after the City artifact build and CiAi repository/progress contract job pass; pull requests do not publish.",
+        "The artifact stamp adds the StoryBuilder Jazz Hands return mark to every HTML page, including nested Visualize lab pages; a regression test checks all-page injection, idempotence, and reduced-motion styling. Exact-head verification is pending.",
+        "Genesis and the Civic Quarter are authored synthetic presentations, not surveyed geography, live utility/resident data, or validated engineering models.",
+        "First-person and isometric browser views are manifestations of the synthetic fixture, not authoritative world simulation, persistent multiplayer, or direct execution of the .NET runtime."
       ],
-      "checkedRevision": "4f95a5ed7755401f00b8b56b9fc83b9af2781b53"
+      "checkedRevision": "645f4382b89bb6b38a661d6d1c28bff5228fa234"
     },
     {
       "id": "fsm-userio-interaction-threshold",
