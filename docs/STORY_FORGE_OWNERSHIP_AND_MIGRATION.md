@@ -18,9 +18,9 @@ The implementation and tests have been relocated into `src/StoryBuilder.StoryFor
 1. [x] Preserve and relocate the temporal model, query engine, publication coverage, tests, and relevant documentation/assets.
 2. [x] Establish StoryBuilder-owned project names, namespaces, solution/test integration, and package metadata. Experiences remains independent of StoryBuilder.
 3. [x] Add an explicit projection from canonical StoryBuilder workspace events into the temporal query index, preserving stable IDs and source provenance without duplicating canonical records.
-4. [ ] Add persistence round-trip coverage for story records, temporal links, manuscript order, and provenance.
-5. [ ] Wire the expanded host-neutral event/passage command IDs into AnyApp, then demonstrate create → link → save → restart → verify end to end.
-6. [x] Remove the old Story Forge project/test ownership from Experiences and update its solution, docs, and CI.
+4. [x] Add a versioned `StoryForgeBinaryDocument` archive using the existing `FSM_Serialization` byte-stream boundary, with round-trip coverage for timelines, markers, events, state facts, provenance, publication coverage, and immutable edition snapshots.\n5. [ ] Integrate the temporal archive with canonical workspace persistence so temporal records, manuscript order, and provenance are saved and restored as one coherent authoring workspace.
+6. [ ] Wire the expanded host-neutral event/passage command IDs into AnyApp, then demonstrate create → link → save → restart → verify end to end.
+7. [x] Remove the old Story Forge project/test ownership from Experiences and update its solution, docs, and CI.
 
 ## Current readiness
 
