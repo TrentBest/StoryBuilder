@@ -897,19 +897,23 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925851",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925423",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47737667373",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/47737667391"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47737667391",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/3042d790140a688cd6480d99a0bbc72a66d81fe8",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47738114111",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47940206655"
       ],
       "limitations": [
         "The GrammarAi portal is a static, interactive teaching surface. Its accepted/rejected shapes are illustrative structural examples, not a live parser, compiler, provider adapter, or execution path.",
         "The production grammar and typed knowledge-map models are implemented separately; neither claims semantic truth, authorization, or execution authority.",
         "GrammarAi Pages artifact validation passed at portal revision 32bfdbd7389479d7ad0ba4a14a131eb16a12331f in run #47737925851; static checks cover production grammar, typed knowledge map, HTTP field ABNF, SQL SELECT, proof/boundaries, and FSM_Execution. The deployment job was skipped.",
-        "GrammarAi package verification passed at workflow revision e65f39554670b67d97f96a1d256cdf80fcbf01d8 in run #47737925423; build, tests/coverage, pack, packaged-documentation checks, and clean-consumer installation passed. NuGet publication was skipped.",
         "StoryBuilder Pages artifact assembly and pinned CiAi repository/progress/AgentOnboarding contract checks passed for the prior destination-register revision 5e43cf028d804f1db7ca4f4aff541c6c4ad50b7b in run #47737667373; StoryBuilder .NET and contract checks passed in run #47737667391. Deployment was skipped.",
         "Browser acceptance and owner-authorized publication remain outstanding. The public canonical route therefore remains null.",
-        "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration."
+        "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration.",
+        "GrammarAi package verification passed at source revision dd8ee07391ef9d04261c7754e0190b32e2d7e696 in run #47738114111: Release build, tests/coverage, pack, packaged-documentation checks, clean-consumer installation, and artifact upload passed. NuGet publication was skipped.",
+        "The latest StoryBuilder Sith Policy run #47940206655 failed its permanent-branch inventory check; this is a StoryBuilder governance failure, not a GrammarAi runtime or Pages test result. The previous StoryBuilder Pages/CiAi contract artifact success remains tied to register revision f682cbfea1a54ae16d793dff89b7bcb6f21d6790."
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural validation. ProtocolAi owns vocabulary identity and meaning; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host and FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns the destination's narrative placement and continuity; navigation is not integration.",
-      "checkedRevision": "32bfdbd7389479d7ad0ba4a14a131eb16a12331f"
+      "checkedRevision": "3042d790140a688cd6480d99a0bbc72a66d81fe8"
     }
   ]
 }
