@@ -173,7 +173,7 @@
         "The Signal Frontier is a source-grounded architectural visualization, not live runtime telemetry. Browser acceptance and real-device Windows loopback verification remain open."
       ],
       "handoff": "StoryBuilder owns shared narrative continuity and destination placement. FSM_UserIO owns semantic contract truth, implementation, adapters, tests, and technical evidence. Hosts own interpretation policy, validation, authorization, consent UX, execution, and effects. Navigation does not imply package or runtime integration.",
-      "checkedRevision": "507323ca8687b2f1321117459a52956bcff12a84"
+      "checkedRevision": "52168088f62897d3d3f8e032648caf1ddcae5f86"
     },
     {
       "id": "performance-laboratory",
