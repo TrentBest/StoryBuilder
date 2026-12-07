@@ -9,27 +9,28 @@ Permanent branches are exactly `master` and `development`.
 - No automation or assistant action deletes branches. The repository owner authorizes any retirement batch.
 - Never reconcile divergent histories by blindly merging, resetting, or force-pushing either canonical branch.
 
-## Current verified snapshot — 12 November 2026
+## Current verified snapshot — 7 December 2026
 
-The live branch listing contains exactly:
+The live branch listing contains three branches:
 
 | Branch | Head | Disposition |
 |---|---|---|
-| `development` | `297489051e949d8ec700f7d79af99d548bb47be9` | Active source and integration branch |
-| `master` | `e228f62522ecbc812dd3b26f17de72b407ecc4be` | Stable/default branch; unchanged by this audit |
+| `development` | `1b1ffa64f179c48065704669d344fb933284f7e1` | Active source and integration branch |
+| `master` | `972a9f17b12080ca80f24c7062d86af41a8f0495` | Stable/default branch; unchanged by this development work |
+| `feature/surps-storybuilder-pages` | `39aab9ec86a0ae86f134f61d0384005397093abe` | Divergent content donor; not a canonical branch and not safe for wholesale merge |
 
-The Sith Policy workflow completed successfully on 12 November 2026: [run 43177940309](https://github.com/TrentBest/StoryBuilder/actions/runs/43177940309). Its evidence reports exactly two branches and `COMPLIANT`.
+The exact-head Sith Policy workflow [#47946399308](https://github.com/TrentBest/StoryBuilder/actions/runs/47946399308) failed closed because the feature branch remains. The policy requires exactly `master` and `development`. Branch retirement is owner-controlled; no branch was deleted or rewritten.
 
 ## Live graph comparison
 
-GitHub compare `master...development` reports:
+GitHub compare `master...development` at the snapshot above reports:
 
-- **873 commits ahead** on `development`.
-- **24 commits behind** on `development` (24 master-only commits).
+- **2,092 commits ahead** on `development`.
+- **51 commits behind** on `development` (51 master-only commits).
 - Status: `diverged`.
 - Shared merge base: `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
 
-The current merge-base-to-`master` comparison identifies 13 changed paths:
+The master-only comparison identifies 13 changed paths:
 
 - `.github/workflows/core-tests.yml`, `.github/workflows/sith-policy.yml`
 - `README.md`, `assets/sith-policy.json`, `assets/sith-policy.svg`
@@ -68,9 +69,11 @@ AnyApp's real host integration remains a separate requirement: verify the regist
 
 ## Current PR disposition
 
-PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. A fresh graph and policy audit was recorded in [PR comment 6818350425](https://github.com/TrentBest/StoryBuilder/pull/1#issuecomment-6818350425).
+PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. It proposes updating `master` from `development`; the 2,092/51 divergent graph means it is not a routine fast-forward and still requires explicit owner review and authorization.
 
-No review submissions or inline review threads were returned by the current inspection. The latest development head is a policy-evidence refresh commit; the inspected commit-status lookup returned no full build/test checks for that exact head. The Sith policy workflow passing does not substitute for build/test validation.
+At exact development head `1b1ffa64f179c48065704669d344fb933284f7e1`, the .NET build/test workflow [#47946399795](https://github.com/TrentBest/StoryBuilder/actions/runs/47946399795) passed, and the Pages artifact workflow [#47946399723](https://github.com/TrentBest/StoryBuilder/actions/runs/47946399723) passed site assembly plus both CiAi manifest/progress validators. The Pages artifact was uploaded; deployment and its branch-pair gate were skipped. Sith Policy [#47946399308](https://github.com/TrentBest/StoryBuilder/actions/runs/47946399308) failed for the extra feature branch. These results validate the development head only; they do not authorize or establish PR #1 merge readiness.
+
+The feature branch comparison is also current: `feature/surps-storybuilder-pages` is 16 commits ahead and 472 behind `development`, with eight changed paths from its merge base. Current development already contains the guided Pages journey, project record/archive, provenance workflow, destination roster, brief template, and a more complete SURPS integration boundary. Its remaining README, documentation-index, charter, policy-asset, and site deltas require individual review; the stale feature copies of Pages/SURPS documentation should not replace current development. Do not merge it wholesale.
 
 ## Safety
 
