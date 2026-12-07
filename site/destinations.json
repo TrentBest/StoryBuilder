@@ -765,25 +765,31 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/AI_EXCHANGE.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/22",
         "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_STORY_VISION.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/a5712120247fac608aea2a2be2a7cd3ddd654cc5",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47736707708",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47736707286",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47736716103",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47736716014",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47736955430",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/47736955392"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47736955392",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/32bfdbd7389479d7ad0ba4a14a131eb16a12331f",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/e65f39554670b67d97f96a1d256cdf80fcbf01d8",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925851",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47737925423",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47737667373",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47737667391"
       ],
       "limitations": [
         "The GrammarAi portal is a static, interactive teaching surface. Its accepted/rejected shapes are illustrative structural examples, not a live parser, compiler, provider adapter, or execution path.",
         "The production grammar and typed knowledge-map models are implemented separately; neither claims semantic truth, authorization, or execution authority.",
-        "GrammarAi Pages artifact validation passed at exact portal revision ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331 in run #47736707708; the deployment job was skipped. The package build/test/pack/clean-consumer workflow passed for the same revision in run #47736707286.",
+        "GrammarAi Pages artifact validation passed at portal revision 32bfdbd7389479d7ad0ba4a14a131eb16a12331f in run #47737925851; static checks cover production grammar, typed knowledge map, HTTP field ABNF, SQL SELECT, proof/boundaries, and FSM_Execution. The deployment job was skipped.",
+        "GrammarAi package verification passed at workflow revision e65f39554670b67d97f96a1d256cdf80fcbf01d8 in run #47737925423; build, tests/coverage, pack, packaged-documentation checks, and clean-consumer installation passed. NuGet publication was skipped.",
+        "StoryBuilder Pages artifact assembly and pinned CiAi repository/progress/AgentOnboarding contract checks passed for the prior destination-register revision 5e43cf028d804f1db7ca4f4aff541c6c4ad50b7b in run #47737667373; StoryBuilder .NET and contract checks passed in run #47737667391. Deployment was skipped.",
         "Browser acceptance and owner-authorized publication remain outstanding. The public canonical route therefore remains null.",
-        "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration.",
-        "At destination-register revision 3a38508a4460a9f7c544ca1099436b05c736791a, StoryBuilder Pages artifact assembly and the pinned CiAi repository/progress/AgentOnboarding checks passed in run #47736955430; the StoryBuilder .NET and contract checks passed in run #47736955392. Deployment was skipped. This is artifact/contract evidence, not publication or a verified public route."
+        "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration."
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural validation. ProtocolAi owns vocabulary identity and meaning; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host and FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns the destination's narrative placement and continuity; navigation is not integration.",
-      "checkedRevision": "ef13df0e3d7fcfab5bda4bab6d8e1ef49c708331"
+      "checkedRevision": "32bfdbd7389479d7ad0ba4a14a131eb16a12331f"
     }
   ]
 }
