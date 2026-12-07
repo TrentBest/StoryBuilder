@@ -627,14 +627,25 @@
         "https://github.com/TrentBest/FSM_API/actions/runs/47752285232",
         "https://github.com/TrentBest/FSM_API/actions/runs/47757559156",
         "https://github.com/TrentBest/FSM_API/actions/runs/47757559899",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47757559136"
+        "https://github.com/TrentBest/FSM_API/actions/runs/47757559136",
+        "https://github.com/TrentBest/FSM_API/commit/b842d00c1e3ea29487693eff5d864b55f0cd7476",
+        "https://github.com/TrentBest/FSM_API/commit/4f5e972ebc0d430885e3c1b574adbfd7c2c0f5d5",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47758800796",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47758801060",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47758800772",
+        "https://github.com/TrentBest/StoryBuilder/commit/7b6dc80672fb9eef61484dfe47d02b8eebb599d6",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47762461739",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47762461797",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47762461668"
       ],
       "limitations": [
-        "The Behavior Control Room and five-beat cinematic are integrated on FSM_API development. PRs #53 and #54 remain open/draft review records, not merge records for the integrated source.",
-        "Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime or constitute benchmark evidence.",
-        "Current experience/evidence brief commit becd83ac0cda38db18db86b341bc0c96c29d89e7 passed exact-head .NET build/test/package and DocFX validation (run #47757559156), Pages artifact validation/upload (run #47757559899), and Sith evaluator execution (run #47757559136). NuGet publication and Pages deployment were skipped. No numeric test total is asserted.",
-        "The live branch inventory is 28 refs: 22 open-PR heads and four unpaired historical refs in addition to development and master. The Sith evaluator completed, but the policy remains non-compliant; the exact-two-branch publication gate remains closed.",
-        "The integer runtime remains a separate implementation, but definition replacement is synchronous and removes existing handles; tick-atomic replacement and integer movement are not integrated. Draft PR #42 remains a divergent candidate and is not a safe wholesale integration candidate."
+        "The Behavior Control Room and five-beat cinematic are integrated source. Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime and are not benchmark evidence.",
+        "FSM_API development head b842d00c1e3ea29487693eff5d864b55f0cd7476 passed exact-head .NET build/test/package and DocFX jobs (#47758800796) and Pages artifact validation/upload (#47758801060). Sith evaluator #47758800772 completed, but the live branch inventory remains 28 refs and non-compliant with the exact development + master rule. NuGet publication and Pages deployment were skipped.",
+        "The preceding implementation/test checkpoint 4f5e972ebc0d430885e3c1b574adbfd7c2c0f5d5 passed 513/513 tests in #47758362223. The new integer error-accounting tests characterize current policy but do not establish complete string/integer diagnostic parity; issue #61 remains open.",
+        "Integer definition replacement and unregistration remain synchronous. Tick-boundary replacement, handle-preserving rebind, integer MoveInstance, and full callback re-entrancy protection are not integrated. Draft PR #42 is a divergent design donor and is not safe to merge wholesale.",
+        "The live FSM_API branch inventory is 28 refs: development, master, 22 open-PR heads, and four unpaired historical refs. No branch was deleted.",
+        "StoryBuilder development head 7b6dc80672fb9eef61484dfe47d02b8eebb599d6 passed Pages artifact and CiAi repository/progress contract checks (#47762461739) and .NET/browser tests (#47762461797). StoryBuilder Sith #47762461668 failed because feature/surps-storybuilder-pages remains. Deployment and canonical-branch publication were skipped.",
+        "The canonical route remains null and readiness remains unverified until an owner-authorized deployment and independent live-route observation."
       ],
       "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, the local Control Room, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement, roster, and narrative continuity; the Performance Laboratory owns measured benchmark claims."
     },
