@@ -17,5 +17,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/StoryBuilder.StoryForge/StoryBuilder.StoryForge.csproj" />
+    <ProjectReference Include="../../src/StoryBuilder.Persistence/StoryBuilder.Persistence.csproj" />
   </ItemGroup>
 </Project>
