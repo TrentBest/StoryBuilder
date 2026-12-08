@@ -697,13 +697,16 @@
         "https://github.com/TrentBest/FSM_API/commit/1936675508b5248495103de4055e63799ae284fc",
         "https://github.com/TrentBest/FSM_API/commit/891a9ed154da2bbfc1eca310454dee2a07944b28",
         "https://github.com/TrentBest/FSM_API/actions/runs/47965879804",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47965879929"
+        "https://github.com/TrentBest/FSM_API/actions/runs/47965879929",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47966706384",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47966706875",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47966706499"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
-        "Exact-head .NET run #47965195570 passed 517/517 .NET 10 tests with zero failures, skips, warnings, or errors at implementation/test commit 083c86f2. The current documentation-only HEAD 3dca98774 has a separate .NET run #47965879804; inspect its completed result before claiming current-HEAD validation.",
-        "Exact-head Pages artifact validation #47965880160 passed for 3dca98774. Artifact generation is not deployment; canonicalRoute remains null and readiness remains unverified until owner-authorized deployment and live-route observation.",
-        "Exact-head Sith evaluator #47965879929 completed successfully, but the live FSM_API branch inventory still has 28 refs rather than exactly development and master. No surplus branch may be deleted without owner authorization.",
+        "Exact-head .NET run #47965879804 passed on commit 3dca98774; the preceding implementation/test checkpoint 083c86f2 passed 517/517 .NET 10 tests with zero failures, skips, warnings, or errors. The current documentation-only HEAD 891a9ed has a separate .NET run #47966706384 in progress; inspect its completed result before claiming current-HEAD validation.",
+        "Exact-head Pages artifact validation #47966706875 passed for 891a9ed. Artifact generation is not deployment; canonicalRoute remains null and readiness remains unverified until owner-authorized deployment and live-route observation.",
+        "Exact-head Sith evaluator #47966706499 completed successfully, but the live FSM_API branch inventory still has 28 refs rather than exactly development and master. No surplus branch may be deleted without owner authorization.",
         "Open domain gates: handle-preserving replacement/rebinding, integer MoveInstance with an explicit identity/compatibility contract, full string/integer diagnostic and interaction parity, and reproducible equivalent-workload performance evidence. The integer callback mutation queue is not cross-thread synchronization."
       ],
       "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The callback-registration boundary is characterized by exact-head tests (517/517). The latest DocFX Pages artifact passed validation; canonicalRoute remains null and readiness remains unverified until an owner-authorized deployment and independent live-route check. Handle-preserving replacement, integer MoveInstance semantics, full diagnostic parity, and equivalent-workload performance remain open."
