@@ -713,7 +713,10 @@
         "https://github.com/TrentBest/FSM_API/actions/runs/47982683991",
         "https://github.com/TrentBest/FSM_API/actions/runs/47982684467",
         "https://github.com/TrentBest/FSM_API/actions/runs/47982684136",
-        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/FSM_API_2.0.0_READINESS.md"
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/FSM_API_2.0.0_READINESS.md",
+        "https://github.com/TrentBest/FSM_API/commit/a2c564787a5445df96a8a6a0bf71004775017a2c",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/INTEGER_INSTANCE_TRANSFER_CONTRACT.md",
+        "https://github.com/TrentBest/FSM_API/issues/37#issuecomment-7534731941"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -721,11 +724,11 @@
         "Exact-head Pages workflow #47982684467 passed contract, browser behavior, documentation, provenance, Jazz Hands, and artifact-upload checks. Deployment was skipped; canonicalRoute remains null and readiness remains unverified.",
         "Integer callback-originated registration/replacement, unregistration, and instance removal are FIFO-queued to the end-of-tick boundary. The active callback handle is cancelled immediately, tick-start siblings may finish, and nested updates are rejected. This is not thread safety.",
         "Integer definition replacement is destructive: old handles are detached and destroyed; callers create new instances. Numeric state-ID equality does not establish semantic identity. No implicit handle-preserving rebind or migration is promised.",
-        "Open domain gates: explicit integer MoveInstance target identity/state-compatibility and callback-ordering contract, full string/integer diagnostic and interaction parity (issue #61), and reproducible equivalent-workload performance evidence.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
-        "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist."
+        "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
+        "Source audit at FSM_API development commit a2c564787a5445df96a8a6a0bf71004775017a2c confirms integer MoveInstance is not a simple group reassignment: group, process rate, and cadence are definition-owned, while handles have a readonly definition identity. A safe transfer needs an explicit ownership/lifecycle/state-mapping decision; matching numeric state IDs are insufficient."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The current exact development revision passes .NET (518/518) and Pages artifact validation; no deployment occurred. Teach the callback mutation boundary and destructive replacement contract accurately. The next runtime gate is a separately specified integer instance-transfer API; do not imply that matching integer state IDs prove compatibility. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The current exact development revision passed .NET (518/518) and Pages artifact validation; no deployment occurred. Teach the callback mutation boundary and destructive replacement contract accurately. The new source audit documents why integer instance transfer requires a deliberate ownership, lifecycle, state-mapping, cadence, and deferred-ordering contract before implementation. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
       "checkedRevision": "6cc49740172d407f3fd345d15561655952e98980"
     },
     {
