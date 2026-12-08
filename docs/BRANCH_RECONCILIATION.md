@@ -19,14 +19,14 @@ The live branch listing contains three branches:
 | `master` | `972a9f17b12080ca80f24c7062d86af41a8f0495` | Stable/default branch; unchanged by this development work |
 | `feature/surps-storybuilder-pages` | `39aab9ec86a0ae86f134f61d0384005397093abe` | Divergent content donor; not a canonical branch and not safe for wholesale merge |
 
-The exact-head Sith Policy workflow [#47983199734](https://github.com/TrentBest/StoryBuilder/actions/runs/47983199734) failed closed because the feature branch remains. The policy requires exactly `master` and `development`. Branch retirement is owner-controlled; no branch was deleted or rewritten.
+The exact-head Sith Policy workflow [#48005751178](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751178) failed closed because the feature branch remains. The policy requires exactly `master` and `development`. Branch retirement is owner-controlled; no branch was deleted or rewritten.
 
 ## Live graph comparison
 
 GitHub compare `master...development`, measured immediately before this documentation refresh commit, reports:
 
-- **2,186 commits ahead** on `development` (live GitHub compare at this audit).
-- **51 commits behind** on `development` (51 master-only commits).
+- **2,196 commits ahead** on `development` (live GitHub compare at this audit).
+- **52 commits behind** on `development` (51 master-only commits).
 - Status: `diverged`.
 - Shared merge base: `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
 
@@ -48,7 +48,7 @@ AnyApp's real host integration remains a separate requirement: verify the regist
 The live comparison `development...feature/surps-storybuilder-pages`, measured immediately before this documentation refresh commit, reports:
 
 - **16 commits ahead** on the feature branch.
-- **566 commits behind** the current `development` head.
+- **576 commits behind** the current `development` head.
 - Status: `diverged`.
 - Shared merge base: `f5d2aa856af9f94c82e8d3e016ce38b7f96347bc`.
 - Eight changed paths: `DOCUMENTATION_INDEX.md`, `README.md`, `assets/sith-policy.json`, `assets/sith-policy.svg`, `docs/ECOSYSTEM_NARRATIVE_CHARTER.md`, `docs/PAGES_EXPERIENCE.md`, `docs/SURPS_INTEGRATION.md`, and `site/index.html`.
@@ -80,8 +80,17 @@ No remaining feature-branch content has been identified as requiring migration. 
 
 PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. It proposes updating `master` from `development`; the current 2,184/51 divergent graph means it is not a routine fast-forward and still requires explicit owner review and authorization.
 
-At the refreshed development validation revision `5193290535e9086673b0190e8e12547ca0910ad6`, .NET workflow [#47985740238](https://github.com/TrentBest/StoryBuilder/actions/runs/47985740238) completed successfully. All six domain/adapter projects, Quickstart, WebDemo, both .NET test suites, browser-test build, and browser reload/host-restart verification passed. Both CiAi repository-manifest and progress-contract jobs also passed. Pages workflow [#47985740530](https://github.com/TrentBest/StoryBuilder/actions/runs/47985740530) completed successfully: the static site was assembled, stamped, validated, and uploaded; CiAi manifest, progress, and AgentOnboarding admission checks passed. The Sith publication gate and deployment jobs were skipped because this was an ordinary push, not an authorized manual deployment. Sith Policy [#47985739876](https://github.com/TrentBest/StoryBuilder/actions/runs/47985739876) failed closed because the feature branch remains. The exact Pages artifact is build evidence, not a live deployment. No deployment is authorized by this work.
+At development commit `da39dfda0f7da602d9428f0e7f1ee0544c72e8fe`, .NET workflow [#48005751696](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751696) completed successfully. All six domain/adapter projects, Quickstart, WebDemo, both .NET test suites, browser-test build, and browser reload/host-restart verification passed. Both CiAi repository-manifest and progress-contract jobs also passed. Pages workflow [#48005751799](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751799) completed successfully: the static site was assembled, stamped, validated, and uploaded; CiAi manifest, progress, and AgentOnboarding admission checks passed. The Sith publication gate and deployment jobs were skipped because this was an ordinary push, not an authorized manual deployment. Sith Policy [#48005751178](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751178) failed closed because the feature branch remains. The exact Pages artifact is build evidence, not a live deployment. No deployment is authorized by this work.
 
 ## Safety
 
 No merge, release, package publication, deployment, force-push, `master` update, or branch deletion was performed by this audit.
+
+
+## Latest exact-head validation — 8 December 2026
+
+- Development commit `da39dfda0f7da602d9428f0e7f1ee0544c72e8fe` passed .NET build/test and both CiAi contract jobs in [run #48005751696](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751696).
+- The same commit passed Pages assembly, Jazz Hands stamping, destination validation, artifact upload, and CiAi contracts in [run #48005751799](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751799). The branch-pair publication gate and deployment jobs were skipped; this is not a live deployment.
+- Sith Policy [run #48005751178](https://github.com/TrentBest/StoryBuilder/actions/runs/48005751178) failed closed because the live branch inventory still contains `feature/surps-storybuilder-pages` alongside `development` and `master`.
+- Live GitHub comparisons at this audit: `master...development` = 2,196 ahead / 52 behind; `development...feature/surps-storybuilder-pages` = 16 ahead / 576 behind. These counts change with commits and must be refreshed before any future reconciliation decision.
+- PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open, unmerged, and currently reported as not mergeable. No merge, force-push, deployment, release, package publication, or branch deletion was performed.
