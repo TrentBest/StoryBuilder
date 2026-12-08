@@ -25,7 +25,7 @@ The exact-head Sith Policy workflow [#47983199734](https://github.com/TrentBest/
 
 GitHub compare `master...development` at the snapshot above reports:
 
-- **2,160 commits ahead** on `development`.
+- **2,170 commits ahead** on `development` (live GitHub compare at this audit).
 - **51 commits behind** on `development` (51 master-only commits).
 - Status: `diverged`.
 - Shared merge base: `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
@@ -80,7 +80,7 @@ No remaining feature-branch content has been identified as requiring migration. 
 
 PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. It proposes updating `master` from `development`; the 2,160/51 divergent graph means it is not a routine fast-forward and still requires explicit owner review and authorization.
 
-At reviewed source head cf86fc0d6a0fc75971d8e0393d1166229590750d, .NET workflow [#47983598445](https://github.com/TrentBest/StoryBuilder/actions/runs/47983598445) is queued, Pages workflow [#47983598412](https://github.com/TrentBest/StoryBuilder/actions/runs/47983598412) is pending, and Sith Policy [#47983597935](https://github.com/TrentBest/StoryBuilder/actions/runs/47983597935) is pending. The preceding exact Pages workflow [#47983399432](https://github.com/TrentBest/StoryBuilder/actions/runs/47983399432) passed at source 5265dde282b406c2885a612eacb25ff7532f046d, uploaded the validated artifact, and skipped deployment. Its build step stamped and validated all four HTML pages. The current candidate run will revalidate the later Archive / Project Record destination cards. No deployment is authorized by this work.
+At reviewed source head `cf86fc0d6a0fc75971d8e0393d1166229590750d`, .NET workflow [#47983598445](https://github.com/TrentBest/StoryBuilder/actions/runs/47983598445) completed successfully: all six domain/adapter projects, Quickstart, WebDemo, both .NET test suites, browser-test build, and browser reload/host-restart verification passed. Both CiAi manifest and progress contract jobs also passed. Pages workflow [#47983598412](https://github.com/TrentBest/StoryBuilder/actions/runs/47983598412) was cancelled before jobs ran (zero jobs reported), so it supplies no current Pages artifact evidence. Sith Policy [#47983597935](https://github.com/TrentBest/StoryBuilder/actions/runs/47983597935) failed closed because the feature branch remains. The preceding exact Pages workflow [#47983399432](https://github.com/TrentBest/StoryBuilder/actions/runs/47983399432) passed at source `5265dde282b406c2885a612eacb25ff7532f046d`, uploaded the validated artifact, and skipped deployment. Its build step stamped and validated all four HTML pages. No deployment is authorized by this work.
 
 ## Safety
 
