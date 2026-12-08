@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "1307f85e23320835b3e154f29b9df5380f0bc287",
+  "checkedRevision": "d8d3d5230f7e406115e55ca75356add560364686",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -911,7 +911,10 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/index.html",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/1307f85e23320835b3e154f29b9df5380f0bc287",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47978729076",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47978772310"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47978772310",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/ARCHITECTURE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/d8d3d5230f7e406115e55ca75356add560364686",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47979046238"
       ],
       "limitations": [
         "The latest documentation-aligned Pages artifact passed at source revision 927ea12652c2c1a45e80c2a60e238dd9ed90f59f in run 47703873251; deployment was skipped, so no public route is claimed.",
@@ -927,10 +930,11 @@
         "The browser activation lens now includes a separate JavaScript Softmax probability comparison with Node tests; [Pages run #121](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47942449823) passed artifact validation at source revision f4dca74c035d8f69f1b4260504f25dc66fd3c708 and deployment was skipped. It is a teaching calculation, not execution of the .NET SoftmaxNode.",
         "The current graph-value contract is rank-1 only: each value has shape [width]. Dense weights are row-major [outputWidth,inputWidth] parameters, not rank-2 graph tensors. Softmax normalizes the entire vector. Rank-2+ graph values, batching, broadcasting, and arbitrary-axis semantics are explicitly unsupported; see the tensor-shape decision record. The browser teaching lens remains separate from .NET execution.",
         "The Joint Proposal Bench is a browser-side teaching fixture paired with a .NET repeated-inference test workload. Its normalized joint fields and parameter values are synthetic; it is not a Gestures-owned observation contract, learned policy, batch evaluator, actuator command, rig integration, or physical simulation.",
-        "The exact .NET 10 workload run #25 passed 25/25 tests at the repeated-inference test checkpoint; the exact Pages run #134 validated the updated main lab and Joint Proposal Bench and uploaded artifact ID 16131391704. Its deploy job was skipped; no public route is claimed."
+        "The exact .NET 10 workload run #25 passed 25/25 tests at the repeated-inference test checkpoint; the exact Pages run #134 validated the updated main lab and Joint Proposal Bench and uploaded artifact ID 16131391704. Its deploy job was skipped; no public route is claimed.",
+        "The latest architecture-aligned NeuralNetworks source revision d8d3d5230f7e406115e55ca75356add560364686 has Pages run #138 queued; prior exact-head artifact validation passed in run #135, but the latest revision still requires its own artifact result. No deployment is authorized or claimed."
       ],
       "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. The repeated joint-proposal fixture demonstrates independent stateless inference only. FSM_COS may compose it; FSM_Execution may coordinate a real evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures owns any future armature and typed joint contracts; Physics owns physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation.",
-      "checkedRevision": "1307f85e23320835b3e154f29b9df5380f0bc287"
+      "checkedRevision": "d8d3d5230f7e406115e55ca75356add560364686"
     },
     {
       "id": "grammarai-structure-engine",
