@@ -914,6 +914,7 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47978772310",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/ARCHITECTURE.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/d8d3d5230f7e406115e55ca75356add560364686",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47979046238",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47979046238"
       ],
       "limitations": [
@@ -931,7 +932,8 @@
         "The current graph-value contract is rank-1 only: each value has shape [width]. Dense weights are row-major [outputWidth,inputWidth] parameters, not rank-2 graph tensors. Softmax normalizes the entire vector. Rank-2+ graph values, batching, broadcasting, and arbitrary-axis semantics are explicitly unsupported; see the tensor-shape decision record. The browser teaching lens remains separate from .NET execution.",
         "The Joint Proposal Bench is a browser-side teaching fixture paired with a .NET repeated-inference test workload. Its normalized joint fields and parameter values are synthetic; it is not a Gestures-owned observation contract, learned policy, batch evaluator, actuator command, rig integration, or physical simulation.",
         "The exact .NET 10 workload run #25 passed 25/25 tests at the repeated-inference test checkpoint; the exact Pages run #134 validated the updated main lab and Joint Proposal Bench and uploaded artifact ID 16131391704. Its deploy job was skipped; no public route is claimed.",
-        "The latest architecture-aligned NeuralNetworks source revision d8d3d5230f7e406115e55ca75356add560364686 has Pages run #138 queued; prior exact-head artifact validation passed in run #135, but the latest revision still requires its own artifact result. No deployment is authorized or claimed."
+        "The latest architecture-aligned NeuralNetworks source revision d8d3d5230f7e406115e55ca75356add560364686 has Pages run #138 queued; prior exact-head artifact validation passed in run #135, but the latest revision still requires its own artifact result. No deployment is authorized or claimed.",
+        "At NeuralNetworks source revision d8d3d5230f7e406115e55ca75356add560364686, Pages run #138 completed successfully: site/document checks and artifact upload passed, producing artifact ID 16132265528. The deploy job was skipped; canonical route remains null."
       ],
       "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. The repeated joint-proposal fixture demonstrates independent stateless inference only. FSM_COS may compose it; FSM_Execution may coordinate a real evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures owns any future armature and typed joint contracts; Physics owns physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation.",
       "checkedRevision": "d8d3d5230f7e406115e55ca75356add560364686"
