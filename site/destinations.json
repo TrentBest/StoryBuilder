@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "887b0810c2f2e0444bbd98d28e3b819e73f508a4",
+  "checkedRevision": "aa70788314a70ed9e1361643b8ccbf9f3dae10e6",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -717,12 +717,15 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47961780598",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47961171606",
         "https://github.com/TrentBest/FSM_API/commit/7ddfd3d078d6546fe394020975c4a6bf6a5c80b3",
-        "https://github.com/TrentBest/StoryBuilder/issues/21"
+        "https://github.com/TrentBest/StoryBuilder/issues/21",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/commit/4ca2ff811739765ebc953aac422a94ef12d257b1",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47962956879",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47962957344"
       ],
       "limitations": [
-        "The fixed-stage workbench passed Pages artifact validation and CiAi repository/progress contract validation in run 47961171606 at source/site revision 99bdd20c290078869428c321916db56a1f44b32d. The artifact was uploaded; deployment was skipped and no canonical route is claimed.",
-        "Production WorkflowExecutionCoordinator status is backed by real FSM_API definitions and per-run handles. Exact proof run 47961780598 passed 143 tests, all project builds, the separate-process probe, and repeatable Fox/Sheepdog evidence on source 8ee5e68e28a533741b8c653cc1caa6d3d7675061.",
-        "The browser lifecycle lab uses synthetic data and does not submit work, invoke a model, call GitHub, or mutate a repository.",
+        "The fixed-stage workbench and silent five-beat Control Deck arrival passed Pages validation, exact provenance assembly, artifact upload, and CiAi repository/progress contract validation in run 47962957344 at site/source revision 4ca2ff811739765ebc953aac422a94ef12d257b1. The deploy job was skipped and no canonical route is claimed.",
+        "Production WorkflowExecutionCoordinator status is backed by real FSM_API definitions and per-run handles. Exact proof run 47962956879 passed 143 tests, all project builds, the separate-process probe, and repeatable Fox/Sheepdog evidence.",
+        "The five-beat opening is user-paced, silent, skippable, replayable, Escape-dismissible, and respects reduced-motion preferences. Browser lifecycle lab scenarios remain synthetic and do not submit work or mutate repositories.",
         "The governed repository-task transition graph remains Execution-owned; FSM_API-backed task-state replay is not yet integrated.",
         "The approval panel is disconnected on static GitHub Pages; it requires an authenticated same-origin host and cannot approve or reject from this preview.",
         "Live GitHub dispatch, authenticated CiAi callback ingress, immutable remote artifact retrieval, and a real HeadlessAi provider invocation remain unverified.",
