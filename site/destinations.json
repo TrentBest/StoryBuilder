@@ -330,13 +330,21 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/tree/development/docs/site",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/DOMAIN.md",
         "https://github.com/TrentBest/StoryBuilder/issues/28",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47479133486"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47479133486",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/0ccb2114f687641e141c54517ccf8f0fef735ef3",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764615",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937765398",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764672",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764616",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764591",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61"
       ],
       "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation",
       "limitations": [
-        "A repository-owned static composition portal exists on development; the earlier Pages artifact build passed, but no current live public route or deployment was verified in this review.",
-        "The portal is explanatory; a cinematic and live RuntimeAssembly demonstration remain unverified.",
-        "Current development source is 99197eb9d7c49b1013595b38c9f6a03fbcaba73b; Sith policy currently fails because an additional fix branch remains."
+        "The interactive captured-trace inspector and Pages artifact passed exact-head validation at 0ccb2114f687641e141c54517ccf8f0fef735ef3; the deploy job was skipped, so no current public deployment is claimed.",
+        "The browser inspector projects captured .NET trace data; it is not live browser composition, a first-person 3D scene, or a RuntimeExperienceRegistry browser simulation.",
+        "The RuntimeAssembly-to-FSM_Execution adapter remains unimplemented. Renderer/Visualize 3D integration remains a future seam.",
+        "Sith Policy correctly fails closed because fix/markdown-footer-validation remains alongside development and master; cleanup and superseded PR #56 remain owner-controlled."
       ]
     },
     {
