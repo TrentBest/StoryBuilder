@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "6bddb7676671343dc96e8b7faeaad7fe356d755e",
+  "checkedRevision": "887b0810c2f2e0444bbd98d28e3b819e73f508a4",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -696,29 +696,39 @@
     },
     {
       "id": "execution-workbench",
-      "name": "FSM_Execution — Workbench",
+      "name": "FSM_Execution — Execution Control Deck",
       "owner": "TrentBest/TheSingularityWorkshop.FSM_Execution",
-      "narrativeRole": "The execution chamber where explicit work is validated, workflow lifecycle is coordinated, and outcomes are made inspectable without confusing evidence with authority.",
+      "narrativeRole": "The Workshop control deck where validated intent becomes an accountable workflow run: FSM_API supplies authoritative workflow-run state, Execution orchestrates registered work, and trusted evidence and human authority remain distinct.",
       "canonicalRoute": null,
       "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/README.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/site/index.html",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/site/validate.py",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/.github/workflows/pages.yml",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/docs/DOMAIN.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/docs/ARCHITECTURE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/src/Execution.Workflow/FsmApiWorkflowLifecycle.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/src/Execution.Workflow/WorkflowExecutionCoordinator.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/tests/Execution.Workflow.Tests/FsmApiWorkflowLifecycleTests.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/src/Execution.FoxSheepdog/Program.cs",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/AgentOnboarding.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/e46c2b22676fcf0f04e6b832931d4f5ae4d92509/.github/workflows/ciai-contracts.yml"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47961780598",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47961171606",
+        "https://github.com/TrentBest/FSM_API/commit/7ddfd3d078d6546fe394020975c4a6bf6a5c80b3",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
       ],
       "limitations": [
-        "The fixed-stage workbench and governed Pages/CiAi workflow are on development, but the new Pages artifact has not yet been observed passing and no deployment was performed.",
-        "The lifecycle simulator uses synthetic data; the fox/sheepdog trace is the separate source-backed C# demonstration.",
+        "The fixed-stage workbench passed Pages artifact validation and CiAi repository/progress contract validation in run 47961171606 at source/site revision 99bdd20c290078869428c321916db56a1f44b32d. The artifact was uploaded; deployment was skipped and no canonical route is claimed.",
+        "Production WorkflowExecutionCoordinator status is backed by real FSM_API definitions and per-run handles. Exact proof run 47961780598 passed 143 tests, all project builds, the separate-process probe, and repeatable Fox/Sheepdog evidence on source 8ee5e68e28a533741b8c653cc1caa6d3d7675061.",
+        "The browser lifecycle lab uses synthetic data and does not submit work, invoke a model, call GitHub, or mutate a repository.",
+        "The governed repository-task transition graph remains Execution-owned; FSM_API-backed task-state replay is not yet integrated.",
         "The approval panel is disconnected on static GitHub Pages; it requires an authenticated same-origin host and cannot approve or reject from this preview.",
-        "CODE RED artifact receipt/retrieval and remote provider acknowledgement remain documented contracts, not live integrations.",
-        "CiAi's pinned reusable contract workflow now checks the exact candidate checkout's canonical manifest, weighted progress declaration, and root AgentOnboarding.md. The new run has not yet been observed passing; ADP admission and host authorization are not claimed."
+        "Live GitHub dispatch, authenticated CiAi callback ingress, immutable remote artifact retrieval, and a real HeadlessAi provider invocation remain unverified.",
+        "The public route remains unverified until an owner-authorized deployment succeeds and the route is independently observed."
       ],
-      "handoff": "Execution owns workflow lifecycle, task leases, correlation, cancellation, audit, handoff, and authoritative outcomes. FSM_API owns FSM mechanics; FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics."
+      "handoff": "FSM_Execution owns workflow semantics, asynchronous orchestration, task leases, correlation, cancellation, audit, evidence-gated decisions, and authoritative outcomes. FSM_API owns finite-state mechanics and workflow-run CurrentState; task-state migration remains pending. FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics."
     },
     {
       "id": "visualization-laboratory",
