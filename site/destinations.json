@@ -323,7 +323,7 @@
       "name": "FSM_COS Assembly Hall",
       "owner": "TrentBest/TheSingularityWorkshop.FSM_COS",
       "narrativeRole": "The composition boundary that resolves and validates MicroBundle capabilities into a dependency-ordered RuntimeAssembly for a host.",
-      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.FSM_COS/",
+      "canonicalRoute": null,
       "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS",
