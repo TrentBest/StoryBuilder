@@ -31,20 +31,20 @@ def stamp(page: Path) -> bool:
             raise ValueError(f"{page}: duplicate Jazz Hands signature markers")
         return False
 
-    if not re.search(r"</head\\s*>", document, flags=re.IGNORECASE):
+    if not re.search(r"</head>", document, flags=re.IGNORECASE):
         raise ValueError(f"{page}: missing closing head element")
-    if not re.search(r"</body\\s*>", document, flags=re.IGNORECASE):
+    if not re.search(r"</body>", document, flags=re.IGNORECASE):
         raise ValueError(f"{page}: missing closing body element")
 
     document = re.sub(
-        r"</head\\s*>",
+        r"</head>",
         STYLE + chr(10) + "</head>",
         document,
         count=1,
         flags=re.IGNORECASE,
     )
     document = re.sub(
-        r"</body\\s*>",
+        r"</body>",
         BADGE + chr(10) + "</body>",
         document,
         count=1,
