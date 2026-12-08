@@ -43,10 +43,8 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByLabel("Section title").FillAsync(sectionTitle);
             await page.GetByRole(AriaRole.Button, new() { Name = "Add section" }).ClickAsync();
             await page.GetByLabel("Actual manuscript text").FillAsync(manuscriptText);
-            var workspaceFile = Path.Combine(workspacePath, "bundle-0000000000000001.sbws");
-            var previousWrite = File.GetLastWriteTimeUtc(workspaceFile);
             await page.GetByRole(AriaRole.Button, new() { Name = "Save and refresh product preview" }).ClickAsync();
-            await WaitForHostSaveAsync(workspaceFile, previousWrite);
+            await WaitForHostContentAsync(workspacePath, manuscriptTitle, sectionTitle, manuscriptText);
 
             await ExpectWorkspaceContentAsync(page, manuscriptTitle, manuscriptId, sectionTitle, manuscriptText);
 
@@ -119,17 +117,29 @@ public sealed class HostWorkspaceBrowserTests
         await page.GetByText(body, new PageGetByTextOptions { Exact = true }).WaitForAsync();
     }
 
-    private static async Task WaitForHostSaveAsync(string workspaceFile, DateTime previousWrite)
+    private static async Task WaitForHostContentAsync(
+        string workspacePath,
+        string manuscriptTitle,
+        string sectionTitle,
+        string manuscriptText)
     {
-        var deadline = DateTime.UtcNow.AddSeconds(10);
+        var repository = new StoryBuilder.Persistence.LocalStoryWorkspaceRepository(workspacePath);
+        var deadline = DateTime.UtcNow.AddSeconds(15);
         while (DateTime.UtcNow < deadline)
         {
-            if (File.Exists(workspaceFile) && File.GetLastWriteTimeUtc(workspaceFile) > previousWrite)
+            var session = await repository.LoadAsync(1);
+            var manuscript = session?.Workspace.Manuscripts
+                .FirstOrDefault(item => item.Title == manuscriptTitle);
+            var section = manuscript?.Sections
+                .FirstOrDefault(item => item.Title == sectionTitle);
+            if (section?.Body == manuscriptText)
                 return;
+
             await Task.Delay(100);
         }
 
-        throw new TimeoutException("The host workspace file was not updated after saving the manuscript.");
+        throw new TimeoutException(
+            "The host workspace did not contain the saved manuscript text after the browser save completed.");
     }
 
 
