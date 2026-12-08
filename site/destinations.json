@@ -700,16 +700,25 @@
         "https://github.com/TrentBest/FSM_API/actions/runs/47965879929",
         "https://github.com/TrentBest/FSM_API/actions/runs/47966706384",
         "https://github.com/TrentBest/FSM_API/actions/runs/47966706875",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47966706499"
+        "https://github.com/TrentBest/FSM_API/actions/runs/47966706499",
+        "https://github.com/TrentBest/FSM_API/commit/38fcdd14bc160b891b6c8a4f4925e543486a69fb",
+        "https://github.com/TrentBest/FSM_API/commit/d9201f76246b523fbce8e0cdda03d2c54ee35736",
+        "https://github.com/TrentBest/FSM_API/commit/c57ddb429757e6948c627769a336b49d3c97e4ca",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47982598321",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47982598640",
+        "https://github.com/TrentBest/StoryBuilder/commit/6a74d04fae655d7d2c9e8c575a0dc6a75d94c7b7",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47982525256",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47982524910"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
-        "Exact-head .NET run #47965879804 passed on commit 3dca98774; the preceding implementation/test checkpoint 083c86f2 passed 517/517 .NET 10 tests with zero failures, skips, warnings, or errors. The current documentation-only HEAD 891a9ed has a separate .NET run #47966706384 in progress; inspect its completed result before claiming current-HEAD validation.",
-        "Exact-head Pages artifact validation #47966706875 passed for 891a9ed. Artifact generation is not deployment; canonicalRoute remains null and readiness remains unverified until owner-authorized deployment and live-route observation.",
-        "Exact-head Sith evaluator #47966706499 completed successfully, but the live FSM_API branch inventory still has 28 refs rather than exactly development and master. No surplus branch may be deleted without owner authorization.",
-        "Open domain gates: handle-preserving replacement/rebinding, integer MoveInstance with an explicit identity/compatibility contract, full string/integer diagnostic and interaction parity, and reproducible equivalent-workload performance evidence. The integer callback mutation queue is not cross-thread synchronization."
+        "Exact-head .NET run #47966706384 passed on commit 891a9ed; its preceding implementation checkpoint 083c86f2 passed 517/517 .NET 10 tests. A new callback-time replacement regression is now present at FSM_API development head c57ddb4; exact-head .NET run #47982598321 is still in progress and its final test total must be checked before claiming it passed.",
+        "Exact-head Pages artifact validation #47966706875 passed for 891a9ed. New exact-head artifact validation #47982598640 is pending for c57ddb4. Artifact generation is not deployment; canonicalRoute remains null and readiness remains unverified until owner-authorized deployment and live-route observation.",
+        "The integer runtime's Register replacement contract is destructive: it detaches and destroys all old live handles, runs teardown once, and requires callers to create new instances. Callback-time replacement is queued to the end-of-tick boundary; sibling handles selected at tick start may finish. There is no implicit state-preserving rebind or handle migration API.",
+        "Open domain gates: explicit integer MoveInstance semantics and compatibility rules, full string/integer diagnostic and interaction parity, and reproducible equivalent-workload performance evidence. The integer callback mutation queue is not cross-thread synchronization.",
+        "The FSM_API exact-head Sith evaluator #47966706499 completed successfully, but the live branch inventory still contains 28 refs rather than exactly development and master. No surplus branch may be deleted without owner authorization."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The callback-registration boundary is characterized by exact-head tests (517/517). The latest DocFX Pages artifact passed validation; canonicalRoute remains null and readiness remains unverified until an owner-authorized deployment and independent live-route check. Handle-preserving replacement, integer MoveInstance semantics, full diagnostic parity, and equivalent-workload performance remain open."
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The callback-registration boundary is covered by the prior 517/517 baseline, and the new replacement-at-tick-boundary regression is awaiting exact-head CI. The latest prior DocFX artifact passed; the new artifact is pending. canonicalRoute remains null and readiness remains unverified until an owner-authorized deployment and independent live-route check. Integer definition replacement is intentionally destructive; identity-preserving migration is a separate future contract."
     },
     {
       "id": "execution-workbench",
