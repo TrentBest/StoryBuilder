@@ -969,7 +969,10 @@
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47737667391",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/3042d790140a688cd6480d99a0bbc72a66d81fe8",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47738114111",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/47940206655"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/47940206655",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/87c5a51138aced6cada5d44c4a03cb5e7f722403",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47951584222",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/47951584195"
       ],
       "limitations": [
         "The GrammarAi portal is a static, interactive teaching surface. Its accepted/rejected shapes are illustrative structural examples, not a live parser, compiler, provider adapter, or execution path.",
@@ -979,10 +982,12 @@
         "Browser acceptance and owner-authorized publication remain outstanding. The public canonical route therefore remains null.",
         "Navigation to GrammarAi does not assert a direct runtime dependency or end-to-end consumer integration.",
         "GrammarAi package verification passed at source revision dd8ee07391ef9d04261c7754e0190b32e2d7e696 in run #47738114111: Release build, tests/coverage, pack, packaged-documentation checks, clean-consumer installation, and artifact upload passed. NuGet publication was skipped.",
-        "The latest StoryBuilder Sith Policy run #47940206655 failed its permanent-branch inventory check; this is a StoryBuilder governance failure, not a GrammarAi runtime or Pages test result. The previous StoryBuilder Pages/CiAi contract artifact success remains tied to register revision f682cbfea1a54ae16d793dff89b7bcb6f21d6790."
+        "The latest StoryBuilder Sith Policy run #47940206655 failed its permanent-branch inventory check; this is a StoryBuilder governance failure, not a GrammarAi runtime or Pages test result. The previous StoryBuilder Pages/CiAi contract artifact success remains tied to register revision f682cbfea1a54ae16d793dff89b7bcb6f21d6790.",
+        "The exact-head package verification at 87c5a51138aced6cada5d44c4a03cb5e7f722403 passed in run #653 (Release build, tests/coverage, pack, packaged-documentation checks, clean-consumer installation, and artifact upload); NuGet publication was skipped.",
+        "The exact-head GrammarAi Sith Policy run #411 failed its permanent-branch inventory check. The extra branch chore/rename-execution-adoption-doc and redundant open PR #21 remain owner-cleanup items; no branch or PR was changed by this work."
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural validation. ProtocolAi owns vocabulary identity and meaning; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host and FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns the destination's narrative placement and continuity; navigation is not integration.",
-      "checkedRevision": "3042d790140a688cd6480d99a0bbc72a66d81fe8"
+      "checkedRevision": "87c5a51138aced6cada5d44c4a03cb5e7f722403"
     }
   ]
 }
