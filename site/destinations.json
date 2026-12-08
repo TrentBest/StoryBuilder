@@ -996,6 +996,34 @@
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural validation. ProtocolAi owns vocabulary identity and meaning; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host and FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns the destination's narrative placement and continuity; navigation is not integration.",
       "checkedRevision": "87c5a51138aced6cada5d44c4a03cb5e7f722403"
+    },
+    {
+      "id": "protocolai-identity-event-observatory",
+      "name": "ProtocolAi — Identity and Event Observatory",
+      "owner": "TrentBest/TheSingularityWorkshop.ProtocolAi",
+      "narrativeRole": "An exchange-console observatory where application-owned vocabulary becomes qualified identity and cross-repository messages carry explicit correlation and provenance without gaining semantic, authorization, or execution authority.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/IDENTITY_LIFECYCLE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/docs/EVENT_ENVELOPES.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/blob/development/tests/ProtocolEventContractConformanceTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/fe471d2fd13f43a511cad41ddb7e4a7997670fe8",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47940851583",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47940851373",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47940850905",
+        "https://github.com/TrentBest/StoryBuilder/issues/33#issuecomment-7504848108"
+      ],
+      "limitations": [
+        "The browser Observatory is a static pedagogical fixture; the local .NET 10 playground is the executable C# demonstration. The Pages artifact build passed at source fe471d2fd13f43a511cad41ddb7e4a7997670fe8, but the deploy job was skipped and the public route is not independently verified.",
+        "The five-beat arrival and six interactive stations are repository-owned portrayal. StoryBuilder remains the owner of shared scene/beat identity, ordering, intent, narration, timing, revision, and destination continuity.",
+        "Vocabulary identity and EventEnvelope v1 correlation/provenance do not confer semantic truth, durable delivery/replay, host policy, authorization, or execution authority."
+      ],
+      "handoff": "ProtocolAi owns protocol/symbol identities, immutable vocabulary definitions, deterministic encoding/resolution, structural compatibility reports, and typed EventEnvelope v1 contracts. GrammarAi owns structural grammar; CommandAi owns typed intent; HeadlessAi owns configured provider communication; FSM_Execution and the host own context, policy, authorization, and execution. StoryBuilder owns the shared narrative and destination register. Navigation is not runtime integration.",
+      "checkedRevision": "fe471d2fd13f43a511cad41ddb7e4a7997670fe8"
     }
   ]
 }
