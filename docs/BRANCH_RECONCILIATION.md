@@ -9,13 +9,13 @@ Permanent branches are exactly `master` and `development`.
 - No automation or assistant action deletes branches. The repository owner authorizes any retirement batch.
 - Never reconcile divergent histories by blindly merging, resetting, or force-pushing either canonical branch.
 
-## Current verified snapshot — 8 December 2026
+## Reviewed branch snapshot — 8 December 2026 (source revision cf86fc0d6a0fc75971d8e0393d1166229590750d)
 
 The live branch listing contains three branches:
 
 | Branch | Head | Disposition |
 |---|---|---|
-| `development` | `d18b664970bae3084882c64ed061026394eac71b` | Active source and integration branch |
+| `development` | `cf86fc0d6a0fc75971d8e0393d1166229590750d` | Active source and integration branch |
 | `master` | `972a9f17b12080ca80f24c7062d86af41a8f0495` | Stable/default branch; unchanged by this development work |
 | `feature/surps-storybuilder-pages` | `39aab9ec86a0ae86f134f61d0384005397093abe` | Divergent content donor; not a canonical branch and not safe for wholesale merge |
 
@@ -25,7 +25,7 @@ The exact-head Sith Policy workflow [#47983199734](https://github.com/TrentBest/
 
 GitHub compare `master...development` at the snapshot above reports:
 
-- **2,155 commits ahead** on `development`.
+- **2,160 commits ahead** on `development`.
 - **51 commits behind** on `development` (51 master-only commits).
 - Status: `diverged`.
 - Shared merge base: `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
@@ -59,7 +59,7 @@ The remaining deltas have been reviewed individually:
 - The feature documentation index has an older SURPS link, while current development already has the richer index and the current cinematic, navigation, roster, brief-template, and Story Forge references.
 - The feature Sith JSON is an old evidence snapshot. Its policy SVG and JSON are not a source of current branch-policy truth; current workflow output and the live branch inventory are authoritative.
 - The feature narrative charter, Pages contract, and SURPS integration document are older copies. Current development retains the more complete repository ownership, navigation, accessibility, deployment, and SURPS boundaries.
-- The feature `site/index.html` is an earlier eight-scene authoring journey. Current development has the expanded ten-scene journey, including Campaign Room and Visual Studio, plus Replay and Skip/Explore controls. The shared Jazz Hands requirement is now implemented as a build-time stamp across every HTML page and enforced by the Pages validator; the old inline badge is not needed.
+- The feature `site/index.html` is an earlier eight-scene authoring journey. Current development has the expanded ten-scene journey, including Campaign Room and Visual Studio, plus Replay and Skip/Explore controls. The shared Jazz Hands requirement is now implemented as a build-time stamp across every HTML page and enforced by the Pages validator. The preceding exact Pages build stamped and validated four pages; the old feature-branch inline badge is not needed. ProtocolAi is registered in site/destinations.json and visible in the Archive atlas and Project Record, with source-only links and no public route claim.
 
 No remaining feature-branch content has been identified as requiring migration. The feature branch is therefore a retirement candidate after owner review, not a merge candidate. The owner should delete it manually only when satisfied that the comparison and current development state are complete.
 
@@ -78,9 +78,9 @@ No remaining feature-branch content has been identified as requiring migration. 
 
 ## Current PR disposition
 
-PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. It proposes updating `master` from `development`; the 2,155/51 divergent graph means it is not a routine fast-forward and still requires explicit owner review and authorization.
+PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. It proposes updating `master` from `development`; the 2,160/51 divergent graph means it is not a routine fast-forward and still requires explicit owner review and authorization.
 
-At current development head `d18b664970bae3084882c64ed061026394eac71b`, .NET workflow [#47983200334](https://github.com/TrentBest/StoryBuilder/actions/runs/47983200334) and Pages artifact workflow [#47983200326](https://github.com/TrentBest/StoryBuilder/actions/runs/47983200326) are in progress. Sith Policy [#47983199734](https://github.com/TrentBest/StoryBuilder/actions/runs/47983199734) failed closed for the extra feature branch. The Pages deploy job is not authorized by this work. Earlier .NET run [#47968861028](https://github.com/TrentBest/StoryBuilder/actions/runs/47968861028) passed on its exact source commit `e4a3644d3e674d665937bc51e8ad583652f03009`; that result does not substitute for current-head validation.
+At reviewed source head cf86fc0d6a0fc75971d8e0393d1166229590750d, .NET workflow [#47983598445](https://github.com/TrentBest/StoryBuilder/actions/runs/47983598445) is queued, Pages workflow [#47983598412](https://github.com/TrentBest/StoryBuilder/actions/runs/47983598412) is pending, and Sith Policy [#47983597935](https://github.com/TrentBest/StoryBuilder/actions/runs/47983597935) is pending. The preceding exact Pages workflow [#47983399432](https://github.com/TrentBest/StoryBuilder/actions/runs/47983399432) passed at source 5265dde282b406c2885a612eacb25ff7532f046d, uploaded the validated artifact, and skipped deployment. Its build step stamped and validated all four HTML pages. The current candidate run will revalidate the later Archive / Project Record destination cards. No deployment is authorized by this work.
 
 ## Safety
 
