@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "aa70788314a70ed9e1361643b8ccbf9f3dae10e6",
+  "checkedRevision": "05614b2be729a4fcbea62b81c90e9241a8f6aaf4",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -869,7 +869,7 @@
       "id": "neural-computation-lab",
       "name": "NeuralNetworks — Neural Computation Lab",
       "owner": "TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks",
-      "narrativeRole": "A specialist neural-computation instrument for inspecting bounded inference, numerical graph semantics, execution traces, and the boundary between computation and embodied authority.",
+      "narrativeRole": "A specialist neural-computation instrument for bounded vector inference, inspectable execution traces, and a synthetic repeated joint-proposal experiment that makes the boundary between numerical computation and embodied authority tangible.",
       "canonicalRoute": null,
       "readiness": "partial",
       "evidence": [
@@ -900,7 +900,14 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/src/FsmNeuralNetworks/NeuralGraph.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/tests/FsmNeuralNetworks.Tests/EvaluatorTests.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47942449823",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/TENSOR_SHAPE_AND_BATCH_SEMANTICS.md"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/TENSOR_SHAPE_AND_BATCH_SEMANTICS.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/REPEATED_JOINT_CONTROL_WORKLOAD.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/tests/FsmNeuralNetworks.Tests/MotorControlWorkloadTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/joint-proposal-bench.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/7f4406e6931d585219dccf7f943a0734dfe3d3a0",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/d165f01a03d255961a9fa757060e5748c2291b41",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/34ba8f31cab1635ae46d1fbbce3aa660b7c33781",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/commit/05614b2be729a4fcbea62b81c90e9241a8f6aaf4"
       ],
       "limitations": [
         "The latest documentation-aligned Pages artifact passed at source revision 927ea12652c2c1a45e80c2a60e238dd9ed90f59f in run 47703873251; deployment was skipped, so no public route is claimed.",
@@ -914,10 +921,11 @@
         "Pages artifact run #102 passed source revision edac4e207718c49ccbef6300d522fe9e4767ceef, including browser activation tests and activation-lens artifact checks; deployment was skipped.",
         "The CPU reference now includes SoftmaxNode as a fixed-width whole-vector operation using max-shifted exponentiation and three-pass work accounting. Exact .NET run #23 passed 23/23 tests at de30a272111ba6c1ea95f0ebcd6cd48b5efc8fb0; coverage includes uniform and extreme finite logits, normalization, trace consistency, and budget rejection.",
         "The browser activation lens now includes a separate JavaScript Softmax probability comparison with Node tests; [Pages run #121](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/actions/runs/47942449823) passed artifact validation at source revision f4dca74c035d8f69f1b4260504f25dc66fd3c708 and deployment was skipped. It is a teaching calculation, not execution of the .NET SoftmaxNode.",
-        "The current graph-value contract is rank-1 only: each value has shape [width]. Dense weights are row-major [outputWidth,inputWidth] parameters, not rank-2 graph tensors. Softmax normalizes the entire vector. Rank-2+ graph values, batching, broadcasting, and arbitrary-axis semantics are explicitly unsupported; see the tensor-shape decision record. The browser teaching lens remains separate from .NET execution."
+        "The current graph-value contract is rank-1 only: each value has shape [width]. Dense weights are row-major [outputWidth,inputWidth] parameters, not rank-2 graph tensors. Softmax normalizes the entire vector. Rank-2+ graph values, batching, broadcasting, and arbitrary-axis semantics are explicitly unsupported; see the tensor-shape decision record. The browser teaching lens remains separate from .NET execution.",
+        "The Joint Proposal Bench is a browser-side teaching fixture paired with a .NET repeated-inference test workload. Its normalized joint fields and parameter values are synthetic; it is not a Gestures-owned observation contract, learned policy, batch evaluator, actuator command, rig integration, or physical simulation."
       ],
-      "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. FSM_COS may compose it; FSM_Execution may coordinate an actual evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures and Physics own any future embodiment and physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation.",
-      "checkedRevision": "a63f7af15b7c577fff2db8b94009c5b8e30272a4"
+      "handoff": "NeuralNetworks owns neural model semantics, bounded numerical evaluation, and computation traces. The repeated joint-proposal fixture demonstrates independent stateless inference only. FSM_COS may compose it; FSM_Execution may coordinate a real evaluator lifecycle; Hermit retains goals, permissions, planning, and action authority; Gestures owns any future armature and typed joint contracts; Physics owns physical outcomes. StoryBuilder owns destination identity, shared narrative continuity, and visitor navigation.",
+      "checkedRevision": "05614b2be729a4fcbea62b81c90e9241a8f6aaf4"
     },
     {
       "id": "grammarai-structure-engine",
