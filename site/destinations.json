@@ -693,16 +693,18 @@
         "https://github.com/TrentBest/FSM_API/commit/083c86f2fef089298d3ea6b77e6441e3eb5b0d17",
         "https://github.com/TrentBest/FSM_API/actions/runs/47965195570",
         "https://github.com/TrentBest/FSM_API/commit/3dca98774c8bbf18fa3f41f8a1a395b4777b0758",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47965880160"
+        "https://github.com/TrentBest/FSM_API/actions/runs/47965880160",
+        "https://github.com/TrentBest/FSM_API/commit/1936675508b5248495103de4055e63799ae284fc",
+        "https://github.com/TrentBest/FSM_API/commit/891a9ed154da2bbfc1eca310454dee2a07944b28",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47965879804",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47965879929"
       ],
       "limitations": [
-        "The Behavior Control Room and five-beat cinematic are integrated source. Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime and are not benchmark evidence.",
-        "The callback mutation-boundary slice queues callback-requested registration/replacement, unregistration, and instance removal for FIFO end-of-tick application. The active callback handle is marked pending immediately so its current step stops, while sibling instances selected at tick start can finish.",
-        "Integer-handle lifecycle tracking records completed Exit callbacks so deferred teardown avoids duplicate invocation. String-backed forced transitions reset the exit marker when committing a target before target Enter, so teardown requested by target Enter exits the target exactly once rather than skipping it based on the source state's completed Exit.",
-        "Exact-head .NET run #47946762339 passed 516/516 tests with zero failures/skips; all configured target frameworks built with zero warnings/errors and DocFX generation passed at source 85e88fcacbe830150175df9aa7be322c58248f90. Pages artifact validation #47946763076 passed. This is artifact validation, not deployment.",
-        "The exact-head Sith evaluator #47946762402 passed its configured workflow, but direct live branch inventory remains 28 refs rather than the required development/master pair. No branch was deleted.",
-        "Handle-preserving replacement, integer instance movement, complete string/integer API and diagnostic parity, and equivalent-workload performance evidence remain open. PR #42 is a divergent design donor and must not be merged wholesale.",
-        "StoryBuilder keeps this destination unverified with canonicalRoute null until owner-authorized deployment and independent live-route observation."
+        "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
+        "Exact-head .NET run #47965195570 passed 517/517 .NET 10 tests with zero failures, skips, warnings, or errors at implementation/test commit 083c86f2. The current documentation-only HEAD 3dca98774 has a separate .NET run #47965879804; inspect its completed result before claiming current-HEAD validation.",
+        "Exact-head Pages artifact validation #47965880160 passed for 3dca98774. Artifact generation is not deployment; canonicalRoute remains null and readiness remains unverified until owner-authorized deployment and live-route observation.",
+        "Exact-head Sith evaluator #47965879929 completed successfully, but the live FSM_API branch inventory still has 28 refs rather than exactly development and master. No surplus branch may be deleted without owner authorization.",
+        "Open domain gates: handle-preserving replacement/rebinding, integer MoveInstance with an explicit identity/compatibility contract, full string/integer diagnostic and interaction parity, and reproducible equivalent-workload performance evidence. The integer callback mutation queue is not cross-thread synchronization."
       ],
       "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The callback-registration boundary is characterized by exact-head tests (517/517). The latest DocFX Pages artifact passed validation; canonicalRoute remains null and readiness remains unverified until an owner-authorized deployment and independent live-route check. Handle-preserving replacement, integer MoveInstance semantics, full diagnostic parity, and equivalent-workload performance remain open."
     },
