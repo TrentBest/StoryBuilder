@@ -12,7 +12,7 @@ classDiagram
         +Pack(stream)
         +Unpack(stream)
         -WriteWorkspace(stream, workspace)
-        -ReadWorkspace(stream) StoryWorkspace
+        -ReadWorkspace(stream, formatVersion) StoryWorkspace
     }
     class PublicationOutlet {
         +Guid Id
@@ -42,8 +42,12 @@ classDiagram
     InWorldPublicationEdition "0..1" --> "0..1" InWorldPublicationEdition : supersedes
 ```
 
-## Current schema
+## Current SBW1 format
 
-The payload begins with the `SBW1` marker and current schema version `1`. This is the complete current development shape, not a historical compatibility promise. The reader rejects other versions. Unpublished development snapshots may be regenerated when the model changes; the writer, reader, tests, fixtures, and consumers evolve together.
+The payload begins with the `SBW1` marker. The current writer emits **format 7**. The reader accepts formats **4, 5, 6, and 7** and rejects unsupported versions. The version gates currently add publication-approval attestations in format 6 and composition-manifest provenance in format 7.
 
-The schema persists the current workspace model, including manuscript publication snapshots, visual asset provenance and review decisions, exact page-composition revision selections, organizations, in-world publication outlets and editions, and explicit vocabulary synonyms. Runtime FSM handles and UI state are not serialized.
+Format 7 is the checked-in implementation contract on the `development` branch. Compatibility claims for other versions must be backed by reader code and fixtures; do not infer support from a version number mentioned elsewhere. The workspace record stream is domain-specific and deterministic for its ordered records; it is not a general-purpose object graph serializer.
+
+The schema persists the current workspace model, including scene/beat records, manuscript publication snapshots, visual asset provenance and review decisions, exact page-composition revision selections, organizations, in-world publication outlets and editions, explicit vocabulary synonyms, publication approvals, and composition-manifest provenance. Runtime FSM handles and UI state are not serialized.
+
+When changing a persisted record, update the writer and reader together, preserve every explicitly supported legacy format, and add byte-level compatibility fixtures plus deterministic round-trip tests. Never append fields to an existing record layout without a versioned migration.
