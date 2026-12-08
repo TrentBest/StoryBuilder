@@ -17,6 +17,8 @@ class SiteAudit(HTMLParser):
         self.local_paths: list[str] = []
         self.errors: list[str] = []
         self.h1_count = 0
+        self.jazz_hands_badge_count = 0
+        self.jazz_hands_style_count = 0
         self.main_count = 0
         self.html_lang = False
         self.anchor_stack: list[dict[str, object]] = []
@@ -24,6 +26,19 @@ class SiteAudit(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
         element_id = values.get("id")
+        if element_id == "singularity-jazz-hands":
+            self.jazz_hands_badge_count += 1
+            if tag != "a":
+                self.errors.append("Jazz Hands marker must be an anchor")
+            if "storybuilder" not in (values.get("aria-label") or "").lower():
+                self.errors.append("Jazz Hands anchor must have an accessible StoryBuilder label")
+            if values.get("href") != "https://trentbest.github.io/StoryBuilder/":
+                self.errors.append("Jazz Hands anchor must link to the canonical StoryBuilder experience")
+        elif element_id == "singularity-jazz-hands-style":
+            self.jazz_hands_style_count += 1
+            if tag != "style":
+                self.errors.append("Jazz Hands style marker must identify a style element")
+
         if element_id:
             if element_id in self.ids:
                 self.errors.append(f"duplicate id: {element_id}")
@@ -76,6 +91,20 @@ def audit_page(root: Path, page: Path) -> tuple[list[str], tuple[int, int, int]]
     relative_page = page.relative_to(root).as_posix()
     audit.feed(page.read_text(encoding="utf-8"))
     audit.close()
+
+    if audit.jazz_hands_badge_count != 1:
+        audit.errors.append(
+            f"expected exactly one Jazz Hands signature, found {audit.jazz_hands_badge_count}"
+        )
+    if audit.jazz_hands_style_count != 1:
+        audit.errors.append(
+            f"expected exactly one Jazz Hands style block, found {audit.jazz_hands_style_count}"
+        )
+    content = page.read_text(encoding="utf-8")
+    if "JAZZ HANDS" not in content or "👐" not in content:
+        audit.errors.append("Jazz Hands signature must visibly include its mark and label")
+    if "@media(prefers-reduced-motion:reduce)" not in content:
+        audit.errors.append("Jazz Hands signature must respect prefers-reduced-motion")
 
     if not audit.html_lang:
         audit.errors.append("html element must declare a language")
