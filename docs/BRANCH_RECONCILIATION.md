@@ -23,9 +23,9 @@ The exact-head Sith Policy workflow [#47983199734](https://github.com/TrentBest/
 
 ## Live graph comparison
 
-GitHub compare `master...development` at the snapshot above reports:
+GitHub compare `master...development`, measured immediately before this documentation refresh commit, reports:
 
-- **2,184 commits ahead** on `development` (live GitHub compare at this audit).
+- **2,186 commits ahead** on `development` (live GitHub compare at this audit).
 - **51 commits behind** on `development` (51 master-only commits).
 - Status: `diverged`.
 - Shared merge base: `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
@@ -45,10 +45,10 @@ AnyApp's real host integration remains a separate requirement: verify the regist
 
 ## Feature-branch comparison and selective reconciliation
 
-The live comparison `development...feature/surps-storybuilder-pages` reports:
+The live comparison `development...feature/surps-storybuilder-pages`, measured immediately before this documentation refresh commit, reports:
 
 - **16 commits ahead** on the feature branch.
-- **564 commits behind** the current `development` head.
+- **566 commits behind** the current `development` head.
 - Status: `diverged`.
 - Shared merge base: `f5d2aa856af9f94c82e8d3e016ce38b7f96347bc`.
 - Eight changed paths: `DOCUMENTATION_INDEX.md`, `README.md`, `assets/sith-policy.json`, `assets/sith-policy.svg`, `docs/ECOSYSTEM_NARRATIVE_CHARTER.md`, `docs/PAGES_EXPERIENCE.md`, `docs/SURPS_INTEGRATION.md`, and `site/index.html`.
