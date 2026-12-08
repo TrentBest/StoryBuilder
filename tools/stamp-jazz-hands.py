@@ -21,31 +21,31 @@ BADGE = """<a id="singularity-jazz-hands" href="https://trentbest.github.io/Stor
 
 def stamp(page: Path) -> bool:
     document = page.read_text(encoding="utf-8")
-    has_style = STYLE_ID in document
-    has_badge = BADGE_ID in document
+    style_count = document.count(f'id="{STYLE_ID}"')
+    badge_count = document.count(f'id="{BADGE_ID}"')
 
-    if has_style != has_badge:
+    if bool(style_count) != bool(badge_count):
         raise ValueError(f"{page}: partial Jazz Hands signature; refusing to overwrite")
-    if has_style:
-        if document.count(STYLE_ID) != 1 or document.count(BADGE_ID) != 1:
+    if style_count:
+        if style_count != 1 or badge_count != 1:
             raise ValueError(f"{page}: duplicate Jazz Hands signature markers")
         return False
 
-    if not re.search(r"</head\s*>", document, flags=re.IGNORECASE):
+    if not re.search(r"</head\\s*>", document, flags=re.IGNORECASE):
         raise ValueError(f"{page}: missing closing head element")
-    if not re.search(r"</body\s*>", document, flags=re.IGNORECASE):
+    if not re.search(r"</body\\s*>", document, flags=re.IGNORECASE):
         raise ValueError(f"{page}: missing closing body element")
 
     document = re.sub(
-        r"</head\s*>",
-        STYLE + "\\n</head>",
+        r"</head\\s*>",
+        STYLE + chr(10) + "</head>",
         document,
         count=1,
         flags=re.IGNORECASE,
     )
     document = re.sub(
-        r"</body\s*>",
-        BADGE + "\\n</body>",
+        r"</body\\s*>",
+        BADGE + chr(10) + "</body>",
         document,
         count=1,
         flags=re.IGNORECASE,
