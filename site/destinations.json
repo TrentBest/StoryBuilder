@@ -642,7 +642,7 @@
       "id": "fsm-api-behavior-laboratory",
       "name": "FSM_API — Behavior Control Room",
       "owner": "TrentBest/FSM_API",
-      "narrativeRole": "The behavior engine control room for lifecycle timing, guarded and forced transitions, independent instances, host-controlled ticks, and safe callback-requested structural changes at the tick boundary.",
+      "narrativeRole": "The behavior-engine control room for lifecycle timing, guarded and forced transitions, independent instances, host-controlled ticks, and safe callback-requested structural changes at the tick boundary.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -689,7 +689,11 @@
         "https://github.com/TrentBest/FSM_API/actions/runs/47946425174",
         "https://github.com/TrentBest/FSM_API/actions/runs/47946763076",
         "https://github.com/TrentBest/FSM_API/actions/runs/47946762402",
-        "https://github.com/TrentBest/FSM_API/actions/runs/47946762339"
+        "https://github.com/TrentBest/FSM_API/actions/runs/47946762339",
+        "https://github.com/TrentBest/FSM_API/commit/083c86f2fef089298d3ea6b77e6441e3eb5b0d17",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47965195570",
+        "https://github.com/TrentBest/FSM_API/commit/3dca98774c8bbf18fa3f41f8a1a395b4777b0758",
+        "https://github.com/TrentBest/FSM_API/actions/runs/47965880160"
       ],
       "limitations": [
         "The Behavior Control Room and five-beat cinematic are integrated source. Browser stations are pedagogical teaching models; they do not execute the .NET FSM_API runtime and are not benchmark evidence.",
@@ -700,7 +704,7 @@
         "Handle-preserving replacement, integer instance movement, complete string/integer API and diagnostic parity, and equivalent-workload performance evidence remain open. PR #42 is a divergent design donor and must not be merged wholesale.",
         "StoryBuilder keeps this destination unverified with canonicalRoute null until owner-authorized deployment and independent live-route observation."
       ],
-      "handoff": "FSM_API owns lifecycle semantics, implementation, regression tests, the local Control Room, and technical evidence. GUI owns semantic human-facing interaction; StoryBuilder owns shared visitor placement, roster, and narrative continuity; the Performance Laboratory owns measured benchmark claims."
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The callback-registration boundary is characterized by exact-head tests (517/517). The latest DocFX Pages artifact passed validation; canonicalRoute remains null and readiness remains unverified until an owner-authorized deployment and independent live-route check. Handle-preserving replacement, integer MoveInstance semantics, full diagnostic parity, and equivalent-workload performance remain open."
     },
     {
       "id": "execution-workbench",
