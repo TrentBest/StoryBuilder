@@ -9,7 +9,7 @@ Permanent branches are exactly `master` and `development`.
 - No automation or assistant action deletes branches. The repository owner authorizes any retirement batch.
 - Never reconcile divergent histories by blindly merging, resetting, or force-pushing either canonical branch.
 
-## Reviewed branch snapshot — 8 December 2026 (development validation refreshed at commit `5193290535e9086673b0190e8e12547ca0910ad6`)
+## Reviewed branch snapshot — 8 December 2026 (live inventory and graph rechecked after commit `da39dfda0f7da602d9428f0e7f1ee0544c72e8fe`)
 
 The live branch listing contains three branches:
 
@@ -26,7 +26,7 @@ The exact-head Sith Policy workflow [#48005751178](https://github.com/TrentBest/
 GitHub compare `master...development`, measured immediately before this documentation refresh commit, reports:
 
 - **2,196 commits ahead** on `development` (live GitHub compare at this audit).
-- **52 commits behind** on `development` (51 master-only commits).
+- **52 commits behind** on `development` (52 master-only commits).
 - Status: `diverged`.
 - Shared merge base: `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
 
