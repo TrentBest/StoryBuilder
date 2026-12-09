@@ -46,6 +46,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -R site/. _site/
+          cp site/archive-experience.html _site/index.html
           cp .ciai/repository.json _site/repository.json
           cp .ciai/progress.json _site/progress.json
           python - <<'PY'
@@ -75,7 +76,8 @@ jobs:
           test -s _site/build.json
           test -s _site/repository.json
           test -s _site/progress.json
-          grep -F 'The Authoring Journey' _site/index.html
+          grep -F 'The Archive' _site/index.html
+          grep -F 'Continuity decision lab' _site/index.html
           grep -F 'storybuilder.pages-build.v1' _site/build.json
           grep -F 'ciai.repository.v2' _site/repository.json
           grep -F 'ciai.progress.v1' _site/progress.json
