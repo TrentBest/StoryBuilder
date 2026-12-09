@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080e19">
+<meta name="description" content="Enter the StoryBuilder Archive: author worlds, preserve what happened, and prepare campaigns people can inhabit.">
+<title>StoryBuilder — The Archive of Becoming</title>
+<style>
+:root{color-scheme:dark;--void:#070c15;--glass:#111d2a;--glass2:#18283a;--line:#355069;--ink:#eef7ff;--muted:#a9bdcf;--cyan:#83e8ef;--gold:#f1ca82;--violet:#c5b2ff;--green:#a5e6b6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--void)}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#19334b 0,transparent 48rem),linear-gradient(180deg,#080e19,#0a1421 55%,#080e19)}
+a{color:var(--cyan);text-underline-offset:4px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,4vw,4rem);background:#080e19dd;backdrop-filter:blur(16px);border-bottom:1px solid #35506988}
+.brand{font-size:.78rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink)}.brand span{color:var(--cyan)}nav{display:flex;gap:1rem;flex-wrap:wrap;font-size:.84rem}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--cyan)}
+main{max-width:1440px;margin:auto;padding:0 clamp(1rem,5vw,5rem)}.threshold{min-height:min(790px,calc(100svh - 60px));display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem;padding:4rem 0 5rem;position:relative;overflow:hidden}
+.kicker{color:var(--cyan);font-size:.72rem;letter-spacing:.23em;text-transform:uppercase;font-weight:850}.threshold h1{font-size:clamp(3.2rem,8vw,7.6rem);line-height:.91;letter-spacing:-.075em;margin:.9rem 0 1.4rem;max-width:850px}.threshold h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 36px #83e8ef55}.lead{font-size:clamp(1.1rem,2vw,1.35rem);color:#d0deea;max-width:700px}.muted{color:var(--muted);max-width:720px}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.8rem}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:.72rem 1.05rem;background:#142337;color:var(--ink);text-decoration:none;font:inherit;font-weight:750;cursor:pointer}.button.primary{background:var(--cyan);color:#07141b;border-color:var(--cyan)}.button:hover{border-color:var(--gold)}
+.orbit{height:min(68vw,590px);min-height:340px;position:relative;display:grid;place-items:center;isolation:isolate}.halo{position:absolute;width:86%;aspect-ratio:1;border:1px solid #83e8ef55;border-radius:50%;box-shadow:0 0 70px #83e8ef14,inset 0 0 60px #83e8ef0d;transform:rotateX(68deg)}.halo.two{width:66%;transform:rotateX(68deg) rotateZ(55deg);border-color:#c5b2ff66}.core{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d8ffff,#64d8e5 20%,#173d59 58%,#091321 76%);box-shadow:0 0 45px #83e8ef88,0 0 130px #83e8ef2b;z-index:2;color:#07151c;font-size:clamp(1.5rem,4vw,3rem);font-weight:900;letter-spacing:-.08em}.orbit-label{position:absolute;z-index:3;border:1px solid #83e8ef66;background:#0b1725dd;padding:.45rem .7rem;border-radius:999px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#dffcff}.l1{top:13%;left:5%}.l2{right:0;top:42%}.l3{bottom:13%;left:12%}.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);animation:drift 7s ease-in-out infinite}.s1{top:18%;right:18%}.s2{bottom:25%;right:8%;animation-delay:-3s}.s3{top:65%;left:2%;animation-delay:-5s}
+@keyframes drift{50%{transform:translate(18px,-22px);opacity:.45}}@keyframes breathe{50%{transform:scale(1.035);filter:brightness(1.15)}}
+section.chapter{padding:5rem 0;border-top:1px solid #35506988;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,7vw,7rem);align-items:start}
+.chapter h2{font-size:clamp(2rem,4.4vw,4rem);line-height:1;letter-spacing:-.055em;margin:.5rem 0 1rem}.chapter p{color:var(--muted);max-width:760px}.chapter .number{font-size:.75rem;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
+.panel{border:1px solid var(--line);border-radius:1.25rem;background:linear-gradient(145deg,#17283aee,#0e1a29ee);padding:clamp(1rem,3vw,2rem);box-shadow:0 25px 80px #0005}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.tile{border:1px solid #355069;border-radius:.8rem;padding:1rem;background:#0d1927}.tile b{display:block;color:var(--cyan);margin-bottom:.3rem}.tile span{font-size:.88rem;color:var(--muted)}
+select{width:100%;max-width:400px;background:#0c1826;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.75rem;font:inherit}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}.readout div{padding:.8rem;border:1px solid #355069;border-radius:.7rem}.readout strong{display:block;font-size:.7rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}.readout span{font-size:.88rem;color:var(--muted)}
+.evidence{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.tag{font-size:.78rem;border:1px solid #355069;border-radius:999px;padding:.35rem .65rem;color:#c7d9e7;background:#0b1724}.status{display:inline-flex;gap:.5rem;align-items:center;color:var(--green);font-size:.8rem}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;border-top:1px solid #35506988;color:var(--muted);font-size:.85rem}
+@media(max-width:850px){.threshold{grid-template-columns:1fr;min-height:auto;padding:4rem 0}.orbit{height:380px;min-height:0;max-width:600px;width:100%;margin:auto}.threshold h1{font-size:clamp(3.3rem,15vw,6rem)}section.chapter{grid-template-columns:1fr;gap:1.2rem}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav{gap:.75rem}.grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr}.orbit{height:300px}.orbit-label{font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./index.html">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><nav aria-label="Primary navigation"><a href="#archive">Archive</a><a href="#campaign">Campaign Room</a><a href="#proof">Evidence</a><a href="https://trentbest.github.io/WebPage/">Workshop ↗</a></nav></header>
+<main>
+<section class="threshold" aria-labelledby="hero-title">
+<div>
+<div class="kicker">Narrative systems · continuity · campaign craft</div>
+<h1 id="hero-title">The Archive<br>of <em>Becoming.</em></h1>
+<p class="lead">A world is not a pile of pages. It is a living web of people, places, events, memories, choices, and consequences.</p>
+<p class="muted">StoryBuilder is the Workshop instrument for authoring that web—and preserving the difference between what happened, what someone believes, what a participant proposes, and what the campaign accepts.</p>
+<div class="evidence"><span class="tag">Genre-neutral authoring core</span><span class="tag">Provenance-aware canon</span><span class="tag">Campaign continuity</span></div>
+<div class="actions"><a class="button primary" href="#archive">Enter the Archive ↓</a><a class="button" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Inspect the working WebDemo ↗</a></div>
+</div>
+<div class="orbit" role="img" aria-label="An abstract, animated archive core surrounded by orbiting narrative records">
+<div class="halo"></div><div class="halo two"></div><div class="core">SB</div>
+<span class="orbit-label l1">Canon & provenance</span><span class="orbit-label l2">Living chronology</span><span class="orbit-label l3">Campaign memory</span>
+<i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+</div>
+</section>
+<section class="chapter" id="archive">
+<div><div class="number">01 / The Archive</div><h2>Every claim has a history.</h2><p>Build a world from stable records, not fragile prose references. Character relationships, canonical places, source-backed claims, timeline events, and observer knowledge retain their own identities and meaning.</p><p>One event can be portrayed by many scenes and manuscript passages without becoming many events. A rumor remains a rumor. A character's belief does not become objective history.</p><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_DOMAIN_CONTRACT.md">Read the Story Domain Contract ↗</a></div>
+<div class="panel"><div class="grid">
+<div class="tile"><b>People & relationships</b><span>Stable character records, attributed traits, and relationship links.</span></div>
+<div class="tile"><b>Places & timelines</b><span>Canonical place identities, branching histories, and event references.</span></div>
+<div class="tile"><b>Sources & canon</b><span>Claims retain provenance and explicit review status.</span></div>
+<div class="tile"><b>Observer knowledge</b><span>What a character knows is evaluated separately from world history.</span></div>
+</div></div>
+</section>
+<section class="chapter" id="campaign">
+<div><div class="number">02 / Campaign Room</div><h2>Preparation is not destiny.</h2><p>Prepare adventures, quests, objectives, casts, clues, and contingencies. Then let participants change the situation. The record of play should describe what actually happened—not force the players back onto a prepared plot.</p><p>The current Campaign Room supports campaigns and participant-choice proposals. A full live GM console, rules adjudication, campaign permissions, and session snapshots remain future work. SURPS owns roleplaying ontology and rules; StoryBuilder owns the campaign's narrative history.</p><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md">Explore the GM Workbench direction ↗</a></div>
+<div class="panel"><h3>Continuity decision lab</h3><p>Change the disposition of this teaching example and inspect how the labels change. This is an illustrative model, not a live persisted workspace operation.</p>
+<label for="decision">Historical claim: “The eastern relay was the first to fall.”</label>
+<select id="decision"><option value="proposed">Keep as a proposal</option><option value="accepted">Accept with attribution</option><option value="rejected">Reject the claim</option></select>
+<div class="readout" aria-live="polite"><div><strong>Record status</strong><span id="record">Proposed</span></div><div><strong>Canon treatment</strong><span id="canon">Not established</span></div><div><strong>Continuity</strong><span id="continuity">Decision pending</span></div></div>
+</div>
+</section>
+<section class="chapter" id="composition">
+<div><div class="number">03 / Composition & publication</div><h2>Tell it. Then freeze the edition.</h2><p>Capture action, reaction, dialogue, and pose as ordered scene beats. Link those portrayals to world-event identities. Compose manuscripts and page layouts from reviewed visual-asset revisions. Freeze deterministic editions with content hashes and correction lineage.</p><p>The Reader is a projection of authored composition; it does not become the authority for canon, persistence, or delivery.</p><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/VISUAL_ASSET_RECORDS.md">Visual asset provenance ↗</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/IN_WORLD_PUBLICATION_EDITIONS.md">In-world publication editions ↗</a></div>
+<div class="panel"><div class="grid">
+<div class="tile"><b>The Stage</b><span>Ordered beats and editable narration drafts.</span></div>
+<div class="tile"><b>Story Forge</b><span>Named-time queries, temporal facts, and conflict reporting.</span></div>
+<div class="tile"><b>Visual Studio</b><span>Append-only asset revisions and approval evidence.</span></div>
+<div class="tile"><b>Reader</b><span>Read-only composition and deterministic book output.</span></div>
+</div></div>
+</section>
+<section class="chapter" id="proof">
+<div><div class="number">04 / Evidence & boundaries</div><h2>Trust the record, not the spectacle.</h2><p>StoryBuilder's interactive Blazor WebDemo uses real domain records and host-local binary persistence. Its browser acceptance tests verify save, reload, and host-process restart. The static Pages experience is an introduction and evidence index; it is not the live authoring application.</p><p>Story Forge's aggregate persistence is implemented in the WebDemo. Native AnyApp adoption remains open. Cloud sync, simultaneous multi-user collaboration, authenticated authorship, and a complete live GM console are not claimed.</p>
+<div class="evidence"><span class="tag">Implementation: partial by capability</span><span class="tag">Static Pages: experience artifact</span><span class="tag">No runtime integration inferred from links</span></div>
+<a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/ARCHITECTURE.md">Architecture & host boundaries ↗</a></div>
+<div class="panel">
+<div class="status" id="build-status">Build evidence loads from this Pages artifact</div>
+<p id="build-detail" class="muted">The exact source revision and workflow run will appear here when the artifact's build record is available.</p>
+<div class="actions"><a class="button" href="https://github.com/TrentBest/StoryBuilder/actions/workflows/dotnet.yml">Inspect build & test workflow ↗</a><a class="button" href="https://github.com/TrentBest/StoryBuilder/actions/workflows/pages.yml">Inspect Pages artifact workflow ↗</a><a class="button primary" href="https://github.com/TrentBest/StoryBuilder">Open source repository ↗</a></div>
+</div>
+</section>
+</main>
+<footer><div><strong>StoryBuilder</strong> · Build the Experience. Compose its history. Let the campaign make it live.</div><div><a href="https://trentbest.github.io/WebPage/">Return to the Workshop</a> · <a href="./index.html">Authoring Journey fallback</a></div></footer>
+<script>
+(() => {
+ const select=document.getElementById('decision');
+ const record=document.getElementById('record');
+ const canon=document.getElementById('canon');
+ const continuity=document.getElementById('continuity');
+ const states={
+  proposed:['Proposed','Not established','Decision pending'],
+  accepted:['Accepted','Accepted with attribution','Source and scope remain visible'],
+  rejected:['Rejected','Not canon','Retained as a rejected claim']
+ };
+ select.addEventListener('change',()=>{const s=states[select.value];record.textContent=s[0];canon.textContent=s[1];continuity.textContent=s[2];});
+ fetch('./build.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Build record unavailable');return r.json();}).then(b=>{
+  const status=document.getElementById('build-status');
+  const detail=document.getElementById('build-detail');
+  status.textContent='Artifact source identified';
+  detail.textContent='Source '+b.sourceSha.slice(0,12)+' · '+b.sourceRef+' · workflow run '+b.runId+' attempt '+b.runAttempt+'. ';
+  const a=document.createElement('a');a.href=b.runUrl;a.textContent='Open exact Pages build run ↗';detail.appendChild(a);
+ }).catch(()=>{document.getElementById('build-status').textContent='Build evidence unavailable in this preview';});
+})();
+</script>
+</body>
+</html>
