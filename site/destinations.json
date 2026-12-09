@@ -716,7 +716,11 @@
         "https://github.com/TrentBest/FSM_API/blob/development/Documentation/FSM_API_2.0.0_READINESS.md",
         "https://github.com/TrentBest/FSM_API/commit/a2c564787a5445df96a8a6a0bf71004775017a2c",
         "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/INTEGER_INSTANCE_TRANSFER_CONTRACT.md",
-        "https://github.com/TrentBest/FSM_API/issues/37#issuecomment-7534731941"
+        "https://github.com/TrentBest/FSM_API/issues/37#issuecomment-7534731941",
+        "https://github.com/TrentBest/FSM_API/commit/ffb008c09bc196598d0686e07fcf47673e34bcf1",
+        "https://github.com/TrentBest/FSM_API/commit/8d9d233eac6808b1a67efe794b78c36f22701c91",
+        "https://github.com/TrentBest/FSM_API/commit/0e33b5c5b138e696ce0cc318bc3ab7a3ef919f10",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/INTEGER_INSTANCE_TRANSFER_CONTRACT.md"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -726,10 +730,10 @@
         "Integer definition replacement is destructive: old handles are detached and destroyed; callers create new instances. Numeric state-ID equality does not establish semantic identity. No implicit handle-preserving rebind or migration is promised.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
-        "Source audit at FSM_API development commit a2c564787a5445df96a8a6a0bf71004775017a2c confirms integer MoveInstance is not a simple group reassignment: group, process rate, and cadence are definition-owned, while handles have a readonly definition identity. A safe transfer needs an explicit ownership/lifecycle/state-mapping decision; matching numeric state IDs are insufficient."
+        "The source-backed transfer design is now split into Stage 1 integer definition transfer (explicit destination definition and explicit state mapping, preserving the established string MoveInstance lifecycle contract) and Stage 2 per-handle scheduling reassignment (a separate future capability requiring per-handle scheduler/cadence ownership). Neither is implemented by the documentation change; matching numeric state IDs remain insufficient evidence of semantic compatibility."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The current exact development revision passed .NET (518/518) and Pages artifact validation; no deployment occurred. Teach the callback mutation boundary and destructive replacement contract accurately. The new source audit documents why integer instance transfer requires a deliberate ownership, lifecycle, state-mapping, cadence, and deferred-ordering contract before implementation. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "6cc49740172d407f3fd345d15561655952e98980"
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. Teach the callback mutation boundary and destructive replacement contract accurately. The transfer design now separates an integer counterpart to the established string definition-transfer behavior from a future per-handle scheduling reassignment capability. Stage 1 is the next runtime milestone; Stage 2 remains separately gated. No runtime transfer API is claimed by this handoff. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
+      "checkedRevision": "0e33b5c5b138e696ce0cc318bc3ab7a3ef919f10"
     },
     {
       "id": "execution-workbench",
