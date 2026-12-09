@@ -97,3 +97,10 @@ Use [Repository Experience Brief Template](REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.
 - **FSM_API:** direct GitHub branch inventory remains 28 refs, not the required exact `development` + `master` pair. Its latest Sith evaluator success is not proof of compliance; the inventory is authoritative. No branch was deleted.
 - **StoryBuilder:** direct inventory is three refs: `development`, `master`, and `feature/surps-storybuilder-pages`. Sith Policy [#48226932161](https://github.com/TrentBest/StoryBuilder/actions/runs/48226932161) failed closed because exactly two branches are required. The job is read-only. The additional feature branch is an owner-review/deletion candidate; no branch was deleted.
 - StoryBuilder's latest destination/roster validation runs are queued or pending at the time of this note. A passing Pages artifact does not authorize deployment; canonical routes and readiness remain governed by owner-authorized publication and independent live-route observation.
+
+
+## FSM_API diagnostic-contract handoff — 2026-12-09
+
+- FSM_API `development` revision [`00fa38e6780e33a9e3fea78b335dfb35f2d4e28a`](https://github.com/TrentBest/FSM_API/commit/00fa38e6780e33a9e3fea78b335dfb35f2d4e28a) adds a source-backed [error-accounting contract](https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/ERROR_ACCOUNTING_CONTRACT.md). It records shared threshold configuration while distinguishing string-global and integer-per-runtime counters, mutable versus snapshot getters, reset scope, and deferred-cleanup boundaries.
+- This is a documentation baseline, not diagnostic parity completion. FSM_API issue [#61](https://github.com/TrentBest/FSM_API/issues/61) remains open pending the complete fault-injection and multi-instance matrix.
+- The destination register now tracks this exact FSM_API revision. Its canonical route remains null and readiness remains unverified: artifact validation is not deployment, and no owner-authorized publication or live-route verification is claimed.
