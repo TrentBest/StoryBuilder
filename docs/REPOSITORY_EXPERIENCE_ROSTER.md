@@ -120,3 +120,10 @@ The destination register now pins this exact source revision. The accepted sched
 ### FSM_API README and Pages-route evidence — 2026-12-09
 
 FSM_API source revision [`e3c06c1`](https://github.com/TrentBest/FSM_API/commit/e3c06c1158913be7bd4fa167bf98e7ff45e745f2) now avoids presenting an unverified public Pages route as live. Exact-head [.NET #48253441051](https://github.com/TrentBest/FSM_API/actions/runs/48253441051) passed **527/527 tests**, zero failures/skips/warnings/errors, and DocFX generation; exact-head [Pages artifact #48253441804](https://github.com/TrentBest/FSM_API/actions/runs/48253441804) passed and uploaded its artifact. Publication was skipped. The StoryBuilder destination register is pinned to this revision, with `canonicalRoute: null` and readiness `unverified` until authorized deployment and independent route observation.
+
+
+## StoryBuilder authoring/persistence validation — 2026-12-09
+
+StoryBuilder development revision [`ac02c83`](https://github.com/TrentBest/StoryBuilder/commit/ac02c83186e6e02c8e700bcfb6f489096e38d876) passed its .NET workflow [#48255507847](https://github.com/TrentBest/StoryBuilder/actions/runs/48255507847): 220 Core tests, 31 StoryForge tests, and 3 real-browser persistence tests passed (254 total, 0 failed/skipped). The build completed with 0 errors; 92 XML documentation warnings were emitted by the external GUI Core dependency. The Pages artifact [#48255507910](https://github.com/TrentBest/StoryBuilder/actions/runs/48255507910) passed build and CiAi destination/progress validation; its deploy job was skipped. The artifact is not a live deployment.
+
+The browser test correction now distinguishes page-level and locator-level Playwright option types and checks the temporal state fact within its composed result/inventory row rather than expecting an exact standalone text node. This resolves the observed browser test failures. StoryBuilder's Sith policy remains non-compliant because three branches are present (`development`, `master`, and `feature/surps-storybuilder-pages`); owner-controlled branch cleanup is still required.
