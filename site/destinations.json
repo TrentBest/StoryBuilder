@@ -114,11 +114,15 @@
         "https://github.com/TrentBest/StoryBuilder/blob/1bb413b1a339f6102b83b6e623ae1ee2df36ad4f/tests/StoryBuilder.StoryForge.Tests/StoryBuilderAuthoringBinaryDocumentTests.cs",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48248470150",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48248470554",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/48248469719"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48248469719",
+        "https://github.com/TrentBest/StoryBuilder/blob/406c3b311bde77f7428640f0097bf1939713657d/samples/StoryBuilder.WebDemo/Components/Pages/StoryForge.razor",
+        "https://github.com/TrentBest/StoryBuilder/blob/406c3b311bde77f7428640f0097bf1939713657d/samples/StoryBuilder.WebDemo/StoryForgeArchiveState.cs",
+        "https://github.com/TrentBest/StoryBuilder/blob/406c3b311bde77f7428640f0097bf1939713657d/tests/StoryBuilder.WebDemo.BrowserTests/HostWorkspaceBrowserTests.cs",
+        "https://github.com/TrentBest/StoryBuilder/blob/406c3b311bde77f7428640f0097bf1939713657d/samples/StoryBuilder.WebDemo/StoryForgeArchiveState.md"
       ],
-      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. The StoryBuilder-owned aggregate persistence codec and atomic repository API are verified, while native AnyApp and WebDemo host adoption remains open. The exact checked revision passed .NET and Pages artifact validation; no deployment or live public route is claimed.",
+      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. The WebDemo now authors and queries Story Forge temporal records and persists them with the workspace in one SBA1 snapshot, with browser reload/host-restart verification. Native AnyApp still needs aggregate adoption. The exact Pages artifact is built and validated; no deployment or live public route is claimed.",
       "limitations": [
-        "The SBA1 aggregate codec and LocalStoryWorkspaceRepository atomic .sbwa save/load path are implemented and exact-head .NET tests passed. The WebDemo persistence coordinator and native AnyApp host still use their existing workspace-only paths; temporal archive save/restore after a native host restart is not yet proven.",
+        "The WebDemo coordinator now saves the SBA1 aggregate; its /story-forge workbench authors timelines, events, and state facts, and browser acceptance verifies restoration/query after reload and host-process restart. Native AnyApp still uses workspace-only persistence and needs aggregate adoption.",
         "Pages artifact build and CiAi contracts passed for the exact checkedRevision; deployment was skipped. The canonical route is intended but no live public deployment is claimed.",
         "The repository still has three branches; Sith Policy fails closed until the owner reviews and retires feature/surps-storybuilder-pages. No branch was deleted or merged.",
         "The ten-scene Pages journey is a static guided experience. It does not claim a live 3D, FPS/RPG, Renderer, or Visualize runtime."
