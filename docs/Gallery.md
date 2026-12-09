@@ -1,41 +1,51 @@
 # StoryBuilder Gallery
 
-StoryBuilder captures the creation of an Experience and composes its characters, world history, timelines, scenes, and manuscript products. The local workbench uses canonical workspace records and GUI.SVG living views. Workshop WebPage hosting and external portrayal providers remain future integration work.
+StoryBuilder is a narrative authoring and campaign-composition workbench. The gallery distinguishes three different things: the working authoring application, the static Pages introduction, and the evidence that verifies the source.
 
-## Recipe 1: enter the workbench
+## Public Pages experience
 
-Run the [interactive StoryBuilder WebDemo](../samples/StoryBuilder.WebDemo/README.md):
+The Pages front door is the **Archive of Becoming** (site/archive-experience.html). The Pages workflow assembles it as the published index.html. It introduces the product through four connected movements:
+
+1. **The Archive** — people, relationships, canonical places, source-backed claims, timelines, and observer knowledge.
+2. **Campaign Room** — preparation, participant agency, proposed choices, and the current boundary between campaign authoring and live GM operation.
+3. **Composition and publication** — scene beats, Story Forge, visual-asset revisions, immutable editions, and reader presentation.
+4. **Evidence and boundaries** — links to the source workflows and an exact Pages artifact build record when available.
+
+The continuity decision lab is an explicitly illustrative teaching interaction. It does not write to a StoryBuilder workspace or claim to execute a domain command. The static Pages artifact is not the interactive authoring application.
+
+## Run the working WebDemo
+
+Prerequisite: **.NET 10 SDK**. The GUI.SVG dependency is source-pinned as a Git submodule; initialize it once:
 
 ```sh
+git submodule update --init --recursive
 dotnet run --project samples/StoryBuilder.WebDemo/StoryBuilder.WebDemo.csproj --urls http://localhost:5080
 ```
 
 Open http://localhost:5080.
 
-- **Narrator:** capture an idea as an editable premise proposal. The page exposes the four cooperating FSM_API machines for intent, planning, observer constraints, and draft/review.
-- **Places (Core API):** create canonical `PlaceRecord` entries, optionally nest them under parent places, and assign scenes to place IDs while retaining free-form location notes. This is available through `StoryBuilderSession`; it is not yet presented as a dedicated workbench screen.
-- **Casting:** create and edit character records; assign Hero / Neutral / Antagonist / Undecided grouping; compare current profile, proposed revision, and indexed source context; add traits and synonyms.
-- **The Stage:** capture ordered action, reaction, dialogue, and pose beats; reorder beats; link a world event to a specific beat; copy an editable narration draft.
-- **World Archive:** record a historical claim and optionally attach a source record.
-- **Campaign Room:** create a campaign and record a participant choice as a proposal.
-- **Living Map:** see GUI.SVG render current characters, statuses, traits, and most-used vocabulary from StoryBuilderSession. The view updates when workspace records change.
-- **Timelines:** create root histories and named child branches, record alternative outcomes for provisional Plot Twist points, link their affected scenes/events, explicitly promote a point to one proposed event while preserving its identity link, and record world events with approximate or unresolved placement. The core API also edits reciprocal cause/consequence links between events; Continuity Review flags causal cycles rather than rewriting the graph. GUI.SVG distinguishes planning points from actual events and draws separate event-to-book-section and event-to-scene-beat portrayal rails from canonical event IDs.
-- **Book Preview:** create a working manuscript, add ordered chapters/scenes/passages, write actual text, link sections to canonical scene/event identities, and render deterministic Markdown. `BookProductRenderer.WriteMarkdown` writes the UTF-8 artifact to a caller-owned stream; the host still chooses the destination path.
-- **Immutable book publications:** `PublishManuscript` freezes deterministic Markdown with SHA-256 integrity, section/scene/event provenance, and corrected-edition lineage; saved in workspace format 12.
-- **Observer Lens:** record how a character witnessed, heard about, inferred, believed, disputed, or forgot an event. Accept knowledge explicitly, evaluate claims at a chosen event anchor, then use GUI.SVG to inspect only accepted, causally available knowledge.
+The WebDemo uses real StoryBuilder domain records through StoryBuilderAuthoringBundle and the host's local workspace repository. It exposes Narrator, Casting, The Stage, World Archive, Timelines, Continuity Review, Observer Lens, Campaign Room, Visual Assets, Page Compositions, Reader, and Story Forge.
 
-The local Blazor host creates a session through StoryBuilderAuthoringBundle and uses the source-pinned GUI.SVG project to render living views. It autosaves a versioned binary workspace (currently format version 12) in browser localStorage and restores it after refresh. Storage is local to this browser; there is no cloud sync, account sharing, or WebPage deployment yet.
+## Persistence and verification
 
-## Recipe 2: host-neutral first-book command slice 
+The WebDemo stores the combined workspace and Story Forge temporal archive through LocalStoryWorkspaceRepository as an atomic .sbwa aggregate. The aggregate composes the canonical SBW1 workspace and SFG1 temporal archive; its source identity map is embedded and hash-bound. Uploaded visual media remains in a separate configurable host directory. Browser acceptance tests verify restoration after browser reload and host-process restart.
 
-`StoryBuilderAuthoringSurface` exposes explicit commands for creating a timeline event, creating a manuscript passage, and linking the latest event to the latest passage. Event creation creates a default `Main Timeline` if the workspace has none; passage creation creates an `Untitled Book` if necessary. The link command reports a safe failure if either side is missing. Automated tests cover these command-to-domain effects and the stable event ID stored by the passage. AnyApp now has dispatch and persistence code for this command slice; the remaining desktop gap is selecting/binding the StoryBuilder surface and refreshing the rendered tree after a command.\n\n## Recipe 3: run the compact domain example
+This is host-local persistence, not cloud sync, account isolation, simultaneous multi-user collaboration, or a backup service. Native AnyApp still uses its workspace-only path and has not yet adopted the aggregate temporal archive.
 
-```sh
-dotnet run --project samples/StoryBuilder.Quickstart/StoryBuilder.Quickstart.csproj
-```
+## Domain proof points
 
-This console sample creates an editable character, automatically indexes its traits, maps “brave” to a “courageous” vocabulary concept while preserving the word and who used it, and composes a scene from pose, dialogue, and action beats.
+- **Casting:** create and revise character records, roles, traits, relationships, and attributed descriptions.
+- **The Stage:** capture ordered action, reaction, dialogue, and pose beats; link portrayals to existing event identities.
+- **World Archive:** record historical claims, source provenance, and explicit canon status.
+- **Timelines and Continuity Review:** organize histories and branches, inspect causal relationships, and review advisory findings without silently rewriting records.
+- **Observer Lens:** inspect accepted observer knowledge at a selected event anchor.
+- **Campaign Room:** create campaigns and record participant choices as proposals. A full live GM console and rules adjudicator are not yet implemented.
+- **Story Forge:** author named timelines, events, and time-bounded state facts; query point-in-time state and inspect conflicts.
+- **Visual Assets and Page Compositions:** preserve append-only asset revisions, provenance, review evidence, exact revision selection, layout, and discovery targets.
+- **Reader and Book Preview:** inspect authored composition and render deterministic manuscript output.
 
-## Next living proof
+## Architecture and ownership boundaries
 
-Make each book or scene-beat rail row navigate directly to its source record. Connect the Narrator's constrained context to optional Renderer-backed visual/semantic representations through a host-neutral portrayal request and explicit result contract. The current event placement remains descriptive rather than a measured time axis; the evaluator fails closed when causal availability cannot be established. The binary package compiler/reader has passed CI; next, integrate its validated artifacts with the actual AnyApp host without rerunning Workshop arbitration. The broader contract is in [Timelines, Gestures, and Multiverse History](TIMELINES_GESTURES_MULTIVERSE.md).
+StoryBuilder owns narrative canon, chronology, provenance, observer knowledge, campaign history, and authored publications. SURPS owns reusable roleplaying ontology and rules semantics. Host/runtime repositories own execution and delivery. GUI.SVG, Renderer, and Visualize are presentation capabilities, not competing sources of story truth.
+
+See Story Domain Contract, Runtime and Package Boundaries, Campaign Builder and GM Workbench, and Story Forge ownership and migration for details.
