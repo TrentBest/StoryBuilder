@@ -1,0 +1,357 @@
+@page "/story-forge"
+@implements IDisposable
+@using System.Globalization
+@using StoryBuilder.StoryForge
+@inject StoryBuilder.WebDemo.StoryForgeArchiveState Archive
+
+<PageTitle>Story Forge · StoryBuilder</PageTitle>
+
+<div class="page-head">
+    <div class="eyebrow">Door 08 · Story Forge temporal archive</div>
+    <h1>History is more than a sequence of pages.</h1>
+    <p class="lede">Author named story-time axes, place events on exact coordinates, record time-bounded entity states, and ask what the archive knows at a chosen moment. Certainty and provenance travel with every assertion.</p>
+</div>
+
+<div class="workbench-grid">
+    <section class="panel stack">
+        <div class="eyebrow">01 · Define a time domain</div>
+        <h2>Timelines</h2>
+        <div class="field">
+            <label for="story-forge-timeline-name">Timeline name</label>
+            <input id="story-forge-timeline-name" @bind="timelineName" placeholder="World History" />
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="story-forge-timeline-unit">Unit</label>
+                <input id="story-forge-timeline-unit" @bind="timelineUnit" placeholder="year" />
+            </div>
+            <div class="field">
+                <label for="story-forge-timeline-tick">Major tick interval</label>
+                <input id="story-forge-timeline-tick" type="number" step="any" @bind="timelineTick" />
+            </div>
+        </div>
+        <button @onclick="AddTimeline">Create timeline</button>
+        <div class="field">
+            <label for="story-forge-timeline">Active timeline</label>
+            <select id="story-forge-timeline" @bind="selectedTimelineId">
+                <option value="">Choose a timeline</option>
+                @foreach (var timeline in Archive.Current.Timelines)
+                {
+                    <option value="@timeline.Id">@timeline.Name · @timeline.Unit</option>
+                }
+            </select>
+        </div>
+        <p class="muted">@Archive.Current.Timelines.Count timeline(s) · @Archive.Current.Markers.Count marker(s)</p>
+    </section>
+
+    <section class="panel stack">
+        <div class="eyebrow">02 · Record an event</div>
+        <h2>Events with provenance</h2>
+        <div class="field">
+            <label for="story-forge-event-title">Event title</label>
+            <input id="story-forge-event-title" @bind="eventTitle" placeholder="The first signal" />
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="story-forge-event-time">Story-time coordinate</label>
+                <input id="story-forge-event-time" type="number" step="any" @bind="eventTime" />
+            </div>
+            <div class="field">
+                <label for="story-forge-event-entity">Participant / entity ID</label>
+                <input id="story-forge-event-entity" @bind="eventEntityId" placeholder="mara" />
+            </div>
+        </div>
+        <div class="field">
+            <label for="story-forge-event-certainty">Certainty</label>
+            <select id="story-forge-event-certainty" @bind="eventCertainty">
+                <option value="Confirmed">Confirmed</option>
+                <option value="Inferred">Inferred</option>
+                <option value="Proposed">Proposed</option>
+                <option value="Contested">Contested</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="story-forge-event-description">Description</label>
+            <textarea id="story-forge-event-description" @bind="eventDescription" placeholder="What happened?"></textarea>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="story-forge-event-source">Provenance source ID</label>
+                <input id="story-forge-event-source" @bind="eventSourceId" placeholder="captains-log-01" />
+            </div>
+            <div class="field">
+                <label for="story-forge-event-source-description">Source description</label>
+                <input id="story-forge-event-source-description" @bind="eventSourceDescription" placeholder="Captain's log" />
+            </div>
+        </div>
+        <button @onclick="AddEvent" disabled="@(!HasTimeline)">Record event</button>
+    </section>
+</div>
+
+<div class="workbench-grid" style="margin-top:1rem">
+    <section class="panel stack">
+        <div class="eyebrow">03 · Describe a state over time</div>
+        <h2>Entity-state facts</h2>
+        <div class="field">
+            <label for="story-forge-fact-entity">Entity ID</label>
+            <input id="story-forge-fact-entity" @bind="factEntityId" placeholder="mara" />
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="story-forge-fact-property">Property</label>
+                <input id="story-forge-fact-property" @bind="factProperty" placeholder="assignment" />
+            </div>
+            <div class="field">
+                <label for="story-forge-fact-value">Value</label>
+                <input id="story-forge-fact-value" @bind="factValue" placeholder="Relay watch" />
+            </div>
+        </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="story-forge-fact-start">Valid from</label>
+                <input id="story-forge-fact-start" type="number" step="any" @bind="factStart" />
+            </div>
+            <div class="field">
+                <label for="story-forge-fact-end">Valid until (exclusive)</label>
+                <input id="story-forge-fact-end" type="number" step="any" @bind="factEnd" />
+            </div>
+        </div>
+        <div class="field">
+            <label for="story-forge-fact-certainty">Certainty</label>
+            <select id="story-forge-fact-certainty" @bind="factCertainty">
+                <option value="Confirmed">Confirmed</option>
+                <option value="Inferred">Inferred</option>
+                <option value="Proposed">Proposed</option>
+                <option value="Contested">Contested</option>
+            </select>
+        </div>
+        <button @onclick="AddFact" disabled="@(!HasTimeline)">Record state fact</button>
+    </section>
+
+    <section class="panel stack">
+        <div class="eyebrow">04 · Ask the archive</div>
+        <h2>Point-in-time query</h2>
+        <div class="field">
+            <label for="story-forge-query-time">At story-time coordinate</label>
+            <input id="story-forge-query-time" type="number" step="any" @bind="queryTime" />
+        </div>
+        <div class="field">
+            <label for="story-forge-query-entity">Focus entity (optional)</label>
+            <input id="story-forge-query-entity" @bind="queryEntityId" placeholder="mara" />
+        </div>
+        <label class="checkline"><input type="checkbox" @bind="includeProposals" /> Include proposed assertions</label>
+        <button @onclick="RunQuery" disabled="@(!HasTimeline)">Query temporal archive</button>
+        @if (queryResult is not null)
+        {
+            <div class="result-panel" role="status">
+                <strong>@(queryResult.HasEvidence ? "Evidence found" : "No matching evidence")</strong>
+                <p>@queryResult.Events.Count event(s) · @queryResult.StateFacts.Count state fact(s)</p>
+                @if (queryResult.ContestedProperties.Count > 0)
+                {
+                    <p class="warning">Conflicting assertions: @string.Join(", ", queryResult.ContestedProperties)</p>
+                }
+                @foreach (var item in queryResult.Events)
+                {
+                    <div class="list-item">
+                        <strong>@item.Title</strong>
+                        <span>@item.Certainty · @item.Time.Value</span>
+                        <small>@item.Description</small>
+                    </div>
+                }
+                @foreach (var fact in queryResult.StateFacts)
+                {
+                    <div class="list-item">
+                        <strong>@fact.EntityId / @fact.Property</strong>
+                        <span>@fact.Value · @fact.Certainty</span>
+                        <small>[@fact.ValidDuring.Start.Value, @fact.ValidDuring.End.Value)</small>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(message))
+{
+    <p class="muted" role="status">@message</p>
+}
+
+<section class="panel stack" style="margin-top:1rem">
+    <div class="row">
+        <div class="grow">
+            <div class="eyebrow">Immutable authoring snapshots</div>
+            <h2>Temporal archive inventory</h2>
+        </div>
+        <span class="chip">@Archive.Current.Events.Count event(s)</span>
+    </div>
+    @if (Archive.Current.Events.Count == 0 && Archive.Current.StateFacts.Count == 0)
+    {
+        <div class="empty">The temporal archive is empty. Create a timeline, then add an event or state fact to begin.</div>
+    }
+    @if (Archive.Current.Events.Count > 0)
+    {
+        <div class="list">
+            @foreach (var item in Archive.Current.Events.OrderBy(item => item.Time.TimelineId).ThenBy(item => item.Time.Value))
+            {
+                <div class="list-item">
+                    <strong>@item.Title</strong>
+                    <span>@Archive.Current.Timelines.FirstOrDefault(t => t.Id == item.Time.TimelineId)?.Name · @item.Time.Value</span>
+                    <span>@item.Certainty · @item.ParticipantIds.Count participant(s) · @item.Provenance.Count provenance record(s)</span>
+                </div>
+            }
+        </div>
+    }
+    @if (Archive.Current.StateFacts.Count > 0)
+    {
+        <div class="list">
+            @foreach (var fact in Archive.Current.StateFacts.OrderBy(item => item.EntityId).ThenBy(item => item.Property))
+            {
+                <div class="list-item">
+                    <strong>@fact.EntityId / @fact.Property = @fact.Value</strong>
+                    <span>@fact.Certainty · [@fact.ValidDuring.Start.Value, @fact.ValidDuring.End.Value)</span>
+                    <span>@fact.Provenance.Count provenance record(s)</span>
+                </div>
+            }
+        </div>
+    }
+    <p class="muted">This is the independent Story Forge archive. The canonical StoryWorkspace event projection remains read-only and requires an explicit host coordinate resolver. Workspace and archive are saved together in one atomic <code>SBA1</code> authoring snapshot.</p>
+</section>
+
+@code {
+    private string timelineName = "World History";
+    private string timelineUnit = "year";
+    private string timelineTick = "1";
+    private string selectedTimelineId = string.Empty;
+    private string eventTitle = "The first signal";
+    private string eventTime = "42";
+    private string eventEntityId = "mara";
+    private string eventCertainty = "Inferred";
+    private string eventDescription = string.Empty;
+    private string eventSourceId = "captains-log-01";
+    private string eventSourceDescription = "Captain's log";
+    private string factEntityId = "mara";
+    private string factProperty = "assignment";
+    private string factValue = "Relay watch";
+    private string factStart = "40";
+    private string factEnd = "50";
+    private string factCertainty = "Confirmed";
+    private string queryTime = "42";
+    private string queryEntityId = "mara";
+    private bool includeProposals = true;
+    private string message = string.Empty;
+    private TemporalQueryResult? queryResult;
+
+    private bool HasTimeline => Archive.Current.Timelines.Any(item => item.Id == selectedTimelineId);
+
+    protected override void OnInitialized()
+    {
+        Archive.Changed += OnArchiveChanged;
+        if (string.IsNullOrWhiteSpace(selectedTimelineId))
+            selectedTimelineId = Archive.Current.Timelines.FirstOrDefault()?.Id ?? string.Empty;
+    }
+
+    private void AddTimeline()
+    {
+        if (!TryDecimal(timelineTick, out var tick) || tick <= 0)
+        {
+            message = "The timeline tick interval must be a positive decimal value.";
+            return;
+        }
+
+        try
+        {
+            var timeline = new StoryTimeline(Guid.NewGuid().ToString("N"), timelineName, timelineUnit, tick);
+            Archive.AddTimeline(timeline);
+            selectedTimelineId = timeline.Id;
+            message = $"Created timeline '{timeline.Name}'.";
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidDataException)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private void AddEvent()
+    {
+        if (!TryGetTimeline(out var timeline) || !TryDecimal(eventTime, out var time))
+            return;
+
+        try
+        {
+            var provenance = string.IsNullOrWhiteSpace(eventSourceId) || string.IsNullOrWhiteSpace(eventSourceDescription)
+                ? Array.Empty<StoryProvenance>()
+                : [new StoryProvenance(eventSourceId, eventSourceDescription)];
+            var participants = string.IsNullOrWhiteSpace(eventEntityId) ? Array.Empty<string>() : [eventEntityId];
+            var item = new StoryEvent(
+                Guid.NewGuid().ToString("N"),
+                eventTitle,
+                timeline.At(time),
+                participants,
+                ParseCertainty(eventCertainty),
+                provenance,
+                eventDescription);
+            Archive.AddEvent(item);
+            message = $"Recorded '{item.Title}' at {time} {timeline.Unit}.";
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidDataException)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private void AddFact()
+    {
+        if (!TryGetTimeline(out var timeline) ||
+            !TryDecimal(factStart, out var start) ||
+            !TryDecimal(factEnd, out var end))
+            return;
+
+        try
+        {
+            var fact = new EntityStateFact(
+                Guid.NewGuid().ToString("N"),
+                factEntityId,
+                factProperty,
+                factValue,
+                new StoryTimeRange(timeline.At(start), timeline.At(end)),
+                ParseCertainty(factCertainty));
+            Archive.AddStateFact(fact);
+            message = $"Recorded {fact.EntityId}/{fact.Property} for [{start}, {end}).";
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidDataException)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private void RunQuery()
+    {
+        if (!TryGetTimeline(out var timeline) || !TryDecimal(queryTime, out var time))
+            return;
+
+        queryResult = Archive.Current.CreateQueryEngine().QueryAt(new TemporalQuery(
+            timeline.At(time),
+            string.IsNullOrWhiteSpace(queryEntityId) ? null : queryEntityId,
+            includeProposals));
+        message = $"Queried {timeline.Name} at {time}.";
+    }
+
+    private bool TryGetTimeline(out StoryTimeline timeline)
+    {
+        timeline = Archive.Current.Timelines.FirstOrDefault(item => item.Id == selectedTimelineId)!;
+        if (timeline is not null)
+            return true;
+        message = "Create or select a timeline first.";
+        return false;
+    }
+
+    private static bool TryDecimal(string value, out decimal result) =>
+        decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out result);
+
+    private static StoryCertainty ParseCertainty(string value) =>
+        Enum.TryParse<StoryCertainty>(value, out var certainty) ? certainty : StoryCertainty.Proposed;
+
+    private void OnArchiveChanged() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Archive.Changed -= OnArchiveChanged;
+}
