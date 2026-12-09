@@ -20,13 +20,13 @@ The implementation and tests have been relocated into `src/StoryBuilder.StoryFor
 3. [x] Add an explicit projection from canonical StoryBuilder workspace events into the temporal query index, preserving stable IDs and source provenance without duplicating canonical records.
 4. [x] Add a versioned `StoryForgeBinaryDocument` archive using the existing `FSM_Serialization` byte-stream boundary, with round-trip coverage for timelines, markers, events, state facts, provenance, publication coverage, and immutable edition snapshots.
 5. [ ] Integrate the temporal archive with canonical workspace persistence so temporal records, manuscript order, and provenance are saved and restored as one coherent authoring workspace. The codec foundation is now present: `StoryBuilderAuthoringBinaryDocument` (`SBA1`) composes `SBW1` and `SFG1` as bounded nested documents and has round-trip/corruption tests. The repository and host coordinator still use workspace-only persistence; this substep is not complete until a single-file atomic repository path and restart proof exist, including source identity-map preservation.
-6. [ ] Wire the expanded host-neutral event/passage command IDs into AnyApp, then demonstrate create → link → save → restart → verify end to end.
+6. [ ] Integrate the `SBA1` aggregate with the native AnyApp host save/load path, then demonstrate temporal archive create → link → save → restart → query verification end to end. The bounded host-neutral event/passage command vocabulary and native AnyApp workspace authoring path already exist; the recorded AnyApp process-restart probe verifies an event-to-passage link and edited passage body across two processes. That does not yet prove the separate Story Forge archive is saved or restored by AnyApp.
 7. [x] Remove the old Story Forge project/test ownership from Experiences and update its solution, docs, and CI.
 
 ## Current readiness
 
 - **Story Forge relocation:** 100% — source, tests, project/solution/CI ownership are moved and both repositories' relevant CI has passed. This percentage covers the relocation, not the product workflow.
-- **Runnable book workflow:** still in progress — temporal projection and the host-neutral event-to-passage command contract exist; the native AnyApp dispatcher is not yet wired to the new commands, and save/reopen verification for the complete workflow is not yet proven.
+- **Native workspace authoring:** implemented as a bounded host-neutral command surface and integrated by AnyApp; the documented process-restart probe verifies an event-to-passage link and edited passage content across two processes. This is workspace authoring evidence, not Story Forge archive integration.\n- **Story Forge temporal workflow:** still in progress — standalone archive persistence and the new `SBA1` aggregate codec are tested, but the aggregate is not yet the LocalStoryWorkspaceRepository or native AnyApp save/load format. Temporal archive restoration and query after host restart remain unproven.
 
 ## Migration safety
 
