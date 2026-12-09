@@ -47,7 +47,8 @@ public sealed class StoryBuilderSourceIdentityMap
 /// </summary>
 public sealed class StoryBuilderAuthoringBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 1;
+    private const int LegacyFormatVersion = 1;
+    private const int FormatVersion = 2;
     private const int MaxNestedDocumentBytes = 256 * 1024 * 1024;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBA1");
 
@@ -118,7 +119,7 @@ public sealed class StoryBuilderAuthoringBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder authoring snapshot.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version != FormatVersion)
+        if (version is not (LegacyFormatVersion or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder authoring snapshot version: {version}.");
 
         var workspaceBytes = ReadNested(stream, "workspace");
@@ -132,7 +133,7 @@ public sealed class StoryBuilderAuthoringBinaryDocument : IBinarySerializable
         using (var storyForgeStream = new MemoryBinaryStream(storyForgeBytes))
             storyForge.Unpack(storyForgeStream);
 
-        var sourceIdentityMap = BinaryCodec.ReadBoolean(stream)
+        var sourceIdentityMap = version >= FormatVersion && BinaryCodec.ReadBoolean(stream)
             ? ReadSourceIdentityMap(stream, workspace.Workspace, workspaceBytes)
             : null;
 
