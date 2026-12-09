@@ -141,7 +141,7 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByLabel("Event title").FillAsync(eventTitle);
             await page.GetByLabel("Story-time coordinate").FillAsync("42");
             await page.GetByLabel("Participant / entity ID").FillAsync("mara");
-            await page.GetByLabel("Description").FillAsync("A signal arrives beyond the relay.");
+            await page.GetByLabel("Description", new PageGetByLabelOptions { Exact = true }).FillAsync("A signal arrives beyond the relay.");
             await page.GetByRole(AriaRole.Button, new() { Name = "Record event" }).ClickAsync();
 
             await page.GetByLabel("Entity ID").FillAsync("mara");
