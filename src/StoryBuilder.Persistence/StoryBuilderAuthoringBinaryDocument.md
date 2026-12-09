@@ -22,7 +22,7 @@ This separation avoids silently turning a projection into a second source of tru
 
 This is a codec-level aggregate, not yet the repository's default working-copy format. `LocalStoryWorkspaceRepository` and `StoryBuilderPersistenceCoordinator` still use the workspace-only `SBW1` path. Source identity sidecar semantics are also not yet carried by the aggregate envelope. Do not claim that the WebDemo or AnyApp currently saves and restores the aggregate.
 
-The next integration increment must add a single-file atomic repository path, preserve or explicitly migrate source identity maps, restore the temporal archive into an actual authoring state owner, and verify restart behavior before replacing the existing workspace-only path.
+The canonical workspace's `CompositionManifestProvenance` records remain inside the nested `SBW1` payload. The additional `.sbmap` sidecar SHA-256 integrity record used by composition imports is not yet embedded in `SBA1`. The next integration increment must add a single-file atomic repository path, preserve or explicitly migrate that sidecar guarantee, restore the temporal archive into an actual authoring state owner, and verify restart behavior before replacing the existing workspace-only path.
 
 ## Verification
 
