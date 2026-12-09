@@ -163,12 +163,20 @@ public sealed class HostWorkspaceBrowserTests
             await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
             await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
             await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
+            var reloadQuery = page.Locator(".result-panel");
+            await reloadQuery.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await reloadQuery.GetByText(factValue, new PageGetByTextOptions { Exact = true }).WaitForAsync();
 
             StopHost(host);
             host = StartHost(appDll, repositoryRoot, workspacePath, address);
             await NavigateWhenReadyAsync(page, $"{address}/story-forge");
             await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
             await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
+            var restartQuery = page.Locator(".result-panel");
+            await restartQuery.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await restartQuery.GetByText(factValue, new PageGetByTextOptions { Exact = true }).WaitForAsync();
         }
         finally
         {
@@ -198,8 +206,10 @@ public sealed class HostWorkspaceBrowserTests
         while (DateTime.UtcNow < deadline)
         {
             var snapshot = await repository.LoadAuthoringAsync(1);
-            if (snapshot?.StoryForge.Events.Any(item => item.Title == eventTitle) == true &&
-                snapshot.StoryForge.StateFacts.Any(item => item.Value == stateValue))
+            var storyEvent = snapshot?.StoryForge.Events.FirstOrDefault(item => item.Title == eventTitle);
+            if (storyEvent is not null &&
+                storyEvent.Provenance.Any(item => item.SourceId == "captains-log-01") &&
+                snapshot!.StoryForge.StateFacts.Any(item => item.Value == stateValue))
                 return;
 
             await Task.Delay(100);
