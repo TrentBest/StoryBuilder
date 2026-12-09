@@ -800,7 +800,10 @@
         "https://github.com/TrentBest/FSM_API/commit/c4437c688c326da7c51bf9f72ebb76c62770ae14",
         "https://github.com/TrentBest/FSM_API/commit/31a15e1f007e93226c00bc6f514b446834cbb350",
         "https://github.com/TrentBest/FSM_API/commit/c8f7c8fd02f383f71254f36fd7231a2cc72214a1",
-        "https://github.com/TrentBest/FSM_API/issues/21"
+        "https://github.com/TrentBest/FSM_API/issues/21",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48252150642",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48252150876",
+        "https://github.com/TrentBest/FSM_API/Documentation/Design/FSM_API/INTEGER_INSTANCE_TRANSFER_CONTRACT.md"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -811,7 +814,7 @@
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
         "A source-backed error-accounting contract now documents cumulative thresholds, string-global versus integer-per-runtime counter ownership, live mutable string getters versus integer snapshots, reset scope, and distinct deferred cleanup boundaries. Integer regression coverage now includes runtime isolation, getter snapshots, direct-handle threshold timing, and two sibling instances contributing two definition failures below a threshold of three. Exact-head .NET validation at the preceding test commit ba510a28a47b0c91bca5ae1a5edfadcd8e1a005d passed 526/526 with zero warnings/errors; the exact-head Pages artifact at 00fa38e6780e33a9e3fea78b335dfb35f2d4e28a passed. Later documentation-only commits are awaiting their own exact-head validation. Issue #61 remains open for the full cross-representation fault-injection matrix. No live deployment is claimed.",
-        "FSM_API's integer `MoveInstance` now documents definition-cohort transfer: the destination definition owns group, process rate, and cadence phase. The earlier per-handle scheduler proposal is superseded by the Renderer LOD design in issue #21; no separate per-handle scheduler is intended. The string diagnostic getter mutability regression passed exact-head .NET #48250612353 (527/527); the Pages artifact at source `628e6a3` passed #48251676883. The current source candidate `c8f7c8f` includes the refreshed transfer/readiness/traceability/experience documentation; exact-head validation is queued. Issue #61's full cross-representation fault-injection matrix and equivalent-workload benchmarks remain open."
+        "FSM_API exact-head candidate `c8f7c8fd02f383f71254f36fd7231a2cc72214a1` passed .NET workflow #48252150642: 527/527 tests, zero failures/skips/warnings/errors; its DocFX documentation stage also passed. FSM_API Pages artifact validation #48252150876 passed and uploaded the 68.7 MB `github-pages` artifact; the publication/deploy job was skipped. Sith evaluation remains informational and direct branch inventory is 28 refs, so the canonical two-branch policy is not met. No live route or deployment is claimed."
       ],
       "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. The error-accounting contract makes current string/integer diagnostic differences explicit without claiming parity. Stage 2 per-handle scheduling reassignment and full issue #61 validation remain open. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
       "checkedRevision": "c8f7c8fd02f383f71254f36fd7231a2cc72214a1"
