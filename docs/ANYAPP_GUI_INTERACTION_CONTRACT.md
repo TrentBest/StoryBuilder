@@ -105,3 +105,11 @@ Automated coverage now includes:
 The native authoring increment is intentionally narrow: it edits the title and body of an existing passage. It does not yet provide rich-text composition, passage reordering, scene-to-passage composition, direct event provenance editing, or publication-edition issuance through the native GUI. Event linking remains the existing explicit latest-event/latest-passage action; it is not a substitute for a full provenance editor.
 
 The StoryBuilder Pages build remains owned by the separate Pages workstream. This implementation does not modify Pages deployment behavior. No package release, NuGet publication, merge, branch deletion, or deployment is performed by this integration work.
+## Story Forge aggregate persistence boundary — 9 December 2026
+
+StoryBuilder now provides a tested `SBA1` aggregate document and an atomic `.sbwa` repository API that compose the canonical `SBW1` workspace with the separate `SFG1` temporal archive. The aggregate also embeds a source-section identity map bound to the exact workspace bytes.
+
+This is not yet the native AnyApp host format. The process-restart evidence above verifies the current workspace-only host save path, including event-to-passage links and edited passage text; it does not prove that Story Forge timelines, temporal events, state facts, or immutable edition coverage are restored by AnyApp. AnyApp must deliberately adopt the aggregate API or implement the same `SBA1` contract, preserve its existing fail-closed save behavior, and add a temporal archive restart/query acceptance test before the full Story Forge workflow is described as integrated.
+
+The WebDemo `StoryBuilderPersistenceCoordinator` also remains workspace-only. The new repository API is available for host integration, but no host-level adoption or deployment is claimed.
+
