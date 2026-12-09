@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "75b7e17b96b9829e9e00bee6eca498cdaf98a619",
+  "checkedRevision": "7a9e98ec92dcb6800aedb41ae2a2c4a7506354a0",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -1011,9 +1011,9 @@
         "The latest StoryBuilder Sith Policy run #47940206655 failed its permanent-branch inventory check; this is a StoryBuilder governance failure, not a GrammarAi runtime or Pages test result. The previous StoryBuilder Pages/CiAi contract artifact success remains tied to register revision f682cbfea1a54ae16d793dff89b7bcb6f21d6790.",
         "The exact-head package verification at 87c5a51138aced6cada5d44c4a03cb5e7f722403 passed in run #653 (Release build, tests/coverage, pack, packaged-documentation checks, clean-consumer installation, and artifact upload); NuGet publication was skipped.",
         "The exact-head GrammarAi Sith Policy run #411 failed its permanent-branch inventory check. The extra branch chore/rename-execution-adoption-doc and redundant open PR #21 remain owner-cleanup items; no branch or PR was changed by this work.",
-        "The current development source revision is c9fb5c16c5733e92778a414ecd24966e7c9f480b. Package GrammarAI exact-head run 48201990095 is queued and has not yet been claimed as passing.",
         "The new Grammar diagnostics panel is present in the validated Pages artifact from source revision c6b11ce1fd6ea6d75604f35354e54072effb6b24. Pages run 48201893186 passed Release build, all 161 tests, static entry-point checks, and artifact upload (7,640 bytes; SHA-256 ab44b67322db5594b280956e88ec8145eabe20eae9fcf4063a7572e98ef09c53). The deployment job was skipped; this artifact is not a public deployment.",
-        "FindNonGeneratingNonTerminals is grammar-local structural analysis. It treats external protocol references as terminal symbols and does not prove that the host can resolve or expose those identities."
+        "FindNonGeneratingNonTerminals is grammar-local structural analysis. It treats external protocol references as terminal symbols and does not prove that the host can resolve or expose those identities.",
+        "Exact-head package verification at source revision c9fb5c16c5733e92778a414ecd24966e7c9f480b passed in GrammarAi Package GrammarAI run 48201990095: Release build, all 161 tests, coverage upload, package creation, packaged-documentation checks, clean .NET 10 consumer installation, and artifact upload succeeded. NuGet publication was skipped."
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural diagnostics, including reachability and finite terminal derivability. ProtocolAi owns vocabulary identity; domain repositories own domain meaning/invariants; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host/FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns narrative placement and continuity. The Structure Engine is an explorable specialist instrument, not a runtime integration claim.",
       "checkedRevision": "c9fb5c16c5733e92778a414ecd24966e7c9f480b"
