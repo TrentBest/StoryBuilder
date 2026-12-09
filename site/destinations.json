@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "5fdc3ba720d7ebbd6b88fa1eb993b92e54b96a5e",
+  "checkedRevision": "00fa38e6780e33a9e3fea78b335dfb35f2d4e28a",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -763,7 +763,10 @@
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48227626990",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48227626546",
         "https://github.com/TrentBest/FSM_API/actions/runs/48227737873",
-        "https://github.com/TrentBest/FSM_API/actions/runs/48227737449"
+        "https://github.com/TrentBest/FSM_API/actions/runs/48227737449",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/ERROR_ACCOUNTING_CONTRACT.md",
+        "https://github.com/TrentBest/FSM_API/issues/61",
+        "https://github.com/TrentBest/FSM_API/commit/00fa38e6780e33a9e3fea78b335dfb35f2d4e28a"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -773,9 +776,10 @@
         "Integer definition replacement is destructive: old handles are detached and destroyed; callers create new instances. Numeric state-ID equality does not establish semantic identity. No implicit handle-preserving rebind or migration is promised.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
-        "The Control Room has five stations, including an explicit integer definition-transfer teaching model. Exact-head .NET workflow #48227737449 passed 525/525 tests, zero failures/skips, configured library target builds with zero warnings/errors; DocFX generation was still running. Exact-head Pages artifact #48227737873 passed contract, browser behavior (including transfer mapping/FIFO commit/identity/cadence), source links, DocFX, provenance, and Jazz Hands checks; deployment was skipped. The public integer handle Definition member changed from a readonly field to a runtime-rebindable property; this is a binary compatibility break for compiled consumers and must be documented in the eventual 2.0 migration notes. The browser station remains a teaching model, not live .NET execution. Stage 2 per-handle scheduling reassignment remains unimplemented."
+        "The Control Room has five stations, including an explicit integer definition-transfer teaching model. Exact-head .NET workflow #48227737449 passed 525/525 tests, zero failures/skips, configured library target builds with zero warnings/errors; DocFX generation was still running. Exact-head Pages artifact #48227737873 passed contract, browser behavior (including transfer mapping/FIFO commit/identity/cadence), source links, DocFX, provenance, and Jazz Hands checks; deployment was skipped. The public integer handle Definition member changed from a readonly field to a runtime-rebindable property; this is a binary compatibility break for compiled consumers and must be documented in the eventual 2.0 migration notes. The browser station remains a teaching model, not live .NET execution. Stage 2 per-handle scheduling reassignment remains unimplemented.",
+        "A source-backed error-accounting contract now documents cumulative thresholds, string-global versus integer-per-runtime counter ownership, live mutable string getters versus integer snapshots, reset scope, and distinct deferred cleanup boundaries. Issue #61 remains open: the full cross-representation fault-injection and multi-instance matrix has not yet passed. This documentation commit's exact-head .NET, Pages-artifact, and Sith workflows are pending; no live deployment is claimed."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. Exact-head .NET #48227737449 passed 525/525; exact-head Pages artifact #48227737873 passed contract, browser behavior, source links, DocFX, provenance, and Jazz Hands validation. Deployment was skipped. The integer handle Definition field-to-property change is an intentional binary compatibility break for the unreleased development line and belongs in the eventual 2.0 migration notes. The transfer station is pedagogical, not live .NET execution. Stage 2 per-handle scheduling remains future work. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. The error-accounting contract makes current string/integer diagnostic differences explicit without claiming parity. Stage 2 per-handle scheduling reassignment and full issue #61 validation remain open. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
       "checkedRevision": "dbdc12820af945cd7ad24d269ed31f208c1b0bdf"
     },
     {
