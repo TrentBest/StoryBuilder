@@ -1,5 +1,6 @@
 using StoryBuilder.Core.Services;
 using StoryBuilder.Persistence;
+using StoryBuilder.StoryForge;
 using TheSingularityWorkshop.FSM_Serialization;
 using Xunit;
 
@@ -121,6 +122,127 @@ public sealed class LocalStoryWorkspaceRepositoryTests
 
             Assert.Contains("retired SBWS development signature", exception.Message, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("Start a fresh workspace", exception.Message, StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task Aggregate_repository_round_trips_workspace_temporal_archive_and_source_identity()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "StoryBuilder", Guid.NewGuid().ToString("N"));
+        var repository = new LocalStoryWorkspaceRepository(root);
+        var session = new StoryBuilderSession("Lenny aggregate");
+        var manuscript = session.CreateManuscript("Lenny");
+        manuscript = session.AddManuscriptSection(
+            manuscript.Id,
+            StoryBuilder.Core.Models.ManuscriptSectionKind.Scene,
+            "Page 01");
+        var sectionId = manuscript.Sections[^1].Id;
+        var import = new CompositionManifestImportResult(
+            session,
+            "experiences/Lenny/SourceManuscript.md",
+            "685d275782b76a4c5bdd30d6ae69baeaea919993",
+            new Dictionary<string, Guid>(StringComparer.Ordinal) { ["lenny-page-01"] = sectionId });
+        var timeline = new StoryTimeline("world", "World", "year", 1m);
+        var archive = new StoryForgeArchive(
+            timelines: [timeline],
+            events: [new StoryEvent("event-1", "First signal", timeline.At(42m), ["lenny"])]);
+        const ulong bundleId = 0x4C454E4E59UL;
+
+        try
+        {
+            await repository.SaveAuthoringAsync(bundleId, import, archive);
+
+            var aggregatePath = Path.Combine(root, $"bundle-{bundleId:X16}.sbwa");
+            Assert.True(File.Exists(aggregatePath));
+            Assert.False(File.Exists(Path.Combine(root, $"bundle-{bundleId:X16}.sbws")));
+            Assert.False(File.Exists(Path.Combine(root, $"bundle-{bundleId:X16}.sbmap")));
+
+            var restored = await repository.LoadAuthoringAsync(bundleId);
+
+            Assert.NotNull(restored);
+            Assert.False(restored!.IsLegacyWorkspaceOnly);
+            Assert.Equal("Lenny aggregate", restored.Session.Workspace.Name);
+            Assert.Equal(sectionId, restored.SourceIdentityMap!.SourceSectionIds["lenny-page-01"]);
+            Assert.Equal(import.SourceBlobSha, restored.SourceIdentityMap.SourceBlobSha);
+            var query = restored.StoryForge.CreateQueryEngine().QueryAt(new TemporalQuery(timeline.At(42m), "lenny"));
+            Assert.Equal("First signal", Assert.Single(query.Events).Title);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task Aggregate_repository_upgrades_legacy_workspace_and_verified_identity_sidecar()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "StoryBuilder", Guid.NewGuid().ToString("N"));
+        var repository = new LocalStoryWorkspaceRepository(root);
+        var session = new StoryBuilderSession("Legacy import");
+        var manuscript = session.CreateManuscript("Legacy import");
+        manuscript = session.AddManuscriptSection(
+            manuscript.Id,
+            StoryBuilder.Core.Models.ManuscriptSectionKind.Scene,
+            "Page 01");
+        var import = new CompositionManifestImportResult(
+            session,
+            "source/legacy.md",
+            "685d275782b76a4c5bdd30d6ae69baeaea919993",
+            new Dictionary<string, Guid>(StringComparer.Ordinal) { ["page-01"] = manuscript.Sections[^1].Id });
+        const ulong bundleId = 0x4C4547414359UL;
+
+        try
+        {
+            await repository.SaveAsync(bundleId, import);
+            var legacy = await repository.LoadAuthoringAsync(bundleId);
+
+            Assert.NotNull(legacy);
+            Assert.True(legacy!.IsLegacyWorkspaceOnly);
+            Assert.Equal(import.SourceBlobSha, legacy.SourceIdentityMap!.SourceBlobSha);
+
+            await repository.SaveAuthoringAsync(
+                bundleId,
+                legacy.Session,
+                legacy.StoryForge,
+                legacy.SourceIdentityMap);
+            var upgraded = await repository.LoadAuthoringAsync(bundleId);
+
+            Assert.NotNull(upgraded);
+            Assert.False(upgraded!.IsLegacyWorkspaceOnly);
+            Assert.Equal(import.SourcePath, upgraded.SourceIdentityMap!.SourcePath);
+            Assert.Equal(import.SourceSectionIds["page-01"], upgraded.SourceIdentityMap.SourceSectionIds["page-01"]);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task Aggregate_repository_fails_closed_on_corrupt_preferred_snapshot_instead_of_falling_back()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "StoryBuilder", Guid.NewGuid().ToString("N"));
+        var repository = new LocalStoryWorkspaceRepository(root);
+        const ulong bundleId = 0x4641494CUL;
+
+        try
+        {
+            await repository.SaveAsync(bundleId, new StoryBuilderSession("Preserved legacy workspace"));
+            Directory.CreateDirectory(root);
+            await File.WriteAllBytesAsync(
+                Path.Combine(root, $"bundle-{bundleId:X16}.sbwa"),
+                System.Text.Encoding.ASCII.GetBytes("NOPE"));
+
+            await Assert.ThrowsAsync<InvalidDataException>(() => repository.LoadAuthoringAsync(bundleId));
+            var legacy = await repository.LoadAsync(bundleId);
+            Assert.Equal("Preserved legacy workspace", legacy!.Workspace.Name);
         }
         finally
         {
