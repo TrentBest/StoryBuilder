@@ -738,7 +738,13 @@
         "https://github.com/TrentBest/FSM_API/commit/001ef0e97c017af936be41cc0f7f15f3574ad8cd",
         "https://github.com/TrentBest/FSM_API/commit/5d1d3f0832cc03814ae13b505d330ebc07cd4bf0",
         "https://github.com/TrentBest/FSM_API/commit/8087fb0a9df65fdbf8951185836731fa99148474",
-        "https://github.com/TrentBest/FSM_API/commit/370cf7640c2bdf91500c13055a5ee2b8f4ba44a9"
+        "https://github.com/TrentBest/FSM_API/commit/370cf7640c2bdf91500c13055a5ee2b8f4ba44a9",
+        "https://github.com/TrentBest/FSM_API/commit/a237beff73963248b1b4b47a104017bd95be571e",
+        "https://github.com/TrentBest/FSM_API/commit/418dd8b7901bf0d39787034d42638be046649a68",
+        "https://github.com/TrentBest/FSM_API/commit/f6ad173bf16ec9194ded6587e69f2cebad46998a",
+        "https://github.com/TrentBest/FSM_API/commit/480debfd0a166addfcf824a3297faf9d4089fc6b",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48226623364",
+        "https://github.com/TrentBest/FSM_API/commit/148af5cdd22d8e03aaae64b8e28c5c3ecd4da9cd"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -748,10 +754,10 @@
         "Integer definition replacement is destructive: old handles are detached and destroyed; callers create new instances. Numeric state-ID equality does not establish semantic identity. No implicit handle-preserving rebind or migration is promised.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
-        "Stage 1 integer definition transfer is implemented through the native and concise facades. It requires an explicit destination FSM and current-state mapping, preserves handle/context identity and lifecycle-entry bookkeeping, and uses the target definition's group/rate and existing cadence phase. Callback requests commit FIFO; stale targets and invalid mappings are rejected. Exact implementation/test checkpoint 8024cf6 passed 524/524 .NET 10 tests with zero failures/skips and configured library target builds succeeding with zero warnings/errors. Documentation/Pages validation for the latest documentation refresh is still running; no live deployment is claimed. Stage 2 per-handle scheduling reassignment remains unimplemented and separate."
+        "The Control Room now has five stations, including an explicit integer definition-transfer teaching model. The exact Pages artifact workflow at 480debfd passed the Pages contract, browser JavaScript behavior (including transfer mapping/FIFO commit/identity/cadence), source links, DocFX generation, provenance, and Jazz Hands checks; deployment was skipped. Exact implementation/test checkpoint 8024cf6 passed 524/524 .NET 10 tests with zero failures/skips and configured library target builds with zero warnings/errors. The browser station remains a teaching model, not live .NET execution. Stage 2 per-handle scheduling reassignment remains unimplemented."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The Control Room should teach lifecycle timing, callback-safe mutation, destructive definition replacement, and the distinction between definition transfer and per-handle scheduling. Stage 1 integer definition transfer is implemented and the cadence-phase regression is covered; exact implementation/test checkpoint 8024cf6 passed 524/524. Latest documentation and Pages artifact validation remain separate gates. Stage 2 remains future work. Do not portray the browser teaching model as live .NET execution. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "370cf7640c2bdf91500c13055a5ee2b8f4ba44a9"
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room now teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. The transfer station demonstrates explicit state mapping, FIFO boundary commit, stable handle/context identity, preserved entry bookkeeping, and destination cadence phase; it is explicitly labelled as a browser teaching model. Exact Pages artifact #48226623364 passed browser behavior, source-link, DocFX, provenance, and Jazz Hands validation; exact implementation/test checkpoint 8024cf6 passed 524/524. No deployment occurred. Stage 2 per-handle scheduling remains future work. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
+      "checkedRevision": "148af5cdd22d8e03aaae64b8e28c5c3ecd4da9cd"
     },
     {
       "id": "execution-workbench",
