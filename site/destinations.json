@@ -125,9 +125,10 @@
         "https://github.com/TrentBest/StoryBuilder/blob/ac02c83186e6e02c8e700bcfb6f489096e38d876/tests/StoryBuilder.WebDemo.BrowserTests/HostWorkspaceBrowserTests.cs",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48255507847",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48255507910",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/48255507548"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48255507548",
+        "https://github.com/TrentBest/AnyApp/issues/69"
       ],
-      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. The WebDemo now authors timelines, temporal events, and time-bounded state facts, and saves them with the canonical workspace in one SBA1 snapshot. The exact checked revision passed all .NET, Story Forge, browser reload/host-restart, Pages artifact, and CiAi contract checks. Native AnyApp still needs aggregate adoption. No Pages deployment or live public route is claimed.",
+      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. The WebDemo now authors timelines, temporal events, and time-bounded state facts, and saves them with the canonical workspace in one SBA1 snapshot. The exact checked revision passed all .NET, Story Forge, browser reload/host-restart, Pages artifact, and CiAi contract checks. Native AnyApp still needs aggregate adoption (tracked in AnyApp #69). No Pages deployment or live public route is claimed.",
       "limitations": [
         "The WebDemo coordinator and /story-forge workbench use the SBA1 aggregate. Browser acceptance authors an event and state fact, queries them after reload, then repeats after a separate host-process restart. Native AnyApp still uses workspace-only persistence and needs aggregate adoption.",
         "Pages artifact build and CiAi contracts passed for the exact checkedRevision; deployment was skipped. The canonical route is intended but no live public deployment is claimed.",
