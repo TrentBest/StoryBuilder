@@ -787,7 +787,20 @@
         "https://github.com/TrentBest/FSM_API/commit/ba510a28a47b0c91bca5ae1a5edfadcd8e1a005d",
         "https://github.com/TrentBest/FSM_API/actions/runs/48246703874",
         "https://github.com/TrentBest/FSM_API/commit/75f6e4005f6187280003aaceff1f8f98e595b341",
-        "https://github.com/TrentBest/FSM_API/actions/runs/48247003293"
+        "https://github.com/TrentBest/FSM_API/actions/runs/48247003293",
+        "https://github.com/TrentBest/FSM_API/commit/191a1580ee00a70c5d49050d8b46239fe0cab494",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48250612353",
+        "https://github.com/TrentBest/FSM_API/commit/131a40a5ab269a8341db50c8385bdbf2f4bda5d6",
+        "https://github.com/TrentBest/FSM_API/commit/e86b0a5dff358dfd95d21cce216495c0baca0c9b",
+        "https://github.com/TrentBest/FSM_API/commit/1a91783cd9957fbed055686621a7f62bf461affa",
+        "https://github.com/TrentBest/FSM_API/commit/68fd040c2a673ff2fa92ac2835e34dfb26e21c5c",
+        "https://github.com/TrentBest/FSM_API/commit/628e6a33a487f56937a2e7ba3393d56226dca719",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48251676883",
+        "https://github.com/TrentBest/FSM_API/commit/e064902225c9c584d5b7fb41b4642fcaeb3f7b2a",
+        "https://github.com/TrentBest/FSM_API/commit/c4437c688c326da7c51bf9f72ebb76c62770ae14",
+        "https://github.com/TrentBest/FSM_API/commit/31a15e1f007e93226c00bc6f514b446834cbb350",
+        "https://github.com/TrentBest/FSM_API/commit/c8f7c8fd02f383f71254f36fd7231a2cc72214a1",
+        "https://github.com/TrentBest/FSM_API/issues/21"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -797,11 +810,11 @@
         "Integer definition replacement is destructive: old handles are detached and destroyed; callers create new instances. Numeric state-ID equality does not establish semantic identity. No implicit handle-preserving rebind or migration is promised.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
-        "The Control Room has five stations, including an explicit integer definition-transfer teaching model. Exact-head .NET workflow #48227737449 passed 525/525 tests, zero failures/skips, configured library target builds with zero warnings/errors; DocFX generation was still running. Exact-head Pages artifact #48227737873 passed contract, browser behavior (including transfer mapping/FIFO commit/identity/cadence), source links, DocFX, provenance, and Jazz Hands checks; deployment was skipped. The public integer handle Definition member changed from a readonly field to a runtime-rebindable property; this is a binary compatibility break for compiled consumers and must be documented in the eventual 2.0 migration notes. The browser station remains a teaching model, not live .NET execution. Stage 2 per-handle scheduling reassignment remains unimplemented.",
-        "A source-backed error-accounting contract now documents cumulative thresholds, string-global versus integer-per-runtime counter ownership, live mutable string getters versus integer snapshots, reset scope, and distinct deferred cleanup boundaries. Integer regression coverage now includes runtime isolation, getter snapshots, direct-handle threshold timing, and two sibling instances contributing two definition failures below a threshold of three. Exact-head .NET validation at the preceding test commit ba510a28a47b0c91bca5ae1a5edfadcd8e1a005d passed 526/526 with zero warnings/errors; the exact-head Pages artifact at 00fa38e6780e33a9e3fea78b335dfb35f2d4e28a passed. Later documentation-only commits are awaiting their own exact-head validation. Issue #61 remains open for the full cross-representation fault-injection matrix. No live deployment is claimed."
+        "A source-backed error-accounting contract now documents cumulative thresholds, string-global versus integer-per-runtime counter ownership, live mutable string getters versus integer snapshots, reset scope, and distinct deferred cleanup boundaries. Integer regression coverage now includes runtime isolation, getter snapshots, direct-handle threshold timing, and two sibling instances contributing two definition failures below a threshold of three. Exact-head .NET validation at the preceding test commit ba510a28a47b0c91bca5ae1a5edfadcd8e1a005d passed 526/526 with zero warnings/errors; the exact-head Pages artifact at 00fa38e6780e33a9e3fea78b335dfb35f2d4e28a passed. Later documentation-only commits are awaiting their own exact-head validation. Issue #61 remains open for the full cross-representation fault-injection matrix. No live deployment is claimed.",
+        "FSM_API's integer `MoveInstance` now documents definition-cohort transfer: the destination definition owns group, process rate, and cadence phase. The earlier per-handle scheduler proposal is superseded by the Renderer LOD design in issue #21; no separate per-handle scheduler is intended. The string diagnostic getter mutability regression passed exact-head .NET #48250612353 (527/527); the Pages artifact at source `628e6a3` passed #48251676883. The current source candidate `c8f7c8f` includes the refreshed transfer/readiness/traceability/experience documentation; exact-head validation is queued. Issue #61's full cross-representation fault-injection matrix and equivalent-workload benchmarks remain open."
       ],
       "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. The error-accounting contract makes current string/integer diagnostic differences explicit without claiming parity. Stage 2 per-handle scheduling reassignment and full issue #61 validation remain open. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "75f6e4005f6187280003aaceff1f8f98e595b341"
+      "checkedRevision": "c8f7c8fd02f383f71254f36fd7231a2cc72214a1"
     },
     {
       "id": "execution-workbench",
