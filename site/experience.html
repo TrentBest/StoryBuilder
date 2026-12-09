@@ -3,111 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151d">
-<meta name="description" content="Enter the StoryBuilder authoring journey: from an idea to an attributed, coherent, publishable world.">
-<title>StoryBuilder — The Authoring Journey</title>
+<meta name="theme-color" content="#0b1119">
+<meta name="description" content="The current StoryBuilder authoring journey is a ten-scene guided experience.">
+<meta http-equiv="refresh" content="0;url=./index.html">
+<link rel="canonical" href="./index.html">
+<title>StoryBuilder — Authoring Journey</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1119;--panel:#151f2b;--panel2:#1b2938;--ink:#edf4fa;--muted:#a8bac9;--line:#35485a;--cyan:#75dce2;--gold:#f2ca7b;--violet:#c0aaff;--green:#9dd8ae}
-*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 78% 10%,#25364c 0,transparent 42rem),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--cyan);text-underline-offset:3px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.shell{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;max-width:1440px;margin:auto;padding:0 clamp(1rem,4vw,4rem)}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.84rem}
-footer{border-bottom:0;border-top:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.12em;color:var(--ink);text-transform:uppercase}.brand span{color:var(--cyan)}.toplinks{display:flex;gap:1rem;flex-wrap:wrap}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding:clamp(2rem,6vh,5rem) 0}
-.stage{min-height:510px;display:flex;flex-direction:column;justify-content:center;position:relative}.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:800}.scene{display:none;animation:arrive .35s ease both}.scene.active{display:block}.scene h1{font-size:clamp(2.7rem,7vw,6.3rem);line-height:.98;letter-spacing:-.06em;margin:.8rem 0 1.2rem;max-width:900px}.scene h1 em{font-style:normal;color:var(--cyan)}.scene h2{font-size:clamp(2rem,4vw,3.7rem);line-height:1.05;letter-spacing:-.04em;margin:.65rem 0 1rem}.lead{font-size:clamp(1.08rem,1.8vw,1.35rem);color:#c8d5e0;max-width:760px}.copy{color:var(--muted);max-width:760px}.facts{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.7rem 0}.fact{border:1px solid var(--line);background:#101a25;padding:.45rem .7rem;border-radius:999px;font-size:.82rem;color:#c9d8e3}
-.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}.btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.72rem 1.05rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn.primary{background:var(--cyan);color:#0b171b;border-color:var(--cyan)}.btn:hover{border-color:var(--cyan)}
-.aside{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:1.2rem;padding:1.25rem;align-self:center}.aside h3{margin:.2rem 0 .8rem;font-size:1rem}.aside p,.aside li{color:var(--muted);font-size:.88rem}.aside ul{padding-left:1.2rem}.aside li{margin:.45rem 0}.signal{display:block;border-left:2px solid var(--gold);padding:.2rem 0 .2rem .8rem;margin:1rem 0;color:#d9e3eb;font-size:.9rem}
-.progress{display:flex;align-items:center;gap:.8rem;margin-top:2rem}.track{height:3px;background:var(--line);flex:1;border-radius:4px;overflow:hidden}.fill{height:100%;width:16.66%;background:var(--cyan);transition:width .25s}.count{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.4rem;text-align:right}
-.stepnav{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1rem}.dot{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}.dot[aria-current=true]{background:var(--cyan);color:#0b171b;border-color:var(--cyan);font-weight:800}
-.lab{margin:1.5rem 0;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:#101a25;max-width:690px}.lab label{display:block;font-size:.83rem;color:var(--muted);margin-bottom:.45rem}.lab select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:.55rem;padding:.65rem;font:inherit;max-width:100%}.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem}.ledger div{border:1px solid var(--line);border-radius:.6rem;padding:.65rem}.ledger b{display:block;font-size:.76rem;color:var(--cyan)}.ledger span{font-size:.8rem;color:var(--muted)}
-.note{font-size:.8rem;color:var(--gold);margin-top:.7rem}
-@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:850px){main{grid-template-columns:1fr;align-items:start;padding:2.5rem 0}.stage{min-height:0}.aside{max-width:700px}.scene h1{font-size:clamp(2.8rem,13vw,5rem)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{color-scheme:dark;background:#0b1119;color:#edf4fa;font:16px/1.6 system-ui,sans-serif}
+*{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;place-items:center;padding:2rem;background:radial-gradient(ellipse at 75% 15%,#26384b 0,transparent 36rem),#0b1119}
+main{max-width:48rem;padding:clamp(1.5rem,5vw,3rem);border:1px solid #35485a;border-radius:1.2rem;background:#151f2b}
+.eyebrow{color:#75dce2;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.02;letter-spacing:-.05em;margin:.8rem 0}
+p{color:#b9c9d6}a{display:inline-block;margin-top:.8rem;padding:.75rem 1rem;border-radius:999px;background:#75dce2;color:#0b171b;font-weight:800;text-decoration:none}
+a:focus-visible{outline:3px solid #f2ca7b;outline-offset:4px}
 </style>
 </head>
 <body>
-<div class="shell">
-<header><a class="brand" href="./index.html">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><div class="toplinks"><a href="./project-record.html">Project record</a><a href="./archive.html">Workshop archive</a><a href="https://trentbest.github.io/WebPage/">Workshop front door</a></div></header>
 <main>
-<div class="stage" aria-live="polite">
-<section class="scene active" data-title="Arrival">
-<div class="eyebrow">A workbench for worlds · 01 / Arrival</div>
-<h1>Every world begins with <em>a possibility.</em></h1>
-<p class="lead">StoryBuilder turns ideas into structured, attributed, reviewable story records—and composes those records into experiences people can read, explore, and continue.</p>
-<p class="copy">This is the authoring journey: not a tour of buttons, but a look at why each stage exists and what it contributes to the world being made.</p>
-<div class="facts"><span class="fact">Genre-neutral core</span><span class="fact">Author remains in control</span><span class="fact">Provenance travels with the work</span></div>
-<div class="actions"><button class="btn primary next">Enter the workbench →</button><a class="btn" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Open the local WebDemo source</a></div>
-</section>
-<section class="scene" data-title="Premise">
-<div class="eyebrow">02 / The spark</div><h2>Give the idea a shape.</h2>
-<p class="lead">A premise can begin as a sentence, a question, a scene fragment, or a rough description.</p>
-<p class="copy">Narrator helps turn that material into editable proposals. The important boundary is deliberate: generated language is a suggestion, not accepted story truth. The author chooses what to keep, change, or discard.</p>
-<div class="signal">A proposal is not canon simply because a tool produced it.</div>
-<p class="copy">Explore the <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/NARRATOR_EXPERIENCE.md">Narrator experience contract</a> and <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_COMPOSER.md">Scene Composer</a>.</p>
-<div class="actions"><button class="btn primary next">Give it a world →</button></div>
-</section>
-<section class="scene" data-title="World & cast">
-<div class="eyebrow">03 / World and cast</div><h2>A world is more than a list of names.</h2>
-<p class="lead">Characters, roles, traits, relationships, and places become structured records with stable identities.</p>
-<p class="copy">Descriptions can retain who said them and where they came from. An attributed belief, rumor, observation, or disputed claim does not silently become objective fact. This gives later scenes something coherent to refer to without erasing uncertainty.</p>
-<div class="facts"><span class="fact">Characters</span><span class="fact">Places</span><span class="fact">Relationships</span><span class="fact">Attributed claims</span></div>
-<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/CHARACTER_CASTING_STUDIO.md">Casting studio</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/VOCABULARY_AND_PROVENANCE.md">Vocabulary and provenance</a></p>
-<div class="actions"><button class="btn primary next">Put events on the stage →</button></div>
-</section>
-<section class="scene" data-title="The Stage">
-<div class="eyebrow">04 / The Stage</div><h2>Make events happen. Keep their order.</h2>
-<p class="lead">A scene is built from ordered action, reaction, dialogue, and pose beats.</p>
-<p class="copy">Narration can be composed per beat while preserving links to the source events. The result is more than polished prose: it retains a traceable relationship between what was recorded and how it was told.</p>
-<div class="signal">Change the telling without losing the event it came from.</div>
-<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_CAPTURE.md">Scene capture</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_COMPOSER.md">Composition model</a></p>
-<div class="actions"><button class="btn primary next">Check continuity →</button></div>
-</section>
-<section class="scene" data-title="Continuity">
-<div class="eyebrow">05 / Continuity and consequence</div><h2>What changed—and who knows?</h2>
-<p class="lead">Claims, citations, canon status, cause-and-consequence links, timeline branches, and continuity findings help keep a world coherent.</p>
-<p class="copy">Review findings are advisory. They can point out contradictions or missing support; they do not silently rewrite authored records. Observer knowledge can differ from world history, and a proposal remains distinct from an accepted decision.</p>
-<div class="lab" aria-label="Implemented continuity and observer-knowledge boundaries">
-<div class="eyebrow">Two separate inspections</div>
-<div class="ledger"><div><b>World history</b><span>Inspect StoryEvent identity, status, timeline, causes, consequences, and sources</span></div><div><b>Observer knowledge</b><span>Inspect what a particular observer is accepted to know, how, and when</span></div><div><b>Continuity review</b><span>Recompute advisory structural findings; records are not silently repaired</span></div></div>
-<p class="note">These are implemented WebDemo/domain behaviors. The static Pages journey does not connect to a live workspace.</p>
-</div>
-<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_DOMAIN_CONTRACT.md">Story domain contract</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/samples/StoryBuilder.WebDemo/Components/Pages/Continuity.md">Continuity Review behavior</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/samples/StoryBuilder.WebDemo/README.md">Run the actual WebDemo</a></p>
-<div class="actions"><button class="btn primary next">Compose a publication →</button></div>
-</section>
-<section class="scene" data-title="Publication">
-<div class="eyebrow">06 / Publication</div><h2>Compose the work. Preserve its lineage.</h2>
-<p class="lead">Select exact visual-asset revisions, arrange page regions, compose manuscripts, and generate deterministic editions.</p>
-<p class="copy">Publication is a deliberate boundary. A frozen edition records what was published; later corrections add lineage rather than silently changing the earlier artifact. Reader presentation consumes a composition—it does not become the authoring authority.</p>
-<div class="facts"><span class="fact">Deterministic Markdown</span><span class="fact">Immutable editions</span><span class="fact">Append-only correction lineage</span></div>
-<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/IN_WORLD_PUBLICATION_EDITIONS.md">Publication editions</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/VISUAL_ASSET_RECORDS.md">Visual asset records</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/LENNY_COMPOSITION_PILOT.md">Reader composition pilot</a></p>
-<div class="actions"><button class="btn primary next">Let the reader in →</button></div>
-</section>
-<section class="scene" data-title="Reader">
-<div class="eyebrow">07 / Reader experience</div><h2>The reader enters a world—not an editor.</h2>
-<p class="lead">The Reader renders the authored composition in read-only mode. It can present the work without taking ownership of its canon, persistence, or runtime delivery.</p>
-<p class="copy">A Little Lenny threshold in Experiences demonstrates the navigation-first handoff: visitors discover a story through its place in the Workshop, then enter the reader manifestation owned by Experiences and its host.</p>
-<div class="signal">StoryBuilder owns authored manuscripts and publication editions. Experiences owns reader composition and artifact identity. Hosts own manifestation.</div>
-<p class="copy"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/74">Immutable reader artifact contract</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76">Warehouse Studio workstream</a></p>
-<div class="actions"><a class="btn primary" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Explore the workbench source</a><a class="btn" href="./archive.html">Visit the Workshop archive</a></div>
-</section>
-<div class="progress" aria-label="Journey progress"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">01 / 07</span></div>
-<div class="stepnav" aria-label="Choose a journey scene"><button class="dot" aria-label="Arrival" aria-current="true">1</button><button class="dot" aria-label="Premise">2</button><button class="dot" aria-label="World and cast">3</button><button class="dot" aria-label="The Stage">4</button><button class="dot" aria-label="Continuity">5</button><button class="dot" aria-label="Publication">6</button><button class="dot" aria-label="Reader">7</button></div>
-</div>
-<aside class="aside"><div class="eyebrow">The governing idea</div><h3>Keep the chain intact.</h3><p>Each stage adds capability without erasing the provenance of what came before.</p><ul><li>Source records remain distinct from generated prose.</li><li>Proposals remain distinct from accepted decisions.</li><li>Authored history remains distinct from observer knowledge.</li><li>Publication remains distinct from mutable workspace state.</li><li>Reader manifestation remains distinct from authoring authority.</li></ul><span class="signal">A successful Pages build proves this experience was assembled. It does not prove every product capability or neighboring integration.</span><p><a href="https://github.com/TrentBest/StoryBuilder/issues/21">Follow the shared Workshop coordination ↗</a></p></aside>
+<div class="eyebrow">The authoring journey has moved</div>
+<h1>One canonical entrance. Ten connected scenes.</h1>
+<p>This older route now forwards visitors to the current StoryBuilder journey, including its Skip / Explore and Replay controls.</p>
+<p>If your browser does not redirect automatically, continue here:</p>
+<a href="./index.html">Enter the StoryBuilder authoring journey →</a>
 </main>
-<footer><span>StoryBuilder · The Singularity Workshop</span><span><a href="https://github.com/TrentBest/StoryBuilder/actions">Build evidence</a> · <a href="https://github.com/TrentBest/StoryBuilder/issues/21">Workshop map</a> · <a href="./project-record.html">Project record</a></span></footer>
-</div>
-<script>
-(()=>{
- const scenes=[...document.querySelectorAll(".scene")],dots=[...document.querySelectorAll(".dot")],fill=document.getElementById("fill"),count=document.getElementById("count");
- let active=0;
- function show(index){active=Math.max(0,Math.min(scenes.length-1,index));scenes.forEach((s,i)=>{s.classList.toggle("active",i===active);s.setAttribute("aria-hidden",String(i!==active))});dots.forEach((d,i)=>{if(i===active)d.setAttribute("aria-current","true");else d.removeAttribute("aria-current")});fill.style.width=((active+1)/scenes.length*100)+"%";count.textContent=String(active+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");}
- document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>show(active+1)));dots.forEach((d,i)=>d.addEventListener("click",()=>show(i)));
- document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("select,input,textarea,button,a"))return;if(e.key==="ArrowRight")show(active+1);if(e.key==="ArrowLeft")show(active-1)});
-
- show(0);
-})();
-</script>
 </body>
 </html>
