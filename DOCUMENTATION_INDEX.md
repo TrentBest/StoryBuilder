@@ -7,7 +7,7 @@
 - [Repository Experience Brief Template](docs/REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.md) — owner-reviewed brief for each repository's cinematic, controls, accessibility, technical truth, and Pages evidence.
 - [Ecosystem Story Vision](docs/ECOSYSTEM_STORY_VISION.md) — comprehensive review draft for the shared Workshop universe, repository roles, visitor journey, evidence boundaries, and cross-repository coordination.
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
-- [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), and [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md) — temporal records, exact-coordinate queries, versioned temporal-record persistence, and the remaining workspace/AnyApp integration gates.
+- [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md), and [aggregate authoring snapshot](src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.md) — temporal records, exact-coordinate queries, `SBA1` composition, atomic repository save/load, and the remaining host-integration gates.
 
 | If you want to... | Start here |
 |---|---|
@@ -54,7 +54,7 @@
 | Understand FSM_API lifecycle | [StoryLifecycleSession UML](docs/UML/StoryLifecycleSessionUML.md), [Lifecycle Registry UML](docs/UML/StoryLifecycleRegistryUML.md) |
 | Understand the FSM_COS-composable bundle | [StoryBuilderAuthoringBundle UML](docs/UML/StoryBuilderAuthoringBundleUML.md) |
 | Bind host controls to supported authoring operations | [StoryBuilderAuthoringController](src/StoryBuilder.MicroBundle/StoryBuilderAuthoringController.md), [controller UML](docs/UML/StoryBuilderAuthoringControllerUML.md), [controller tests](tests/StoryBuilder.Core.Tests/StoryBuilderAuthoringControllerTests.md) |
-| Understand binary workspace persistence | [StoryWorkspaceBinaryDocument UML](docs/UML/StoryWorkspaceBinaryDocumentUML.md), [Persistence guide](src/StoryBuilder.Persistence/StoryWorkspaceBinaryDocument.md) |
+| Understand binary workspace and aggregate authoring persistence | [StoryWorkspaceBinaryDocument UML](docs/UML/StoryWorkspaceBinaryDocumentUML.md), [SBW1 persistence guide](src/StoryBuilder.Persistence/StoryWorkspaceBinaryDocument.md), [SBA1 aggregate snapshot guide](src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.md) |
 | Understand browser-local autosave | [Persistence coordinator guide](samples/StoryBuilder.WebDemo/StoryBuilderPersistenceCoordinator.md) |
 | Review implemented work and gaps | [Development Status](docs/DEVELOPMENT_STATUS.md) |
 | Review branch preservation and integration | [Branch Reconciliation](docs/BRANCH_RECONCILIATION.md) |
