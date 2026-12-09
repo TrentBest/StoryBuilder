@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "75f6e4005f6187280003aaceff1f8f98e595b341",
+  "checkedRevision": "1bb413b1a339f6102b83b6e623ae1ee2df36ad4f",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -106,9 +106,23 @@
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47738070797",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47738070651",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/47738070350",
-        "https://github.com/TrentBest/StoryBuilder/issues/21"
+        "https://github.com/TrentBest/StoryBuilder/issues/21",
+        "https://github.com/TrentBest/StoryBuilder/blob/1bb413b1a339f6102b83b6e623ae1ee2df36ad4f/site/index.html",
+        "https://github.com/TrentBest/StoryBuilder/blob/1bb413b1a339f6102b83b6e623ae1ee2df36ad4f/src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.cs",
+        "https://github.com/TrentBest/StoryBuilder/blob/1bb413b1a339f6102b83b6e623ae1ee2df36ad4f/src/StoryBuilder.Persistence/LocalStoryWorkspaceRepository.cs",
+        "https://github.com/TrentBest/StoryBuilder/blob/1bb413b1a339f6102b83b6e623ae1ee2df36ad4f/tests/StoryBuilder.Core.Tests/LocalStoryWorkspaceRepositoryTests.cs",
+        "https://github.com/TrentBest/StoryBuilder/blob/1bb413b1a339f6102b83b6e623ae1ee2df36ad4f/tests/StoryBuilder.StoryForge.Tests/StoryBuilderAuthoringBinaryDocumentTests.cs",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48248470150",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48248470554",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48248469719"
       ],
-      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. This is an intended Pages destination; the exact-head artifact passed, but public deployment of this revision has not been verified."
+      "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. The StoryBuilder-owned aggregate persistence codec and atomic repository API are verified, while native AnyApp and WebDemo host adoption remains open. The exact checked revision passed .NET and Pages artifact validation; no deployment or live public route is claimed.",
+      "limitations": [
+        "The SBA1 aggregate codec and LocalStoryWorkspaceRepository atomic .sbwa save/load path are implemented and exact-head .NET tests passed. The WebDemo persistence coordinator and native AnyApp host still use their existing workspace-only paths; temporal archive save/restore after a native host restart is not yet proven.",
+        "Pages artifact build and CiAi contracts passed for the exact checkedRevision; deployment was skipped. The canonical route is intended but no live public deployment is claimed.",
+        "The repository still has three branches; Sith Policy fails closed until the owner reviews and retires feature/surps-storybuilder-pages. No branch was deleted or merged.",
+        "The ten-scene Pages journey is a static guided experience. It does not claim a live 3D, FPS/RPG, Renderer, or Visualize runtime."
+      ]
     },
     {
       "id": "singularity-city",
