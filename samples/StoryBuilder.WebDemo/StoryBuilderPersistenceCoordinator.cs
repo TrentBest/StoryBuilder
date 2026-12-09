@@ -2,33 +2,42 @@ using Microsoft.JSInterop;
 using StoryBuilder.Core.Models;
 using StoryBuilder.Core.Services;
 using StoryBuilder.Persistence;
+using StoryBuilder.StoryForge;
 
 namespace StoryBuilder.WebDemo;
 
 /// <summary>
-/// Host-persistent workspace coordinator. Existing browser-local snapshots are imported once
-/// when no host workspace exists, then removed only after the host save succeeds.
+/// Host-persistent authoring coordinator. Workspace and Story Forge archive snapshots are
+/// saved together through the aggregate repository path; legacy browser and SBW1 copies
+/// are upgraded only after the aggregate host save succeeds.
 /// </summary>
 public sealed class StoryBuilderPersistenceCoordinator : IDisposable
 {
     private const ulong WorkspaceId = 1;
     private readonly StoryBuilderSession _session;
+    private readonly StoryForgeArchiveState _storyForge;
     private readonly LocalStoryWorkspaceRepository _repository;
     private readonly IJSRuntime _javascript;
     private readonly SemaphoreSlim _saveGate = new(1, 1);
     private Task? _loadTask;
     private bool _disposed;
     private bool _removeLegacySnapshotAfterSave;
+    private bool _upgradeLegacyWorkspaceAfterLoad;
+    private bool _suppressChangeSave;
+    private StoryBuilderSourceIdentityMap? _sourceIdentityMap;
 
     public StoryBuilderPersistenceCoordinator(
         StoryBuilderSession session,
+        StoryForgeArchiveState storyForge,
         LocalStoryWorkspaceRepository repository,
         IJSRuntime javascript)
     {
         _session = session ?? throw new ArgumentNullException(nameof(session));
+        _storyForge = storyForge ?? throw new ArgumentNullException(nameof(storyForge));
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
         _javascript = javascript ?? throw new ArgumentNullException(nameof(javascript));
         _session.Changed += OnSessionChanged;
+        _storyForge.Changed += OnStoryForgeChanged;
     }
 
     public bool IsLoaded { get; private set; }
@@ -47,9 +56,14 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
         await _saveGate.WaitAsync();
         try
         {
-            await _repository.SaveAsync(WorkspaceId, _session);
+            await _repository.SaveAuthoringAsync(
+                WorkspaceId,
+                _session,
+                _storyForge.Current,
+                _sourceIdentityMap);
             LastSavedAtUtc = DateTimeOffset.UtcNow;
             SaveError = null;
+            _upgradeLegacyWorkspaceAfterLoad = false;
 
             if (_removeLegacySnapshotAfterSave)
             {
@@ -60,15 +74,15 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
                 }
                 catch (Exception ex) when (IsExpectedPersistenceFailure(ex))
                 {
-                    // The host copy is already durable. Report cleanup separately and
-                    // retain the retry flag rather than implying that the host save failed.
-                    SaveError = $"Workspace saved to host storage, but the legacy browser snapshot could not be cleared: {ex.Message}";
+                    // The aggregate host copy is already durable. Report cleanup separately
+                    // and retain the retry flag rather than implying that the host save failed.
+                    SaveError = $"Workspace and Story Forge archive saved to host storage, but the legacy browser snapshot could not be cleared: {ex.Message}";
                 }
             }
         }
         catch (Exception ex) when (IsExpectedPersistenceFailure(ex))
         {
-            SaveError = $"Could not save this workspace to host storage: {ex.Message}";
+            SaveError = $"Could not save this authoring snapshot to host storage: {ex.Message}";
         }
         finally
         {
@@ -77,18 +91,30 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
         }
     }
 
-    /// <summary>Explicitly replaces the current workspace with a fresh empty workspace.</summary>
+    /// <summary>Explicitly replaces the current workspace and temporal archive with fresh empty state.</summary>
     public async Task ClearAndStartFreshAsync()
     {
         if (_disposed)
             return;
 
-        _session.RestoreFrom(new StoryWorkspace { Name = "StoryBuilder Web Demo" }, Array.Empty<VocabularyConcept>());
-        LoadError = null;
-        SaveError = null;
-        LastSavedAtUtc = null;
-        IsLoaded = true;
-        _removeLegacySnapshotAfterSave = true;
+        _suppressChangeSave = true;
+        try
+        {
+            _session.RestoreFrom(new StoryWorkspace { Name = "StoryBuilder Web Demo" }, Array.Empty<VocabularyConcept>());
+            _storyForge.Restore(new StoryForgeArchive());
+            _sourceIdentityMap = null;
+            LoadError = null;
+            SaveError = null;
+            LastSavedAtUtc = null;
+            IsLoaded = true;
+            _removeLegacySnapshotAfterSave = true;
+            _upgradeLegacyWorkspaceAfterLoad = false;
+        }
+        finally
+        {
+            _suppressChangeSave = false;
+        }
+
         NotifyStateChanged();
         await SaveAsync();
     }
@@ -100,7 +126,8 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
 
         _disposed = true;
         _session.Changed -= OnSessionChanged;
-        // A save may already be running from the session Changed event. Do not dispose
+        _storyForge.Changed -= OnStoryForgeChanged;
+        // A save may already be running from a change notification. Do not dispose
         // the semaphore while that asynchronous operation may still need to release it.
     }
 
@@ -108,10 +135,13 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
     {
         try
         {
-            var savedSession = await _repository.LoadAsync(WorkspaceId);
-            if (savedSession is not null)
+            var saved = await _repository.LoadAuthoringAsync(WorkspaceId);
+            if (saved is not null)
             {
-                _session.RestoreFrom(savedSession.Workspace, savedSession.Vocabulary.ExportConcepts());
+                _session.RestoreFrom(saved.Session.Workspace, saved.Session.Vocabulary.ExportConcepts());
+                _storyForge.Restore(saved.StoryForge);
+                _sourceIdentityMap = saved.SourceIdentityMap;
+                _upgradeLegacyWorkspaceAfterLoad = saved.IsLegacyWorkspaceOnly;
             }
             else
             {
@@ -123,14 +153,16 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
                     var document = new StoryWorkspaceBinaryDocument();
                     document.Unpack(new TheSingularityWorkshop.FSM_Serialization.MemoryBinaryStream(bytes));
                     document.RestoreInto(_session);
+                    _storyForge.Restore(new StoryForgeArchive());
+                    _sourceIdentityMap = null;
                     _removeLegacySnapshotAfterSave = true;
                 }
             }
         }
         catch (Exception ex) when (IsExpectedPersistenceFailure(ex))
         {
-            // Do not overwrite an unreadable host or browser snapshot automatically.
-            LoadError = $"The saved workspace could not be loaded and has been left untouched: {ex.Message}";
+            // Do not overwrite an unreadable aggregate, legacy host copy, or browser snapshot automatically.
+            LoadError = $"The saved authoring snapshot could not be loaded and has been left untouched: {ex.Message}";
         }
         finally
         {
@@ -138,12 +170,19 @@ public sealed class StoryBuilderPersistenceCoordinator : IDisposable
             NotifyStateChanged();
         }
 
-        if (_removeLegacySnapshotAfterSave && LoadError is null)
+        if ((_removeLegacySnapshotAfterSave || _upgradeLegacyWorkspaceAfterLoad) && LoadError is null)
             await SaveAsync();
     }
+
     private void OnSessionChanged()
     {
-        if (IsLoaded && LoadError is null && !_disposed)
+        if (IsLoaded && LoadError is null && !_disposed && !_suppressChangeSave)
+            _ = SaveAsync();
+    }
+
+    private void OnStoryForgeChanged()
+    {
+        if (IsLoaded && LoadError is null && !_disposed && !_suppressChangeSave)
             _ = SaveAsync();
     }
 
