@@ -97,7 +97,76 @@ public sealed class HostWorkspaceBrowserTests
                 null,
                 new PageWaitForFunctionOptions { Timeout = 15_000 });
 
-            Assert.True(File.Exists(Path.Combine(workspacePath, "bundle-0000000000000001.sbws")));
+            Assert.True(File.Exists(Path.Combine(workspacePath, "bundle-0000000000000001.sbwa")));
+        }
+        finally
+        {
+            if (host is not null)
+                StopHost(host);
+            try { Directory.Delete(workspacePath, recursive: true); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+    }
+
+    [Fact]
+    public async Task StoryForgeTemporalArchiveSurvivesBrowserReloadAndHostRestart()
+    {
+        var repositoryRoot = FindRepositoryRoot();
+        var appDll = Path.Combine(repositoryRoot, "samples", "StoryBuilder.WebDemo", "bin", "Release", "net10.0", "StoryBuilder.WebDemo.dll");
+        Assert.True(File.Exists(appDll), $"WebDemo build output was not found: {appDll}");
+
+        var workspacePath = Path.Combine(Path.GetTempPath(), $"storybuilder-story-forge-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(workspacePath);
+        var address = $"http://127.0.0.1:{GetFreePort()}";
+        Process? host = null;
+
+        try
+        {
+            using var playwright = await Playwright.CreateAsync();
+            await using var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+            var page = await browser.NewPageAsync();
+            page.SetDefaultTimeout(10_000);
+
+            host = StartHost(appDll, repositoryRoot, workspacePath, address);
+            await NavigateWhenReadyAsync(page, $"{address}/story-forge");
+
+            await page.GetByLabel("Timeline name").FillAsync("Relay History");
+            await page.GetByLabel("Unit").FillAsync("year");
+            await page.GetByLabel("Major tick interval").FillAsync("1");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Create timeline" }).ClickAsync();
+
+            const string eventTitle = "The first signal";
+            const string factValue = "Relay watch";
+            await page.GetByLabel("Event title").FillAsync(eventTitle);
+            await page.GetByLabel("Story-time coordinate").FillAsync("42");
+            await page.GetByLabel("Participant / entity ID").FillAsync("mara");
+            await page.GetByLabel("Description").FillAsync("A signal arrives beyond the relay.");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Record event" }).ClickAsync();
+
+            await page.GetByLabel("Entity ID").FillAsync("mara");
+            await page.GetByLabel("Property").FillAsync("assignment");
+            await page.GetByLabel("Value").FillAsync(factValue);
+            await page.GetByLabel("Valid from").FillAsync("40");
+            await page.GetByLabel("Valid until (exclusive)").FillAsync("50");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Record state fact" }).ClickAsync();
+
+            await page.GetByLabel("At story-time coordinate").FillAsync("42");
+            await page.GetByLabel("Focus entity (optional)").FillAsync("mara");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
+            await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await WaitForStoryForgeArchiveAsync(workspacePath, eventTitle, factValue);
+
+            await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
+            await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+
+            StopHost(host);
+            host = StartHost(appDll, repositoryRoot, workspacePath, address);
+            await NavigateWhenReadyAsync(page, $"{address}/story-forge");
+            await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
         }
         finally
         {
@@ -117,6 +186,27 @@ public sealed class HostWorkspaceBrowserTests
         await page.GetByText(body, new PageGetByTextOptions { Exact = true }).WaitForAsync();
     }
 
+    private static async Task WaitForStoryForgeArchiveAsync(
+        string workspacePath,
+        string eventTitle,
+        string stateValue)
+    {
+        var repository = new StoryBuilder.Persistence.LocalStoryWorkspaceRepository(workspacePath);
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (DateTime.UtcNow < deadline)
+        {
+            var snapshot = await repository.LoadAuthoringAsync(1);
+            if (snapshot?.StoryForge.Events.Any(item => item.Title == eventTitle) == true &&
+                snapshot.StoryForge.StateFacts.Any(item => item.Value == stateValue))
+                return;
+
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException(
+            "The host authoring snapshot did not contain the Story Forge event and state fact after save.");
+    }
+
     private static async Task WaitForHostContentAsync(
         string workspacePath,
         string manuscriptTitle,
@@ -127,7 +217,8 @@ public sealed class HostWorkspaceBrowserTests
         var deadline = DateTime.UtcNow.AddSeconds(15);
         while (DateTime.UtcNow < deadline)
         {
-            var session = await repository.LoadAsync(1);
+            var snapshot = await repository.LoadAuthoringAsync(1);
+            var session = snapshot?.Session;
             var manuscript = session?.Workspace.Manuscripts
                 .FirstOrDefault(item => item.Title == manuscriptTitle);
             var section = manuscript?.Sections
