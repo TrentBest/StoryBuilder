@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using StoryBuilder.Core.Services;
+using StoryBuilder.StoryForge;
 using TheSingularityWorkshop.FSM_Serialization;
 
 namespace StoryBuilder.Persistence;
@@ -130,6 +131,90 @@ public sealed class LocalStoryWorkspaceRepository
             sidecar.SourceSectionIds);
     }
 
+    /// <summary>
+    /// Saves the canonical workspace and Story Forge archive as one atomically-replaced
+    /// authoring snapshot. Optional source identity metadata is embedded and hash-bound to SBW1.
+    /// </summary>
+    public async Task SaveAuthoringAsync(
+        ulong bundleId,
+        StoryBuilderSession session,
+        StoryForgeArchive storyForge,
+        StoryBuilderSourceIdentityMap? sourceIdentityMap = null,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        ArgumentNullException.ThrowIfNull(storyForge);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var document = new StoryBuilderAuthoringBinaryDocument(session, storyForge, sourceIdentityMap);
+        using var memory = new MemoryBinaryStream();
+        document.Pack(memory);
+        await WriteAtomicallyAsync(GetAuthoringPath(bundleId), memory.ToArray(), cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>Saves an imported composition and its source identity map in the same aggregate file.</summary>
+    public Task SaveAuthoringAsync(
+        ulong bundleId,
+        CompositionManifestImportResult import,
+        StoryForgeArchive storyForge,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(import);
+        ValidateIdentityMap(import.Session, import.SourcePath, import.SourceBlobSha, import.SourceSectionIds);
+        var identityMap = new StoryBuilderSourceIdentityMap(
+            import.SourcePath,
+            import.SourceBlobSha,
+            import.SourceSectionIds);
+        return SaveAuthoringAsync(bundleId, import.Session, storyForge, identityMap, cancellationToken);
+    }
+
+    /// <summary>
+    /// Loads the aggregate authoring snapshot. If only the legacy SBW1 working copy exists,
+    /// it is returned with an empty temporal archive and any verified sidecar identity map.
+    /// A present but unreadable SBA1 file fails closed; it never falls back to an older copy.
+    /// </summary>
+    public async Task<StoryBuilderAuthoringSnapshot?> LoadAuthoringAsync(
+        ulong bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var authoringPath = GetAuthoringPath(bundleId);
+        if (!File.Exists(authoringPath))
+        {
+            if (!File.Exists(GetPath(bundleId)))
+                return null;
+
+            if (File.Exists(GetIdentityMapPath(bundleId)))
+            {
+                var mapped = await LoadWithIdentityMapAsync(bundleId, cancellationToken).ConfigureAwait(false)
+                    ?? throw new InvalidDataException("The workspace disappeared while its source identity map was being loaded.");
+                return new StoryBuilderAuthoringSnapshot(
+                    mapped.Session,
+                    new StoryForgeArchive(),
+                    new StoryBuilderSourceIdentityMap(mapped.SourcePath, mapped.SourceBlobSha, mapped.SourceSectionIds),
+                    IsLegacyWorkspaceOnly: true);
+            }
+
+            var legacySession = await LoadAsync(bundleId, cancellationToken).ConfigureAwait(false);
+            return legacySession is null
+                ? null
+                : new StoryBuilderAuthoringSnapshot(legacySession, new StoryForgeArchive(), null, IsLegacyWorkspaceOnly: true);
+        }
+
+        var payload = await File.ReadAllBytesAsync(authoringPath, cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        using var memory = new MemoryBinaryStream(payload);
+        var document = new StoryBuilderAuthoringBinaryDocument();
+        document.Unpack(memory);
+        var session = new StoryBuilderSession();
+        document.RestoreWorkspaceInto(session);
+        return new StoryBuilderAuthoringSnapshot(
+            session,
+            document.StoryForge,
+            document.SourceIdentityMap,
+            IsLegacyWorkspaceOnly: false);
+    }
+
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNameCaseInsensitive = false,
@@ -221,6 +306,9 @@ public sealed class LocalStoryWorkspaceRepository
         }
     }
 
+    private string GetAuthoringPath(ulong bundleId) =>
+        Path.Combine(_rootDirectory, $"bundle-{bundleId:X16}.sbwa");
+
     private string GetPath(ulong bundleId) =>
         Path.Combine(_rootDirectory, $"bundle-{bundleId:X16}.sbws");
 
@@ -243,3 +331,10 @@ public sealed record StoryWorkspaceWithIdentityMap(
     string SourcePath,
     string SourceBlobSha,
     IReadOnlyDictionary<string, Guid> SourceSectionIds);
+
+/// <summary>Restored workspace and Story Forge archive, with an explicit legacy-upgrade indicator.</summary>
+public sealed record StoryBuilderAuthoringSnapshot(
+    StoryBuilderSession Session,
+    StoryForgeArchive StoryForge,
+    StoryBuilderSourceIdentityMap? SourceIdentityMap,
+    bool IsLegacyWorkspaceOnly);
