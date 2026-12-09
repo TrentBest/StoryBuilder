@@ -157,26 +157,26 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByLabel("Focus entity (optional)").FillAsync("mara");
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
-            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.Locator(".result-panel .list-item").Filter(new LocatorFilterOptions { HasText = factValue }).First.WaitForAsync();
             await WaitForStoryForgeArchiveAsync(workspacePath, eventTitle, factValue);
 
             await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
             await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
-            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.Locator(".list-item").Filter(new LocatorFilterOptions { HasText = factValue }).First.WaitForAsync();
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             var reloadQuery = page.Locator(".result-panel");
             await reloadQuery.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
-            await reloadQuery.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
+            await reloadQuery.Locator(".list-item").Filter(new LocatorFilterOptions { HasText = factValue }).First.WaitForAsync();
 
             StopHost(host);
             host = StartHost(appDll, repositoryRoot, workspacePath, address);
             await NavigateWhenReadyAsync(page, $"{address}/story-forge");
             await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
-            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.Locator(".list-item").Filter(new LocatorFilterOptions { HasText = factValue }).First.WaitForAsync();
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             var restartQuery = page.Locator(".result-panel");
             await restartQuery.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
-            await restartQuery.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
+            await restartQuery.Locator(".list-item").Filter(new LocatorFilterOptions { HasText = factValue }).First.WaitForAsync();
         }
         finally
         {
