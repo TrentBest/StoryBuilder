@@ -7,7 +7,7 @@
 - [Repository Experience Brief Template](docs/REPOSITORY_EXPERIENCE_BRIEF_TEMPLATE.md) — owner-reviewed brief for each repository's cinematic, controls, accessibility, technical truth, and Pages evidence.
 - [Ecosystem Story Vision](docs/ECOSYSTEM_STORY_VISION.md) — comprehensive review draft for the shared Workshop universe, repository roles, visitor journey, evidence boundaries, and cross-repository coordination.
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
-- [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md), and [aggregate authoring snapshot](src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.md) — temporal records, exact-coordinate queries, `SBA1` composition, atomic repository save/load, and the remaining host-integration gates.
+- [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md), [aggregate authoring snapshot](src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.md), and [WebDemo Story Forge archive state](samples/StoryBuilder.WebDemo/StoryForgeArchiveState.md) — temporal records, exact-coordinate queries, `SBA1` composition, atomic repository save/load, the interactive WebDemo workbench, and the remaining native AnyApp integration gate.
 
 | If you want to... | Start here |
 |---|---|
