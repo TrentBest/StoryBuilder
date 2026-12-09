@@ -111,5 +111,5 @@ StoryBuilder now provides a tested `SBA1` aggregate document and an atomic `.sbw
 
 This is not yet the native AnyApp host format. The process-restart evidence above verifies the current workspace-only host save path, including event-to-passage links and edited passage text; it does not prove that Story Forge timelines, temporal events, state facts, or immutable edition coverage are restored by AnyApp. AnyApp must deliberately adopt the aggregate API or implement the same `SBA1` contract, preserve its existing fail-closed save behavior, and add a temporal archive restart/query acceptance test before the full Story Forge workflow is described as integrated.
 
-The WebDemo `StoryBuilderPersistenceCoordinator` also remains workspace-only. The new repository API is available for host integration, but no host-level adoption or deployment is claimed.
+The WebDemo `StoryBuilderPersistenceCoordinator` now uses the aggregate repository API. Its `/story-forge` page authors timelines, events, and state facts, and browser acceptance verifies that those records can be queried after reload and a separate host-process restart. The native AnyApp host still uses its existing workspace-only persistence path and must adopt `SBA1` plus add its own temporal archive restart/query test. No Pages deployment is implied by this local host integration.
 
