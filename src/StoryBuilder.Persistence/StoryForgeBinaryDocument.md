@@ -16,7 +16,7 @@ The archive preserves decimal story-time coordinates exactly. It rejects duplica
 
 The archive is separate from `StoryWorkspaceBinaryDocument` (`SBW1`) so `StoryBuilder.Core` does not acquire a dependency on Story Forge. `StoryBuilder.Persistence` may reference both packages without creating a cycle.
 
-This first archive implementation proves round-trip persistence for the temporal domain. It does **not** yet compose those records into `LocalStoryWorkspaceRepository`, nor does it establish cross-document transactionality with canonical workspace events, manuscript ordering, or AnyApp commands. Those remain integration work, not capabilities implied by this serializer.
+The `StoryForgeBinaryDocument` remains the standalone `SFG1` archive. `StoryBuilderAuthoringBinaryDocument` adds an outer `SBA1` envelope that stores the canonical `SBW1` workspace document and this `SFG1` archive as bounded, independently-versioned nested payloads. It deliberately does not flatten or duplicate the two models. See [StoryBuilder authoring snapshot](StoryBuilderAuthoringBinaryDocument.md) for the envelope contract.\n\nThe aggregate is currently a codec only: it is **not** yet wired into `LocalStoryWorkspaceRepository`, the WebDemo persistence coordinator, or AnyApp. Repository-level atomic save/reopen, source identity-map preservation, and runtime integration remain open.
 
 ## Verification
 
