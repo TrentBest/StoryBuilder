@@ -146,7 +146,7 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByLabel("Description", new PageGetByLabelOptions { Exact = true }).FillAsync("A signal arrives beyond the relay.");
             await page.GetByRole(AriaRole.Button, new() { Name = "Record event" }).ClickAsync();
 
-            await page.GetByLabel("Entity ID").FillAsync("mara");
+            await page.GetByLabel("Entity ID", new PageGetByLabelOptions { Exact = true }).FillAsync("mara");
             await page.GetByLabel("Property").FillAsync("assignment");
             await page.GetByLabel("Value").FillAsync(factValue);
             await page.GetByLabel("Valid from").FillAsync("40");
