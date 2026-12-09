@@ -165,8 +165,8 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             var reloadQuery = page.Locator(".result-panel");
-            await reloadQuery.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await reloadQuery.GetByText(factValue, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await reloadQuery.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
+            await reloadQuery.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
 
             StopHost(host);
             host = StartHost(appDll, repositoryRoot, workspacePath, address);
@@ -175,8 +175,8 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             var restartQuery = page.Locator(".result-panel");
-            await restartQuery.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await restartQuery.GetByText(factValue, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await restartQuery.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
+            await restartQuery.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
         }
         finally
         {
