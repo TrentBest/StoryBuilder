@@ -282,7 +282,7 @@
                 ? Array.Empty<StoryProvenance>()
                 : [new StoryProvenance(eventSourceId, eventSourceDescription)];
             var participants = string.IsNullOrWhiteSpace(eventEntityId) ? Array.Empty<string>() : [eventEntityId];
-            var item = new StoryEvent(
+            var item = new StoryBuilder.StoryForge.StoryEvent(
                 Guid.NewGuid().ToString("N"),
                 eventTitle,
                 timeline.At(time),
