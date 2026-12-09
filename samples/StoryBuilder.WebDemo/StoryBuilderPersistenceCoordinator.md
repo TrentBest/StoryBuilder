@@ -12,4 +12,6 @@ The layout loads the host workspace when the interactive session starts. Session
 
 ## Boundary
 
+The coordinator still uses the workspace-only `.sbws` save/load path; it does not yet supply or restore a Story Forge archive. `LocalStoryWorkspaceRepository` now also exposes `SaveAuthoringAsync`/`LoadAuthoringAsync` for the aggregate `SBA1` `.sbwa` format, including source-identity preservation and legacy upgrade. That aggregate API is not yet wired into this WebDemo coordinator or the native AnyApp host.
+
 This is host-local persistence, not cloud synchronization, account isolation, backup, or multi-user collaboration. The demo currently uses one workspace slot, so it is intended for a single-author host. Configure a durable host volume and back up both workspace and visual-asset directories.
