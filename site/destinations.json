@@ -784,7 +784,7 @@
         "A source-backed error-accounting contract now documents cumulative thresholds, string-global versus integer-per-runtime counter ownership, live mutable string getters versus integer snapshots, reset scope, and distinct deferred cleanup boundaries. Integer regression coverage now includes runtime isolation, getter snapshots, direct-handle threshold timing, and two sibling instances contributing two definition failures below a threshold of three. Exact-head .NET validation at the preceding test commit ba510a28a47b0c91bca5ae1a5edfadcd8e1a005d passed 526/526 with zero warnings/errors; the exact-head Pages artifact at 00fa38e6780e33a9e3fea78b335dfb35f2d4e28a passed. Later documentation-only commits are awaiting their own exact-head validation. Issue #61 remains open for the full cross-representation fault-injection matrix. No live deployment is claimed."
       ],
       "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. The error-accounting contract makes current string/integer diagnostic differences explicit without claiming parity. Stage 2 per-handle scheduling reassignment and full issue #61 validation remain open. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "dbdc12820af945cd7ad24d269ed31f208c1b0bdf"
+      "checkedRevision": "75f6e4005f6187280003aaceff1f8f98e595b341"
     },
     {
       "id": "execution-workbench",
