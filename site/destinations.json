@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "7a9e98ec92dcb6800aedb41ae2a2c4a7506354a0",
+  "checkedRevision": "5fdc3ba720d7ebbd6b88fa1eb993b92e54b96a5e",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -998,7 +998,9 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/48201990095",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/issues/19",
         "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/GrammarDefinition.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/theory/03-productions-recursion.md"
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/blob/development/docs/theory/03-productions-recursion.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/commit/d09643246724d699d961ae2435423dc21694fd76",
+        "https://github.com/TrentBest/TheSingularityWorkshop.GrammarAi/actions/runs/48201990128"
       ],
       "limitations": [
         "The GrammarAi portal is a static, interactive teaching surface. Its accepted/rejected shapes are illustrative structural examples, not a live parser, compiler, provider adapter, or execution path.",
@@ -1013,10 +1015,11 @@
         "The exact-head GrammarAi Sith Policy run #411 failed its permanent-branch inventory check. The extra branch chore/rename-execution-adoption-doc and redundant open PR #21 remain owner-cleanup items; no branch or PR was changed by this work.",
         "The new Grammar diagnostics panel is present in the validated Pages artifact from source revision c6b11ce1fd6ea6d75604f35354e54072effb6b24. Pages run 48201893186 passed Release build, all 161 tests, static entry-point checks, and artifact upload (7,640 bytes; SHA-256 ab44b67322db5594b280956e88ec8145eabe20eae9fcf4063a7572e98ef09c53). The deployment job was skipped; this artifact is not a public deployment.",
         "FindNonGeneratingNonTerminals is grammar-local structural analysis. It treats external protocol references as terminal symbols and does not prove that the host can resolve or expose those identities.",
-        "Exact-head package verification at source revision c9fb5c16c5733e92778a414ecd24966e7c9f480b passed in GrammarAi Package GrammarAI run 48201990095: Release build, all 161 tests, coverage upload, package creation, packaged-documentation checks, clean .NET 10 consumer installation, and artifact upload succeeded. NuGet publication was skipped."
+        "Exact-head package verification at source revision c9fb5c16c5733e92778a414ecd24966e7c9f480b passed in GrammarAi Package GrammarAI run 48201990095: Release build, all 161 tests, coverage upload, package creation, packaged-documentation checks, clean .NET 10 consumer installation, and artifact upload succeeded. NuGet publication was skipped.",
+        "The latest GrammarAi Sith Policy run 48201990128 failed because the repository currently has three branches: development, master, and chore/rename-execution-adoption-doc. The latter is associated with open PR #21 and remains owner-controlled; no branch deletion or PR closure is claimed. The run refreshed only the generated policy evidence; exact-head package verification for the implementation source commit c9fb5c16c5733e92778a414ecd24966e7c9f480b passed."
       ],
       "handoff": "GrammarAi owns reusable production and typed structural grammar plus deterministic structural diagnostics, including reachability and finite terminal derivability. ProtocolAi owns vocabulary identity; domain repositories own domain meaning/invariants; CommandAi owns atomic proposal representation; HeadlessAi owns configured endpoint communication; the host/FSM_Execution retain context, policy, authorization, workflow lifecycle, and execution. StoryBuilder owns narrative placement and continuity. The Structure Engine is an explorable specialist instrument, not a runtime integration claim.",
-      "checkedRevision": "c9fb5c16c5733e92778a414ecd24966e7c9f480b"
+      "checkedRevision": "d09643246724d699d961ae2435423dc21694fd76"
     },
     {
       "id": "protocolai-identity-event-observatory",
