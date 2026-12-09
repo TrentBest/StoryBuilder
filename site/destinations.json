@@ -720,7 +720,12 @@
         "https://github.com/TrentBest/FSM_API/commit/ffb008c09bc196598d0686e07fcf47673e34bcf1",
         "https://github.com/TrentBest/FSM_API/commit/8d9d233eac6808b1a67efe794b78c36f22701c91",
         "https://github.com/TrentBest/FSM_API/commit/0e33b5c5b138e696ce0cc318bc3ab7a3ef919f10",
-        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/INTEGER_INSTANCE_TRANSFER_CONTRACT.md"
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Design/FSM_API/INTEGER_INSTANCE_TRANSFER_CONTRACT.md",
+        "https://github.com/TrentBest/FSM_API/commit/45c44aee180fd80040ffa976fd4aa681d481df87",
+        "https://github.com/TrentBest/FSM_API/commit/097e9260d553540ccf11dc82c56b2106293862a9",
+        "https://github.com/TrentBest/FSM_API/commit/39e989125e5cf364722d40da133476df1d374b13",
+        "https://github.com/TrentBest/FSM_API/commit/c3c20d21c457a574ef8a906f142131333fb739c3",
+        "https://github.com/TrentBest/FSM_API/commit/15db3497af1ec19cf6a1e53ef47d37378121b4e2"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -730,10 +735,10 @@
         "Integer definition replacement is destructive: old handles are detached and destroyed; callers create new instances. Numeric state-ID equality does not establish semantic identity. No implicit handle-preserving rebind or migration is promised.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
-        "The source-backed transfer design is now split into Stage 1 integer definition transfer (explicit destination definition and explicit state mapping, preserving the established string MoveInstance lifecycle contract) and Stage 2 per-handle scheduling reassignment (a separate future capability requiring per-handle scheduler/cadence ownership). Neither is implemented by the documentation change; matching numeric state IDs remain insufficient evidence of semantic compatibility."
+        "Stage 1 integer definition transfer is now implemented on development through the native and concise facades. It requires an explicit destination FSM and current-state mapping, preserves handle/context identity and lifecycle-entry bookkeeping, and uses the target definition's group/rate and existing cadence phase. Callback requests commit FIFO; stale target definitions and invalid mappings are rejected. Initial regression tests were added, but exact-head CI is still pending. Stage 2 per-handle scheduling reassignment remains unimplemented and separate."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. Teach the callback mutation boundary and destructive replacement contract accurately. The transfer design now separates an integer counterpart to the established string definition-transfer behavior from a future per-handle scheduling reassignment capability. Stage 1 is the next runtime milestone; Stage 2 remains separately gated. No runtime transfer API is claimed by this handoff. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "0e33b5c5b138e696ce0cc318bc3ab7a3ef919f10"
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The Control Room should teach lifecycle timing, callback-safe mutation, destructive definition replacement, and the distinction between definition transfer and per-handle scheduling. Stage 1 integer definition transfer is implemented with explicit mapping and FIFO commit; exact-head validation is pending. Stage 2 remains future work. Do not portray the browser teaching model as live .NET execution. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
+      "checkedRevision": "15db3497af1ec19cf6a1e53ef47d37378121b4e2"
     },
     {
       "id": "execution-workbench",
