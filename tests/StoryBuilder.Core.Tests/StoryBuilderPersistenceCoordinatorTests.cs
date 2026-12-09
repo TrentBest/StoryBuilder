@@ -1,6 +1,7 @@
 using Microsoft.JSInterop;
 using StoryBuilder.Core.Services;
 using StoryBuilder.Persistence;
+using StoryBuilder.StoryForge;
 using StoryBuilder.WebDemo;
 using Xunit;
 
@@ -17,7 +18,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         try
         {
             var firstSession = new StoryBuilderSession("Host save");
-            using (var firstCoordinator = new StoryBuilderPersistenceCoordinator(firstSession, repository, javascript))
+            using (var firstCoordinator = new StoryBuilderPersistenceCoordinator(firstSession, new StoryForgeArchiveState(), repository, javascript))
             {
                 await firstCoordinator.EnsureLoadedAsync();
                 firstSession.CreateCharacter("Mara");
@@ -25,11 +26,11 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
 
                 Assert.Null(firstCoordinator.SaveError);
                 Assert.NotNull(firstCoordinator.LastSavedAtUtc);
-                Assert.True(Directory.GetFiles(root, "*.sbws").Length == 1);
+                Assert.True(Directory.GetFiles(root, "*.sbwa").Length == 1);
             }
 
             var restoredSession = new StoryBuilderSession("Empty session");
-            using var restoredCoordinator = new StoryBuilderPersistenceCoordinator(restoredSession, repository, javascript);
+            using var restoredCoordinator = new StoryBuilderPersistenceCoordinator(restoredSession, new StoryForgeArchiveState(), repository, javascript);
             await restoredCoordinator.EnsureLoadedAsync();
 
             Assert.Equal("Host save", restoredSession.Workspace.Name);
@@ -58,7 +59,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         {
             var restoredSession = new StoryBuilderSession("Empty");
             using var coordinator = new StoryBuilderPersistenceCoordinator(
-                restoredSession, new LocalStoryWorkspaceRepository(root), javascript);
+                restoredSession, new StoryForgeArchiveState(), new LocalStoryWorkspaceRepository(root), javascript);
             await coordinator.EnsureLoadedAsync();
 
             Assert.Equal("Legacy browser save", restoredSession.Workspace.Name);
@@ -116,7 +117,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         try
         {
             var session = new StoryBuilderSession("Initial");
-            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new LocalStoryWorkspaceRepository(root), javascript);
+            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new StoryForgeArchiveState(), new LocalStoryWorkspaceRepository(root), javascript);
             await coordinator.EnsureLoadedAsync();
 
             Assert.NotNull(coordinator.LoadError);
@@ -127,7 +128,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
             Assert.Null(coordinator.LoadError);
             Assert.Null(coordinator.SaveError);
             Assert.Null(javascript.SavedValue);
-            Assert.True(File.Exists(Path.Combine(root, "bundle-0000000000000001.sbws")));
+            Assert.True(File.Exists(Path.Combine(root, "bundle-0000000000000001.sbwa")));
         }
         finally
         {
@@ -203,7 +204,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         try
         {
             var session = new StoryBuilderSession("Initial");
-            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new LocalStoryWorkspaceRepository(root), new FakeJsRuntime());
+            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new StoryForgeArchiveState(), new LocalStoryWorkspaceRepository(root), new FakeJsRuntime());
             await coordinator.EnsureLoadedAsync();
 
             Assert.NotNull(coordinator.LoadError);
@@ -213,10 +214,10 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
             Assert.Null(coordinator.LoadError);
             Assert.Null(coordinator.SaveError);
 
-            var restored = await new LocalStoryWorkspaceRepository(root).LoadAsync(1);
+            var restored = await new LocalStoryWorkspaceRepository(root).LoadAuthoringAsync(1);
             Assert.NotNull(restored);
-            Assert.Equal("StoryBuilder Web Demo", restored!.Workspace.Name);
-            Assert.Empty(restored.Workspace.Characters);
+            Assert.Equal("StoryBuilder Web Demo", restored!.Session.Workspace.Name);
+            Assert.Empty(restored.Session.Workspace.Characters);
         }
         finally
         {
