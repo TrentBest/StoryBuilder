@@ -101,20 +101,20 @@ Exact live refs at this checkpoint:
 
 | Branch | Head | Disposition |
 |---|---|---|
-| `development` | `60dc398fd7cb2496d7527598d5e4dcac5aed7c53` | Active implementation; `SBA1` aggregate codec and atomic `.sbwa` repository API implemented |
+| `development` | `20420224f74ffbb94624186e9bae3529f494fd95` | Active implementation; Story Forge aggregate and WebDemo temporal workbench implemented. The latest code/test source is `ac02c83186e6e02c8e700bcfb6f489096e38d876`; the subsequent commit updates destination evidence only. |
 | `master` | `3d312991e0b121869a404b4ce447f93177477323` | Stable/default branch; untouched |
 | `feature/surps-storybuilder-pages` | `39aab9ec86a0ae86f134f61d0384005397093abe` | Owner-review retirement candidate; not merged or deleted |
 
 Fresh GitHub comparisons at this checkpoint report:
 
-- `master...development`: **2,285 commits ahead** and **54 behind**; status `diverged`. The two histories remain unsafe for an automatic merge.
-- `development...feature/surps-storybuilder-pages`: **16 commits ahead** on the feature branch and **665 behind**; status `diverged`. Its eight changed paths remain the previously reviewed stale README, narrative charter, Pages/SURPS docs, policy snapshot, and earlier site copy. No new content was identified that justifies a wholesale merge.
+- `master...development`: **2,345 commits ahead** and **54 behind**; status `diverged`. The two histories remain unsafe for an automatic merge.
+- `development...feature/surps-storybuilder-pages`: **16 commits ahead** on the feature branch and **725 behind**; status `diverged`. Its eight changed paths remain the previously reviewed stale README, narrative charter, Pages/SURPS docs, policy snapshot, and earlier site copy. No new content was identified that justifies a wholesale merge.
 - PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open, unmerged, and GitHub reports it as not mergeable. Its base and development histories remain divergent; it is not authorized for merge.
 
-Exact-head validation for `60dc398fd7cb2496d7527598d5e4dcac5aed7c53`:
+Exact code/test validation for `ac02c83186e6e02c8e700bcfb6f489096e38d876`:
 
-- .NET workflow [#48249120697](https://github.com/TrentBest/StoryBuilder/actions/runs/48249120697) completed successfully. Domain/adapter builds, Core tests, Story Forge tests (including `SBA1` v1 compatibility, v2 source-map integrity, and atomic repository migration tests), WebDemo build, browser-test build, and browser reload/host-restart verification all passed. CiAi repository-manifest and progress-contract jobs passed.
-- Pages workflow [#48249120616](https://github.com/TrentBest/StoryBuilder/actions/runs/48249120616) completed successfully. Static artifact assembly, Jazz Hands stamping, destination validation, upload, and CiAi contracts passed. The branch-pair gate and deployment jobs were skipped because this was an ordinary push, not an authorized manual deployment. This is artifact evidence, not a live Pages deployment.
-- Sith Policy [#48249120753](https://github.com/TrentBest/StoryBuilder/actions/runs/48249120753) failed closed because the extra feature branch remains. The workflow fetched exactly `development`, `feature/surps-storybuilder-pages`, and `master`.
+- .NET workflow [#48255507847](https://github.com/TrentBest/StoryBuilder/actions/runs/48255507847) completed successfully. Domain/adapter builds, all 220 Core tests, all 31 Story Forge tests, WebDemo build, browser-test build, and all 3 browser acceptance tests passed. The new Story Forge browser test authors a timeline, event, and state fact, then verifies query results after browser reload and a separate host-process restart. CiAi repository-manifest and progress-contract jobs passed.
+- Pages workflow [#48255507910](https://github.com/TrentBest/StoryBuilder/actions/runs/48255507910) completed successfully. Static artifact assembly, Jazz Hands stamping, destination validation, upload, and CiAi contracts passed. The branch-pair gate and deployment jobs were skipped because this was an ordinary push, not an authorized manual deployment. This is artifact evidence, not a live Pages deployment.
+- Sith Policy [#48255507548](https://github.com/TrentBest/StoryBuilder/actions/runs/48255507548) failed closed because the extra feature branch remains. The workflow fetched exactly `development`, `feature/surps-storybuilder-pages`, and `master`.
 
 No branch deletion, merge, force-push, master update, package publication, release, or Pages deployment was performed.
