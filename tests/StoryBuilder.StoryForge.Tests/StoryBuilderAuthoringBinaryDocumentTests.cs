@@ -56,6 +56,35 @@ public sealed class StoryBuilderAuthoringBinaryDocumentTests
     }
 
     [Fact]
+    public void AuthoringSnapshotReadsVersionOneEnvelopeWithoutSourceIdentityMap()
+    {
+        var session = new StoryBuilderSession("Version one snapshot");
+        using var workspaceStream = new MemoryBinaryStream();
+        StoryWorkspaceBinaryDocument.FromSession(session).Pack(workspaceStream);
+        using var archiveStream = new MemoryBinaryStream();
+        new StoryForgeBinaryDocument(new StoryForgeArchive()).Pack(archiveStream);
+
+        using var legacy = new MemoryBinaryStream();
+        legacy.Write(System.Text.Encoding.ASCII.GetBytes("SBA1"));
+        BinaryCodecVersion(legacy, 1);
+        var workspaceBytes = workspaceStream.ToArray();
+        BinaryCodecVersion(legacy, workspaceBytes.Length);
+        legacy.Write(workspaceBytes);
+        var archiveBytes = archiveStream.ToArray();
+        BinaryCodecVersion(legacy, archiveBytes.Length);
+        legacy.Write(archiveBytes);
+
+        using var input = new MemoryBinaryStream(legacy.ToArray());
+        var restored = new StoryBuilderAuthoringBinaryDocument();
+        restored.Unpack(input);
+
+        var restoredSession = new StoryBuilderSession("Empty");
+        restored.RestoreWorkspaceInto(restoredSession);
+        Assert.Equal("Version one snapshot", restoredSession.Workspace.Name);
+        Assert.Null(restored.SourceIdentityMap);
+    }
+
+    [Fact]
     public void AuthoringSnapshotRejectsUnsupportedEnvelopeVersion()
     {
         using var output = new MemoryBinaryStream();
