@@ -28,7 +28,7 @@ StoryBuilder.Core remains the canonical owner of event, timeline, manuscript, ch
 
 - The temporal model and query engine are StoryBuilder-owned and tested as a separate net10.0 project.
 - The canonical workspace projection is read-only and requires the host to supply a reliable numeric coordinate mapping.
-- Story Forge's standalone temporal records and publication-coverage snapshots now round-trip through `StoryForgeBinaryDocument`, a separate versioned `FSM_Serialization` archive in StoryBuilder.Persistence. They are not yet included in `StoryWorkspaceBinaryDocument` or the `LocalStoryWorkspaceRepository` working-copy save/load path.
+- Story Forge's standalone temporal records and publication-coverage snapshots round-trip through `StoryForgeBinaryDocument` (`SFG1`). A new `StoryBuilderAuthoringBinaryDocument` (`SBA1`) codec composes that archive with the canonical `StoryWorkspaceBinaryDocument` (`SBW1`) while preserving both nested formats and their independent validation. The aggregate codec is not yet wired into `LocalStoryWorkspaceRepository` or the WebDemo persistence coordinator; the current working-copy save/load path remains workspace-only.
 - The native AnyApp dispatcher is not yet wired to the expanded event/passage command IDs, and the temporal archive is not yet composed into the canonical workspace save/load transaction; complete create → link → save → restart → query verification remains an open integration gate.
 - Do not describe repository relocation, a query index, or a passing package test as a complete AnyApp runtime workflow.
 
