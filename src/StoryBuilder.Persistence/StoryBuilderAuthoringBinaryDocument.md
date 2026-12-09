@@ -1,0 +1,29 @@
+# StoryBuilder authoring snapshot
+
+`StoryBuilderAuthoringBinaryDocument` is the first aggregate byte format for a complete StoryBuilder authoring snapshot. It composes two independently versioned documents:
+
+- `StoryWorkspaceBinaryDocument` (`SBW1`) remains the canonical workspace and vocabulary document.
+- `StoryForgeBinaryDocument` (`SFG1`) remains the standalone temporal archive for Story Forge records.
+
+The outer envelope uses the `SBA1` signature and format version 1. Each nested document is serialized through its existing `FSM_Serialization` `IBinarySerializable` implementation, length-prefixed, and bounded to 256 MiB. Restore delegates to each nested reader, so their own version compatibility, domain validation, and trailing-byte checks remain authoritative. The outer reader also rejects unsupported versions, truncated nested payloads, invalid lengths, and trailing bytes.
+
+## Ownership and identity
+
+The envelope does not flatten the two models into one object graph:
+
+- Workspace events, sources, timelines, manuscripts, and vocabulary remain canonical workspace records.
+- Story Forge events, state facts, timeline markers, and immutable publication snapshots remain Story Forge archive records.
+- `StoryWorkspaceTemporalProjection` remains a derived, read-only query projection. It is not copied into the archive by this format.
+- The envelope does not infer equivalence between a workspace event and an archive event merely because their identifiers look alike.
+
+This separation avoids silently turning a projection into a second source of truth. Any future combined query view must define explicit identity and collision behavior.
+
+## Current integration boundary
+
+This is a codec-level aggregate, not yet the repository's default working-copy format. `LocalStoryWorkspaceRepository` and `StoryBuilderPersistenceCoordinator` still use the workspace-only `SBW1` path. Source identity sidecar semantics are also not yet carried by the aggregate envelope. Do not claim that the WebDemo or AnyApp currently saves and restores the aggregate.
+
+The next integration increment must add a single-file atomic repository path, preserve or explicitly migrate source identity maps, restore the temporal archive into an actual authoring state owner, and verify restart behavior before replacing the existing workspace-only path.
+
+## Verification
+
+`StoryBuilderAuthoringBinaryDocumentTests` verifies round-trip restoration of both models, temporal query reconstruction, provenance preservation, unsupported envelope versions, truncated nested payloads, and trailing-byte rejection.
