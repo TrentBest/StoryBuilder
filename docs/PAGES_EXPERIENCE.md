@@ -4,7 +4,7 @@
 
 The StoryBuilder Pages site is the public front door for understanding the repository. It is an evidence index and guided product narrative, not a hosted StoryBuilder server and not a replacement for the source README, technical documentation, tests, or interactive WebDemo.
 
-The site is built from `site/` and published as one Pages artifact. The repository owns the content and artifact assembly. CiAi's reusable workflow owns only the final artifact deployment step.
+The site is built from `site/` and published as one Pages artifact. The repository owns the content and artifact assembly. CiAi's reusable workflow owns only the final artifact deployment step. The canonical ten-scene visitor journey is `site/index.html`; the older `site/experience.html` route now redirects to that canonical entrance so visitors do not land in a stale, shorter tour.
 
 ## Publication path
 
