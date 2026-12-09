@@ -86,7 +86,7 @@ public sealed class StoryBuilderAuthoringBinaryDocumentTests
         new StoryBuilderAuthoringBinaryDocument(
             new StoryBuilder.Core.Services.StoryBuilderSession("Empty"),
             new StoryForgeArchive()).Pack(output);
-        var payload = output.ToArray().Concat([0x42]).ToArray();
+        var payload = output.ToArray().Concat(new byte[] { 0x42 }).ToArray();
 
         using var input = new MemoryBinaryStream(payload);
         Assert.Throws<InvalidDataException>(() => new StoryBuilderAuthoringBinaryDocument().Unpack(input));
