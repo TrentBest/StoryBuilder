@@ -26,4 +26,4 @@ Legacy workspace-only files are upgraded only after the aggregate save succeeds.
 
 The WebDemo browser acceptance test authors a timeline, event, and state fact, queries them, then verifies restoration after browser reload and a separate host-process restart. Repository tests independently cover the aggregate codec, legacy source-map migration, and fail-closed behavior.
 
-This proves the WebDemo host path. The native AnyApp host still uses its existing workspace-only persistence path and must adopt `SBA1` before Story Forge archive persistence is claimed as cross-host integration.
+This proves the WebDemo host path. The native AnyApp host still uses its existing workspace-only persistence path and must adopt `SBA1` before Story Forge archive persistence is claimed as cross-host integration; see [AnyApp #69](https://github.com/TrentBest/AnyApp/issues/69).
