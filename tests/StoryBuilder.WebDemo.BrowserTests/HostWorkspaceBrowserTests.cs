@@ -45,6 +45,8 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByLabel("Actual manuscript text").FillAsync(manuscriptText);
             await page.GetByRole(AriaRole.Button, new() { Name = "Save and refresh product preview" }).ClickAsync();
             await WaitForHostContentAsync(workspacePath, manuscriptTitle, sectionTitle, manuscriptText);
+            Assert.True(File.Exists(Path.Combine(workspacePath, "bundle-0000000000000001.sbwa")));
+            Assert.False(File.Exists(Path.Combine(workspacePath, "bundle-0000000000000001.sbws")));
 
             await ExpectWorkspaceContentAsync(page, manuscriptTitle, manuscriptId, sectionTitle, manuscriptText);
 
