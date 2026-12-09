@@ -156,13 +156,13 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByLabel("At story-time coordinate").FillAsync("42");
             await page.GetByLabel("Focus entity (optional)").FillAsync("mara");
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
-            await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
-            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).First.WaitForAsync();
             await WaitForStoryForgeArchiveAsync(workspacePath, eventTitle, factValue);
 
             await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
-            await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
-            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).First.WaitForAsync();
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             var reloadQuery = page.Locator(".result-panel");
             await reloadQuery.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
@@ -171,8 +171,8 @@ public sealed class HostWorkspaceBrowserTests
             StopHost(host);
             host = StartHost(appDll, repositoryRoot, workspacePath, address);
             await NavigateWhenReadyAsync(page, $"{address}/story-forge");
-            await page.GetByText(eventTitle, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
-            await page.GetByText(factValue, new PageGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).First.WaitForAsync();
+            await page.GetByText(factValue, new LocatorGetByTextOptions { Exact = true }).First.WaitForAsync();
             await page.GetByRole(AriaRole.Button, new() { Name = "Query temporal archive" }).ClickAsync();
             var restartQuery = page.Locator(".result-panel");
             await restartQuery.GetByText(eventTitle, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
@@ -191,9 +191,9 @@ public sealed class HostWorkspaceBrowserTests
     private static async Task ExpectWorkspaceContentAsync(IPage page, string title, string manuscriptId, string section, string body)
     {
         await page.GetByRole(AriaRole.Heading, new() { Name = title }).WaitForAsync();
-        await page.GetByText(manuscriptId, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+        await page.GetByText(manuscriptId, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
         await page.GetByRole(AriaRole.Heading, new() { Name = section }).WaitForAsync();
-        await page.GetByText(body, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+        await page.GetByText(body, new LocatorGetByTextOptions { Exact = true }).WaitForAsync();
     }
 
     private static async Task WaitForStoryForgeArchiveAsync(
