@@ -12,6 +12,6 @@ The layout loads the aggregate authoring snapshot when the interactive session s
 
 ## Boundary
 
-The coordinator still uses the workspace-only `.sbws` save/load path; it does not yet supply or restore a Story Forge archive. `LocalStoryWorkspaceRepository` now also exposes `SaveAuthoringAsync`/`LoadAuthoringAsync` for the aggregate `SBA1` `.sbwa` format, including source-identity preservation and legacy upgrade. That aggregate API is not yet wired into this WebDemo coordinator or the native AnyApp host.
+The coordinator now uses `SaveAuthoringAsync`/`LoadAuthoringAsync` for the aggregate `SBA1` `.sbwa` format. The canonical workspace and Story Forge archive are restored and saved together; the source identity map is embedded and hash-bound. Native AnyApp still uses its existing workspace-only persistence path.
 
 The `/story-forge` workbench authors timelines, temporal events, and time-bounded entity-state facts in the separate Story Forge archive; its browser acceptance test verifies query results after browser reload and a separate host-process restart. This proves the WebDemo aggregate path. Native AnyApp still uses its existing workspace-only persistence path and has not yet adopted `SBA1`.\n\nThis is host-local persistence, not cloud synchronization, account isolation, backup, or multi-user collaboration. The demo currently uses one authoring slot, so it is intended for a single-author host. Configure a durable host volume and back up both workspace and visual-asset directories.
