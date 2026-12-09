@@ -92,7 +92,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         {
             var restoredSession = new StoryBuilderSession("Empty");
             using var coordinator = new StoryBuilderPersistenceCoordinator(
-                restoredSession, new LocalStoryWorkspaceRepository(root), javascript);
+                restoredSession, new StoryForgeArchiveState(), new LocalStoryWorkspaceRepository(root), javascript);
             await coordinator.EnsureLoadedAsync();
 
             Assert.Equal("Legacy browser save", restoredSession.Workspace.Name);
@@ -146,7 +146,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         try
         {
             var session = new StoryBuilderSession("Initial");
-            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new LocalStoryWorkspaceRepository(root), javascript);
+            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new StoryForgeArchiveState(), new LocalStoryWorkspaceRepository(root), javascript);
             await coordinator.EnsureLoadedAsync();
 
             Assert.NotNull(coordinator.LoadError);
@@ -173,7 +173,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
         try
         {
             var session = new StoryBuilderSession("Initial");
-            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new LocalStoryWorkspaceRepository(root), javascript);
+            using var coordinator = new StoryBuilderPersistenceCoordinator(session, new StoryForgeArchiveState(), new LocalStoryWorkspaceRepository(root), javascript);
             await coordinator.EnsureLoadedAsync();
 
             Assert.NotNull(coordinator.LoadError);
@@ -183,7 +183,7 @@ public sealed class StoryBuilderPersistenceCoordinatorTests
             await coordinator.ClearAndStartFreshAsync();
             Assert.Null(coordinator.LoadError);
             Assert.Contains("saved to host storage", coordinator.SaveError);
-            Assert.True(File.Exists(Path.Combine(root, "bundle-0000000000000001.sbws")));
+            Assert.True(File.Exists(Path.Combine(root, "bundle-0000000000000001.sbwa")));
         }
         finally
         {
