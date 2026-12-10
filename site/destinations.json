@@ -904,7 +904,12 @@
         "https://github.com/TrentBest/FSM_API/blob/c9163bc70d0ade5541a4da982ce6bf45ac2238a0/Documentation/Experience/fsm-api-atlas-classification.v1.json",
         "https://github.com/TrentBest/FSM_API/blob/c9163bc70d0ade5541a4da982ce6bf45ac2238a0/Documentation/Experience/fsm-api-atlas-classification.schema.json",
         "https://github.com/TrentBest/FSM_API/commit/c9163bc70d0ade5541a4da982ce6bf45ac2238a0",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/48485620407"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48485620407",
+        "https://github.com/TrentBest/FSM_API/blob/ffb428b51b09e7668eff41dbb3b1c1411e07d5b1/Documentation/Experience/four-realms-atlas.html",
+        "https://github.com/TrentBest/FSM_API/blob/ffb428b51b09e7668eff41dbb3b1c1411e07d5b1/Documentation/Experience/four-realms-atlas-core.js",
+        "https://github.com/TrentBest/FSM_API/blob/ffb428b51b09e7668eff41dbb3b1c1411e07d5b1/Documentation/Experience/four-realms-atlas.js",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48486907551",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48486907157"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -928,11 +933,12 @@
         "No evidence-bearing four-realm classification file exists yet; unclassified types must remain unclassified. The cinematic, playable FPS, accessible alternate, and canonical route remain unimplemented/unverified.",
         "The current Behavior Control Room stations are browser teaching models, not the .NET runtime executing in the browser and not benchmark evidence. The destination remains undeployed; canonicalRoute is null.",
         "The isolated cartographer now has a first evidence-bearing classification rule set (25 explicit type-name rules across the four realms); exact-head CI must verify that every rule resolves against the pinned DLL before classified counts are treated as validated.",
-        "The exact FSM_API candidate at c9163bc70d0ade5541a4da982ce6bf45ac2238a0 has .NET run 48485902126 and Pages run 48485902560 in progress/pending. Prior extractor checkpoint 7805debf8d0ba127b8700c7f0871e7bd82e5648e generated a deterministic 66-type metadata inventory and passed 534/534 tests; it did not yet apply the classification file.",
-        "StoryBuilder destination-register update fbb3cc503bbcdfcd1a578d11a834986a9b52c948 passed Pages artifact validation and CiAi repository/progress/AgentOnboarding contract checks in run 48485620407. Deployment was skipped."
+        "StoryBuilder destination-register update fbb3cc503bbcdfcd1a578d11a834986a9b52c948 passed Pages artifact validation and CiAi repository/progress/AgentOnboarding contract checks in run 48485620407. Deployment was skipped.",
+        "Pages run 48486907551 validated the static atlas viewer and embedded 66-type manifest, then uploaded a 68,722,279-byte Pages artifact. The .NET run 48486907157 completed its build/test/package job successfully (534/534 tests and atlas generation); its separate documentation job was still running at the last check.",
+        "The latest FSM_API source includes a no-script accessibility note and final styling polish after the validated Pages checkpoint ffb428b51b09e7668eff41dbb3b1c1411e07d5b1; follow-up exact-head Pages validation is pending. The route remains undeployed and canonicalRoute remains null."
       ],
       "handoff": "FSM_API owns the exact-assembly atlas, metadata extraction, classification evidence, and runtime truth. StoryBuilder owns the four-nation narrative, scene/beat grammar, place identities, visitor journey, continuity, and destination register. The initial atlas is a separate build artifact referenced by semantic IDs; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
-      "checkedRevision": "c9163bc70d0ade5541a4da982ce6bf45ac2238a0"
+      "checkedRevision": "ffb428b51b09e7668eff41dbb3b1c1411e07d5b1"
     },
     {
       "id": "execution-workbench",
