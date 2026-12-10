@@ -442,16 +442,23 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/PAGES_EXPERIENCE.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/credit-desk.html",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48460525239",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/pages/exchange-arrival.test.mjs"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/pages/exchange-arrival.test.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/30323fe0b5f5b7b3add3e8a0296a9869a8827f08",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/ARCHITECTURE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/EXPERIENCE_CAPABILITY_CATALOG.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/FixedTermLoanBook.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/FixedTermLoanStatement.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48461610711",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48461610496"
       ],
       "handoff": "Economy owns reusable economic semantics, typed fictional value, canonical simulated-cash journal, receipts, commerce, production economics, project-finance records, and bounded credit models. Experiences own gameplay policy, authorization, legal/jurisdiction rules, and presentation. ConstructorBots owns physical inventory and logistics; Singularity City owns population scheduling and world behavior. StoryBuilder owns shared narrative continuity and destination placement. The browser instruments explain or render source-derived evidence; they do not themselves execute the C# domain or establish runtime integration.",
       "limitations": [
-        "Latest development revision 87041bcb2aeedb9e052026106564cf8a42c7fa2a passes .NET build/tests and package documentation verification.",
-        "Pages workflow run 48460525239 generated both deterministic C# evidence scenarios, passed Exchange Hall and VIP Credit Desk conformance, stamped provenance, and uploaded the 418,254-byte github-pages artifact (SHA-256 7180c021032dfb7e93910f4d6524d495f992cef537c2688ce81bb97a85efdf9a). Its deploy job was skipped; artifact validation is not deployment.",
+        "Latest development revision 30323fe0b5f5b7b3add3e8a0296a9869a8827f08 passes .NET build/tests and package documentation verification in run 48461610496.",
+        "Pages workflow run 48461610711 passed both deterministic C# evidence generators, Jekyll, Exchange Hall arrival and Private Credit Desk conformance, provenance stamping, and artifact upload. The 420,489-byte github-pages artifact has SHA-256 6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041. Its deploy job was skipped; artifact validation is not deployment.",
         "The canonical route remains unverified until an explicitly authorized manual deployment succeeds and the live route is independently checked.",
         "All current financial examples use fictional, process-local simulation state. No live bank, lending, brokerage, payment-provider, durable recovery, or real-money capability is claimed."
       ],
-      "checkedRevision": "87041bcb2aeedb9e052026106564cf8a42c7fa2a"
+      "checkedRevision": "30323fe0b5f5b7b3add3e8a0296a9869a8827f08"
     },
     {
       "id": "fleet-operations",
