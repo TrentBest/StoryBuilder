@@ -46,6 +46,9 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -R site/. _site/
+          # The immersive Archive is the public front door. Preserve the
+          # ten-scene authoring journey as a separately addressable route.
+          cp site/index.html _site/journey.html
           cp site/archive-experience.html _site/index.html
           cp .ciai/repository.json _site/repository.json
           cp .ciai/progress.json _site/progress.json
@@ -73,10 +76,12 @@ jobs:
           python tools/validate-destinations.py site/destinations.json
           python tools/validate-pages.py _site
           test -s _site/index.html
+          test -s _site/journey.html
           test -s _site/build.json
           test -s _site/repository.json
           test -s _site/progress.json
           grep -F 'The Archive' _site/index.html
+          grep -F 'Every world begins with' _site/journey.html
           grep -F 'Continuity decision lab' _site/index.html
           grep -F 'storybuilder.pages-build.v1' _site/build.json
           grep -F 'ciai.repository.v2' _site/repository.json
