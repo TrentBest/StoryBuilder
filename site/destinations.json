@@ -449,16 +449,20 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/FixedTermLoanBook.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/FixedTermLoanStatement.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48461610711",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48461610496"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48461610496",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/c0a097c8e48d3e9aa289e17d72d3541724439451",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/pull/29"
       ],
       "handoff": "Economy owns reusable economic semantics, typed fictional value, canonical simulated-cash journal, receipts, commerce, production economics, project-finance records, and bounded credit models. Experiences own gameplay policy, authorization, legal/jurisdiction rules, and presentation. ConstructorBots owns physical inventory and logistics; Singularity City owns population scheduling and world behavior. StoryBuilder owns shared narrative continuity and destination placement. The browser instruments explain or render source-derived evidence; they do not themselves execute the C# domain or establish runtime integration.",
       "limitations": [
         "Latest development revision 30323fe0b5f5b7b3add3e8a0296a9869a8827f08 passes .NET build/tests and package documentation verification in run 48461610496.",
         "Pages workflow run 48461610711 passed both deterministic C# evidence generators, Jekyll, Exchange Hall arrival and Private Credit Desk conformance, provenance stamping, and artifact upload. The 420,489-byte github-pages artifact has SHA-256 6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041. Its deploy job was skipped; artifact validation is not deployment.",
         "The canonical route remains unverified until an explicitly authorized manual deployment succeeds and the live route is independently checked.",
-        "All current financial examples use fictional, process-local simulation state. No live bank, lending, brokerage, payment-provider, durable recovery, or real-money capability is claimed."
+        "All current financial examples use fictional, process-local simulation state. No live bank, lending, brokerage, payment-provider, durable recovery, or real-money capability is claimed.",
+        "The latest development head c0a097c8e48d3e9aa289e17d72d3541724439451 only refreshes generated Sith Policy evidence; the latest functional source revision 30323fe0b5f5b7b3add3e8a0296a9869a8827f08 is the revision validated by the cited .NET and Pages runs.",
+        "Sith Policy remains non-compliant because the repository currently has three branches: development, master, and feature/production-capability. PR #29 is still an open draft. Branch reconciliation is owner-controlled; no branch deletion or PR merge is authorized."
       ],
-      "checkedRevision": "30323fe0b5f5b7b3add3e8a0296a9869a8827f08"
+      "checkedRevision": "c0a097c8e48d3e9aa289e17d72d3541724439451"
     },
     {
       "id": "fleet-operations",
