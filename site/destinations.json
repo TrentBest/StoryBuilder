@@ -896,7 +896,11 @@
         "https://github.com/TrentBest/FSM_API/tree/126e72b275663b620601110618bb4fe1bdc7610e/tools/FsmApi.Atlas",
         "https://github.com/TrentBest/FSM_API/commit/126e72b275663b620601110618bb4fe1bdc7610e",
         "https://github.com/TrentBest/FSM_API/actions/runs/48485561319",
-        "https://github.com/TrentBest/FSM_API/actions/runs/48485561581"
+        "https://github.com/TrentBest/FSM_API/actions/runs/48485561581",
+        "https://github.com/TrentBest/FSM_API/blob/c9163bc70d0ade5541a4da982ce6bf45ac2238a0/Documentation/Experience/fsm-api-atlas-classification.v1.json",
+        "https://github.com/TrentBest/FSM_API/blob/c9163bc70d0ade5541a4da982ce6bf45ac2238a0/Documentation/Experience/fsm-api-atlas-classification.schema.json",
+        "https://github.com/TrentBest/FSM_API/commit/c9163bc70d0ade5541a4da982ce6bf45ac2238a0",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48485620407"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -916,13 +920,15 @@
         "Issue #61 remains open for the complete callback fault-injection matrix and equivalent direct/scheduled traces beyond the covered Update, teardown, and reset-ordering paths.",
         "The FSM_API branch reconciliation ledger now records the current 28-ref inventory, all 13 open PR heads, 13 unpaired refs, and exact comparisons for the most divergent open PR heads. PR #42/#43 are substantially diverged; current development has its own integer FIFO mutation boundary and transfer contract. Preserve all open PR heads and do not merge stale stacks wholesale.",
         "Latest exact-head documentation/evidence checkpoint 32e2e25c9753f5d00812299f2570e73a5bec4c86 is validated: .NET run 48456654188 passed 534/534 tests, all six library targets compiled, zero warnings/errors, and DocFX artifact generation passed; Pages run 48456654576 passed all browser/DocFX/provenance/Jazz Hands/artifact checks (68,665,873-byte artifact). Deployment and NuGet publication were skipped. The live 28-ref inventory remains non-compliant; preserve canonicalRoute=null and readiness=unverified.",
-        "The Four Realms concept now has an isolated metadata cartographer and a versioned manifest schema on FSM_API development. Exact-head .NET and Pages validation for source revision 126e72b275663b620601110618bb4fe1bdc7610e is pending; do not treat the pending runs as passed evidence.",
         "The first extractor inventories metadata (types, fields, methods, base types, interfaces, assembly references, MVID, and artifact hash). It does not yet decode IL call edges, inspect PE section strata, resolve PDB/SourceLink, generate spatial layout, or render a playable world.",
         "No evidence-bearing four-realm classification file exists yet; unclassified types must remain unclassified. The cinematic, playable FPS, accessible alternate, and canonical route remain unimplemented/unverified.",
-        "The current Behavior Control Room stations are browser teaching models, not the .NET runtime executing in the browser and not benchmark evidence. The destination remains undeployed; canonicalRoute is null."
+        "The current Behavior Control Room stations are browser teaching models, not the .NET runtime executing in the browser and not benchmark evidence. The destination remains undeployed; canonicalRoute is null.",
+        "The isolated cartographer now has a first evidence-bearing classification rule set (25 explicit type-name rules across the four realms); exact-head CI must verify that every rule resolves against the pinned DLL before classified counts are treated as validated.",
+        "The exact FSM_API candidate at c9163bc70d0ade5541a4da982ce6bf45ac2238a0 has .NET run 48485902126 and Pages run 48485902560 in progress/pending. Prior extractor checkpoint 7805debf8d0ba127b8700c7f0871e7bd82e5648e generated a deterministic 66-type metadata inventory and passed 534/534 tests; it did not yet apply the classification file.",
+        "StoryBuilder destination-register update fbb3cc503bbcdfcd1a578d11a834986a9b52c948 passed Pages artifact validation and CiAi repository/progress/AgentOnboarding contract checks in run 48485620407. Deployment was skipped."
       ],
       "handoff": "FSM_API owns the exact-assembly atlas, metadata extraction, classification evidence, and runtime truth. StoryBuilder owns the four-nation narrative, scene/beat grammar, place identities, visitor journey, continuity, and destination register. The initial atlas is a separate build artifact referenced by semantic IDs; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
-      "checkedRevision": "126e72b275663b620601110618bb4fe1bdc7610e"
+      "checkedRevision": "c9163bc70d0ade5541a4da982ce6bf45ac2238a0"
     },
     {
       "id": "execution-workbench",
