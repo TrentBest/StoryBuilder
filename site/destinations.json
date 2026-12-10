@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "ac02c83186e6e02c8e700bcfb6f489096e38d876",
+  "checkedRevision": "b618e0486339fb30ba052ebfd9d7a25353762442",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -668,7 +668,7 @@
       "id": "fsm-api-behavior-laboratory",
       "name": "FSM_API — Behavior Control Room",
       "owner": "TrentBest/FSM_API",
-      "narrativeRole": "The behavior-engine control room for lifecycle timing, guarded and forced transitions, independent instances, host-controlled ticks, callback-safe structural mutation, and deliberately destructive definition replacement.",
+      "narrativeRole": "The behavior-engine control room for lifecycle timing, guarded and forced transitions, independent instances, host-controlled ticks, callback-safe structural mutation, diagnostic accounting, and resilient teardown after callback failures.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -820,7 +820,12 @@
         "https://github.com/TrentBest/FSM_API/commit/f3e7bd39db82da1bb743e7da2cf0f0c303bb30d8",
         "https://github.com/TrentBest/FSM_API/commit/e05c86e3d42b0c7c6ca4557f195ce1656c1adabc",
         "https://github.com/TrentBest/FSM_API/actions/runs/48256291295",
-        "https://github.com/TrentBest/FSM_API/actions/runs/48256291651"
+        "https://github.com/TrentBest/FSM_API/actions/runs/48256291651",
+        "https://github.com/TrentBest/FSM_API/commit/8b606a910696a18d9bd6fe704d6220ad2cb7f592",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48448059030",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48448365308",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/API_TRACEABILITY_2.0.0.md",
+        "https://github.com/TrentBest/FSM_API/commit/47be5f98c9d4d2b8f943cb5e2d072e1b30ffe502"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -831,10 +836,13 @@
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. The Sith evaluator completed successfully, but branch-policy compliance is not met and no surplus branch was deleted.",
         "The canonical Pages route remains null until an owner-authorized deployment and independent live-route observation exist.",
         "A source-backed error-accounting contract now documents cumulative thresholds, string-global versus integer-per-runtime counter ownership, live mutable string getters versus integer snapshots, reset scope, and distinct deferred cleanup boundaries. Integer regression coverage now includes runtime isolation, getter snapshots, direct-handle threshold timing, and two sibling instances contributing two definition failures below a threshold of three. Exact-head .NET validation at the preceding test commit ba510a28a47b0c91bca5ae1a5edfadcd8e1a005d passed 526/526 with zero warnings/errors; the exact-head Pages artifact at 00fa38e6780e33a9e3fea78b335dfb35f2d4e28a passed. Later documentation-only commits are awaiting their own exact-head validation. Issue #61 remains open for the full cross-representation fault-injection matrix. No live deployment is claimed.",
-        "FSM_API's latest exact-head candidate `e05c86e3d42b0c7c6ca4557f195ce1656c1adabc` includes the explicit diagnostic reset contract. Exact-head .NET #48256291295 passed 527/527 tests with zero failures/skips/warnings/errors and successful DocFX generation; Pages artifact #48256291651 passed and uploaded the 68.7 MB `github-pages` artifact. Publication/deployment was skipped. Diagnostic parity issue #61 remains open. Direct FSM_API branch inventory is 28 refs; no live route is claimed."
+        "FSM_API's latest exact-head candidate `e05c86e3d42b0c7c6ca4557f195ce1656c1adabc` includes the explicit diagnostic reset contract. Exact-head .NET #48256291295 passed 527/527 tests with zero failures/skips/warnings/errors and successful DocFX generation; Pages artifact #48256291651 passed and uploaded the 68.7 MB `github-pages` artifact. Publication/deployment was skipped. Diagnostic parity issue #61 remains open. Direct FSM_API branch inventory is 28 refs; no live route is claimed.",
+        "Exact-head .NET run #48448059030 passed 532/532 tests with zero failures/skips and zero build warnings/errors across all six configured library target frameworks. The exact Pages artifact run #48448365308 passed DocFX, contract, browser behavior, provenance, Jazz Hands, and upload checks; deployment was skipped.",
+        "String-backed threshold teardown now unregisters registered handles and clears counters even when Exit callbacks throw; definition teardown continues through siblings. Live-handle OnUpdate failures now enter instance error accounting, mark the handle pending at threshold, and stop later callbacks while preserving deferred removal timing. Direct and scheduled update paths have regression coverage.",
+        "Issue #61 remains open: transition-condition and transition-Exit faults remain diagnostic-only in both runtimes, and the full cross-representation fault-injection matrix, reset/teardown ordering, and equivalent direct/scheduled trace evidence are not complete."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, and source-backed evidence. The error-accounting contract makes current string/integer diagnostic differences explicit without claiming parity. Stage 2 per-handle scheduling reassignment and full issue #61 validation remain open. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "e05c86e3d42b0c7c6ca4557f195ce1656c1adabc"
+      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, error accounting, and source-backed teardown evidence. The latest focused tests prove cleanup after throwing Exit callbacks and per-instance accounting for live-handle Update failures. Issue #61 remains open for the complete cross-representation diagnostic matrix. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
+      "checkedRevision": "8b606a910696a18d9bd6fe704d6220ad2cb7f592"
     },
     {
       "id": "execution-workbench",
