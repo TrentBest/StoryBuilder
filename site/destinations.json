@@ -718,11 +718,11 @@
     },
     {
       "id": "fsm-api-behavior-laboratory",
-      "name": "FSM_API — Behavior Control Room",
+      "name": "FSM_API — The Four Realms / Behavior Control Room",
       "owner": "TrentBest/FSM_API",
-      "narrativeRole": "The behavior-engine control room for lifecycle timing, guarded and forced transitions, independent instances, host-controlled ticks, callback-safe structural mutation, diagnostic accounting, and resilient teardown after callback failures.",
+      "narrativeRole": "A high-fantasy cartographic world whose geography is derived from the exact compiled FSM_API assembly. Four authored nations frame the real creation, diagnostics, internal mechanisms, and update/lifecycle domains; the Behavior Control Room and Observatory expose the implementation and its evidence.",
       "canonicalRoute": null,
-      "readiness": "unverified",
+      "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/EXPERIENCE_BRIEF.md",
         "https://github.com/TrentBest/FSM_API/blob/development/Documentation/FSM_API_2.0.0_EVIDENCE.md",
@@ -889,7 +889,14 @@
         "https://github.com/TrentBest/FSM_API/commit/32e2e25c9753f5d00812299f2570e73a5bec4c86",
         "https://github.com/TrentBest/FSM_API/actions/runs/48456654188",
         "https://github.com/TrentBest/FSM_API/actions/runs/48456654576",
-        "https://github.com/TrentBest/FSM_API/actions/runs/48456654242"
+        "https://github.com/TrentBest/FSM_API/actions/runs/48456654242",
+        "https://github.com/TrentBest/FSM_API/blob/126e72b275663b620601110618bb4fe1bdc7610e/Documentation/Experience/FOUR_REALMS_BINARY_WORLD.md",
+        "https://github.com/TrentBest/FSM_API/blob/126e72b275663b620601110618bb4fe1bdc7610e/Documentation/Experience/STORYBUILDER_FOUR_REALMS_HANDOFF.md",
+        "https://github.com/TrentBest/FSM_API/blob/126e72b275663b620601110618bb4fe1bdc7610e/Documentation/Experience/fsm-api-atlas.schema.json",
+        "https://github.com/TrentBest/FSM_API/tree/126e72b275663b620601110618bb4fe1bdc7610e/tools/FsmApi.Atlas",
+        "https://github.com/TrentBest/FSM_API/commit/126e72b275663b620601110618bb4fe1bdc7610e",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48485561319",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48485561581"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -908,10 +915,14 @@
         "Paired string/integer regressions prove counter reset does not cancel already-queued threshold teardown. String global reset clears counters but deferred teardown still runs; integer per-instance reset likewise leaves runtime-owned pending removal intact. The definition-level failure remains independently accounted.",
         "Issue #61 remains open for the complete callback fault-injection matrix and equivalent direct/scheduled traces beyond the covered Update, teardown, and reset-ordering paths.",
         "The FSM_API branch reconciliation ledger now records the current 28-ref inventory, all 13 open PR heads, 13 unpaired refs, and exact comparisons for the most divergent open PR heads. PR #42/#43 are substantially diverged; current development has its own integer FIFO mutation boundary and transfer contract. Preserve all open PR heads and do not merge stale stacks wholesale.",
-        "Latest exact-head documentation/evidence checkpoint 32e2e25c9753f5d00812299f2570e73a5bec4c86 is validated: .NET run 48456654188 passed 534/534 tests, all six library targets compiled, zero warnings/errors, and DocFX artifact generation passed; Pages run 48456654576 passed all browser/DocFX/provenance/Jazz Hands/artifact checks (68,665,873-byte artifact). Deployment and NuGet publication were skipped. The live 28-ref inventory remains non-compliant; preserve canonicalRoute=null and readiness=unverified."
+        "Latest exact-head documentation/evidence checkpoint 32e2e25c9753f5d00812299f2570e73a5bec4c86 is validated: .NET run 48456654188 passed 534/534 tests, all six library targets compiled, zero warnings/errors, and DocFX artifact generation passed; Pages run 48456654576 passed all browser/DocFX/provenance/Jazz Hands/artifact checks (68,665,873-byte artifact). Deployment and NuGet publication were skipped. The live 28-ref inventory remains non-compliant; preserve canonicalRoute=null and readiness=unverified.",
+        "The Four Realms concept now has an isolated metadata cartographer and a versioned manifest schema on FSM_API development. Exact-head .NET and Pages validation for source revision 126e72b275663b620601110618bb4fe1bdc7610e is pending; do not treat the pending runs as passed evidence.",
+        "The first extractor inventories metadata (types, fields, methods, base types, interfaces, assembly references, MVID, and artifact hash). It does not yet decode IL call edges, inspect PE section strata, resolve PDB/SourceLink, generate spatial layout, or render a playable world.",
+        "No evidence-bearing four-realm classification file exists yet; unclassified types must remain unclassified. The cinematic, playable FPS, accessible alternate, and canonical route remain unimplemented/unverified.",
+        "The current Behavior Control Room stations are browser teaching models, not the .NET runtime executing in the browser and not benchmark evidence. The destination remains undeployed; canonicalRoute is null."
       ],
-      "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, error accounting, callback-safe teardown, and reset/teardown ordering. Focused tests now cover direct and scheduled Update failures, throwing Exit callbacks, sibling cleanup, and resets that do not cancel pending removal. Issue #61 remains open for the full cross-representation diagnostic matrix. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "32e2e25c9753f5d00812299f2570e73a5bec4c86"
+      "handoff": "FSM_API owns the exact-assembly atlas, metadata extraction, classification evidence, and runtime truth. StoryBuilder owns the four-nation narrative, scene/beat grammar, place identities, visitor journey, continuity, and destination register. The initial atlas is a separate build artifact referenced by semantic IDs; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
+      "checkedRevision": "126e72b275663b620601110618bb4fe1bdc7610e"
     },
     {
       "id": "execution-workbench",
