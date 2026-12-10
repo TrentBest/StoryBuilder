@@ -831,7 +831,8 @@
         "https://github.com/TrentBest/FSM_API/commit/ea604cd137539306302f183d9c421ba44c46b134",
         "https://github.com/TrentBest/FSM_API/actions/runs/48449375661",
         "https://github.com/TrentBest/FSM_API/actions/runs/48449376139",
-        "https://github.com/TrentBest/FSM_API/commit/1e799536932e964f77ab9486f6fb7f18f72c2bdf"
+        "https://github.com/TrentBest/FSM_API/commit/1e799536932e964f77ab9486f6fb7f18f72c2bdf",
+        "https://github.com/TrentBest/FSM_API/commit/f990f956badd01a8156c6e638c93811c8d05f9b5"
       ],
       "limitations": [
         "The Control Room and five-beat cinematic are validated source/artifact content; browser stations are pedagogical teaching models, not the .NET runtime executing in-browser and not benchmark evidence.",
@@ -849,10 +850,11 @@
         "Exact-head .NET run #48449117573 passed 534/534 tests with zero failures/skips and zero warnings/errors across all six configured library target frameworks. The final documentation revision ea604cd passed .NET #48449375661 and Pages artifact #48449376139; DocFX, contract, browser behavior, provenance, Jazz Hands, and artifact upload checks passed. Deployment and NuGet publication were skipped.",
         "Paired string/integer regressions prove counter reset does not cancel already-queued threshold teardown. String global reset clears counters but deferred teardown still runs; integer per-instance reset likewise leaves runtime-owned pending removal intact. The definition-level failure remains independently accounted.",
         "Issue #61 remains open for the complete callback fault-injection matrix and equivalent direct/scheduled traces beyond the covered Update, teardown, and reset-ordering paths.",
-        "Documentation-only evidence refresh at 1e799536932e964f77ab9486f6fb7f18f72c2bdf updates readiness, API traceability, branch reconciliation, and the experience brief. The runtime and Pages source are unchanged from the exact-head validated code at ea604cd137539306302f183d9c421ba44c46b134; no workflow run has yet been observed for the newer documentation-only head. Preserve canonicalRoute=null and readiness=unverified."
+        "Documentation-only evidence refresh at 1e799536932e964f77ab9486f6fb7f18f72c2bdf updates readiness, API traceability, branch reconciliation, and the experience brief. The runtime and Pages source are unchanged from the exact-head validated code at ea604cd137539306302f183d9c421ba44c46b134; no workflow run has yet been observed for the newer documentation-only head. Preserve canonicalRoute=null and readiness=unverified.",
+        "Final documentation/evidence refresh at f990f956badd01a8156c6e638c93811c8d05f9b5 adds a verified error fault-injection coverage map and pins the branch comparison base. The last exact-head code/Pages validation remains ea604cd137539306302f183d9c421ba44c46b134 (534/534 .NET 10 tests; Pages artifact checks passed). The later FSM_API changes are documentation-only and have not yet received a new exact-head workflow run. canonicalRoute remains null and readiness remains unverified."
       ],
       "handoff": "StoryBuilder owns shared visitor wayfinding and continuity; FSM_API owns runtime truth. The five-station Behavior Control Room teaches lifecycle timing, direct override, independent instances, explicit integer definition transfer, error accounting, callback-safe teardown, and reset/teardown ordering. Focused tests now cover direct and scheduled Update failures, throwing Exit callbacks, sibling cleanup, and resets that do not cancel pending removal. Issue #61 remains open for the full cross-representation diagnostic matrix. Keep canonicalRoute null and readiness unverified until owner-authorized deployment and independent live-route observation.",
-      "checkedRevision": "1e799536932e964f77ab9486f6fb7f18f72c2bdf"
+      "checkedRevision": "f990f956badd01a8156c6e638c93811c8d05f9b5"
     },
     {
       "id": "execution-workbench",
