@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "ff284fdd4d40851bf77f813eb22eb8d8ef1a3d07",
+  "checkedRevision": "d0bc21fd8c22410ff422571e20418767106649b1",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -631,34 +631,65 @@
       "handoff": "The Ingestor owns contract acquisition, parsing, capability compilation, and semantic port hints. Forge/FSM_COS owns composition; the host owns execution and security enforcement. StoryBuilder owns shared narrative continuity and destination navigation."
     },
     {
+      "id": "microbundle-domain-capability-hangar",
+      "name": "MicroBundleDomain — Capability Hangar",
+      "owner": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
+      "narrativeRole": "The Capability Hangar defines the neutral contracts independent capabilities implement to identify themselves, declare exact-version dependencies, describe configuration, declare providers, and participate in host lifecycle. It is the “What” contract layer, not artifact storage, composition, or execution.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/docs/coordination/StoryBuilderExperienceBrief.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/af30f943bb227480e4b340647be99374c86237ed",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48469221596",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48469221589",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48469221610",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/47987835847",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/issues/28",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
+      ],
+      "limitations": [
+        "Exact-head Pack/Build #48469221596 and CiAi Development Evidence #48469221589 passed at af30f943bb227480e4b340647be99374c86237ed. Sith Policy #48469221610 fails closed because extra branches remain.",
+        "The latest Capability Hangar artifact #47987835847 was validated at source 93e7d631d861225042d900b625b3cf71a5a8d459. The latest branch changes are documentation-only and the site content is unchanged, but the latest head has not been repackaged by Pages.",
+        "The browser hangar is a static teaching instrument; it does not execute a MicroBundle lifecycle, fetch Repository artifacts, or compose a runtime.",
+        "Numeric Domain runtime IDs remain an explicit compatibility/runtime-local surface. They are not portable ontology identity, repository storage handles, or serialized platform slots.",
+        "No package publication, merge, branch deletion, Pages deployment, or public-route verification has been performed."
+      ],
+      "handoff": "MicroBundleDomain owns neutral capability contracts, portable ontology identity, exact-version dependency declarations, descriptions, provider declarations, and lifecycle participation. MicroBundleRepository owns immutable artifact bytes and private storage mapping. FSM_COS resolves portable references into platform-local slots, verifies exact versions/digests, and owns dependency closure and composition. FSM_Execution owns execution. StoryBuilder owns shared narrative continuity, destination identity, and visitor navigation."
+    },
+    {
       "id": "microbundle-repository-artifact-exchange",
       "name": "MicroBundleRepository — Artifact Exchange",
       "owner": "TrentBest/TheSingularityWorkshop.MicroBundleRepository",
-      "narrativeRole": "Candidate technical destination for immutable MicroBundle and Experience artifact identity, integrity, storage, and publication. It is not the ingestion authority, composition engine, or runtime executor.",
+      "narrativeRole": "The Artifact Exchange owns immutable MicroBundle and Experience artifact bytes, portable revision integrity, repository-private storage mapping, and explicit publication pointers. It is not the capability-contract authority, ingestion authority, composition engine, or runtime executor.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/README.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/DOMAIN_MAP.md",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/REST_RELEASE_READINESS.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/LOCAL_EXPERIENCE_PROVIDERS.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/docs/coordination/StoryBuilderExperienceBrief.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/blob/development/site/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/f8a5c3ca8f029421e6e691f247314ce79ac24608",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703383935",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703384058",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703383934",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/47703384291",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/43"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/77b27d9b84dcd990d1eec4da1c4ab3bab8d2e619",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48469187041",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48469186991",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48469187067",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48469187376",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48469187026",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/43",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
       ],
       "limitations": [
-        "Exact-head Build/Test #773 passed 180 standard tests and 193 source-integrated tests with zero failures; Package verification #761, CiAi observation #309, and Pages artifact/contract validation #72 also passed at source f8a5c3ca8f029421e6e691f247314ce79ac24608.",
-        "The Pages artifact was built and uploaded, but deployment was skipped; canonicalRoute remains null and no public destination is claimed.",
-        "Live Azure execution, deterministic cross-repository dependency-hash resolution, end-to-end composition, and host activation remain open.",
-        "The repository has eight branches. Four are owner-deletion candidates and two are retained pending unique-content decisions. Sith #515 is a pre-publication branch-gate failure, not a development blocker.",
+        "Exact-head Build/Test #48469187041, Package #48469186991, CiAi observation #48469187067, and Pages artifact/manifest validation #48469187376 passed at 77b27d9b84dcd990d1eec4da1c4ab3bab8d2e619. Pages deployment was skipped; canonicalRoute remains null and no public destination is claimed.",
+        "Local Experience filesystem providers use immutable SHA-256-addressed artifact bytes and separate mutable publication pointers. Catalog updates are serialized last-writer-wins under a bounded lock; the contract does not provide compare-and-swap or transactional cross-process semantics.",
+        "Live Azure execution, digestless exact-version resolver policy, end-to-end FSM_COS composition, and host activation remain open.",
+        "Sith Policy #48469187026 fails closed because additional branches remain beyond master and development. Branch cleanup is owner-controlled; no branch or PR was deleted or closed.",
         "No package publication, Pages deployment, branch deletion, or master modification has been performed."
       ],
-      "handoff": "MicroBundleRepository owns immutable artifact bytes, portable identity, integrity verification, Experience artifact storage, publication pointers, and the Local cache-repair boundary. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its actual output contract is defined; its primary domain is RTS construction simulation and no integration is claimed. FSM_COS owns capability composition; FSM_Execution owns general workflow execution authority; StoryBuilder owns narrative continuity and visitor coordination."
+      "handoff": "MicroBundleRepository owns immutable artifact bytes, portable revision identity, digest verification, repository-private storage mapping, Experience artifact storage, publication pointers, and the Local cache-repair boundary. MicroBundleDomain owns capability contracts and portable ontology/dependency value shapes. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its output contract is defined; no integration is claimed. FSM_COS owns dependency closure, platform-local slot mapping, composition, and arbitration; FSM_Execution owns workflow execution. StoryBuilder owns shared narrative continuity and visitor coordination."
     },
     {
       "id": "physics-observatory",
