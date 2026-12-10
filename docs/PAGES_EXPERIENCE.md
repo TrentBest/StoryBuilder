@@ -4,12 +4,12 @@
 
 The StoryBuilder Pages site is the public front door for understanding the repository. It is an evidence index and guided product narrative, not a hosted StoryBuilder server and not a replacement for the source README, technical documentation, tests, or interactive WebDemo.
 
-The site is built from `site/` and published as one Pages artifact. The repository owns the content and artifact assembly. CiAi's reusable workflow owns only the final artifact deployment step. The canonical ten-scene visitor journey is `site/index.html`; the older `site/experience.html` route now redirects to that canonical entrance so visitors do not land in a stale, shorter tour.
+The site is built from `site/` and published as one Pages artifact. The repository owns the content and artifact assembly. CiAi's reusable workflow owns only the final artifact deployment step. The published root route is the immersive **Archive of Becoming** (`site/archive-experience.html`), with archive, campaign, and evidence chapters. The ten-scene guided authoring journey is preserved at `/journey.html`, assembled from `site/index.html`. The legacy `/experience.html` route forwards to `/journey.html`; `/archive.html` remains the Workshop atlas. The Pages build checks both experiences so the journey cannot silently disappear behind the root-page copy step.
 
 ## Publication path
 
 1. A push to `development` or a pull request targeting `development` runs the Pages build.
-2. The build copies `site/` into the output directory, writes `build.json` with repository/ref/full SHA/workflow/run/attempt identity, and validates the entry point and provenance record.
+2. The build copies `site/` into the output directory, publishes the Archive of Becoming as `index.html`, preserves the ten-scene authoring journey as `journey.html`, writes `build.json` with repository/ref/full SHA/workflow/run/attempt identity, and validates the entry point and provenance record.
 3. The build uploads the complete artifact using a pinned GitHub Action.
 4. Only a manual dispatch on `development` with the explicit boolean input `deploy=true` calls CiAi's reusable `deploy-pages.yml` workflow.
 5. Pull requests and ordinary pushes build and validate but do not deploy. A manual dispatch with `deploy=false` also builds and validates without deploying.
@@ -50,4 +50,4 @@ The repository's .NET workflow remains the source of build/test evidence. Pages 
 
 ## Local preview
 
-The site is static HTML and CSS. Open `site/index.html` directly or serve the `site/` directory with any static file server. The interactive authoring workbench remains the .NET WebDemo documented in the [README](../README.md).
+The site is static HTML and CSS. Open `site/archive-experience.html` for the immersive Archive or `site/index.html` for the ten-scene authoring journey; either can be served from the `site/` directory with any static file server. The interactive authoring workbench remains the .NET WebDemo documented in the [README](../README.md).
