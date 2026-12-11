@@ -20,17 +20,17 @@ main{max-width:1440px;margin:auto;padding:0 clamp(1rem,5vw,5rem)}.threshold{min-
 section.chapter{padding:5rem 0;border-top:1px solid #35506988;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(2rem,7vw,7rem);align-items:start}
 .chapter h2{font-size:clamp(2rem,4.4vw,4rem);line-height:1;letter-spacing:-.055em;margin:.5rem 0 1rem}.chapter p{color:var(--muted);max-width:760px}.chapter .number{font-size:.75rem;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
 .panel{border:1px solid var(--line);border-radius:1.25rem;background:linear-gradient(145deg,#17283aee,#0e1a29ee);padding:clamp(1rem,3vw,2rem);box-shadow:0 25px 80px #0005}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.tile{border:1px solid #355069;border-radius:.8rem;padding:1rem;background:#0d1927}.tile b{display:block;color:var(--cyan);margin-bottom:.3rem}.tile span{font-size:.88rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.showcase-card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#0d1927;padding:1rem}.showcase-card img{display:block;width:100%;height:auto;border:1px solid #355069;border-radius:.7rem;background:#080e19}.showcase-card h3{margin:.9rem 0 .35rem;font-size:1.05rem;color:var(--ink)}.showcase-card p{font-size:.9rem}.showcase-card a{display:inline-block;margin:.35rem .6rem .1rem 0;font-size:.84rem;font-weight:700}.tile{border:1px solid #355069;border-radius:.8rem;padding:1rem;background:#0d1927}.tile b{display:block;color:var(--cyan);margin-bottom:.3rem}.tile span{font-size:.88rem;color:var(--muted)}
 select{width:100%;max-width:400px;background:#0c1826;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.75rem;font:inherit}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}.readout div{padding:.8rem;border:1px solid #355069;border-radius:.7rem}.readout strong{display:block;font-size:.7rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}.readout span{font-size:.88rem;color:var(--muted)}
 .evidence{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.tag{font-size:.78rem;border:1px solid #355069;border-radius:999px;padding:.35rem .65rem;color:#c7d9e7;background:#0b1724}.status{display:inline-flex;gap:.5rem;align-items:center;color:var(--green);font-size:.8rem}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
 footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;border-top:1px solid #35506988;color:var(--muted);font-size:.85rem}
-@media(max-width:850px){.threshold{grid-template-columns:1fr;min-height:auto;padding:4rem 0}.orbit{height:380px;min-height:0;max-width:600px;width:100%;margin:auto}.threshold h1{font-size:clamp(3.3rem,15vw,6rem)}section.chapter{grid-template-columns:1fr;gap:1.2rem}}
+@media(max-width:1100px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:850px){.threshold{grid-template-columns:1fr;min-height:auto;padding:4rem 0}.orbit{height:380px;min-height:0;max-width:600px;width:100%;margin:auto}.threshold h1{font-size:clamp(3.3rem,15vw,6rem)}section.chapter{grid-template-columns:1fr;gap:1.2rem}.showcase-grid{grid-template-columns:1fr}}
 @media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav{gap:.75rem}.grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr}.orbit{height:300px}.orbit-label{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./index.html">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><nav aria-label="Primary navigation"><a href="#archive">Archive</a><a href="#campaign">Campaign Room</a><a href="#proof">Evidence</a><a href="https://trentbest.github.io/WebPage/">Workshop ↗</a></nav></header>
+<header><a class="brand" href="./index.html">THE SINGULARITY WORKSHOP <span>/ STORYBUILDER</span></a><nav aria-label="Primary navigation"><a href="#archive">Archive</a><a href="#campaign">Campaign Room</a><a href="#proof">Evidence</a><a href="#living-diagrams">Living diagrams</a><a href="https://trentbest.github.io/WebPage/">Workshop ↗</a></nav></header>
 <main>
 <section class="threshold" aria-labelledby="hero-title">
 <div>
@@ -72,6 +72,38 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
 <div class="tile"><b>Visual Studio</b><span>Append-only asset revisions and approval evidence.</span></div>
 <div class="tile"><b>Reader</b><span>Read-only composition and deterministic book output.</span></div>
 </div></div>
+</section>
+<section class="chapter" id="living-diagrams">
+<div>
+<div class="number">04 / Living diagrams</div>
+<h2>Three pictures. Three kinds of truth.</h2>
+<p>StoryBuilder's SVGs are not decorative architecture wallpaper. Each one explains a different promise the domain must preserve: world time is not reading order; evidence connections have typed meaning and provenance; and a correction creates a new immutable edition rather than rewriting the old one.</p>
+<p>These are authored explanatory diagrams sourced from StoryBuilder's own repository. They are not live runtime telemetry. The Workshop's shared SVG Field Guide explains how to recreate each visual and how to distinguish illustration from generated or runtime-derived output.</p>
+<div class="actions"><a class="button primary" href="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-temporal-model">Open the StoryBuilder SVG lessons ↗</a><a class="button" href="https://github.com/TrentBest/TheSingularityWorkshop.GUI/blob/development/docs/CODERLEGION_SVG_CATALOGUE.md">Inspect the shared showcase catalogue ↗</a></div>
+</div>
+<div class="showcase-grid">
+<article class="showcase-card">
+<img src="assets/storybuilder/story-forge-temporal-model.svg" alt="Three rows distinguish world chronology, publication order, and chapter coverage of story time by immutable editions.">
+<h3>Time is not reading order</h3>
+<p>Three independent axes preserve the difference between when events happen, when readers encounter them, and which intervals an edition covers.</p>
+<a href="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-temporal-model">Learn to recreate this SVG ↗</a>
+<a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/story-forge-temporal-model.svg">Source SVG ↗</a>
+</article>
+<article class="showcase-card">
+<img src="assets/storybuilder/story-forge-evidence-wall.svg" alt="Investigation board connecting source notes, event cards, character cards and claims through labeled relationship strings.">
+<h3>Evidence has structure</h3>
+<p>Source notes, events, characters, claims, and timeline markers connect through labeled relationships—not anonymous lines or implied truth.</p>
+<a href="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-evidence-wall">Learn to recreate this SVG ↗</a>
+<a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/story-forge-evidence-wall.svg">Source SVG ↗</a>
+</article>
+<article class="showcase-card">
+<img src="assets/storybuilder/InWorldPublicationLineage.svg" alt="Publication outlet issuing an immutable first edition and a separate correction edition with its own content hash and supersession link.">
+<h3>Corrections do not erase history</h3>
+<p>A stable outlet issues an immutable artifact; a later correction is a distinct edition with its own content and provenance.</p>
+<a href="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#publication-lineage">Learn to recreate this SVG ↗</a>
+<a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/InWorldPublicationLineage.svg">Source SVG ↗</a>
+</article>
+</div>
 </section>
 <section class="chapter" id="proof">
 <div><div class="number">04 / Evidence & boundaries</div><h2>Trust the record, not the spectacle.</h2><p>StoryBuilder's interactive Blazor WebDemo uses real domain records and host-local binary persistence. Its browser acceptance tests verify save, reload, and host-process restart. The static Pages experience is an introduction and evidence index; it is not the live authoring application.</p><p>Story Forge's aggregate persistence is implemented in the WebDemo. Native AnyApp adoption remains open. Cloud sync, simultaneous multi-user collaboration, authenticated authorship, and a complete live GM console are not claimed.</p>
