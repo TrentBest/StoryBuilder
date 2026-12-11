@@ -31,6 +31,61 @@ public sealed class OrganizationAuthoringTests
     }
 
     [Fact]
+    public void SourceDefinedHousesRemainDistinctFromCharacterParticipantsAndPersistTogether()
+    {
+        var session = new StoryBuilderSession("Source-defined organizations");
+        var names = new[]
+        {
+            "House Cael",
+            "House Oris",
+            "House Sere",
+            "House Avar",
+            "House Talan",
+            "House Merid",
+            "House Rhen",
+            "House Solenne",
+            "House Kharos",
+            "House Nyr",
+            "House Voss",
+            "House Draven"
+        };
+
+        var organizations = names.Select((name, index) =>
+        {
+            var organization = session.CreateOrganization(name, "House", "Source-defined raWWar faction.");
+            return session.UpdateOrganization(organization with
+            {
+                Status = index % 2 == 0 ? CanonStatus.Proposed : CanonStatus.Accepted
+            });
+        }).ToArray();
+        var character = session.CreateCharacter("Mara");
+        var timeline = session.CreateTimeline("Imperial history");
+        var historicalEvent = session.CreateTimelineEvent(timeline.Id, "The Imperial Compact is debated");
+        session.UpdateTimelineEvent(historicalEvent with
+        {
+            ParticipantIds = [character.Id],
+            OrganizationParticipantIds = organizations.Select(item => item.Id).ToList()
+        });
+
+        Assert.Empty(StoryWorkspaceValidator.Validate(session.Workspace));
+        using var output = new MemoryBinaryStream();
+        StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
+        using var input = new MemoryBinaryStream(output.ToArray());
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        Assert.Equal(names.OrderBy(name => name), restored.Workspace.Organizations.Select(item => item.Name).OrderBy(name => name));
+        Assert.Equal(names.Length, restored.Workspace.Organizations.Select(item => item.Id).Distinct().Count());
+        var restoredEvent = Assert.Single(restored.Workspace.Events);
+        Assert.Equal(character.Id, Assert.Single(restoredEvent.ParticipantIds));
+        Assert.Equal(
+            organizations.Select(item => item.Id).OrderBy(id => id),
+            restoredEvent.OrganizationParticipantIds.OrderBy(id => id));
+        var expectedStatuses = organizations.ToDictionary(item => item.Id, item => item.Status);
+        Assert.All(restored.Workspace.Organizations, item => Assert.Equal(expectedStatuses[item.Id], item.Status));
+    }
+
+    [Fact]
     public void ValidatorReportsMissingOrganizationParticipantsAndCrossTypeIdentityReuse()
     {
         var workspace = new StoryWorkspace();
