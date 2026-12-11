@@ -50,6 +50,10 @@ jobs:
           # ten-scene authoring journey as a separately addressable route.
           cp site/index.html _site/journey.html
           cp site/archive-experience.html _site/index.html
+          mkdir -p _site/assets/storybuilder
+          cp docs/assets/story-forge-temporal-model.svg _site/assets/storybuilder/story-forge-temporal-model.svg
+          cp docs/assets/story-forge-evidence-wall.svg _site/assets/storybuilder/story-forge-evidence-wall.svg
+          cp docs/assets/InWorldPublicationLineage.svg _site/assets/storybuilder/InWorldPublicationLineage.svg
           cp .ciai/repository.json _site/repository.json
           cp .ciai/progress.json _site/progress.json
           python - <<'PY'
@@ -80,6 +84,12 @@ jobs:
           test -s _site/build.json
           test -s _site/repository.json
           test -s _site/progress.json
+          test -s _site/assets/storybuilder/story-forge-temporal-model.svg
+          test -s _site/assets/storybuilder/story-forge-evidence-wall.svg
+          test -s _site/assets/storybuilder/InWorldPublicationLineage.svg
+          grep -F '#storybuilder-temporal-model' _site/index.html
+          grep -F '#storybuilder-evidence-wall' _site/index.html
+          grep -F '#publication-lineage' _site/index.html
           grep -F 'The Archive' _site/index.html
           grep -F 'Every world begins with' _site/journey.html
           grep -F 'Continuity decision lab' _site/index.html
