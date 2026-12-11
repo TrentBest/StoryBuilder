@@ -917,7 +917,12 @@
         "https://github.com/TrentBest/FSM_API/actions/runs/48487079807",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48487107602",
         "https://github.com/TrentBest/FSM_API/blob/4da2acd0a60f69d6273542eb01611fa92171bcac/Documentation/Experience/four-realms-atlas.html",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/48487179988"
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/48487179988",
+        "https://github.com/TrentBest/FSM_API/commit/cd92d18586a3d701c25ab6fea87145e9f7b34f39",
+        "https://github.com/TrentBest/FSM_API/blob/cd92d18586a3d701c25ab6fea87145e9f7b34f39/Documentation/Experience/FOUR_REALMS_BINARY_WORLD.md",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48680643313",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48680643770",
+        "https://github.com/TrentBest/FSM_API/actions/runs/48680643272"
       ],
       "limitations": [
         "The Behavior Control Room stations are browser-side teaching models, and the Four Realms Atlas is a static metadata visualization. Neither is the .NET runtime executing in-browser or benchmark evidence.",
@@ -925,7 +930,7 @@
         "The atlas currently renders only base-type and interface metadata relationships when both endpoints resolve inside the assembly. IL call edges, PE section strata, matching PDB/SourceLink, runtime traces, and a playable world are not implemented.",
         "The 25 realm assignments are a conservative, source-file-backed first pass. Shared abstractions, contested responsibilities, and compiler-generated types remain unresolved; no type is forced into a nation merely to fill the map.",
         "FSM_API Pages run 48486907551 passed the viewer/core tests, DocFX build, exact assembly extraction, manifest validation, provenance stamping, Jazz Hands tests, and artifact upload. The uploaded Pages artifact was 68,722,279 bytes. No deployment was attempted.",
-        "The latest no-script accessibility version passed Pages run 48487080153 at FSM_API source checkpoint 4da2acd0a60f69d6273542eb01611fa92171bcac. A later evidence-ledger-only commit is undergoing its own Pages check; the visitor experience code is unchanged.",
+        "The latest no-script accessibility version passed Pages run 48487080153 at FSM_API source checkpoint 4da2acd0a60f69d6273542eb01611fa92171bcac. The subsequent documentation-only mythos/evidence clarification is at exact development head cd92d18586a3d701c25ab6fea87145e9f7b34f39; its .NET run 48680643313 and Pages/DocFX run 48680643770 both passed. Neither run authorizes publication or changes the atlas artifact's pinned assembly provenance.",
         "FSM_API .NET run 48487079807 completed successfully at the same source checkpoint: 534/534 tests, zero build warnings/errors, deterministic atlas generation/upload, and DocFX documentation artifact generation all passed.",
         "StoryBuilder destination register commit f72912c882de970a6d85f8a12bc7c4ce35af35f6 passed Pages artifact validation and CiAi repository/progress/AgentOnboarding contract checks in run 48485963514. The newest register refinement is being validated separately.",
         "The live FSM_API branch inventory contains 28 refs rather than exactly development and master. Sith policy evaluation is informationally successful but non-compliant; preserve open PR heads and unpaired refs. No branch was deleted.",
@@ -933,7 +938,7 @@
         "No NuGet publication, merge to master, release, Pages deployment, credential change, PR closure, or branch deletion occurred."
       ],
       "handoff": "FSM_API owns the exact-assembly atlas, metadata extraction, classification evidence, and runtime truth. StoryBuilder owns the four-nation narrative, scene/beat grammar, place identities, visitor journey, continuity, and destination register. The initial atlas is a separate build artifact referenced by semantic IDs; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
-      "checkedRevision": "4da2acd0a60f69d6273542eb01611fa92171bcac"
+      "checkedRevision": "cd92d18586a3d701c25ab6fea87145e9f7b34f39"
     },
     {
       "id": "execution-workbench",
