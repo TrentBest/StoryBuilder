@@ -26,7 +26,8 @@ The implementation and tests have been relocated into `src/StoryBuilder.StoryFor
 ## Current readiness
 
 - **Story Forge relocation:** 100% — source, tests, project/solution/CI ownership are moved and both repositories' relevant CI has passed. This percentage covers the relocation, not the product workflow.
-- **Native workspace authoring:** implemented as a bounded host-neutral command surface and integrated by AnyApp; the native UI supports timeline, character, scene, manuscript, event, passage, publication-outlet, and event-to-passage authoring, with explicit passage draft/save behavior. The native UI does not expose every Story Forge temporal operation.\n- **Story Forge temporal workflow:** WebDemo and opt-in native AnyApp both persist the `SBA1` aggregate. WebDemo browser acceptance verifies archive queries after browser reload and host restart; AnyApp's separate-process probe verifies timeline, temporal event, entity-state fact, certainty, provenance, stable identity, and query restoration. Cross-host persistence is implemented; complete native authoring UI and package-launch integration remain open.
+- **Native workspace authoring:** implemented as a bounded host-neutral command surface and integrated by AnyApp; the native UI supports timeline, character, scene, manuscript, event, passage, publication-outlet, and event-to-passage authoring, with explicit passage draft/save behavior. The native UI does not expose every Story Forge temporal operation.
+- **Story Forge temporal workflow:** WebDemo and opt-in native AnyApp both persist the `SBA1` aggregate. WebDemo browser acceptance verifies archive queries after browser reload and host restart; AnyApp's separate-process probe verifies timeline, temporal event, entity-state fact, certainty, provenance, stable identity, and query restoration. Cross-host persistence is implemented; complete native authoring UI and package-launch integration remain open.
 
 ## Migration safety
 
