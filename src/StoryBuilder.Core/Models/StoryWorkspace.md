@@ -4,7 +4,7 @@
 
 ## Purpose
 
-StoryWorkspace groups the implementation record for an Experience with creator-owned StoryPremise proposals and related fictional records: timelines, characters, canonical places, scenes, claims, events, campaigns, adventures, quests, quest objectives, participant actions, sources, continuity issues, immutable published-book snapshots, and pinned sourcebook attachments. The collections remain distinct so implementation facts do not silently become fictional canon. Timeline definitions are canonical domain records; executable Process Groups are optional runtime projections. Branch timelines must reference a parent already present in the same workspace.
+StoryWorkspace groups the implementation record for an Experience with creator-owned StoryPremise proposals and related fictional records: timelines, characters, organizations and their attributed relationship graph, canonical places, scenes, claims, events, campaigns, adventures, quests, quest objectives, participant actions, sources, continuity issues, immutable published-book snapshots, and pinned sourcebook attachments. The collections remain distinct so implementation facts do not silently become fictional canon. Timeline definitions are canonical domain records; executable Process Groups are optional runtime projections. Branch timelines must reference a parent already present in the same workspace.
 
 ## UML class card
 
@@ -16,7 +16,7 @@ This is an in-memory aggregate, not a database or serialization format. The host
 
 ## Organizations
 
-The workspace stores organized actors as first-class `OrganizationRecord` entries, separate from characters. Events retain `ParticipantIds` for characters and use `OrganizationParticipantIds` for houses, factions, governments, institutions, and other collectives. Historical claims can reference organizations through the generic `RelatedEntityIds` relationship. Organization lifecycle status remains explicit; imported/proposed material is not automatically accepted canon.
+The workspace stores organized actors as first-class `OrganizationRecord` entries, separate from characters. Events retain `ParticipantIds` for characters and use `OrganizationParticipantIds` for houses, factions, governments, institutions, and other collectives. Historical claims can reference organizations through the generic `RelatedEntityIds` relationship. Organization lifecycle status remains explicit; imported/proposed material is not automatically accepted canon. Organization records preserve author-entered founding/active periods and direct source IDs. `OrganizationRelationshipRecord` stores directed, attributed, reviewable edges with source provenance. `ParentOf` and `PredecessorOf` are cycle-checked; the other relationship kinds do not imply hierarchy or automatic game behavior. `SBW1` format 8 persists this graph while readers retain formats 4–7 compatibility.
 
 ## Campaign relationship integrity
 
