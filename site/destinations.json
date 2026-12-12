@@ -433,7 +433,7 @@
       "name": "Economy Exchange / Market Hall",
       "owner": "TrentBest/TheSingularityWorkshop.Economy",
       "narrativeRole": "The Exchange / Market Hall: a source-backed economic institution where visitors inspect fictional currency, canonical simulated-ledger operations, commerce, production, project finance, private credit, and the first deterministic multi-institution market-economy scenario.",
-      "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.Economy/",
+      "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy",
@@ -478,7 +478,8 @@
         "The Observatory is a read-only rendering of CI-generated C# scenario evidence. The scenario models six fictional account roles and seven receipt-linked operations with ledger-derived balances; it does not implement lending, deposit creation, securities, external payments, durable persistence, or real-money settlement.",
         "Exact Economy development head 1f395d6a5fe074d5794d557b3454c6cd2c8e4574 passed .NET build/tests, package creation, and packaged-documentation checks in run 49022796156; its Pages workflow passed evidence generation, deterministic repeat checks, Jekyll, Exchange Hall and credit-desk conformance, provenance stamping, and artifact upload in run 49022796328. The deploy job was skipped; this is not a public deployment.",
         "The Market Economy Scenario is the first bounded deterministic slice: six account roles and seven receipt-linked operations. It currently models one household, one employer, and one merchant; the broader two-household/two-business scenario, physical inventory/production, operating costs, sales/fulfilment, and liability-aware lending remain open under Economy issue #30.",
-        "Dedicated MarketEconomyScenario API and UML/event-flow references are now indexed and linked from the Observatory. The browser instrument remains a read-only renderer of CI-generated C# evidence."
+        "Dedicated MarketEconomyScenario API and UML/event-flow references are now indexed and linked from the Observatory. The browser instrument remains a read-only renderer of CI-generated C# evidence.",
+        "The canonical route is intentionally null until an owner-authorized Pages deployment succeeds and the live destination is independently observed; artifact validation alone is not deployment."
       ],
       "checkedRevision": "1f395d6a5fe074d5794d557b3454c6cd2c8e4574"
     },
