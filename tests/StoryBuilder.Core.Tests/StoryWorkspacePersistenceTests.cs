@@ -763,7 +763,7 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Equal(8, versionEightPayload[4]);
 
         // Remove the format-8 organization relationship count before the unchanged synonym list.
-        var versionSevenPayload = versionEightPayload[..^2 * sizeof(int)]
+        var versionSevenPayload = versionEightPayload[..^(2 * sizeof(int))]
             .Concat(versionEightPayload[^sizeof(int)..]).ToArray();
         versionSevenPayload[4] = 7;
         using var versionSevenInput = new MemoryBinaryStream(versionSevenPayload);
