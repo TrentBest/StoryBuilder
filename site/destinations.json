@@ -432,7 +432,7 @@
       "id": "exchange-market-hall",
       "name": "Economy Exchange / Market Hall",
       "owner": "TrentBest/TheSingularityWorkshop.Economy",
-      "narrativeRole": "The Exchange / Market Hall: a source-backed economic institution where visitors inspect fictional currency, canonical simulated-ledger operations, commerce, production, project finance, private credit, and a deterministic multi-institution market economy.",
+      "narrativeRole": "The Exchange / Market Hall: a source-backed economic institution where visitors inspect fictional currency, canonical simulated-ledger operations, commerce, production, project finance, private credit, and the first deterministic multi-institution market-economy scenario.",
       "canonicalRoute": "https://trentbest.github.io/TheSingularityWorkshop.Economy/",
       "readiness": "unverified",
       "evidence": [
@@ -457,7 +457,15 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tools/MarketEconomyScenario/Program.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/MARKET_ECONOMY_SCENARIO.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48947433069",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48947433273"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/48947433273",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/290b802238a3c0776029892bf5195af477ebbd00",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/1f395d6a5fe074d5794d557b3454c6cd2c8e4574",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/API/MarketEconomyScenario.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/UML/MarketEconomyScenarioUML.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49022796156",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49022796328",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/30",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/37"
       ],
       "handoff": "Economy owns reusable economic semantics, typed fictional value, canonical simulated-cash journal, receipts, commerce, production economics, project-finance records, bounded credit models, and deterministic market-economy event semantics. Experiences own gameplay policy, authorization, legal/jurisdiction rules, and presentation. ConstructorBots owns physical inventory and logistics; Singularity City owns population scheduling and world behavior. StoryBuilder owns shared narrative continuity and destination placement. The Exchange Hall browser instruments render source-derived evidence but do not execute the C# domain or establish runtime integration.",
       "limitations": [
@@ -467,10 +475,12 @@
         "All current financial examples use fictional, process-local simulation state. No live bank, lending, brokerage, payment-provider, durable recovery, or real-money capability is claimed.",
         "The latest development head c0a097c8e48d3e9aa289e17d72d3541724439451 only refreshes generated Sith Policy evidence; the latest functional source revision 30323fe0b5f5b7b3add3e8a0296a9869a8827f08 is the revision validated by the cited .NET and Pages runs.",
         "Sith Policy remains non-compliant because the repository currently has three branches: development, master, and feature/production-capability. PR #29 is still an open draft. Branch reconciliation is owner-controlled; no branch deletion or PR merge is authorized.",
-        "At development revision 9babf986a8b6088add54c2e4208b7e4aed1abbd1, the Market Economy Observatory and C# evidence generator are implemented. Exact-head .NET run 48947433069 and Pages run 48947433273 were pending when this register entry was updated; do not treat either as passed until their conclusions are observed.",
-        "The Observatory is a read-only rendering of CI-generated C# scenario evidence. The scenario models six fictional account roles and seven receipt-linked operations with ledger-derived balances; it does not implement lending, deposit creation, securities, external payments, durable persistence, or real-money settlement."
+        "The Observatory is a read-only rendering of CI-generated C# scenario evidence. The scenario models six fictional account roles and seven receipt-linked operations with ledger-derived balances; it does not implement lending, deposit creation, securities, external payments, durable persistence, or real-money settlement.",
+        "Exact Economy development head 1f395d6a5fe074d5794d557b3454c6cd2c8e4574 passed .NET build/tests, package creation, and packaged-documentation checks in run 49022796156; its Pages workflow passed evidence generation, deterministic repeat checks, Jekyll, Exchange Hall and credit-desk conformance, provenance stamping, and artifact upload in run 49022796328. The deploy job was skipped; this is not a public deployment.",
+        "The Market Economy Scenario is the first bounded deterministic slice: six account roles and seven receipt-linked operations. It currently models one household, one employer, and one merchant; the broader two-household/two-business scenario, physical inventory/production, operating costs, sales/fulfilment, and liability-aware lending remain open under Economy issue #30.",
+        "Dedicated MarketEconomyScenario API and UML/event-flow references are now indexed and linked from the Observatory. The browser instrument remains a read-only renderer of CI-generated C# evidence."
       ],
-      "checkedRevision": "9babf986a8b6088add54c2e4208b7e4aed1abbd1"
+      "checkedRevision": "1f395d6a5fe074d5794d557b3454c6cd2c8e4574"
     },
     {
       "id": "fleet-operations",
