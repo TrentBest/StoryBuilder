@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "a5c9afb33c279d6cd2fca684318ec96373db9989",
+  "checkedRevision": "11991d922a8413bd19af6e91098a90c9eb0caa0a",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -544,7 +544,10 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49014087462",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49013715811",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49014252556",
-        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7658048880"
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7658048880",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49014414127",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49014476219",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7658085314"
       ],
       "limitations": [
         "The Operations Cockpit is a source-backed static teaching experience; its battlefield and decision timeline are illustrative, not live SC2 telemetry.",
@@ -552,7 +555,7 @@
         "Zerg and Protoss are explicit experimental opener modes, not complete race-wide strategies. Random selection currently respects the acceptance gate, whose eligible pool contains Terran only.",
         "The Pages publication workflow remains manual-only. No public deployment or canonical route has been independently verified.",
         "ServerSC2 owns SC2-specific process/session supervision, observer lifecycle, authoritative result and replay evidence; SingularityBot owns bot strategy and action decisions.",
-        "StoryBuilder Sith Policy #1394 remains non-compliant because feature/surps-storybuilder-pages exists alongside development and master; the deployment gate and deploy job were skipped. No branch was changed."
+        "StoryBuilder Sith Policy #1397 remains non-compliant because feature/surps-storybuilder-pages exists alongside development and master; the deployment gate and deploy job were skipped. No branch was changed."
       ],
       "handoff": "Place: Match Strategy Operations Deck. Scene: SingularityBot Operations Cockpit. StoryBuilder owns the destination record, Archive placement, chronology, and return continuity; SingularityBot owns its scene, runtime truth, and technical evidence. ServerSC2 owns the host/session/replay boundary. Navigation does not imply runtime integration."
     },
