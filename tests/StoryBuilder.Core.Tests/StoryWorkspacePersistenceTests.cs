@@ -763,7 +763,7 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Equal(8, versionEightPayload[4]);
 
         // Remove the format-8 organization relationship count before the unchanged synonym list.
-        var versionSevenPayload = versionEightPayload[..^(2 * sizeof(int))]
+        var versionSevenPayload = versionEightPayload[..(versionEightPayload.Length - 2 * sizeof(int))]
             .Concat(versionEightPayload[^sizeof(int)..]).ToArray();
         versionSevenPayload[4] = 7;
         using var versionSevenInput = new MemoryBinaryStream(versionSevenPayload);
@@ -772,7 +772,7 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Empty(versionSevenRestored.Workspace.OrganizationRelationships);
 
         // Remove the format-7 provenance count while retaining the trailing synonym collection.
-        var versionSixPayload = versionSevenPayload[..^2 * sizeof(int)]
+        var versionSixPayload = versionSevenPayload[..(versionSevenPayload.Length - 2 * sizeof(int))]
             .Concat(versionSevenPayload[^sizeof(int)..]).ToArray();
         versionSixPayload[4] = 6;
         using var versionSixInput = new MemoryBinaryStream(versionSixPayload);
@@ -782,7 +782,7 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Empty(versionSixRestored.Workspace.CompositionManifestProvenance);
 
         // Remove the format-6 approval count while retaining the trailing synonym collection.
-        var versionFivePayload = versionSixPayload[..^2 * sizeof(int)]
+        var versionFivePayload = versionSixPayload[..(versionSixPayload.Length - 2 * sizeof(int))]
             .Concat(versionSixPayload[^sizeof(int)..]).ToArray();
         versionFivePayload[4] = 5;
         using var versionFiveInput = new MemoryBinaryStream(versionFivePayload);
