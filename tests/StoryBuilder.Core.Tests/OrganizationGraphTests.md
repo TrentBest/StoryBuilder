@@ -6,7 +6,7 @@ Verifies the organization relationship graph, direct provenance, review status, 
 ## Use cases
 - Preserve authored founding/active period descriptions without coercing them into exact dates.
 - Link organizations with directed, attributed, reviewable relationship records.
-- Distinguish parent hierarchy and predecessor lineage from alliances, rivalries, membership, constituent, client, and institutional affiliation assertions.
+- Distinguish parent hierarchy and predecessor/successor lineage from alliances, rivalries, membership, constituent, client, and institutional affiliation assertions.
 - Reject self-links and missing organization endpoints.
 - Detect cycles in parent and predecessor graphs while allowing other relationship kinds to remain non-hierarchical.
 - Round-trip organization metadata, relationship IDs, source provenance, attribution, and review status through SBW1 format 8.
