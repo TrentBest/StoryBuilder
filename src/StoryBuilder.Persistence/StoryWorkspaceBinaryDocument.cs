@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 7;
+    private const int FormatVersion = 8;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -153,6 +153,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.CampaignSessions, WriteCampaignSession);
         BinaryCodec.WriteList(stream, workspace.PublicationApprovalAttestations, WritePublicationApprovalAttestation);
         BinaryCodec.WriteList(stream, workspace.CompositionManifestProvenance, WriteCompositionManifestProvenance);
+        BinaryCodec.WriteList(stream, workspace.OrganizationRelationships, WriteOrganizationRelationship);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -179,7 +180,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var visualAssets = BinaryCodec.ReadList(stream, ReadVisualAsset);
         var visualAssetReviews = BinaryCodec.ReadList(stream, ReadVisualAssetReview);
         var pageCompositions = BinaryCodec.ReadList(stream, ReadPageComposition);
-        var organizations = BinaryCodec.ReadList(stream, ReadOrganization);
+        var organizations = BinaryCodec.ReadList(stream, item => ReadOrganization(item, formatVersion));
         var publicationOutlets = BinaryCodec.ReadList(stream, ReadPublicationOutlet);
         var inWorldPublicationEditions = BinaryCodec.ReadList(stream, ReadInWorldPublicationEdition);
         var sourcebookAttachments = BinaryCodec.ReadList(stream, ReadSourcebookAttachment);
@@ -192,6 +193,9 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             : [];
         var compositionManifestProvenance = formatVersion >= 7
             ? BinaryCodec.ReadList(stream, ReadCompositionManifestProvenance)
+            : [];
+        var organizationRelationships = formatVersion >= 8
+            ? BinaryCodec.ReadList(stream, ReadOrganizationRelationship)
             : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
@@ -215,6 +219,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in visualAssetReviews) workspace.AddVisualAssetReview(item);
         foreach (var item in pageCompositions) workspace.AddPageComposition(item);
         foreach (var item in organizations) workspace.AddOrganization(item);
+        foreach (var item in organizationRelationships) workspace.AddOrganizationRelationship(item);
         foreach (var item in publicationOutlets) workspace.AddPublicationOutlet(item);
         foreach (var item in inWorldPublicationEditions) workspace.AddInWorldPublicationEdition(item);
         foreach (var item in sourcebookAttachments) workspace.AddSourcebookAttachment(item);
@@ -647,15 +652,57 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteEnum(stream, value.Status);
         BinaryCodec.WriteDateTimeOffset(stream, value.CreatedAtUtc);
         BinaryCodec.WriteDateTimeOffset(stream, value.UpdatedAtUtc);
+        BinaryCodec.WriteString(stream, value.FoundingPeriod);
+        BinaryCodec.WriteString(stream, value.ActivePeriod);
+        BinaryCodec.WriteList(stream, value.SourceIds, static (output, id) => BinaryCodec.WriteGuid(output, id));
     }
 
-    private static OrganizationRecord ReadOrganization(IBinaryStream stream) => new()
+    private static OrganizationRecord ReadOrganization(IBinaryStream stream, int formatVersion)
+    {
+        var organization = new OrganizationRecord
+        {
+            Id = BinaryCodec.ReadGuid(stream),
+            Name = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.Name)),
+            Kind = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.Kind)),
+            Description = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.Description)),
+            Status = BinaryCodec.ReadEnum<CanonStatus>(stream),
+            CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+            UpdatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+        };
+        return formatVersion >= 8
+            ? organization with
+            {
+                FoundingPeriod = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.FoundingPeriod)),
+                ActivePeriod = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.ActivePeriod)),
+                SourceIds = BinaryCodec.ReadList(stream, BinaryCodec.ReadGuid)
+            }
+            : organization;
+    }
+
+    private static void WriteOrganizationRelationship(IBinaryStream stream, OrganizationRelationshipRecord value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.SourceOrganizationId);
+        BinaryCodec.WriteGuid(stream, value.TargetOrganizationId);
+        BinaryCodec.WriteEnum(stream, value.Kind);
+        BinaryCodec.WriteString(stream, value.Attribution);
+        BinaryCodec.WriteString(stream, value.Notes);
+        BinaryCodec.WriteEnum(stream, value.Status);
+        BinaryCodec.WriteList(stream, value.SourceIds, static (output, id) => BinaryCodec.WriteGuid(output, id));
+        BinaryCodec.WriteDateTimeOffset(stream, value.CreatedAtUtc);
+        BinaryCodec.WriteDateTimeOffset(stream, value.UpdatedAtUtc);
+    }
+
+    private static OrganizationRelationshipRecord ReadOrganizationRelationship(IBinaryStream stream) => new()
     {
         Id = BinaryCodec.ReadGuid(stream),
-        Name = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.Name)),
-        Kind = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.Kind)),
-        Description = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRecord.Description)),
+        SourceOrganizationId = BinaryCodec.ReadGuid(stream),
+        TargetOrganizationId = BinaryCodec.ReadGuid(stream),
+        Kind = BinaryCodec.ReadEnum<OrganizationRelationshipKind>(stream),
+        Attribution = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRelationshipRecord.Attribution)),
+        Notes = BinaryCodec.ReadRequiredString(stream, nameof(OrganizationRelationshipRecord.Notes)),
         Status = BinaryCodec.ReadEnum<CanonStatus>(stream),
+        SourceIds = BinaryCodec.ReadList(stream, BinaryCodec.ReadGuid),
         CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
         UpdatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
     };
