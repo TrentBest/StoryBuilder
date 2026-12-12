@@ -39,7 +39,8 @@ public static class StoryWorkspaceValidator
         var visualAssetRevisions = workspace.VisualAssets.SelectMany(item => item.Revisions).Select(item => item.Id).ToHashSet();
         var knownRecords = timelines.Concat(planningPoints).Concat(events).Concat(characters)
             .Concat(scenes).Concat(manuscripts).Concat(publishedEditions).Concat(publicationOutlets).Concat(inWorldPublicationEditions).Concat(sources).Concat(campaigns).Concat(premises)
-            .Concat(claims).Concat(knowledgeRecords).Concat(participantActions).Concat(continuityIssues).Concat(places).Concat(organizations).Concat(visualAssets)
+            .Concat(claims).Concat(knowledgeRecords).Concat(participantActions).Concat(continuityIssues).Concat(places).Concat(organizations)
+            .Concat(workspace.OrganizationRelationships.Select(item => item.Id)).Concat(visualAssets)
             .Concat(adventures).Concat(quests).Concat(workspace.QuestObjectives.Select(x => x.Id)).Concat(campaignSessions)
             .Concat(workspace.VisualAssets.SelectMany(item => item.Revisions).Select(item => item.Id))
             .Concat(workspace.VisualAssetReviews.Select(item => item.Id))
@@ -71,6 +72,7 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.Events, item => item.Id, nameof(StoryEvent));
         DuplicateIds(workspace.Characters, item => item.Id, nameof(CharacterProfile));
         DuplicateIds(workspace.Organizations, item => item.Id, nameof(OrganizationRecord));
+        DuplicateIds(workspace.OrganizationRelationships, item => item.Id, nameof(OrganizationRelationshipRecord));
         DuplicateIds(workspace.Places, item => item.Id, nameof(PlaceRecord));
         DuplicateIds(workspace.Scenes, item => item.Id, nameof(SceneRecord));
         DuplicateIds(workspace.Manuscripts, item => item.Id, nameof(ManuscriptEdition));
@@ -105,6 +107,7 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.Events.Select(item => (item.Id, nameof(StoryEvent))));
         typedIds.AddRange(workspace.Characters.Select(item => (item.Id, nameof(CharacterProfile))));
         typedIds.AddRange(workspace.Organizations.Select(item => (item.Id, nameof(OrganizationRecord))));
+        typedIds.AddRange(workspace.OrganizationRelationships.Select(item => (item.Id, nameof(OrganizationRelationshipRecord))));
         typedIds.AddRange(workspace.Places.Select(item => (item.Id, nameof(PlaceRecord))));
         typedIds.AddRange(workspace.Scenes.Select(item => (item.Id, nameof(SceneRecord))));
         typedIds.AddRange(workspace.Scenes.SelectMany(item => item.Beats).Select(item => (item.Id, nameof(SceneBeat))));
@@ -170,6 +173,66 @@ public static class StoryWorkspaceValidator
             foreach (var relationship in character.Relationships)
                 Missing(nameof(CharacterProfile), character.Id, "related character",
                     relationship.TargetCharacterId, characters);
+        }
+
+        foreach (var organization in workspace.Organizations)
+        {
+            foreach (var sourceId in organization.SourceIds)
+                Missing(nameof(OrganizationRecord), organization.Id, "source", sourceId, sources);
+            if (organization.SourceIds.Distinct().Count() != organization.SourceIds.Count)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRecord), organization.Id, "duplicate source reference",
+                    organization.Id, $"Organization '{organization.Id}' contains duplicate source references."));
+        }
+
+        foreach (var relationship in workspace.OrganizationRelationships)
+        {
+            Missing(nameof(OrganizationRelationshipRecord), relationship.Id, "source organization",
+                relationship.SourceOrganizationId, organizations);
+            Missing(nameof(OrganizationRelationshipRecord), relationship.Id, "target organization",
+                relationship.TargetOrganizationId, organizations);
+            if (relationship.SourceOrganizationId == relationship.TargetOrganizationId)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRelationshipRecord), relationship.Id, "self relationship",
+                    relationship.SourceOrganizationId, "An organization relationship cannot target its own source organization."));
+            foreach (var sourceId in relationship.SourceIds)
+                Missing(nameof(OrganizationRelationshipRecord), relationship.Id, "source", sourceId, sources);
+            if (relationship.SourceIds.Distinct().Count() != relationship.SourceIds.Count)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRelationshipRecord), relationship.Id, "duplicate source reference",
+                    relationship.Id, $"Organization relationship '{relationship.Id}' contains duplicate source references."));
+            if (string.IsNullOrWhiteSpace(relationship.Attribution))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRelationshipRecord), relationship.Id, "attribution",
+                    relationship.Id, $"Organization relationship '{relationship.Id}' must preserve attribution."));
+        }
+
+        // Parent and predecessor edges are directed assertions and must remain acyclic.
+        foreach (var acyclicKind in new[] { OrganizationRelationshipKind.ParentOf, OrganizationRelationshipKind.PredecessorOf })
+        {
+            var edges = workspace.OrganizationRelationships.Where(item => item.Kind == acyclicKind).ToArray();
+            var visited = new HashSet<Guid>();
+            var active = new HashSet<Guid>();
+            bool Visit(Guid current)
+            {
+                if (active.Contains(current))
+                    return true;
+                if (!visited.Add(current))
+                    return false;
+                active.Add(current);
+                foreach (var edge in edges.Where(item => item.SourceOrganizationId == current))
+                {
+                    if (Visit(edge.TargetOrganizationId))
+                    {
+                        issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRelationshipRecord), edge.Id,
+                            $"{acyclicKind} cycle", edge.TargetOrganizationId,
+                            $"Organization {acyclicKind} relationships contain a directed cycle."));
+                        return true;
+                    }
+                }
+                active.Remove(current);
+                return false;
+            }
+
+            foreach (var organizationId in organizations)
+                if (Visit(organizationId))
+                    break;
         }
 
         foreach (var storyEvent in workspace.Events)
