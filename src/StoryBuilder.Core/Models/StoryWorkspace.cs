@@ -868,6 +868,7 @@ public sealed class StoryWorkspace
         ObserverKnowledgeRecord observerRecord => observerRecord.Id,
         CharacterProfile character => character.Id,
         OrganizationRecord organization => organization.Id,
+        OrganizationRelationshipRecord relationship => relationship.Id,
         SceneRecord scene => scene.Id,
         PageComposition composition => composition.Id,
         ParticipantAction action => action.Id,
