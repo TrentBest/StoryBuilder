@@ -8,14 +8,18 @@ Represents an organized actor in a story world: a house, faction, government, in
 - Name, descriptive kind, and description.
 - Draft/proposed/accepted/rejected/deprecated status through `CanonStatus`.
 - Creation and update timestamps.
+- Author-entered founding and active-period descriptions (stored as authored text, not guessed dates).
+- Direct `SourceIds` provenance links.
 
 ## Relationships
 `StoryEvent.OrganizationParticipantIds` references organizations independently from `StoryEvent.ParticipantIds`, which continues to reference characters. Historical claims can reference an organization through `RelatedEntityIds`.
 
+`OrganizationRelationshipRecord` connects two organizations with a directed `OrganizationRelationshipKind`, attribution, notes, review status, and direct source references. `ParentOf` means source is parent and target is child; `PredecessorOf` expresses predecessor-to-successor direction. Parent and predecessor graphs are cycle-checked. Other relation kinds include alliance, rivalry, membership, constituent, client, and institutional affiliation; they are not treated as hierarchy.
+
 ## Authoring and persistence
-`StoryBuilderSession.CreateOrganization` and `UpdateOrganization` maintain the vocabulary index. The current `SBW1` writer format 7 serializes organization records and event organization participation; the supported reader window is formats 4–7. The precise introduction version of these fields is not established in this note.
+`StoryBuilderSession.CreateOrganization` and `UpdateOrganization` maintain the vocabulary index. `CreateOrganizationRelationship` and `UpdateOrganizationRelationship` author attributed graph edges. `SBW1` writer format 8 persists organization period/source metadata and the relationship graph; readers accept formats 4–8, with older records restoring empty new fields.
 
 
 ## Current domain boundary
 
-The first-class record does not yet model organization-to-organization relationships, parent/suborganization hierarchy, founding or active periods, or direct source references. Those remain open in [StoryBuilder issue #13](https://github.com/TrentBest/StoryBuilder/issues/13); event participation and claim related-entity references do not substitute for a typed organization relationship graph.
+The Core graph and binary persistence are implemented. The WebDemo still needs relationship authoring/inspection UI. raWWar owns the meaning and canon of faction relationships; StoryBuilder preserves only the attributed, reviewable domain assertions.
