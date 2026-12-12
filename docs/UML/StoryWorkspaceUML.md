@@ -16,6 +16,7 @@ class StoryWorkspace {
   +IReadOnlyList~PlaceRecord~ Places
   +IReadOnlyList~CharacterProfile~ Characters
   +IReadOnlyList~OrganizationRecord~ Organizations
+  +IReadOnlyList~OrganizationRelationshipRecord~ OrganizationRelationships
   +IReadOnlyList~SceneRecord~ Scenes
   +IReadOnlyList~HistoricalClaim~ HistoricalClaims
   +IReadOnlyList~StoryEvent~ Events
@@ -35,6 +36,8 @@ class StoryWorkspace {
   +AddCharacter(character)
   +AddOrganization(organization)
   +ReplaceOrganization(organization)
+  +AddOrganizationRelationship(relationship)
+  +ReplaceOrganizationRelationship(relationship)
   +ReplaceCharacter(character)
   +AddScene(scene)
   +ReplaceScene(scene)
@@ -65,6 +68,10 @@ PublishedBookEdition --> ManuscriptEdition : source manuscript
 PublishedBookEdition --> PublishedBookEdition : corrected from
 StoryWorkspace o-- CharacterProfile
 StoryWorkspace o-- OrganizationRecord
+StoryWorkspace o-- OrganizationRelationshipRecord
+OrganizationRecord --> SourceRecord : SourceIds
+OrganizationRelationshipRecord --> OrganizationRecord : SourceOrganizationId / TargetOrganizationId
+OrganizationRelationshipRecord --> SourceRecord : SourceIds
 StoryWorkspace o-- SceneRecord
 StoryWorkspace o-- HistoricalClaim
 StoryWorkspace o-- StoryEvent
@@ -92,4 +99,4 @@ TimelineDefinition "0..1" --> "0..*" TimelineDefinition : branch lineage
 
 ## Use case
 
-The host creates one workspace for an Experience, captures StoryPremise proposals through the Narrator, and registers timeline definitions before executing them through an optional runtime adapter. A branch must point to a parent already registered in that workspace. The host then adds fictional and campaign records without mixing them with the Experience's implementation record. Campaigns can pin exact sourcebook editions, group adventures, and organize quests into ordered objectives. These are preparation structures, not a forced plot path; objectives may be pursued in any order and participant choices remain independent records. The workspace exposes read-only collection views; storage and UI remain host or adapter responsibilities. Published editions are append-only snapshots with content hashes and correction lineage, separate from mutable manuscript drafts.
+The host creates one workspace for an Experience, captures StoryPremise proposals through the Narrator, and registers timeline definitions before executing them through an optional runtime adapter. A branch must point to a parent already registered in that workspace. The host then adds fictional and campaign records without mixing them with the Experience's implementation record. Campaigns can pin exact sourcebook editions, group adventures, and organize quests into ordered objectives. These are preparation structures, not a forced plot path; objectives may be pursued in any order and participant choices remain independent records. The workspace exposes read-only collection views; storage and UI remain host or adapter responsibilities. Organizations retain authored period descriptions and direct sources; directed organization relationships preserve kind, attribution, notes, review status, and provenance. ParentOf and PredecessorOf edges are cycle-checked. Published editions are append-only snapshots with content hashes and correction lineage, separate from mutable manuscript drafts.
