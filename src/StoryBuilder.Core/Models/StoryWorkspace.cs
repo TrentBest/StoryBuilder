@@ -73,6 +73,44 @@ public sealed record OrganizationRecord
     public CanonStatus Status { get; init; } = CanonStatus.Draft;
     public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
     public DateTimeOffset UpdatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
+    /// <summary>Author-entered founding period; deliberately not parsed into a false-precision date.</summary>
+    public string FoundingPeriod { get; init; } = string.Empty;
+    /// <summary>Author-entered active period or interval description.</summary>
+    public string ActivePeriod { get; init; } = string.Empty;
+    /// <summary>Direct provenance for this organization's identity and history.</summary>
+    public List<Guid> SourceIds { get; init; } = [];
+}
+
+/// <summary>How two organizations are related. Edges are directed from source to target.</summary>
+public enum OrganizationRelationshipKind
+{
+    ParentOf,
+    AlliedWith,
+    RivalOf,
+    PredecessorOf,
+    MemberOf,
+    ConstituentOf,
+    ClientOf,
+    InstitutionallyAffiliatedWith,
+    Other
+}
+
+/// <summary>
+/// An attributed, reviewable assertion connecting two organizations.
+/// ParentOf means SourceOrganizationId is the parent and TargetOrganizationId is its child.
+/// </summary>
+public sealed record OrganizationRelationshipRecord
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public Guid SourceOrganizationId { get; init; }
+    public Guid TargetOrganizationId { get; init; }
+    public OrganizationRelationshipKind Kind { get; init; } = OrganizationRelationshipKind.Other;
+    public string Attribution { get; init; } = "Author";
+    public string Notes { get; init; } = string.Empty;
+    public CanonStatus Status { get; init; } = CanonStatus.Proposed;
+    public List<Guid> SourceIds { get; init; } = [];
+    public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset UpdatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
 }
 
 /// <summary>A continuing narrative context in which participants make consequential choices.</summary>
@@ -181,6 +219,7 @@ public sealed class StoryWorkspace
     private readonly List<StoryPremise> _premises = [];
     private readonly List<CharacterProfile> _characters = [];
     private readonly List<OrganizationRecord> _organizations = [];
+    private readonly List<OrganizationRelationshipRecord> _organizationRelationships = [];
     private readonly List<PlaceRecord> _places = [];
     private readonly List<SceneRecord> _scenes = [];
     private readonly List<HistoricalClaim> _historicalClaims = [];
@@ -215,6 +254,7 @@ public sealed class StoryWorkspace
     public IReadOnlyList<StoryPremise> Premises => _premises.AsReadOnly();
     public IReadOnlyList<CharacterProfile> Characters => _characters.AsReadOnly();
     public IReadOnlyList<OrganizationRecord> Organizations => _organizations.AsReadOnly();
+    public IReadOnlyList<OrganizationRelationshipRecord> OrganizationRelationships => _organizationRelationships.AsReadOnly();
     public IReadOnlyList<PlaceRecord> Places => _places.AsReadOnly();
     public IReadOnlyList<SceneRecord> Scenes => _scenes.AsReadOnly();
     public IReadOnlyList<HistoricalClaim> HistoricalClaims => _historicalClaims.AsReadOnly();
@@ -443,6 +483,31 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(organization);
         ReplaceById(_organizations, organization.Id, organization, nameof(organization));
+    }
+
+    public void AddOrganizationRelationship(OrganizationRelationshipRecord relationship)
+    {
+        ArgumentNullException.ThrowIfNull(relationship);
+        EnsureUnique(_organizationRelationships.Select(x => x.Id), relationship.Id, nameof(relationship));
+        if (!_organizations.Any(item => item.Id == relationship.SourceOrganizationId))
+            throw new KeyNotFoundException($"Source organization '{relationship.SourceOrganizationId}' does not exist in this workspace.");
+        if (!_organizations.Any(item => item.Id == relationship.TargetOrganizationId))
+            throw new KeyNotFoundException($"Target organization '{relationship.TargetOrganizationId}' does not exist in this workspace.");
+        if (relationship.SourceOrganizationId == relationship.TargetOrganizationId)
+            throw new InvalidOperationException("An organization cannot have a relationship to itself.");
+        _organizationRelationships.Add(relationship);
+    }
+
+    public void ReplaceOrganizationRelationship(OrganizationRelationshipRecord relationship)
+    {
+        ArgumentNullException.ThrowIfNull(relationship);
+        if (!_organizations.Any(item => item.Id == relationship.SourceOrganizationId))
+            throw new KeyNotFoundException($"Source organization '{relationship.SourceOrganizationId}' does not exist in this workspace.");
+        if (!_organizations.Any(item => item.Id == relationship.TargetOrganizationId))
+            throw new KeyNotFoundException($"Target organization '{relationship.TargetOrganizationId}' does not exist in this workspace.");
+        if (relationship.SourceOrganizationId == relationship.TargetOrganizationId)
+            throw new InvalidOperationException("An organization cannot have a relationship to itself.");
+        ReplaceById(_organizationRelationships, relationship.Id, relationship, nameof(relationship));
     }
 
     public void AddPlace(PlaceRecord place)
