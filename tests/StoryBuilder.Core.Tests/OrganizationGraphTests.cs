@@ -29,6 +29,9 @@ public sealed class OrganizationGraphTests
             house.Id, empire.Id, OrganizationRelationshipKind.AlliedWith,
             "Author", "An attributed relationship may have a different direction and status.");
         session.UpdateOrganizationRelationship(alliance with { Status = CanonStatus.Accepted });
+        var succession = session.CreateOrganizationRelationship(
+            house.Id, empire.Id, OrganizationRelationshipKind.SuccessorOf,
+            "Imperial archive", "A successor edge is stored in its authored direction.", [source.Id]);
 
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
@@ -51,6 +54,9 @@ public sealed class OrganizationGraphTests
         Assert.Equal(source.Id, Assert.Single(restoredParentage.SourceIds));
         var restoredAlliance = Assert.Single(restored.Workspace.OrganizationRelationships.Where(item => item.Id == alliance.Id));
         Assert.Equal(CanonStatus.Accepted, restoredAlliance.Status);
+        var restoredSuccession = Assert.Single(restored.Workspace.OrganizationRelationships.Where(item => item.Id == succession.Id));
+        Assert.Equal(OrganizationRelationshipKind.SuccessorOf, restoredSuccession.Kind);
+        Assert.Equal(source.Id, Assert.Single(restoredSuccession.SourceIds));
         Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
     }
 
@@ -82,14 +88,14 @@ public sealed class OrganizationGraphTests
         });
         workspace.AddOrganizationRelationship(new OrganizationRelationshipRecord
         {
-            SourceOrganizationId = second.Id,
-            TargetOrganizationId = first.Id,
-            Kind = OrganizationRelationshipKind.PredecessorOf
+            SourceOrganizationId = first.Id,
+            TargetOrganizationId = second.Id,
+            Kind = OrganizationRelationshipKind.SuccessorOf
         });
 
         var issues = StoryWorkspaceValidator.Validate(workspace);
         Assert.Contains(issues, issue => issue.Relationship == "ParentOf cycle");
-        Assert.Contains(issues, issue => issue.Relationship == "PredecessorOf cycle");
+        Assert.Contains(issues, issue => issue.Relationship == "PredecessorOf/SuccessorOf cycle");
     }
 
     [Fact]
