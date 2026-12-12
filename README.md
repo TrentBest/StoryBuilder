@@ -34,7 +34,7 @@ StoryBuilder also needs to understand how words are used across the story domain
 The .NET 10 domain core includes:
 
 - **Casting:** create, select, revise, and add/remove character traits from editable drafts; record stable-ID relationships between characters.
-- **Organizations:** author houses, factions, governments, and institutions as distinct records; attach direct source provenance and authored founding/active periods; connect them through attributed, reviewable typed relationships. Parent and predecessor graphs are cycle-checked. The Core API and SBW1 persistence are implemented; WebDemo graph authoring is the next UI slice.
+- **Organizations:** author houses, factions, governments, and institutions as distinct records; attach direct source provenance and authored founding/active periods; connect them through attributed, reviewable typed relationships. Parent and predecessor graphs are cycle-checked. The Core API, SBW1 persistence, and WebDemo relationship authoring/inspection are implemented.
 - **Places:** create canonical place records, optionally nest places under parent places, and assign scenes to place IDs without losing free-form location notes.
 - **The Stage:** capture ordered action, reaction, dialogue, and pose beats; reorder them, edit one narration block per beat, and accept a manuscript passage with exact beat/event provenance.
 - **Vocabulary:** index character and scene words, record explicit synonyms, and refresh counts when an author edits a record.
