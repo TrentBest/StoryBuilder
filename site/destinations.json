@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "49a30acd95412720aacb7800211bf449e13284db",
+  "checkedRevision": "98a5d49079980eb6d0968d021d38a010bbe2da65",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -363,14 +363,21 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764672",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764616",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/47937764591",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/61",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/df2202c8c2781befd32ad50e2bcbd5847a323880",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079813",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079787",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079838",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028080487",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/51",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24"
       ],
       "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation",
       "limitations": [
-        "The interactive captured-trace inspector and Pages artifact passed exact-head validation at 0ccb2114f687641e141c54517ccf8f0fef735ef3; the deploy job was skipped, so no current public deployment is claimed.",
+        "The interactive captured-trace inspector and Pages artifact passed exact-head validation at the earlier site source; deployment was skipped, so no current public deployment is claimed.",
         "The browser inspector projects captured .NET trace data; it is not live browser composition, a first-person 3D scene, or a RuntimeExperienceRegistry browser simulation.",
-        "The RuntimeAssembly-to-FSM_Execution adapter remains unimplemented. Renderer/Visualize 3D integration remains a future seam.",
-        "Sith Policy correctly fails closed because fix/markdown-footer-validation remains alongside development and master; cleanup and superseded PR #56 remain owner-controlled."
+        "Repository's portable REST adapter now reserves a fully validated transitive closure through FSM_COS ResolveOrAssignMany in one durable compare-and-swap snapshot. Exact Repository Build/Test, Package, CiAi, and Pages artifact workflows passed at df2202c; late cancellation can leave a complete unused slot batch, but not a partial prefix or published partial catalog.",
+        "The public FSM_COS package still exposes the numeric RuntimeManifest compatibility surface; direct portable Experience-manifest entry point, RuntimeAssembly-to-FSM_Execution adapter, first-person 3D, and Renderer/Visualize integration remain unimplemented. Sith branch cleanup is owner-controlled."
       ]
     },
     {
@@ -727,14 +734,17 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228991",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228993",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/ce5f22962801b0dafd9fd80268c40c998d282dc9",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/docs/PROVIDER_RESOLUTION_CONTRACT.md"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/docs/PROVIDER_RESOLUTION_CONTRACT.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/86749f5db6df9dfef689cba7dee97e028831ba09",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/49028278588",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/49028278582",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/49028278606"
       ],
       "limitations": [
-        "Prior source candidate cfd0f8928c22bb92bbeb2c74e8db696e719d2aea passed exact-head Pack/Build #48452229080 and CiAi #48452228991. Current development head ce5f22962801b0dafd9fd80268c40c998d282dc9 is a documentation-only correction to provider-resolution guidance; exact-head validation for that follow-up has not yet been observed. Sith Policy #48452228993 fails closed because extra branches remain.",
-        "The latest Capability Hangar artifact #47987835847 was validated at source 93e7d631d861225042d900b625b3cf71a5a8d459. The current branch head has not been repackaged by Pages.",
+        "The latest Capability Hangar artifact #47987835847 was validated at older source 93e7d631d861225042d900b625b3cf71a5a8d459. Current source has not been repackaged by Pages; exact-head Pack/Build passed at 86749f5, while its CiAi observation was still running at this register update.",
         "The browser hangar is a static teaching instrument; it does not execute a MicroBundle lifecycle, fetch Repository artifacts, or compose a runtime.",
         "Numeric Domain runtime IDs remain an explicit compatibility/runtime-local surface. They are not portable ontology identity, repository storage handles, or serialized platform slots.",
-        "No package publication, merge, branch deletion, Pages deployment, or public-route verification has been performed."
+        "Sith Policy remains fail-closed because extra branches remain. No package publication, merge, branch deletion, Pages deployment, or public-route verification has been performed."
       ],
       "handoff": "MicroBundleDomain owns neutral capability contracts, portable ontology identity, exact-version dependency declarations, descriptions, provider declarations, and lifecycle participation. MicroBundleRepository owns immutable artifact bytes and private storage mapping. FSM_COS resolves portable references into platform-local slots, verifies exact versions/digests, and owns dependency closure and composition. FSM_Execution owns execution. StoryBuilder owns shared narrative continuity, destination identity, and visitor navigation."
     },
@@ -760,16 +770,20 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618793",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618787",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470619222",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618864"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618864",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/df2202c8c2781befd32ad50e2bcbd5847a323880",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/b93a5ac5ad1ddea1e435cbb4e17bc535b6a250bb",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079813",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079787",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079838",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028080487",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24"
       ],
       "limitations": [
-        "Exact-head Build/Test #48470618887, Package #48470618793, CiAi observation #48470618787, and Pages artifact/manifest validation #48470619222 passed at e6f15d2fdc06546b0c1a9f0e52a47467a45f4eec. Pages deployment was skipped; canonicalRoute remains null and no public destination is claimed.",
-        "Local Experience artifact bytes are immutable and SHA-256-addressed. The catalog pointer is stored separately; updates are serialized last-writer-wins with a bounded exclusive lock, and readers handle concurrent unpublish as absent. The IExperienceCatalog contract has no compare-and-swap parameter; cross-process transactional conflict resolution is not claimed.",
-        "The Artifact Exchange proof scene explains local provider guarantees and links directly to docs/LOCAL_EXPERIENCE_PROVIDERS.md. The scene is a static, source-backed teaching instrument, not a live repository console.",
-        "The portable REST catalog requires SHA-256 pins for every root and transitive dependency, verifies the returned artifact and materialized identity, and validates descriptor/runtime dependency projections before persistent slot allocation. Missing or conflicting revisions fail closed; digestless exact-version resolution is not enabled.",
-        "Live Azure execution and end-to-end host activation remain open.",
-        "Sith Policy #48470618864 fails closed because additional branches remain beyond master and development. Branch cleanup is owner-controlled; no branch or PR was deleted or closed.",
-        "No package publication, Pages deployment, branch deletion, or master modification has been performed."
+        "The portable REST catalog requires SHA-256 pins for every root and transitive dependency, verifies returned artifact bytes and materialized identity, and validates portable, descriptor, and runtime dependency projections before durable slot reservation. The complete ontology set is now reserved in one FSM_COS batch compare-and-swap write.",
+        "Exact-head Build/Test #49028079813, Package #49028079787, CiAi #49028079838, and Pages artifact #49028080487 passed at df2202c. Pages deployment was skipped; no public deployment or host activation is claimed.",
+        "Cancellation after the atomic slot write but before in-memory catalog publication may leave a complete stable slot batch unused; no partial prefix or partial catalog generation is published. This is not an atomic preload-plus-host-activation transaction.",
+        "Digestless exact-version resolution, direct portable Experience-manifest entrypoint, live Azure execution, and end-to-end host activation remain open. Sith Policy fails closed because additional branches remain beyond master and development; branch cleanup is owner-controlled."
       ],
       "handoff": "MicroBundleRepository owns immutable artifact bytes, portable revision identity, digest verification, repository-private storage mapping, Experience artifact storage, publication pointers, and the Local cache-repair boundary. MicroBundleDomain owns capability contracts and portable ontology/dependency value shapes. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its output contract is defined; no integration is claimed. FSM_COS owns dependency closure, platform-local slot mapping, composition, and arbitration; FSM_Execution owns workflow execution. StoryBuilder owns shared narrative continuity and visitor coordination."
     },
