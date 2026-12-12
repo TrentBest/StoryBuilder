@@ -5,6 +5,10 @@ classDiagram
     class StoryBuilderSession {
         +Workspace
         +CreateTimeline(name, description, parentTimelineId) TimelineDefinition
+        +CreateOrganization(name, kind, description) OrganizationRecord
+        +UpdateOrganization(organization) OrganizationRecord
+        +CreateOrganizationRelationship(sourceId, targetId, kind, attribution, notes, sourceIds) OrganizationRelationshipRecord
+        +UpdateOrganizationRelationship(relationship) OrganizationRelationshipRecord
         +CreatePlanningPoint(timelineId, label, placement, intent) TimelinePlanningPoint
         +CreateTimelineEvent(timelineId, title, summary, placement) StoryEvent
         +UpdateTimelineEvent(event) StoryEvent
@@ -37,8 +41,13 @@ classDiagram
     class SceneBeat
     class TimelinePlanningPoint
     class PublishedBookEdition
+    class OrganizationRecord
+    class OrganizationRelationshipRecord
     class StoryEvent
     StoryBuilderSession --> StoryWorkspace : owns canonical records
+    StoryBuilderSession ..> OrganizationRecord : creates and updates organizations
+    StoryBuilderSession ..> OrganizationRelationshipRecord : authors attributed relationship assertions
+    OrganizationRelationshipRecord --> OrganizationRecord : directed endpoints
     StoryBuilderSession ..> AdventureRecord : creates and updates campaign structure
     StoryBuilderSession ..> QuestRecord : creates and updates playable intent
     StoryBuilderSession ..> QuestObjectiveRecord : creates and updates objective handles
@@ -57,4 +66,5 @@ classDiagram
 - Edit cause/consequence edges reciprocally and inspect cycles without silent repairs.
 - Explore provisional alternatives without promoting them automatically to story canon.
 - Freeze a manuscript publication and link corrected editions without rewriting prior output.
+- Author organizations and their directed, attributed, reviewable relationships with direct source provenance.
 - Notify living views when records change.
