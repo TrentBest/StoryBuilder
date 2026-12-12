@@ -31,11 +31,12 @@ public sealed class OrganizationAuthoringTests
     }
 
     [Fact]
-    public void SourceDefinedHousesRemainDistinctFromCharacterParticipantsAndPersistTogether()
+    public void AllThirteenNamedHousesRemainDistinctFromCharacterParticipantsAndPersistTogether()
     {
         var session = new StoryBuilderSession("Source-defined organizations");
         var names = new[]
         {
+            "House Veyr",
             "House Cael",
             "House Oris",
             "House Sere",
@@ -52,7 +53,7 @@ public sealed class OrganizationAuthoringTests
 
         var organizations = names.Select((name, index) =>
         {
-            var organization = session.CreateOrganization(name, "House", "Source-defined raWWar faction.");
+            var organization = session.CreateOrganization(name, "House", "Named raWWar faction; details remain subject to source review.");
             return session.UpdateOrganization(organization with
             {
                 Status = index % 2 == 0 ? CanonStatus.Proposed : CanonStatus.Accepted
