@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "5020c7bc9048d91d9f2587cceeda82ec14eb68f3",
+  "checkedRevision": "b0b9e44491dad646ed41265b8c15a8806b2189fc",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -533,7 +533,10 @@
         "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657681127",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49011997394",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49011997353",
-        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657786605"
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657786605",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49012593210",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49012593194",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657820455"
       ],
       "limitations": [
         "The Operations Cockpit is a source-backed static teaching experience; its battlefield and decision timeline are illustrative, not live SC2 telemetry.",
