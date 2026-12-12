@@ -660,10 +660,12 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/cfd0f8928c22bb92bbeb2c74e8db696e719d2aea",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452229080",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228991",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228993"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228993",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/ce5f22962801b0dafd9fd80268c40c998d282dc9",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/docs/PROVIDER_RESOLUTION_CONTRACT.md"
       ],
       "limitations": [
-        "Exact-head Pack/Build #48452229080 and CiAi Development Evidence #48452228991 passed at cfd0f8928c22bb92bbeb2c74e8db696e719d2aea. Sith Policy #48452228993 fails closed because extra branches remain.",
+        "Prior source candidate cfd0f8928c22bb92bbeb2c74e8db696e719d2aea passed exact-head Pack/Build #48452229080 and CiAi #48452228991. Current development head ce5f22962801b0dafd9fd80268c40c998d282dc9 is a documentation-only correction to provider-resolution guidance; exact-head validation for that follow-up has not yet been observed. Sith Policy #48452228993 fails closed because extra branches remain.",
         "The latest Capability Hangar artifact #47987835847 was validated at source 93e7d631d861225042d900b625b3cf71a5a8d459. The current branch head has not been repackaged by Pages.",
         "The browser hangar is a static teaching instrument; it does not execute a MicroBundle lifecycle, fetch Repository artifacts, or compose a runtime.",
         "Numeric Domain runtime IDs remain an explicit compatibility/runtime-local surface. They are not portable ontology identity, repository storage handles, or serialized platform slots.",
