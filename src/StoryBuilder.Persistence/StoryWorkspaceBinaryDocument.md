@@ -8,9 +8,9 @@ StoryWorkspaceBinaryDocument defines the single current StoryBuilder workspace b
 
 ## Current development contract
 
-The payload begins with the four-byte `SBW1` marker followed by schema version `7`. Version 5 added author-accepted narration snapshots to manuscript sections, including accepted text, request/scene identity, author and provider/model attribution, source-beat text ranges, and event claims. Version 6 appends an ordered collection of immutable publication approval attestations bound to published edition and publication snapshot identities/digests. Version 7 appends durable composition-manifest provenance: manuscript identity, exact source path, Git blob SHA-1, and the source-ID-to-section-ID map.
+The payload begins with the four-byte `SBW1` marker followed by schema version `8`. Version 5 added author-accepted narration snapshots to manuscript sections, including accepted text, request/scene identity, author and provider/model attribution, source-beat text ranges, and event claims. Version 6 appends an ordered collection of immutable publication approval attestations bound to published edition and publication snapshot identities/digests. Version 7 appends durable composition-manifest provenance: manuscript identity, exact source path, Git blob SHA-1, and the source-ID-to-section-ID map. Version 8 appends organization founding/active-period descriptions and direct source references to each organization, followed by attributed organization relationship records with directed endpoints, kind, review status, and provenance.
 
-The writer emits version 7. The reader accepts versions 4, 5, 6, and 7. Version-4/5 workspaces restore with an empty publication-approval collection; version-4/5/6 workspaces restore with no composition-manifest provenance. Version-4 manuscript sections also restore with no narration-acceptance history. The version-6 approval collection remains in place, and the version-7 provenance collection is appended after it, leaving the prior bodies unchanged. When the workspace model changes, update the writer, reader, fixtures, tests, and every in-repository consumer together.
+The writer emits version 8. The reader accepts versions 4, 5, 6, 7, and 8. Version-4/5 workspaces restore with an empty publication-approval collection; version-4/5/6 workspaces restore with no composition-manifest provenance. Version-4 manuscript sections also restore with no narration-acceptance history. The version-6 approval collection and version-7 provenance collection remain in place; the version-8 organization graph is appended after them, leaving prior bodies unchanged. When the workspace model changes, update the writer, reader, fixtures, tests, and every in-repository consumer together.
 
 This is an internal persistence contract, not a released interchange format. A future public release can establish its own compatibility policy based on actual published data and consumers.
 
@@ -23,17 +23,17 @@ The current document includes:
 - legacy import source text retained as part of the current workspace model;
 - immutable published book editions;
 - visual assets, append-only reviews, page compositions, discovery settings, and exact selected visual revision IDs;
-- organizations and organization participants on events;
+- organizations, their founding/active-period descriptions and direct sources, typed attributed organization relationships, and organization participants on events;
 - stable publication outlets and immutable in-world publication editions, including provenance and correction lineage;
 - campaign sourcebook edition pins, adventures, quests, ordered quest objectives, and campaign sessions with lifecycle timestamps;
 - explicit vocabulary synonym mappings.
 
 ## Restore behavior
 
-Records are restored in dependency order so references can be validated: timelines before planning points and timeline-assigned events; manuscripts before published editions; assets before reviews and page compositions; organizations before event organization references are validated; publication outlets before in-world editions; and campaigns before their attached sourcebooks, adventures, quests, objectives, and sessions. Published editions and in-world editions preserve append-only correction lineage.
+Records are restored in dependency order so references can be validated: timelines before planning points and timeline-assigned events; manuscripts before published editions; assets before reviews and page compositions; organizations before their relationship graph and event organization references are validated; publication outlets before in-world editions; and campaigns before their attached sourcebooks, adventures, quests, objectives, and sessions. Published editions and in-world editions preserve append-only correction lineage.
 
 Strings and collection sizes are bounded; enum values, booleans, UTF-8, cross-record references, content hashes, and end-of-payload are validated. Runtime FSM handles and UI state are not serialized.
 
 ## Verification
 
-Persistence coverage is in `tests/StoryBuilder.Core.Tests/StoryWorkspacePersistenceTests.cs`. In-world publication coverage is in `tests/StoryBuilder.Core.Tests/InWorldPublicationEditionTests.cs` and `tests/StoryBuilder.Core.Tests/VesperReachAuthoredWorkspaceTests.cs`.
+Organization graph coverage is in `tests/StoryBuilder.Core.Tests/OrganizationGraphTests.cs`. Persistence coverage is in `tests/StoryBuilder.Core.Tests/StoryWorkspacePersistenceTests.cs`. In-world publication coverage is in `tests/StoryBuilder.Core.Tests/InWorldPublicationEditionTests.cs` and `tests/StoryBuilder.Core.Tests/VesperReachAuthoredWorkspaceTests.cs`.
