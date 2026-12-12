@@ -762,16 +762,18 @@ public sealed class StoryWorkspacePersistenceTests
         var versionEightPayload = output.ToArray();
         Assert.Equal(8, versionEightPayload[4]);
 
-        // Format 8 appends the organization relationship collection after the format-7 body.
-        var versionSevenPayload = versionEightPayload[..^sizeof(int)];
+        // Remove the format-8 organization relationship count before the unchanged synonym list.
+        var versionSevenPayload = versionEightPayload[..^2 * sizeof(int)]
+            .Concat(versionEightPayload[^sizeof(int)..]).ToArray();
         versionSevenPayload[4] = 7;
         using var versionSevenInput = new MemoryBinaryStream(versionSevenPayload);
         var versionSevenRestored = new StoryWorkspaceBinaryDocument();
         versionSevenRestored.Unpack(versionSevenInput);
         Assert.Empty(versionSevenRestored.Workspace.OrganizationRelationships);
 
-        // Format 7 appends composition-manifest provenance after the format-6 body.
-        var versionSixPayload = versionSevenPayload[..^sizeof(int)];
+        // Remove the format-7 provenance count while retaining the trailing synonym collection.
+        var versionSixPayload = versionSevenPayload[..^2 * sizeof(int)]
+            .Concat(versionSevenPayload[^sizeof(int)..]).ToArray();
         versionSixPayload[4] = 6;
         using var versionSixInput = new MemoryBinaryStream(versionSixPayload);
         var versionSixRestored = new StoryWorkspaceBinaryDocument();
@@ -779,8 +781,9 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Empty(versionSixRestored.Workspace.PublicationApprovalAttestations);
         Assert.Empty(versionSixRestored.Workspace.CompositionManifestProvenance);
 
-        // Format 6 appends publication approvals after the format-5 body.
-        var versionFivePayload = versionSixPayload[..^sizeof(int)];
+        // Remove the format-6 approval count while retaining the trailing synonym collection.
+        var versionFivePayload = versionSixPayload[..^2 * sizeof(int)]
+            .Concat(versionSixPayload[^sizeof(int)..]).ToArray();
         versionFivePayload[4] = 5;
         using var versionFiveInput = new MemoryBinaryStream(versionFivePayload);
         var versionFiveRestored = new StoryWorkspaceBinaryDocument();
