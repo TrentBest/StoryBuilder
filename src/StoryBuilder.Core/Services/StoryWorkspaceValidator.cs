@@ -203,10 +203,21 @@ public static class StoryWorkspaceValidator
                     relationship.Id, $"Organization relationship '{relationship.Id}' must preserve attribution."));
         }
 
-        // Parent and predecessor edges are directed assertions and must remain acyclic.
-        foreach (var acyclicKind in new[] { OrganizationRelationshipKind.ParentOf, OrganizationRelationshipKind.PredecessorOf })
+        // Parent hierarchy and temporal succession are directed graphs that must remain acyclic.
+        var cycleGraphs = new (string Name, (Guid Id, Guid From, Guid To)[] Edges)[]
         {
-            var edges = workspace.OrganizationRelationships.Where(item => item.Kind == acyclicKind).ToArray();
+            ("ParentOf", workspace.OrganizationRelationships
+                .Where(item => item.Kind == OrganizationRelationshipKind.ParentOf)
+                .Select(item => (item.Id, item.SourceOrganizationId, item.TargetOrganizationId)).ToArray()),
+            ("PredecessorOf/SuccessorOf", workspace.OrganizationRelationships
+                .Where(item => item.Kind is OrganizationRelationshipKind.PredecessorOf or OrganizationRelationshipKind.SuccessorOf)
+                .Select(item => item.Kind == OrganizationRelationshipKind.PredecessorOf
+                    ? (item.Id, item.SourceOrganizationId, item.TargetOrganizationId)
+                    : (item.Id, item.TargetOrganizationId, item.SourceOrganizationId)).ToArray())
+        };
+
+        foreach (var graph in cycleGraphs)
+        {
             var visited = new HashSet<Guid>();
             var active = new HashSet<Guid>();
             bool Visit(Guid current)
@@ -216,13 +227,13 @@ public static class StoryWorkspaceValidator
                 if (!visited.Add(current))
                     return false;
                 active.Add(current);
-                foreach (var edge in edges.Where(item => item.SourceOrganizationId == current))
+                foreach (var edge in graph.Edges.Where(item => item.From == current))
                 {
-                    if (Visit(edge.TargetOrganizationId))
+                    if (Visit(edge.To))
                     {
                         issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRelationshipRecord), edge.Id,
-                            $"{acyclicKind} cycle", edge.TargetOrganizationId,
-                            $"Organization {acyclicKind} relationships contain a directed cycle."));
+                            $"{graph.Name} cycle", edge.To,
+                            $"Organization {graph.Name} relationships contain a directed cycle."));
                         return true;
                     }
                 }
