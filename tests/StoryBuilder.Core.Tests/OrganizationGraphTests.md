@@ -8,7 +8,7 @@ Verifies the organization relationship graph, direct provenance, review status, 
 - Link organizations with directed, attributed, reviewable relationship records.
 - Distinguish parent hierarchy and predecessor/successor lineage from alliances, rivalries, membership, constituent, client, and institutional affiliation assertions.
 - Reject self-links and missing organization endpoints.
-- Detect cycles in parent and predecessor graphs while allowing other relationship kinds to remain non-hierarchical.
+- Detect cycles in parent and normalized predecessor/successor graphs while allowing other relationship kinds to remain non-hierarchical.
 - Round-trip organization metadata, relationship IDs, source provenance, attribution, and review status through SBW1 format 8; retain proposed historical claims that relate to organizations without promoting them to canon.
 
 ## Verification
