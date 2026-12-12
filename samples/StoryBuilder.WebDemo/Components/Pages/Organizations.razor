@@ -92,6 +92,36 @@
             <label for="edit-organization-description">Description</label>
             <textarea id="edit-organization-description" @bind="editDescription"></textarea>
         </div>
+        <div class="field-grid">
+            <div class="field">
+                <label for="organization-founding-period">Founding period (authored text)</label>
+                <input id="organization-founding-period" @bind="editFoundingPeriod" placeholder="Approximate era, date, or unresolved description" />
+            </div>
+            <div class="field">
+                <label for="organization-active-period">Active period (authored text)</label>
+                <input id="organization-active-period" @bind="editActivePeriod" placeholder="Known active interval or unresolved description" />
+            </div>
+        </div>
+        <div class="field">
+            <label>Direct source references</label>
+            @if (Session.Workspace.Sources.Count == 0)
+            {
+                <p class="muted">Add sources in the World Archive to attach direct provenance here.</p>
+            }
+            else
+            {
+                @foreach (var source in Session.Workspace.Sources.OrderBy(item => item.Title))
+                {
+                    <label class="row" style="align-items:center;gap:.55rem">
+                        <input type="checkbox"
+                               checked="@selectedOrganization.SourceIds.Contains(source.Id)"
+                               @onchange="args => ToggleOrganizationSource(source.Id, args)" />
+                        <span>@source.Title</span>
+                        <span class="chip">@source.SourceType</span>
+                    </label>
+                }
+            }
+        </div>
         <div class="row">
             <button @onclick="SaveOrganization">Save edits</button>
             @if (selectedOrganization.Status == CanonStatus.Draft)
@@ -166,6 +196,106 @@
     }
 </section>
 
+<section class="panel stack" style="margin-top:1rem">
+    <div class="eyebrow">Institutional graph</div>
+    <h2>How organizations relate</h2>
+    <p class="muted">Each edge is an attributed, reviewable assertion. Direction is from the source organization to the target. ParentOf means the source is parent of the target; it does not automatically create game behavior or establish canon.</p>
+    @if (Session.Workspace.Organizations.Count < 2)
+    {
+        <div class="empty">Create at least two organizations to author a relationship.</div>
+    }
+    else
+    {
+        <div class="field-grid">
+            <div class="field">
+                <label for="relationship-source">Source organization</label>
+                <select id="relationship-source" @bind="relationshipSourceId">
+                    @foreach (var organization in Session.Workspace.Organizations.OrderBy(item => item.Name))
+                    {
+                        <option value="@organization.Id">@organization.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="relationship-target">Target organization</label>
+                <select id="relationship-target" @bind="relationshipTargetId">
+                    @foreach (var organization in Session.Workspace.Organizations.OrderBy(item => item.Name))
+                    {
+                        <option value="@organization.Id">@organization.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="relationship-kind">Relationship kind</label>
+                <select id="relationship-kind" @bind="relationshipKind">
+                    @foreach (var kind in Enum.GetValues<OrganizationRelationshipKind>())
+                    {
+                        <option value="@kind">@kind</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label for="relationship-attribution">Attribution</label>
+                <input id="relationship-attribution" @bind="relationshipAttribution" placeholder="Author, chronicle, witness…" />
+            </div>
+        </div>
+        <div class="field">
+            <label for="relationship-notes">Notes</label>
+            <textarea id="relationship-notes" @bind="relationshipNotes" placeholder="What is being asserted, and with what qualification?"></textarea>
+        </div>
+        <div class="field">
+            <label>Relationship sources</label>
+            @foreach (var source in Session.Workspace.Sources.OrderBy(item => item.Title))
+            {
+                <label class="row" style="align-items:center;gap:.55rem">
+                    <input type="checkbox" checked="@relationshipSourceIds.Contains(source.Id)"
+                           @onchange="args => ToggleRelationshipSource(source.Id, args)" />
+                    <span>@source.Title</span>
+                </label>
+            }
+        </div>
+        <button @onclick="CreateRelationship" disabled="@(relationshipSourceId == Guid.Empty || relationshipTargetId == Guid.Empty || relationshipSourceId == relationshipTargetId)">Add proposed relationship</button>
+    }
+    @if (Session.Workspace.OrganizationRelationships.Count == 0)
+    {
+        <div class="empty">No organization relationships have been recorded.</div>
+    }
+    else
+    {
+        <div class="list">
+            @foreach (var relationship in Session.Workspace.OrganizationRelationships.OrderBy(item => item.Kind).ThenBy(item => item.CreatedAtUtc))
+            {
+                <div class="list-item">
+                    <div class="row">
+                        <strong>@OrganizationName(relationship.SourceOrganizationId) → @relationship.Kind → @OrganizationName(relationship.TargetOrganizationId)</strong>
+                        <span class="chip">@relationship.Status</span>
+                    </div>
+                    <p class="muted">@relationship.Attribution · @relationship.Notes</p>
+                    <small class="muted">@relationship.SourceIds.Count source(s) · @relationship.Id</small>
+                    @if (relationship.Status == CanonStatus.Draft)
+                    {
+                        <button class="secondary" @onclick="() => SetRelationshipStatus(relationship, CanonStatus.Proposed)">Propose</button>
+                    }
+                    else if (relationship.Status == CanonStatus.Proposed)
+                    {
+                        <button @onclick="() => SetRelationshipStatus(relationship, CanonStatus.Accepted)">Accept</button>
+                        <button class="secondary" @onclick="() => SetRelationshipStatus(relationship, CanonStatus.Rejected)">Reject</button>
+                    }
+                    else if (relationship.Status == CanonStatus.Accepted)
+                    {
+                        <button class="secondary" @onclick="() => SetRelationshipStatus(relationship, CanonStatus.Proposed)">Reopen</button>
+                        <button class="danger" @onclick="() => SetRelationshipStatus(relationship, CanonStatus.Deprecated)">Deprecate</button>
+                    }
+                </div>
+            }
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(relationshipMessage))
+    {
+        <p class="muted" role="status">@relationshipMessage</p>
+    }
+</section>
+
 @code {
     private string draftName = string.Empty;
     private string draftKind = "Organization";
@@ -173,10 +303,25 @@
     private string editName = string.Empty;
     private string editKind = string.Empty;
     private string editDescription = string.Empty;
+    private string editFoundingPeriod = string.Empty;
+    private string editActivePeriod = string.Empty;
     private string message = string.Empty;
+    private string relationshipAttribution = "Author";
+    private string relationshipNotes = string.Empty;
+    private string relationshipMessage = string.Empty;
+    private Guid relationshipSourceId;
+    private Guid relationshipTargetId;
+    private OrganizationRelationshipKind relationshipKind = OrganizationRelationshipKind.ParentOf;
+    private readonly List<Guid> relationshipSourceIds = [];
     private OrganizationRecord? selectedOrganization;
 
-    protected override void OnInitialized() => Session.Changed += OnSessionChanged;
+    protected override void OnInitialized()
+    {
+        Session.Changed += OnSessionChanged;
+        var organizations = Session.Workspace.Organizations.OrderBy(item => item.Name).ToArray();
+        if (organizations.Length > 0) relationshipSourceId = organizations[0].Id;
+        if (organizations.Length > 1) relationshipTargetId = organizations[1].Id;
+    }
 
     private void CreateOrganization()
     {
@@ -206,6 +351,8 @@
         editName = selectedOrganization.Name;
         editKind = selectedOrganization.Kind;
         editDescription = selectedOrganization.Description;
+        editFoundingPeriod = selectedOrganization.FoundingPeriod;
+        editActivePeriod = selectedOrganization.ActivePeriod;
     }
 
     private void SaveOrganization()
@@ -217,7 +364,9 @@
         {
             Name = editName,
             Kind = editKind,
-            Description = editDescription
+            Description = editDescription,
+            FoundingPeriod = editFoundingPeriod,
+            ActivePeriod = editActivePeriod
         });
         message = $"Saved '{selectedOrganization.Name}'. Its review status remains {selectedOrganization.Status}.";
     }
@@ -235,6 +384,61 @@
             ? $"Organization status is now {reachedStatus}."
             : $"That transition is unavailable from {previousStatus}; status remains {reachedStatus}.";
     }
+
+    private void ToggleOrganizationSource(Guid sourceId, ChangeEventArgs args)
+    {
+        if (selectedOrganization is null)
+            return;
+        var sourceIds = selectedOrganization.SourceIds.ToList();
+        var isChecked = args.Value is bool value && value;
+        if (isChecked && !sourceIds.Contains(sourceId))
+            sourceIds.Add(sourceId);
+        else if (!isChecked)
+            sourceIds.Remove(sourceId);
+        selectedOrganization = Session.UpdateOrganization(selectedOrganization with { SourceIds = sourceIds });
+    }
+
+    private void ToggleRelationshipSource(Guid sourceId, ChangeEventArgs args)
+    {
+        var isChecked = args.Value is bool value && value;
+        if (isChecked && !relationshipSourceIds.Contains(sourceId))
+            relationshipSourceIds.Add(sourceId);
+        else if (!isChecked)
+            relationshipSourceIds.Remove(sourceId);
+    }
+
+    private void CreateRelationship()
+    {
+        if (relationshipSourceId == Guid.Empty || relationshipTargetId == Guid.Empty ||
+            relationshipSourceId == relationshipTargetId)
+            return;
+        try
+        {
+            var relationship = Session.CreateOrganizationRelationship(
+                relationshipSourceId, relationshipTargetId, relationshipKind,
+                relationshipAttribution, relationshipNotes, relationshipSourceIds);
+            relationshipMessage = $"Created proposed {relationship.Kind} relationship ({relationship.Id}). It has not been accepted as canon.";
+            relationshipNotes = string.Empty;
+            relationshipSourceIds.Clear();
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or KeyNotFoundException)
+        {
+            relationshipMessage = exception.Message;
+        }
+    }
+
+    private void SetRelationshipStatus(OrganizationRelationshipRecord relationship, CanonStatus requestedStatus)
+    {
+        var lifecycle = Lifecycles.GetSession(relationship.Id, relationship.Status, $"Organization relationship {relationship.Id}");
+        var reachedStatus = lifecycle.Request(requestedStatus);
+        Session.UpdateOrganizationRelationship(relationship with { Status = reachedStatus });
+        relationshipMessage = reachedStatus == requestedStatus
+            ? $"Relationship status is now {reachedStatus}."
+            : $"That transition is unavailable; relationship remains {reachedStatus}.";
+    }
+
+    private string OrganizationName(Guid id) =>
+        Session.Workspace.Organizations.FirstOrDefault(item => item.Id == id)?.Name ?? $"Missing organization {id}";
 
     private void SetOrganizationParticipant(StoryEvent storyEvent, Guid organizationId, ChangeEventArgs args)
     {
