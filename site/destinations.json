@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "a7c6d1ac3e1b503de5f6d4880292c4c2b1fffb51",
+  "checkedRevision": "c6ba1859ddf8b51b2f7113223d4a72d4bbb5499a",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -513,6 +513,33 @@
         "ServerSC2 owns SC2-specific session configuration, process supervision, bot attachment, readiness, termination, replay capture, and result evidence. ServerApp owns generic competition/session coordination; SingularityBot owns bot strategy."
       ],
       "handoff": "Place: Match Operations Deck. Scene: Simulation Control Deck. StoryBuilder owns the destination record, Archive placement, and return continuity; ServerSC2 owns its source scene and technical truth. Links do not imply a package or runtime dependency."
+    },
+    {
+      "id": "singularitybot.operations-cockpit",
+      "name": "SingularityBot — Operations Cockpit",
+      "owner": "TrentBest/TheSingularityWorkshop.SingularityBot",
+      "narrativeRole": "The adaptive StarCraft II competitor: inspect how authoritative observations become strategic decisions, coordinated unit behavior, and evidence-gated action requests in the Match Strategy Operations Deck.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/development/docs/experience/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/development/docs/experience/destination.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/development/docs/local-match-launchers.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/commit/054173c34c90c75358f0ccc608e7cea8e5cadbd5",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/commit/9823e4837e3817be8db7b5a7c0ed4d82711becdc",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49011273895",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49011273945",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657681127"
+      ],
+      "limitations": [
+        "The Operations Cockpit is a source-backed static teaching experience; its battlefield and decision timeline are illustrative, not live SC2 telemetry.",
+        "An operator-run AcolyteLE match reached game loop 2815 and produced a Marine, then failed when rally logic assumed the unresolved enemy start was available. A fail-closed guard and regression test are committed; a controlled rerun is still pending.",
+        "Zerg and Protoss are explicit experimental opener modes, not complete race-wide strategies. Random selection currently respects the acceptance gate, whose eligible pool contains Terran only.",
+        "The Pages publication workflow remains manual-only. No public deployment or canonical route has been independently verified.",
+        "ServerSC2 owns SC2-specific process/session supervision, observer lifecycle, authoritative result and replay evidence; SingularityBot owns bot strategy and action decisions."
+      ],
+      "handoff": "Place: Match Strategy Operations Deck. Scene: SingularityBot Operations Cockpit. StoryBuilder owns the destination record, Archive placement, chronology, and return continuity; SingularityBot owns its scene, runtime truth, and technical evidence. ServerSC2 owns the host/session/replay boundary. Navigation does not imply runtime integration."
     },
     {
       "id": "subterranean-world-lab",
