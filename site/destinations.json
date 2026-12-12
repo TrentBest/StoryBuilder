@@ -654,17 +654,17 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/README.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/docs/coordination/StoryBuilderExperienceBrief.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/development/site/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/af30f943bb227480e4b340647be99374c86237ed",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48469221596",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48469221589",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48469221610",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/47987835847",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/issues/28",
-        "https://github.com/TrentBest/StoryBuilder/issues/26"
+        "https://github.com/TrentBest/StoryBuilder/issues/26",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/cfd0f8928c22bb92bbeb2c74e8db696e719d2aea",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452229080",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228991",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/48452228993"
       ],
       "limitations": [
-        "Exact-head Pack/Build #48469221596 and CiAi Development Evidence #48469221589 passed at af30f943bb227480e4b340647be99374c86237ed. Sith Policy #48469221610 fails closed because extra branches remain.",
-        "The latest Capability Hangar artifact #47987835847 was validated at source 93e7d631d861225042d900b625b3cf71a5a8d459. The latest branch changes are documentation-only and the site content is unchanged, but the latest head has not been repackaged by Pages.",
+        "Exact-head Pack/Build #48452229080 and CiAi Development Evidence #48452228991 passed at cfd0f8928c22bb92bbeb2c74e8db696e719d2aea. Sith Policy #48452228993 fails closed because extra branches remain.",
+        "The latest Capability Hangar artifact #47987835847 was validated at source 93e7d631d861225042d900b625b3cf71a5a8d459. The current branch head has not been repackaged by Pages.",
         "The browser hangar is a static teaching instrument; it does not execute a MicroBundle lifecycle, fetch Repository artifacts, or compose a runtime.",
         "Numeric Domain runtime IDs remain an explicit compatibility/runtime-local surface. They are not portable ontology identity, repository storage handles, or serialized platform slots.",
         "No package publication, merge, branch deletion, Pages deployment, or public-route verification has been performed."
@@ -693,14 +693,16 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618793",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618787",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470619222",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618864",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/48470618864"
       ],
       "limitations": [
         "Exact-head Build/Test #48470618887, Package #48470618793, CiAi observation #48470618787, and Pages artifact/manifest validation #48470619222 passed at e6f15d2fdc06546b0c1a9f0e52a47467a45f4eec. Pages deployment was skipped; canonicalRoute remains null and no public destination is claimed.",
         "Local Experience artifact bytes are immutable and SHA-256-addressed. The catalog pointer is stored separately; updates are serialized last-writer-wins with a bounded exclusive lock, and readers handle concurrent unpublish as absent. The IExperienceCatalog contract has no compare-and-swap parameter; cross-process transactional conflict resolution is not claimed.",
-        "The Artifact Exchange proof scene now explains the local provider guarantees and links directly to docs/LOCAL_EXPERIENCE_PROVIDERS.md. The scene is a static, source-backed teaching instrument, not a live repository console.",
-        "Live Azure execution, digestless exact-version resolver policy, end-to-end FSM_COS composition, and host activation remain open.",
-        "Sith Policy #48470141085 fails closed because additional branches remain beyond master and development. Branch cleanup is owner-controlled; no branch or PR was deleted or closed.",
+        "The Artifact Exchange proof scene explains local provider guarantees and links directly to docs/LOCAL_EXPERIENCE_PROVIDERS.md. The scene is a static, source-backed teaching instrument, not a live repository console.",
+        "The portable REST catalog requires SHA-256 pins for every root and transitive dependency, verifies the returned artifact and materialized identity, and validates descriptor/runtime dependency projections before persistent slot allocation. Missing or conflicting revisions fail closed; digestless exact-version resolution is not enabled.",
+        "Live Azure execution and end-to-end host activation remain open.",
+        "Sith Policy #48470618864 fails closed because additional branches remain beyond master and development. Branch cleanup is owner-controlled; no branch or PR was deleted or closed.",
         "No package publication, Pages deployment, branch deletion, or master modification has been performed."
       ],
       "handoff": "MicroBundleRepository owns immutable artifact bytes, portable revision identity, digest verification, repository-private storage mapping, Experience artifact storage, publication pointers, and the Local cache-repair boundary. MicroBundleDomain owns capability contracts and portable ontology/dependency value shapes. MicroBundleIngestor owns ingestion. ConstructorBots is a potential future producer only after its output contract is defined; no integration is claimed. FSM_COS owns dependency closure, platform-local slot mapping, composition, and arbitration; FSM_Execution owns workflow execution. StoryBuilder owns shared narrative continuity and visitor coordination."
