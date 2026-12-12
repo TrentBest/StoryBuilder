@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "c6ba1859ddf8b51b2f7113223d4a72d4bbb5499a",
+  "checkedRevision": "5020c7bc9048d91d9f2587cceeda82ec14eb68f3",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -530,14 +530,18 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/commit/9823e4837e3817be8db7b5a7c0ed4d82711becdc",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49011273895",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49011273945",
-        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657681127"
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657681127",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49011997394",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49011997353",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657786605"
       ],
       "limitations": [
         "The Operations Cockpit is a source-backed static teaching experience; its battlefield and decision timeline are illustrative, not live SC2 telemetry.",
         "An operator-run AcolyteLE match reached game loop 2815 and produced a Marine, then failed when rally logic assumed the unresolved enemy start was available. A fail-closed guard and regression test are committed; a controlled rerun is still pending.",
         "Zerg and Protoss are explicit experimental opener modes, not complete race-wide strategies. Random selection currently respects the acceptance gate, whose eligible pool contains Terran only.",
         "The Pages publication workflow remains manual-only. No public deployment or canonical route has been independently verified.",
-        "ServerSC2 owns SC2-specific process/session supervision, observer lifecycle, authoritative result and replay evidence; SingularityBot owns bot strategy and action decisions."
+        "ServerSC2 owns SC2-specific process/session supervision, observer lifecycle, authoritative result and replay evidence; SingularityBot owns bot strategy and action decisions.",
+        "StoryBuilder Sith Policy remains non-compliant because feature/surps-storybuilder-pages exists alongside development and master; the deployment gate and deploy job were skipped. No branch was changed."
       ],
       "handoff": "Place: Match Strategy Operations Deck. Scene: SingularityBot Operations Cockpit. StoryBuilder owns the destination record, Archive placement, chronology, and return continuity; SingularityBot owns its scene, runtime truth, and technical evidence. ServerSC2 owns the host/session/replay boundary. Navigation does not imply runtime integration."
     },
