@@ -92,7 +92,8 @@ public enum OrganizationRelationshipKind
     ConstituentOf,
     ClientOf,
     InstitutionallyAffiliatedWith,
-    Other
+    Other,
+    SuccessorOf
 }
 
 /// <summary>
