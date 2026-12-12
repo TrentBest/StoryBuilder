@@ -370,13 +370,18 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079838",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028080487",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/issues/51",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/b93a5ac5ad1ddea1e435cbb4e17bc535b6a250bb",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028327993",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028327990",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328008",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328336"
       ],
       "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation",
       "limitations": [
         "The interactive captured-trace inspector and Pages artifact passed exact-head validation at the earlier site source; deployment was skipped, so no current public deployment is claimed.",
         "The browser inspector projects captured .NET trace data; it is not live browser composition, a first-person 3D scene, or a RuntimeExperienceRegistry browser simulation.",
-        "Repository's portable REST adapter now reserves a fully validated transitive closure through FSM_COS ResolveOrAssignMany in one durable compare-and-swap snapshot. Exact Repository Build/Test, Package, CiAi, and Pages artifact workflows passed at df2202c; late cancellation can leave a complete unused slot batch, but not a partial prefix or published partial catalog.",
+        "Repository's portable REST adapter now reserves the fully validated transitive closure through FSM_COS ResolveOrAssignMany in one durable compare-and-swap snapshot. Exact-head Repository Build/Test, Package, CiAi, and Pages artifact workflows passed at b93a5ac; late cancellation may leave a complete unused slot batch, but never a partial prefix or published partial catalog.",
         "The public FSM_COS package still exposes the numeric RuntimeManifest compatibility surface; direct portable Experience-manifest entry point, RuntimeAssembly-to-FSM_Execution adapter, first-person 3D, and Renderer/Visualize integration remain unimplemented. Sith branch cleanup is owner-controlled."
       ]
     },
@@ -741,7 +746,7 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/actions/runs/49028278606"
       ],
       "limitations": [
-        "The latest Capability Hangar artifact #47987835847 was validated at older source 93e7d631d861225042d900b625b3cf71a5a8d459. Current source has not been repackaged by Pages; exact-head Pack/Build passed at 86749f5, while its CiAi observation was still running at this register update.",
+        "The latest Capability Hangar artifact #47987835847 was validated at older source 93e7d631d861225042d900b625b3cf71a5a8d459. Current source has not been repackaged by Pages; exact-head Pack/Build and CiAi passed at 86749f5.",
         "The browser hangar is a static teaching instrument; it does not execute a MicroBundle lifecycle, fetch Repository artifacts, or compose a runtime.",
         "Numeric Domain runtime IDs remain an explicit compatibility/runtime-local surface. They are not portable ontology identity, repository storage handles, or serialized platform slots.",
         "Sith Policy remains fail-closed because extra branches remain. No package publication, merge, branch deletion, Pages deployment, or public-route verification has been performed."
@@ -777,11 +782,15 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079787",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028079838",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028080487",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/24",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028327993",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028327990",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328008",
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328336"
       ],
       "limitations": [
         "The portable REST catalog requires SHA-256 pins for every root and transitive dependency, verifies returned artifact bytes and materialized identity, and validates portable, descriptor, and runtime dependency projections before durable slot reservation. The complete ontology set is now reserved in one FSM_COS batch compare-and-swap write.",
-        "Exact-head Build/Test #49028079813, Package #49028079787, CiAi #49028079838, and Pages artifact #49028080487 passed at df2202c. Pages deployment was skipped; no public deployment or host activation is claimed.",
+        "Exact-head Build/Test #49028327993, Package #49028327990, CiAi #49028328008, and Pages artifact #49028328336 passed at b93a5ac. Pages deployment was skipped; no public deployment or host activation is claimed.",
         "Cancellation after the atomic slot write but before in-memory catalog publication may leave a complete stable slot batch unused; no partial prefix or partial catalog generation is published. This is not an atomic preload-plus-host-activation transaction.",
         "Digestless exact-version resolution, direct portable Experience-manifest entrypoint, live Azure execution, and end-to-end host activation remain open. Sith Policy fails closed because additional branches remain beyond master and development; branch cleanup is owner-controlled."
       ],
