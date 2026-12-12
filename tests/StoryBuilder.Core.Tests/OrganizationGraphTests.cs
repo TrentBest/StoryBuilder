@@ -32,6 +32,13 @@ public sealed class OrganizationGraphTests
         var succession = session.CreateOrganizationRelationship(
             house.Id, empire.Id, OrganizationRelationshipKind.SuccessorOf,
             "Imperial archive", "A successor edge is stored in its authored direction.", [source.Id]);
+        var claim = session.AddHistoricalClaim(new HistoricalClaim
+        {
+            Statement = "House Veyr signed the compact.",
+            SourceIds = [source.Id],
+            RelatedEntityIds = [house.Id],
+            Status = CanonStatus.Proposed
+        });
 
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
@@ -57,6 +64,11 @@ public sealed class OrganizationGraphTests
         var restoredSuccession = Assert.Single(restored.Workspace.OrganizationRelationships.Where(item => item.Id == succession.Id));
         Assert.Equal(OrganizationRelationshipKind.SuccessorOf, restoredSuccession.Kind);
         Assert.Equal(source.Id, Assert.Single(restoredSuccession.SourceIds));
+        var restoredClaim = Assert.Single(restored.Workspace.HistoricalClaims);
+        Assert.Equal(claim.Id, restoredClaim.Id);
+        Assert.Equal(CanonStatus.Proposed, restoredClaim.Status);
+        Assert.Equal(source.Id, Assert.Single(restoredClaim.SourceIds));
+        Assert.Equal(house.Id, Assert.Single(restoredClaim.RelatedEntityIds));
         Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
     }
 
