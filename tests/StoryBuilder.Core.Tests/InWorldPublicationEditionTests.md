@@ -22,3 +22,9 @@ The publication records round-trip through the current StoryWorkspaceBinaryDocum
 ## UML class card
 
 See [StoryWorkspaceBinaryDocument UML](../../docs/UML/StoryWorkspaceBinaryDocumentUML.md).
+
+## Additional integrity coverage
+
+- Missing claim, source, and event references are rejected at edition insertion (the equivalent of a cross-workspace reference with no local target).
+- Duplicate outlet edition numbers, missing predecessors, cross-outlet corrections, and non-increasing correction order are rejected.
+- Workspace validation rejects duplicate provenance IDs and content whose SHA-256 no longer matches its immutable snapshot.

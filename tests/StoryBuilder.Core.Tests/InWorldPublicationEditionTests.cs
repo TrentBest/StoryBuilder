@@ -190,6 +190,77 @@ public sealed class InWorldPublicationEditionTests
         Assert.Throws<KeyNotFoundException>(() => workspace.AddInWorldPublicationEdition(missingOutletEdition));
     }
 
+    [Fact]
+    public void PublicationEditionRejectsMissingClaimSourceAndEventReferences()
+    {
+        var workspace = new StoryWorkspace();
+        var outlet = new PublicationOutlet { Name = "Archive" };
+        workspace.AddPublicationOutlet(outlet);
+
+        var missingClaim = CreateEdition(outlet.Id, 1, "Missing claim", "Content", "Year 1", [Guid.NewGuid()], [], []);
+        Assert.Throws<KeyNotFoundException>(() => workspace.AddInWorldPublicationEdition(missingClaim));
+
+        var missingSource = CreateEdition(outlet.Id, 1, "Missing source", "Content", "Year 1", [], [Guid.NewGuid()], []);
+        Assert.Throws<KeyNotFoundException>(() => workspace.AddInWorldPublicationEdition(missingSource));
+
+        var missingEvent = CreateEdition(outlet.Id, 1, "Missing event", "Content", "Year 1", [], [], [Guid.NewGuid()]);
+        Assert.Throws<KeyNotFoundException>(() => workspace.AddInWorldPublicationEdition(missingEvent));
+        Assert.Empty(workspace.InWorldPublicationEditions);
+    }
+
+    [Fact]
+    public void PublicationEditionRejectsDuplicateNumbersMissingPredecessorsAndNonIncreasingLineage()
+    {
+        var workspace = new StoryWorkspace();
+        var outlet = new PublicationOutlet { Name = "Station archive" };
+        workspace.AddPublicationOutlet(outlet);
+        var original = CreateEdition(outlet.Id, 1, "Original", "Original content", "Year 1", [], [], []);
+        workspace.AddInWorldPublicationEdition(original);
+
+        var duplicateNumber = CreateEdition(outlet.Id, 1, "Duplicate", "Duplicate content", "Year 1", [], [], []);
+        Assert.Throws<InvalidOperationException>(() => workspace.AddInWorldPublicationEdition(duplicateNumber));
+
+        var missingPredecessor = CreateEdition(
+            outlet.Id, 2, "Missing predecessor", "Correction", "Year 2", [], [], [], Guid.NewGuid());
+        Assert.Throws<KeyNotFoundException>(() => workspace.AddInWorldPublicationEdition(missingPredecessor));
+
+        var nonIncreasingCorrection = CreateEdition(
+            outlet.Id, 1, "Non-increasing correction", "Correction", "Year 2", [], [], [], original.Id);
+        Assert.Throws<InvalidOperationException>(() => workspace.AddInWorldPublicationEdition(nonIncreasingCorrection));
+    }
+
+    [Fact]
+    public void ValidatorRejectsDuplicateProvenanceReferencesAndCorruptContentHash()
+    {
+        var workspace = new StoryWorkspace();
+        var outlet = new PublicationOutlet { Name = "Research archive" };
+        var claim = new HistoricalClaim { Statement = "A cataloged finding." };
+        var source = new SourceRecord { Title = "Research note" };
+        var storyEvent = new StoryEvent { Title = "The finding is recorded." };
+        workspace.AddPublicationOutlet(outlet);
+        workspace.AddClaim(claim);
+        workspace.AddSource(source);
+        workspace.AddEvent(storyEvent);
+
+        var invalid = CreateEdition(
+            outlet.Id,
+            1,
+            "Research catalog",
+            "The archive records the finding.",
+            "Archive year 4",
+            [claim.Id, claim.Id],
+            [source.Id, source.Id],
+            [storyEvent.Id, storyEvent.Id]) with
+        {
+            ContentSha256 = new string('0', 64)
+        };
+        workspace.AddInWorldPublicationEdition(invalid);
+
+        var issues = StoryWorkspaceValidator.Validate(workspace);
+        Assert.Contains(issues, issue => issue.Relationship == "duplicate provenance reference");
+        Assert.Contains(issues, issue => issue.Relationship == "content hash");
+    }
+
     private static InWorldPublicationEdition CreateEdition(
         Guid outletId,
         int number,
