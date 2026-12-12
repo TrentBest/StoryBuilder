@@ -28,4 +28,4 @@ See [StoryBuilderSession UML](../../../docs/UML/StoryBuilderSessionUML.md).
 # StoryBuilderSession
 
 ## Organization authoring
-`CreateOrganization` creates a draft organization and indexes its name, kind, and description. `UpdateOrganization` normalizes editable text, refreshes indexed vocabulary, and updates its timestamp. Restoring a workspace rebuilds organization vocabulary along with other records.
+`CreateOrganization` creates a draft organization and indexes its name, kind, and description. `UpdateOrganization` normalizes editable text, refreshes indexed vocabulary, and updates its timestamp; it also preserves authored founding/active periods and de-duplicates direct source IDs. `CreateOrganizationRelationship` and `UpdateOrganizationRelationship` create and revise directed, attributed, reviewable graph edges between existing organizations. Relationship source IDs are retained as provenance. Restoring a workspace rebuilds organization vocabulary along with other records.
