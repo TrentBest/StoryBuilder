@@ -550,11 +550,53 @@ public sealed class StoryBuilderSession
             Name = string.IsNullOrWhiteSpace(organization.Name) ? "Unnamed organization" : organization.Name.Trim(),
             Kind = string.IsNullOrWhiteSpace(organization.Kind) ? "Organization" : organization.Kind.Trim(),
             Description = organization.Description?.Trim() ?? string.Empty,
+            FoundingPeriod = organization.FoundingPeriod?.Trim() ?? string.Empty,
+            ActivePeriod = organization.ActivePeriod?.Trim() ?? string.Empty,
+            SourceIds = organization.SourceIds.Distinct().ToList(),
             UpdatedAtUtc = DateTimeOffset.UtcNow
         };
         Workspace.ReplaceOrganization(updated);
         Vocabulary.RemoveTarget(updated.Id);
         IndexOrganization(updated);
+        NotifyChanged();
+        return updated;
+    }
+
+    /// <summary>Creates an attributed, reviewable relationship between two existing organizations.</summary>
+    public OrganizationRelationshipRecord CreateOrganizationRelationship(
+        Guid sourceOrganizationId,
+        Guid targetOrganizationId,
+        OrganizationRelationshipKind kind,
+        string? attribution = null,
+        string? notes = null,
+        IEnumerable<Guid>? sourceIds = null)
+    {
+        var relationship = new OrganizationRelationshipRecord
+        {
+            SourceOrganizationId = sourceOrganizationId,
+            TargetOrganizationId = targetOrganizationId,
+            Kind = kind,
+            Attribution = NormalizeOptional(attribution) ?? "Author",
+            Notes = NormalizeOptional(notes) ?? string.Empty,
+            SourceIds = sourceIds?.Distinct().ToList() ?? [],
+            Status = CanonStatus.Proposed
+        };
+        Workspace.AddOrganizationRelationship(relationship);
+        NotifyChanged();
+        return relationship;
+    }
+
+    public OrganizationRelationshipRecord UpdateOrganizationRelationship(OrganizationRelationshipRecord relationship)
+    {
+        ArgumentNullException.ThrowIfNull(relationship);
+        var updated = relationship with
+        {
+            Attribution = NormalizeOptional(relationship.Attribution) ?? "Author",
+            Notes = NormalizeOptional(relationship.Notes) ?? string.Empty,
+            SourceIds = relationship.SourceIds.Distinct().ToList(),
+            UpdatedAtUtc = DateTimeOffset.UtcNow
+        };
+        Workspace.ReplaceOrganizationRelationship(updated);
         NotifyChanged();
         return updated;
     }
