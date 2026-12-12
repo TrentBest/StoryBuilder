@@ -15,4 +15,4 @@ Verifies the organization relationship graph, direct provenance, review status, 
 Run `dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj`.
 
 ## Boundary
-The graph records assertions; they do not define raWWar faction mechanics, dispositions, doctrines, or canon. Relationship direction is source organization to target organization. `ParentOf` means the source is parent of the target. The core API is implemented first; the WebDemo relationship-authoring surface remains a separately staged UI task.
+The graph records assertions; they do not define raWWar faction mechanics, dispositions, doctrines, or canon. Relationship direction is source organization to target organization. `ParentOf` means the source is parent of the target. The Core API, format-8 persistence, and WebDemo relationship-authoring/inspection surface are implemented. The UI exposes proposed/accepted/rejected lifecycle transitions without silently accepting new assertions.
