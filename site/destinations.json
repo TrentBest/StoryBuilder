@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "b0b9e44491dad646ed41265b8c15a8806b2189fc",
+  "checkedRevision": "202ef139bdfbd9ec68ffbf30fa59f1088ae65844",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -523,20 +523,28 @@
       "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/development/docs/experience/index.html",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/development/docs/experience/destination.json",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/development/docs/local-match-launchers.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/commit/054173c34c90c75358f0ccc608e7cea8e5cadbd5",
         "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/commit/9823e4837e3817be8db7b5a7c0ed4d82711becdc",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49011273895",
-        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49011273945",
         "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657681127",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49011997394",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49011997353",
         "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657786605",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49012593210",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49012593194",
-        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657820455"
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657820455",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/1035297e3ba0240275ee9d53f4ea31baa6fd6eb8/docs/experience/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/4f4477bbecb3938d0c144a3d74172576612a10f7/docs/experience/destination.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/4f4477bbecb3938d0c144a3d74172576612a10f7/docs/local-match-launchers.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/eb9bc956fef578fe218db5ddc8e06ee910dddc36/tools/Run-LocalMatch.ps1",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/44b34fc33c327f714bbe0fb09eb51063c93a110a/src/SingularityBot/Behavior/Sc2MarineRallyController.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/44b34fc33c327f714bbe0fb09eb51063c93a110a/tests/SingularityBot.Tests/Sc2MarineRallyUnresolvedSpawnTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/blob/44b34fc33c327f714bbe0fb09eb51063c93a110a/tests/SingularityBot.Tests/BotRaceSelectionTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49013715813",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49013715811",
+        "https://github.com/TrentBest/TheSingularityWorkshop.SingularityBot/actions/runs/49013715799",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49012955298",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49012955242",
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7657905805"
       ],
       "limitations": [
         "The Operations Cockpit is a source-backed static teaching experience; its battlefield and decision timeline are illustrative, not live SC2 telemetry.",
@@ -544,7 +552,7 @@
         "Zerg and Protoss are explicit experimental opener modes, not complete race-wide strategies. Random selection currently respects the acceptance gate, whose eligible pool contains Terran only.",
         "The Pages publication workflow remains manual-only. No public deployment or canonical route has been independently verified.",
         "ServerSC2 owns SC2-specific process/session supervision, observer lifecycle, authoritative result and replay evidence; SingularityBot owns bot strategy and action decisions.",
-        "StoryBuilder Sith Policy remains non-compliant because feature/surps-storybuilder-pages exists alongside development and master; the deployment gate and deploy job were skipped. No branch was changed."
+        "StoryBuilder Sith Policy #1394 remains non-compliant because feature/surps-storybuilder-pages exists alongside development and master; the deployment gate and deploy job were skipped. No branch was changed."
       ],
       "handoff": "Place: Match Strategy Operations Deck. Scene: SingularityBot Operations Cockpit. StoryBuilder owns the destination record, Archive placement, chronology, and return continuity; SingularityBot owns its scene, runtime truth, and technical evidence. ServerSC2 owns the host/session/replay boundary. Navigation does not imply runtime integration."
     },
