@@ -49,19 +49,19 @@ public sealed class OrganizationGraphTests
         var restored = new StoryWorkspaceBinaryDocument();
         restored.Unpack(input);
 
-        var restoredEmpire = Assert.Single(restored.Workspace.Organizations.Where(item => item.Id == empire.Id));
+        var restoredEmpire = Assert.Single(restored.Workspace.Organizations, item => item.Id == empire.Id);
         Assert.Equal("Early consolidation", restoredEmpire.FoundingPeriod);
         Assert.Equal("Imperial era", restoredEmpire.ActivePeriod);
         Assert.Equal(source.Id, Assert.Single(restoredEmpire.SourceIds));
-        var restoredParentage = Assert.Single(restored.Workspace.OrganizationRelationships.Where(item => item.Id == parentage.Id));
+        var restoredParentage = Assert.Single(restored.Workspace.OrganizationRelationships, item => item.Id == parentage.Id);
         Assert.Equal(OrganizationRelationshipKind.ParentOf, restoredParentage.Kind);
         Assert.Equal(empire.Id, restoredParentage.SourceOrganizationId);
         Assert.Equal(house.Id, restoredParentage.TargetOrganizationId);
         Assert.Equal("Imperial archive", restoredParentage.Attribution);
         Assert.Equal(source.Id, Assert.Single(restoredParentage.SourceIds));
-        var restoredAlliance = Assert.Single(restored.Workspace.OrganizationRelationships.Where(item => item.Id == alliance.Id));
+        var restoredAlliance = Assert.Single(restored.Workspace.OrganizationRelationships, item => item.Id == alliance.Id);
         Assert.Equal(CanonStatus.Accepted, restoredAlliance.Status);
-        var restoredSuccession = Assert.Single(restored.Workspace.OrganizationRelationships.Where(item => item.Id == succession.Id));
+        var restoredSuccession = Assert.Single(restored.Workspace.OrganizationRelationships, item => item.Id == succession.Id);
         Assert.Equal(OrganizationRelationshipKind.SuccessorOf, restoredSuccession.Kind);
         Assert.Equal(source.Id, Assert.Single(restoredSuccession.SourceIds));
         var restoredClaim = Assert.Single(restored.Workspace.HistoricalClaims);
