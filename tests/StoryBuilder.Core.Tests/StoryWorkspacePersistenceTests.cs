@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatSevenRoundTripsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatEightRoundTripsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(7, payload[4]);
+        Assert.Equal(8, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -755,26 +755,33 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatSevenReaderRetainsVersionSixAndFiveCompatibility()
+    public void BinaryFormatEightReaderRetainsVersionSevenSixAndFiveCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionSevenPayload = output.ToArray();
+        var versionEightPayload = output.ToArray();
+        Assert.Equal(8, versionEightPayload[4]);
 
-        // Format 7 appends one empty provenance-list count to the unchanged format-6 body.
+        // Format 8 appends the organization relationship collection after the format-7 body.
+        var versionSevenPayload = versionEightPayload[..^sizeof(int)];
+        versionSevenPayload[4] = 7;
+        using var versionSevenInput = new MemoryBinaryStream(versionSevenPayload);
+        var versionSevenRestored = new StoryWorkspaceBinaryDocument();
+        versionSevenRestored.Unpack(versionSevenInput);
+        Assert.Empty(versionSevenRestored.Workspace.OrganizationRelationships);
+
+        // Format 7 appends composition-manifest provenance after the format-6 body.
         var versionSixPayload = versionSevenPayload[..^sizeof(int)];
         versionSixPayload[4] = 6;
-
         using var versionSixInput = new MemoryBinaryStream(versionSixPayload);
         var versionSixRestored = new StoryWorkspaceBinaryDocument();
         versionSixRestored.Unpack(versionSixInput);
         Assert.Empty(versionSixRestored.Workspace.PublicationApprovalAttestations);
         Assert.Empty(versionSixRestored.Workspace.CompositionManifestProvenance);
 
-        // Format 6 appends one empty approval-list count to the unchanged format-5 body.
+        // Format 6 appends publication approvals after the format-5 body.
         var versionFivePayload = versionSixPayload[..^sizeof(int)];
         versionFivePayload[4] = 5;
-
         using var versionFiveInput = new MemoryBinaryStream(versionFivePayload);
         var versionFiveRestored = new StoryWorkspaceBinaryDocument();
         versionFiveRestored.Unpack(versionFiveInput);
