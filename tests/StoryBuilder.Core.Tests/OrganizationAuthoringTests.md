@@ -16,4 +16,4 @@ Run `dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj`.
 
 The suite round-trips all thirteen Houses named in raWWar's current *Empire History & Faction Origins* source: Veyr, Cael, Oris, Sere, Avar, Talan, Merid, Rhen, Solenne, Kharos, Nyr, Voss, and Draven. Veyr appears in the source's faction lists and is associated with stability, but does not yet have a dedicated origin section; that source-authoring gap is not filled in by StoryBuilder. The fixture deliberately preserves mixed proposed/accepted review statuses and keeps character and organization event participants in separate identity collections.
 
-Tests do not yet cover organization-to-organization relationships, parent/suborganization cycles, founding/active periods, or direct organization source references.
+Typed organization relationships, parent/predecessor cycle detection, founding/active periods, and direct source references are covered by `OrganizationGraphTests.cs` and `OrganizationGraphTests.md`. The WebDemo graph-authoring UI remains staged separately.
