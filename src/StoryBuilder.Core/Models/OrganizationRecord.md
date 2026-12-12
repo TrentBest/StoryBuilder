@@ -22,4 +22,4 @@ Represents an organized actor in a story world: a house, faction, government, in
 
 ## Current domain boundary
 
-The Core graph and binary persistence are implemented. The WebDemo still needs relationship authoring/inspection UI. raWWar owns the meaning and canon of faction relationships; StoryBuilder preserves only the attributed, reviewable domain assertions.
+The Core graph, binary persistence, and WebDemo relationship-authoring/inspection surface are implemented. raWWar owns the meaning and canon of faction relationships; StoryBuilder preserves only the attributed, reviewable domain assertions.
