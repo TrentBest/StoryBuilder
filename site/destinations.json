@@ -429,16 +429,22 @@
         "https://github.com/TrentBest/ConstructorBots/issues/1",
         "https://github.com/TrentBest/ConstructorBots/commit/a7f6f3a0ed59afecb3a7e9b3d818ea5360945b63",
         "https://github.com/TrentBest/ConstructorBots/actions/runs/47703953504",
-        "https://github.com/TrentBest/StoryBuilder/issues/30"
+        "https://github.com/TrentBest/StoryBuilder/issues/30",
+        "https://github.com/TrentBest/ConstructorBots/commit/ceec21adece553931e846afc04d9f8742147ffd3",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/49074886432",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/49074886913",
+        "https://github.com/TrentBest/StoryBuilder/issues/47"
       ],
       "limitations": [
-        "The owner-established mine-to-warehouse logistics chain is documented, but no track-network runtime, vehicle simulation, cargo accounting, battery model, refinery, warehouse, bridge construction, or automated domain tests are implemented or verified.",
-        "The first playable proof is specified as a deterministic headless mine-to-warehouse scenario. Route topology, traffic/occupancy, energy, cargo granularity, facility throughput, recipes, and bridge geometry/cost rules remain open and must not be hidden in arbitrary global constants.",
-        "Pages artifact run #30 passed assembly/upload at source a7f6f3a0ed59afecb3a7e9b3d818ea5360945b63. The five stations are conceptual; deployment was skipped and no public route is claimed.",
-        "Exactly development and master branches exist.",
-        "MicroBundleRepository is only a possible future opaque artifact transport if an actual game output contract requires it; no integration, payload schema, or dependency is claimed."
+        "The browser-accepted Fabrication Yard is a bounded authored scenario, not an unrestricted persistent planetary RTS.",
+        "At source ceec21adece553931e846afc04d9f8742147ffd3, Simulation #527 passed on Ubuntu 24.04, macOS 15, and Windows 2025; Pages #809 passed Blazor WebAssembly packaging and live Chromium acceptance. Artifact #16659685987 is 20,839,637 bytes with SHA-256 9a6e87e199922e3a968c876ecc5c41229b2667ebd71fedda080ced95d0dfe060.",
+        "The stateful vehicle commissioning candidate passed Simulation #532 across all three operating systems. Pages #814 is still exercising the current artifact path; do not present the garage/proving-ground sequence as operational until the browser consumes live session evidence and gates fleet dispatch.",
+        "The starter-refinery path is command/batch processing, not timed production; the lander-upgrade journey is not yet player-facing.",
+        "The proposed six-resource roster, including Veyrium/Aetherium, and optional biome biomass remain proposals rather than canonical simulation data.",
+        "Physics-backed corridor feasibility, durable world persistence, faction war, wonder effects, terrain-backed excavation, and an unrestricted playable world remain unimplemented.",
+        "No new public deployment is claimed; any previously deployed route may predate the current artifact."
       ],
-      "handoff": "ConstructorBots owns the construction-and-logistics simulation: track topology, battery-powered vehicles, cargo and material transfers, facilities, bridge construction, scenario fixtures, deterministic simulation, tests, and source-backed visualizations. MicroBundleRepository may later store a defined opaque artifact but does not own game semantics. FSM_COS owns capability composition; FSM_Execution retains general workflow execution authority. StoryBuilder owns shared visitor narrative and destination coordination."
+      "handoff": "ConstructorBots owns simulation rules, construction/logistics, finite-source acquisition, physical cargo, refinery commands, and vehicle commissioning. StoryBuilder owns narrative pacing and continuity; Physics owns physical feasibility; Economy owns financial authority; Renderer and Visualize own visual realization. Provisional lost-age/ancient-constructor lore remains non-canon until accepted by StoryBuilder."
     },
     {
       "id": "exchange-market-hall",
