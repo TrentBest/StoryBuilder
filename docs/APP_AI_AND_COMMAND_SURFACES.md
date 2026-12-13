@@ -3,14 +3,15 @@
 **Status:** Proposed cross-repository architecture; not an implementation claim.  
 **Narrative coordinator:** StoryBuilder  
 **Protocol owner:** TheSingularityWorkshop.CommandAi  
-**Application/module runtime:** AppAi (proposed product boundary; not yet formalized as a dedicated repository)  
+**Application/module framework:** AppAi (proposed reusable product boundary; not yet formalized as a dedicated repository)  
+**Native host and policy:** AnyApp (existing ownership boundary)  
 **Execution authority:** The application or host that owns the operation
 
 ## Purpose
 
 The Workshop needs a safe, reusable way for an AI model to operate applications without turning an LLM into an unrestricted remote-control mechanism.
 
-The proposed **AppAi** capability is an application-facing orchestration layer. It discovers explicitly exposed application modules; each module publishes a bounded **CommandAi** surface describing the context it accepts and the operations it can propose. A model can reason over those declared surfaces and return structured intent. The owning application remains responsible for validating, authorizing, and executing that intent.
+The proposed **AppAi** capability is a reusable application/module framework. An application exposes selected modules through AppAi; each module publishes a bounded **CommandAi** surface describing the context it accepts and the operations it can propose. A host such as AnyApp may use AppAi to register modules and route correlated proposals, while retaining host-specific model orchestration, session context, identity, authorization, and native capability policy. A model can reason over declared surfaces and return structured intent. The owning application remains responsible for validating and executing that intent.
 
 This is a proposed architecture derived from the existing CommandAi exchange boundary. It does not assert that an AppAi runtime, registry, or cross-application execution service currently exists.
 
@@ -47,11 +48,13 @@ Actual application state / result
 Responsibilities must remain distinct:
 
 - **CommandAi** owns provider-neutral command, argument, address-space, exchange, response, correlation, and wire-contract representations. A valid response is intent, not authority.
-- **AppAi** (proposed) owns module discovery, application-to-model session orchestration, context selection, exchange lifecycle, and routing proposals back to the owning module. It must not invent domain semantics or bypass the host.
+- **AppAi** (proposed) owns reusable module descriptors, module registration/discovery abstractions, and the module-facing lifecycle for bounded CommandAi exchanges. It must not become the native host, invent domain semantics, authorize operations, or bypass host policy.
+- **AnyApp** owns the native host boundary and, consistent with existing AnyApp issue [#62](https://github.com/TrentBest/AnyApp/issues/62), host-specific LLM orchestration, caller/session context authorization, native catalog/materialization, and capability policy. AppAi should be a reusable component AnyApp can host, not a competing authority or parallel orchestration stack.
+- **HeadlessAi** is the candidate provider-neutral model-invocation layer; it does not grant access or authorize actions.
 - **A module** is an application-owned capability boundary. It declares the commands and context it is willing to expose, including schemas, targets, scope, preconditions, and expected outcomes.
 - **The owning application/host** owns identity, authorization, policy, validation, execution, side effects, and durable state. It can reject any proposal.
 - **StoryBuilder** owns narrative continuity, creator workflow, and cross-experience handoffs. It does not become AppAi, execute application commands, or redefine another repository's domain.
-- **AnyApp** is a candidate native host for local application modules and trusted desktop capabilities. It remains a host, not the owner of every module's semantics.
+- **AnyApp** is the native host for local application modules and trusted desktop capabilities. It remains a host, not the owner of every module's semantics.
 - **FSM_COS / FSM_Execution** retain their respective composition and execution boundaries. AppAi should consume their published contracts where appropriate rather than duplicate them.
 - **GUI** owns semantic human interaction; Renderer and Visualize own their presentation/visualization domains. They may present command state, but do not grant command authority.
 - **Profiles** is a candidate identity/persona boundary. Authentication and account policy must be verified against its actual contracts before integration is claimed.
@@ -187,4 +190,4 @@ The first vertical slice should be deliberately small: one host, one application
 
 ## Decision still required
 
-Before creating a dedicated AppAi repository, confirm the intended product boundary and whether AppAi is a standalone reusable application/module host or a capability inside AnyApp. The architecture above keeps that decision open while allowing StoryBuilder and CommandAi to define the contracts they actually own.
+Before creating a dedicated AppAi repository, confirm whether AppAi should be a standalone reusable module framework consumed by AnyApp and other future hosts, or remain a library within AnyApp. Existing AnyApp issue [#62](https://github.com/TrentBest/AnyApp/issues/62) already assigns host-specific LLM orchestration, context authorization, and native capability policy to AnyApp; this proposal preserves that ownership. Existing CommandAi issue [#3](https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/issues/3) is the protocol-completeness workstream and should validate the module-facing contract without turning CommandAi into an application runtime.
