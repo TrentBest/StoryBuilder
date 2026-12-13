@@ -14,9 +14,9 @@ The site is built from `site/` and published as one Pages artifact. The reposito
 4. Only a manual dispatch on `development` with the explicit boolean input `deploy=true` calls CiAi's reusable `deploy-pages.yml` workflow.
 5. Pull requests and ordinary pushes build and validate but do not deploy. A manual dispatch with `deploy=false` also builds and validates without deploying.
 
-The reusable workflow is pinned to CiAi commit `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`. At the time this integration was added, the reusable workflow existed on CiAi `development`, not `master`. The pin is immutable and must be deliberately reviewed/updated when CiAi publishes a newer approved contract.
+The final artifact deployer remains pinned to CiAi commit `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`; this is a separate contract from repository-manifest validation. The deployment workflow is pinned immutably and must be deliberately reviewed before any future change.
 
-StoryBuilder also declares `.ciai/repository.json` using CiAi manifest v2. It records direct repository dependencies and typed `BuildDependency` relationships with explicit authority owners. The pinned CiAi repository validator runs in the .NET workflow against the exact event commit. `.ciai/progress.json` defines seven weighted workstreams; every workstream is currently `not-assessed`, so weighted readiness is intentionally unavailable rather than guessed. A separate CI job runs CiAi's progress validator. Both declarations are copied into the published Pages artifact for inspection.
+StoryBuilder declares `.ciai/repository.json` with the single pre-release `ciai.repository.v1` identity. It preserves six directed relationships with explicit source, target, artifact kind, and authority, and keeps `adp: null` (no ADP enrollment). The .NET and Pages workflows both call CiAi's reusable `ciai-contracts.yml` at reviewed immutable commit `99a28915ce1c9c959f4477e25d0fee9c442bbee7`, passing that same SHA as `ciai-ref`. That validator checks the exact candidate commit's manifest, weighted progress declaration, and `AgentOnboarding.md` admission contract. The seven weighted workstreams remain `not-assessed`, so weighted readiness is intentionally unavailable rather than guessed. Both manifest and progress declarations are copied into the published Pages artifact for inspection.
 
 This is a consumer of CiAi's existing reusable artifact deployer. It is not evidence that the broader CiAi `WithPages` composition API, host adapter, exact deployment evidence, or durable last-known-good retention is complete. Those capabilities are tracked in [CiAi issue #91](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91).
 
@@ -48,9 +48,9 @@ The repository's .NET workflow remains the source of build/test evidence. Pages 
 
 The site is static HTML and CSS. Open `site/archive-experience.html` for the immersive Archive or `site/index.html` for the ten-scene authoring journey; either can be served from the `site/` directory with any static file server. The interactive authoring workbench remains the .NET WebDemo documented in the [README](../README.md).
 
-## Latest exact-source evidence — 13 December 2026
+## Previous exact-source artifact evidence — 13 December 2026 (before CiAi v1 consumer alignment)
 
-The current StoryBuilder Pages source [`0ec63b1246cd53f992816821448af6113aa8db48`](https://github.com/TrentBest/StoryBuilder/commit/0ec63b1246cd53f992816821448af6113aa8db48) passed exact-head Pages workflow [#982](https://github.com/TrentBest/StoryBuilder/actions/runs/49180427179). Site assembly, destination validation, Jazz Hands stamping, HTML validation, and CiAi repository/progress contract validation passed. The workflow uploaded [`github-pages` artifact 16703971315](https://github.com/TrentBest/StoryBuilder/actions/runs/49180427179/artifacts/16703971315). The branch-pair gate and deployment jobs were skipped on the ordinary push; this is artifact validation, not a live Pages deployment.
+The prior StoryBuilder Pages source [`0ec63b1246cd53f992816821448af6113aa8db48`](https://github.com/TrentBest/StoryBuilder/commit/0ec63b1246cd53f992816821448af6113aa8db48) passed exact-head Pages workflow [#982](https://github.com/TrentBest/StoryBuilder/actions/runs/49180427179). That run remains evidence for static site assembly and artifact validation only. It used the historical CiAi v2 validator pin and does not prove compatibility with the current v1 manifest contract. Site assembly, destination validation, Jazz Hands stamping, HTML validation, and CiAi repository/progress contract validation passed. The workflow uploaded [`github-pages` artifact 16703971315](https://github.com/TrentBest/StoryBuilder/actions/runs/49180427179/artifacts/16703971315). The branch-pair gate and deployment jobs were skipped on the ordinary push; this is artifact validation, not a live Pages deployment.
 
 The ten-scene authoring journey at `/journey.html` is now checked for internal progress consistency: one navigation dot per authored scene, an initial progress denominator matching the scene count, and an initial fill representing exactly the first scene. The current journey is ten scenes, ten controls, `01 / 10`, and a 10% initial fill. The validator caught and now prevents the prior stale `01 / 08` label and mismatched initial fill from returning.
 
@@ -59,3 +59,15 @@ The proposed Laboratories opening manifest and proposal note were included in th
 StoryBuilder .NET workflow [#2243](https://github.com/TrentBest/StoryBuilder/actions/runs/49180372967) passed on proposal source [`63af1ddc5d5b5705a9f088157c650eb0993721fc`](https://github.com/TrentBest/StoryBuilder/commit/63af1ddc5d5b5705a9f088157c650eb0993721fc). The later exact-head .NET run [#2247](https://github.com/TrentBest/StoryBuilder/actions/runs/49180427185) is queued at `0ec63b1` and is not claimed as passed in this checkpoint.
 
 Sith Policy [#1502](https://github.com/TrentBest/StoryBuilder/actions/runs/49180426942) still fails closed because `feature/surps-storybuilder-pages` remains alongside `development` and `master`. This is an owner-controlled branch-hygiene/publication gate, not a Pages artifact build failure. No branch was deleted, no merge or release occurred, and no Pages deployment was initiated.
+
+
+## CiAi v1 consumer alignment — 13 December 2026
+
+StoryBuilder's previous manifest declaration and validator pin had drifted from CiAi's single pre-release manifest contract. The development branch now carries the coordinated source migration:
+
+- [Manifest commit a81f4b1](https://github.com/TrentBest/StoryBuilder/commit/a81f4b14ecde61b764f50f5d67ca7a5255c80739) changes the schema identity to `ciai.repository.v1` while preserving all six directed relationships, dependency/badge meaning, and `adp: null`.
+- [ .NET workflow commit ce12361](https://github.com/TrentBest/StoryBuilder/commit/ce123615975220c262274afa16331ef5e8d8428d) replaces the older `ciai-repository.yml` call plus separate progress job with the canonical `ciai-contracts.yml` reusable contract.
+- [Pages workflow commit 1f95693](https://github.com/TrentBest/StoryBuilder/commit/1f95693bbaa1e65413c8d116d83dc6c613a74e88) uses the same immutable CiAi validator pin and asserts the v1 schema in the packaged artifact.
+- Both consumer workflows pin the validator workflow and `ciai-ref` to `99a28915ce1c9c959f4477e25d0fee9c442bbee7`. The separate Pages deployer remains pinned to `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`.
+
+The final exact-head .NET and Pages runs triggered by the migration are the required proof. Until those runs complete successfully, this is an implemented source migration, not a verified current-CiAi consumer integration. The earlier #982 artifact remains valid historical site-build evidence but is superseded for manifest-contract compatibility.
