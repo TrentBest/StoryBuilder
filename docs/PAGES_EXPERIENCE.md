@@ -51,3 +51,11 @@ The repository's .NET workflow remains the source of build/test evidence. Pages 
 ## Local preview
 
 The site is static HTML and CSS. Open `site/archive-experience.html` for the immersive Archive or `site/index.html` for the ten-scene authoring journey; either can be served from the `site/` directory with any static file server. The interactive authoring workbench remains the .NET WebDemo documented in the [README](../README.md).
+
+## Latest exact-source evidence — 13 December 2026
+
+The latest coordinated StoryBuilder development revision `1cdb5e2174be396a321bbf3d7ce1d63a937a1d80` passed the .NET build/test workflow [#49075382591](https://github.com/TrentBest/StoryBuilder/actions/runs/49075382591) and the StoryBuilder Pages artifact workflow [#49075382659](https://github.com/TrentBest/StoryBuilder/actions/runs/49075382659). The Pages run completed artifact assembly and validation on that exact source revision. Sith Policy [#49075382444](https://github.com/TrentBest/StoryBuilder/actions/runs/49075382444) failed closed because the live branch inventory still contains `feature/surps-storybuilder-pages`; this is a publication gate, not a build or development blocker. No Pages deployment was performed.
+
+The destination register now assigns `singularity-soldiers-archive` to SingularitySoldiers. Its latest recorded candidate `0fd113a2be20e49e511666add5293639b4c3c0d5` passed Archive Verification [#356](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49075536499) and Sith Policy [#354](https://github.com/TrentBest/SingularitySoldiers/actions/runs/49075536519). Its canonical route remains null; declaration acceptance, desktop/mobile/screen-reader review, and historical source review remain open. The evidence list intentionally excludes unrelated runner records from The, which is a private owner-only control plane and not a public destination.
+
+ConstructorBots' bounded Fabrication Yard and starter-refinery slice retain their exact-source evidence; its subsequent proving-course traversal passed Simulation #534. The exact-vehicle-ID commissioning correction is still awaiting exact-source CI, so the garage-to-fleet sequence remains a preview rather than an accepted visitor operation. See [coordination issue #47](https://github.com/TrentBest/StoryBuilder/issues/47).
