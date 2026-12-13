@@ -103,10 +103,10 @@ def audit_page(root: Path, page: Path) -> tuple[list[str], tuple[int, int, int]]
         )
     content = page.read_text(encoding="utf-8")
     if relative_page == "journey.html":
-        scene_count = len(re.findall(r'<section\\b[^>]*\\bclass="[^"]*\\bscene\\b', content))
-        dot_count = len(re.findall(r'<button\\b[^>]*\\bclass="[^"]*\\bdot\\b', content))
-        count_match = re.search(r'<span class="count" id="count">\\s*\\d+\\s*/\\s*(\\d+)\\s*</span>', content)
-        fill_match = re.search(r'\\.fill\\{[^}]*\\bwidth:([0-9.]+)%', content)
+        scene_count = len(re.findall(r'<section\b[^>]*\bclass="[^"]*\bscene\b', content))
+        dot_count = len(re.findall(r'<button\b[^>]*\bclass="[^"]*\bdot\b', content))
+        count_match = re.search(r'<span class="count" id="count">\s*\\d+\s*/\s*(\\d+)\s*</span>', content)
+        fill_match = re.search(r'\.fill\\{[^}]*\bwidth:([0-9.]+)%', content)
         if scene_count == 0:
             audit.errors.append("journey must contain at least one authored scene")
         if dot_count != scene_count:
