@@ -1038,21 +1038,36 @@
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48946518572",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48946518566",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/48946518338",
-        "https://github.com/TrentBest/FSM_API/commit/db8944eac3066079a7e27547ea4b8b99b28eb6d7"
+        "https://github.com/TrentBest/FSM_API/commit/db8944eac3066079a7e27547ea4b8b99b28eb6d7",
+        "https://github.com/TrentBest/FSM_API/commit/c10d5a6de7e43a2a8c870fb1982966b0d25a33c4",
+        "https://github.com/TrentBest/FSM_API/commit/fe2c974c3ad73165d9b61dd6bda7e9efee3af710",
+        "https://github.com/TrentBest/FSM_API/commit/fc1621cc28f8df768afb0455fb688993d80e7b1c",
+        "https://github.com/TrentBest/FSM_API/commit/f190f2e06ce673250be91a576ba019d6d9309c64",
+        "https://github.com/TrentBest/FSM_API/commit/f9dfe65871104e9563a9d2db82fbc909046eec69",
+        "https://github.com/TrentBest/FSM_API/commit/bc216ff48797335d82358ed238d83d3af12fe80a",
+        "https://github.com/TrentBest/FSM_API/commit/8b425110a42f0aa0664d480e7239437f80c67aab",
+        "https://github.com/TrentBest/FSM_API/commit/285fa3965d18c0d355c939f69953a25b1aa5c1ab",
+        "https://github.com/TrentBest/FSM_API/commit/43bac3acd594c5e2793f048b8ee67b9b1bd2fb13",
+        "https://github.com/TrentBest/FSM_API/commit/e569d5e7c6ada7687d92344c33a5927c9cb2cefa",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/fsm-api-atlas.schema.json",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/four-realms-atlas-core.js",
+        "https://github.com/TrentBest/FSM_API/blob/development/scripts/test_four_realms_atlas.cjs",
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/FOUR_REALMS_BINARY_WORLD.md"
       ],
       "limitations": [
         "The Behavior Control Room remains a browser-side teaching model; the Four Realms Atlas remains a static metadata visualization. Neither runs the .NET FSM_API runtime in-browser.",
         "The current development assembly atlas inventories 66 TypeDefs, 484 methods, and 174 fields. The first source-backed classification assigns 25 types (Creatonia 6, Erroratia 3, Internaly 3, Updatia 13); 41 remain explicitly unclassified.",
-        "The viewer currently renders resolved base-type and interface metadata relationships only. IL call references, PE section strata, matching PDB/SourceLink, runtime traces, and a playable first-person world remain unimplemented.",
         "FSM_API exact-head commit 0256ef9d16311999da94b03a8ae1f7d77da96e7b passed .NET run 48940923816 and Pages run 48940923988. Pages generated and uploaded a validated artifact; deployment was not attempted.",
         "StoryBuilder exact-head commit a7c6d1ac3e1b503de5f6d4880292c4c2b1fffb51 passed Pages artifact and CiAi contract validation in run 48946518572. Its Sith Policy run 48946518338 failed closed because three branches remain.",
         "FSM_API currently has 28 branches rather than exactly development and master. No branch deletion or merge is authorized or implied; owner review remains required.",
         "The canonical route remains null until an authorized deployment and independent live-route observation exist.",
         "No NuGet publication, release, merge to master, Pages deployment, credential change, PR closure, or branch deletion occurred.",
-        "FSM_API documentation-only follow-up db8944eac3066079a7e27547ea4b8b99b28eb6d7 reconciles the implemented deterministic 2D radial layout with the design brief and removes stale Phase 1 acceptance wording. No new workflow result is yet associated with this documentation commit; the previously validated source/artifact evidence remains pinned to 0256ef9d16311999da94b03a8ae1f7d77da96e7b."
+        "FSM_API documentation-only follow-up db8944eac3066079a7e27547ea4b8b99b28eb6d7 reconciles the implemented deterministic 2D radial layout with the design brief and removes stale Phase 1 acceptance wording. No new workflow result is yet associated with this documentation commit; the previously validated source/artifact evidence remains pinned to 0256ef9d16311999da94b03a8ae1f7d77da96e7b.",
+        "Extractor 0.2.0 now decodes IL InlineMethod operands into a separate methodReferences collection. Local MethodDef-to-MethodDef references are visualized as dashed static-reference roads; MemberRef and MethodSpec targets remain explicit in the manifest. These are static references, not runtime traces.",
+        "The IL decoder, manifest schema, browser validation/edge resolver, viewer legend, and design brief have been updated on FSM_API development. No exact-head workflow result has yet been observed for the new implementation; the earlier validation remains pinned to 0256ef9d16311999da94b03a8ae1f7d77da96e7b."
       ],
       "handoff": "FSM_API owns exact-assembly identity, metadata extraction, classification evidence, runtime truth, and the atlas manifest. StoryBuilder owns shared canon, nation/realm narrative, chronology, scene/beat records, visitor journey, continuity, and destination placement. The atlas is a pinned build artifact; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
-      "checkedRevision": "0256ef9d16311999da94b03a8ae1f7d77da96e7b"
+      "checkedRevision": "e569d5e7c6ada7687d92344c33a5927c9cb2cefa"
     },
     {
       "id": "execution-workbench",
