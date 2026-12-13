@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "beeaf6321b4c09f77b278469c65a2b6fe7f9600f",
+  "checkedRevision": "4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -1135,18 +1135,24 @@
         "https://github.com/TrentBest/StoryBuilder/issues/21",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/commit/4ca2ff811739765ebc953aac422a94ef12d257b1",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47962956879",
-        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47962957344"
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/47962957344",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/commit/535a1eb8035df6e05fb4715e0bbee770130a9c25",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/49148918440",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/actions/runs/49148918471",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/blob/development/src/Execution.Workflow/FsmApiWorkTaskLifecycle.cs"
       ],
       "limitations": [
         "The fixed-stage workbench and silent five-beat Control Deck arrival passed Pages validation, exact provenance assembly, artifact upload, and CiAi repository/progress contract validation in run 47962957344 at site/source revision 4ca2ff811739765ebc953aac422a94ef12d257b1. The deploy job was skipped and no canonical route is claimed.",
         "Production WorkflowExecutionCoordinator status is backed by real FSM_API definitions and per-run handles. Exact proof run 47962956879 passed 143 tests, all project builds, the separate-process probe, and repeatable Fox/Sheepdog evidence.",
         "The five-beat opening is user-paced, silent, skippable, replayable, Escape-dismissible, and respects reduced-motion preferences. Browser lifecycle lab scenarios remain synthetic and do not submit work or mutate repositories.",
-        "The governed repository-task transition graph remains Execution-owned; FSM_API-backed task-state replay is not yet integrated.",
         "The approval panel is disconnected on static GitHub Pages; it requires an authenticated same-origin host and cannot approve or reject from this preview.",
         "Live GitHub dispatch, authenticated CiAi callback ingress, immutable remote artifact retrieval, and a real HeadlessAi provider invocation remain unverified.",
-        "The public route remains unverified until an owner-authorized deployment succeeds and the route is independently observed."
+        "The public route remains unverified until an owner-authorized deployment succeeds and the route is independently observed.",
+        "Current development head 535a1eb8035df6e05fb4715e0bbee770130a9c25 passed exact-head Execution proof #684, including pinned FSM_API and HeadlessAi sources, workflow tests, project builds, separate-process FSM_API probe, repeated Fox/Sheepdog execution, and evidence upload. Sith #1508 still fails the exact two-branch policy.",
+        "The governed task lifecycle now uses per-task FSM_API handles and reads authoritative task status from FSMHandle.CurrentState; event replay reconstructs the FSM_API state. Execution retains task/evidence/authorization rules. The prior Pages artifact is from source 4ca2ff8, not the current docs head; no current-head Pages artifact or public route is claimed."
       ],
-      "handoff": "FSM_Execution owns workflow semantics, asynchronous orchestration, task leases, correlation, cancellation, audit, evidence-gated decisions, and authoritative outcomes. FSM_API owns finite-state mechanics and workflow-run CurrentState; task-state migration remains pending. FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics."
+      "handoff": "FSM_Execution owns workflow semantics, asynchronous orchestration, task leases, correlation, cancellation, audit, evidence-gated decisions, and authoritative outcomes. FSM_API owns finite-state mechanics and workflow-run CurrentState; task-state migration remains pending. FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics.",
+      "checkedRevision": "535a1eb8035df6e05fb4715e0bbee770130a9c25"
     },
     {
       "id": "headlessai-signal-laboratory",
@@ -1461,15 +1467,19 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47940851583",
         "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47940851373",
         "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/47940850905",
-        "https://github.com/TrentBest/StoryBuilder/issues/33#issuecomment-7504848108"
+        "https://github.com/TrentBest/StoryBuilder/issues/33#issuecomment-7504848108",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/commit/8d5e3d10f9df2801c1605eff6cf836a763818a21",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49148357257",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49148357286",
+        "https://github.com/TrentBest/TheSingularityWorkshop.ProtocolAi/actions/runs/49148357543"
       ],
       "limitations": [
-        "The browser Observatory is a static pedagogical fixture; the local .NET 10 playground is the executable C# demonstration. The Pages artifact build passed at source fe471d2fd13f43a511cad41ddb7e4a7997670fe8, but the deploy job was skipped and the public route is not independently verified.",
+        "The browser Observatory is a static pedagogical fixture; the local .NET 10 playground is the executable C# demonstration. Exact source 8d5e3d10f9df2801c1605eff6cf836a763818a21 passed build/test/package #721, Sith #372, and Pages #46; the Pages artifact uploaded and the deployment job succeeded. Independent public-route observation remains outstanding, so canonicalRoute remains null.",
         "The five-beat arrival and six interactive stations are repository-owned portrayal. StoryBuilder remains the owner of shared scene/beat identity, ordering, intent, narration, timing, revision, and destination continuity.",
         "Vocabulary identity and EventEnvelope v1 correlation/provenance do not confer semantic truth, durable delivery/replay, host policy, authorization, or execution authority."
       ],
       "handoff": "ProtocolAi owns protocol/symbol identities, immutable vocabulary definitions, deterministic encoding/resolution, structural compatibility reports, and typed EventEnvelope v1 contracts. GrammarAi owns structural grammar; CommandAi owns typed intent; HeadlessAi owns configured provider communication; FSM_Execution and the host own context, policy, authorization, and execution. StoryBuilder owns the shared narrative and destination register. Navigation is not runtime integration.",
-      "checkedRevision": "fe471d2fd13f43a511cad41ddb7e4a7997670fe8"
+      "checkedRevision": "8d5e3d10f9df2801c1605eff6cf836a763818a21"
     },
     {
       "id": "singularity-soldiers-archive",
@@ -1521,6 +1531,32 @@
         "StoryBuilder owns shared narrative continuity and destination placement; CommandAi owns the proposal and exchange domain. Navigation does not prove a runtime integration."
       ],
       "handoff": "From the Exchange Console, follow a bounded proposal into FSM_Execution and the trusted host only as a conceptual ownership handoff. A well-formed response remains untrusted intent until the host independently checks live state, policy, authorization, and approval. Return to the Tier 1 pipeline overview for the evidence and Gauntlet stages."
+    },
+    {
+      "id": "rawwar-starbase-01",
+      "name": "raWWar — Starbase 01 / Vehicle Inspection",
+      "owner": "TrentBest/raWWar",
+      "narrativeRole": "The Workshop's flagship living-war Experience: enter the orbital Starbase 01 setting and inspect authored military vehicle/chassis profiles as part of a persistent-world narrative, while keeping simulation and preview authority with their owning systems.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/raWWar",
+        "https://github.com/TrentBest/raWWar/blob/development/README.md",
+        "https://github.com/TrentBest/raWWar/blob/development/docs/STORYBUILDER_PAGES_COORDINATION.md",
+        "https://github.com/TrentBest/raWWar/commit/503e1f628dc2439d2cc7bcafa0941de350f953bd",
+        "https://github.com/TrentBest/raWWar/actions/runs/49148958987",
+        "https://github.com/TrentBest/raWWar/actions/runs/49148958976",
+        "https://github.com/TrentBest/raWWar/actions/runs/49148958956",
+        "https://github.com/TrentBest/raWWar/actions/runs/49148958948",
+        "https://github.com/TrentBest/StoryBuilder/issues/21"
+      ],
+      "limitations": [
+        "The current development head 503e1f628dc2439d2cc7bcafa0941de350f953bd adds loading and inspection of an authored vehicle catalogue; exact-head build #2070 passed. CiAi exact-commit observer #491 was still running at review, Pages run #186 was cancelled, and Sith #1007 failed closed on branch policy.",
+        "The catalogue is read-only inspection with immutable selection. It does not establish owned fleet inventory, hangar presence, a verified mesh URI/axis/origin/pivot, live vehicle operation, or a raWWar Renderer/Physics integration.",
+        "Visualize owns reusable subject preview; GUI/host owns catalogue controls and input routing; raWWar owns vehicle meaning and selection semantics; StoryBuilder owns narrative continuity and destination placement. No live 3D vehicle preview or current-head Pages deployment is claimed."
+      ],
+      "handoff": "raWWar owns the living-war world, authored vehicle/chassis meaning, crew/readiness profiles, immutable selection, and operational simulation outcomes. Visualize owns reusable subject preview; GUI/host owns catalogue controls and input routing; Physics owns physical outcomes. StoryBuilder owns shared narrative canon, chronology, provenance, and destination placement. A link or catalogue record does not establish live simulation or Renderer/Physics integration.",
+      "checkedRevision": "503e1f628dc2439d2cc7bcafa0941de350f953bd"
     }
   ]
 }
