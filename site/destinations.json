@@ -314,17 +314,31 @@
     },
     {
       "id": "ciai",
-      "name": "CiAi",
+      "name": "CiAi — Evidence Control Room",
       "owner": "TrentBest/TheSingularityWorkshop.CiAi",
-      "narrativeRole": "Evidence, repository policy, validation, and governed publication.",
+      "narrativeRole": "Inspect the Workshop's evidence and governance instrument: trace exact source/run/attempt identity, provider observations, fail-closed policy decisions, and the boundary between AI proposals, host authorization, and execution.",
       "canonicalRoute": null,
-      "readiness": "unverified",
+      "readiness": "partial",
       "evidence": [
         "https://github.com/TrentBest/TheSingularityWorkshop.CiAi",
-        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/91",
-        "https://github.com/TrentBest/StoryBuilder/actions/runs/47021646208"
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/development/docs/CIAI_REPOSITORY_EXPERIENCE_BRIEF.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/blob/development/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/e501e522e61571380002443409f52bb4e572d654",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49180190145",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49180190167",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49180190131",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49180190166",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49180190166/artifacts/16703138633",
+        "https://github.com/TrentBest/StoryBuilder/issues/26",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/128"
       ],
-      "handoff": "CiAi-owned policy and evidence surfaces"
+      "handoff": "CiAi owns CI vocabulary, provider observation normalization, exact-run/attempt provenance, evidence completeness, policy evaluation, and its own control-room implementation. GitHub Actions remains authoritative for workflow execution and provider facts; the authenticated host owns identity, credentials, authorization, budgets, and human approval; FSM_Execution owns accepted task execution. StoryBuilder owns the shared destination identity, narrative continuity, and visitor handoff, not CiAi's technical claims.",
+      "limitations": [
+        "The exact source e501e522e61571380002443409f52bb4e572d654 passed Contract Verification #1757, Exact Commit Evidence #397, Sith Policy #1769, and Pages build #550. Pages artifact 16703138633 (SHA-256 2d75afe99d3c186eb671cf644f5290ad5923c0a1aee9d62eb0ab3cb2380a7217) was uploaded; the deploy job was skipped. This is not a new public deployment.",
+        "The current Pages walkthrough is synthetic, read-only teaching content. It does not connect to live GitHub telemetry, invoke an LLM, authenticate a user, dispatch workflows, authorize repository operations, or synchronize with a host.",
+        "A passing CI or Pages artifact is evidence about the named checks and artifact only; it is not host authorization, autonomous execution, or publication authority.",
+        "Browser and accessibility review of the current visitor journey remains outstanding in the owner brief."
+      ]
     },
     {
       "id": "profiles",
