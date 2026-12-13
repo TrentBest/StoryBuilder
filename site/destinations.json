@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "4ed952367e92b3ef9089d1537b5c5e7aa4ba5ec0",
+  "checkedRevision": "594b738cd6ba636090e21329a141557c02955f90",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -857,7 +857,7 @@
       "id": "fsm-api-behavior-laboratory",
       "name": "FSM_API — The Four Realms / Behavior Control Room",
       "owner": "TrentBest/FSM_API",
-      "narrativeRole": "A high-fantasy cartographic world whose geography is derived from the exact compiled FSM_API assembly. Four authored nations frame the real creation, diagnostics, internal mechanisms, and update/lifecycle domains; the Behavior Control Room and Observatory expose the implementation and its evidence.",
+      "narrativeRole": "A high-fantasy cartographic world whose geography is derived from the exact compiled FSM_API assembly. Four authored nations frame the real creation, diagnostics, internal mechanisms, and update/lifecycle domains; the Behavior Control Room and Observatory expose the implementation and its evidence. The Four Realms Atlas also contains an artifact-grounded PE section inspector derived from the generated assembly manifest.",
       "canonicalRoute": null,
       "readiness": "partial",
       "evidence": [
@@ -1091,7 +1091,11 @@
         "https://github.com/TrentBest/FSM_API/commit/3ffae903b3a3d39151343f329770404711e04c0a",
         "https://github.com/TrentBest/FSM_API/commit/6aef4f2cc1d6506910fd959ae6b592390baf3218",
         "https://github.com/TrentBest/FSM_API/commit/a3444868f636d35750c186ac79d508a5b65ec2b2",
-        "https://github.com/TrentBest/FSM_API/commit/4f0a6b3d9d1ff7dd04f8921e83059d1c07daa419"
+        "https://github.com/TrentBest/FSM_API/commit/4f0a6b3d9d1ff7dd04f8921e83059d1c07daa419",
+        "https://github.com/TrentBest/FSM_API/commit/62f9938724a3ebee90bcccc94d5c508142f85261",
+        "https://github.com/TrentBest/FSM_API/actions/runs/49181175934",
+        "https://github.com/TrentBest/FSM_API/actions/runs/49181176091",
+        "https://github.com/TrentBest/FSM_API/actions/runs/49181176091/artifacts/16704167641"
       ],
       "limitations": [
         "The Behavior Control Room remains a browser-side teaching model; the Four Realms Atlas remains a static metadata visualization. Neither runs the .NET FSM_API runtime in-browser.",
@@ -1104,7 +1108,8 @@
         "FSM_API documentation-only follow-up db8944eac3066079a7e27547ea4b8b99b28eb6d7 reconciles the implemented deterministic 2D radial layout with the design brief and removes stale Phase 1 acceptance wording. No new workflow result is yet associated with this documentation commit; the previously validated source/artifact evidence remains pinned to 0256ef9d16311999da94b03a8ae1f7d77da96e7b.",
         "Extractor 0.2.0 now decodes IL InlineMethod operands into a separate methodReferences collection. Local MethodDef-to-MethodDef references are visualized as dashed static-reference roads; MemberRef and MethodSpec targets remain explicit in the manifest. These are static references, not runtime traces.",
         "Extractor 0.2.0 resolves generic MethodSpecification records to local MethodDef targets when the metadata proves that relationship; external MemberReference and unresolved MethodSpecification targets remain explicit and are not drawn as local roads.",
-        "The latest FSM_API development revision is 4f0a6b3d9d1ff7dd04f8921e83059d1c07daa419. Local static IL relationships are aggregated into type-level roads with call-site counts; the Pages gate requires non-empty decoded IL evidence. No exact-head FSM_API workflow result has yet been observed."
+        "The latest FSM_API development revision is 4f0a6b3d9d1ff7dd04f8921e83059d1c07daa419. Local static IL relationships are aggregated into type-level roads with call-site counts; the Pages gate requires non-empty decoded IL evidence. No exact-head FSM_API workflow result has yet been observed.",
+        "At FSM_API source 62f9938724a3ebee90bcccc94d5c508142f85261, the Atlas visitor plate renders the exact generated peSections records: section names, RVA-space ranges and virtual sizes, plus separate raw-file pointer/size/end values. Core projection tests and visitor-hook assertions pass. These are PE header facts, not semantic terrain, method execution, or runtime traces. The inspector remains a static 2D view; matching PDB/SourceLink mapping and the cinematic/playable experience remain unimplemented."
       ],
       "handoff": "FSM_API owns exact-assembly identity, metadata extraction, classification evidence, runtime truth, and the atlas manifest. StoryBuilder owns shared canon, nation/realm narrative, chronology, scene/beat records, visitor journey, continuity, and destination placement. The atlas is a pinned build artifact; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
       "checkedRevision": "4f0a6b3d9d1ff7dd04f8921e83059d1c07daa419"
