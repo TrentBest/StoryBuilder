@@ -123,3 +123,8 @@ This fixed-ID example demonstrates the v1 shape without binding the scene to a s
   ]
 }
 ```
+
+
+## Consumer proposal: Laboratories opening
+
+StoryBuilder has authored a separate seven-beat proposal for Singularity Laboratories' **From the Unknown to Evidence** opening. It is deliberately marked `readyForReview` at scene level and `proposed` at every beat; it is not accepted canon, a persisted workspace record, a rendered cinematic, or scientific evidence. The [proposal note](LABORATORIES_OPENING_AUTHORING_PROPOSAL.md) explains the ownership boundaries, and the [v1 manifest](examples/laboratories-from-unknown-to-evidence.v1.json) carries the exact scene/revision/beat identities, order, intent, optional timing, captions, and accessibility descriptions. The 65-second editorial target contains no event references, measurements, or media references. Laboratories owns any factual experimental content and its evidence; media and runtime integration remain separately gated.
