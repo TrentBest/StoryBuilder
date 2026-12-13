@@ -1,0 +1,275 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "sceneId": "10000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "10000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "From the Unknown to Evidence",
+  "location": "Illustrative transition from an unknown phenomenon to a research institution",
+  "placeId": null,
+  "purpose": "Invite the visitor into a disciplined process of inquiry, from an unexplained phenomenon to a reproducible evidence trail, then hand control to the visitor.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "sequence": 1,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A sparse field of distant points resolves around one luminous, unexplained phenomenon.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Approaching an unknown phenomenon",
+      "emotionalTone": "Curiosity",
+      "captureNote": "Proposed editorial scene. Imagery and any displayed values are illustrative until explicitly bound to Laboratories-owned source records.",
+      "intent": "Establish wonder without implying that the phenomenon or any measurement is a verified physical observation.",
+      "intendedDurationMilliseconds": 9000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Something is present. Its nature is not yet known.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000002",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A dim field of distant points gradually reveals a single changing light. No scientific value is displayed.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "sequence": 2,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The phenomenon resolves into a changing pattern; the view isolates the pattern without naming its cause.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Focused on the emerging pattern",
+      "emotionalTone": "Inquiry",
+      "captureNote": "The pattern is a visual teaching device, not a measured signal or a claim about a real experiment.",
+      "intent": "Turn passive observation into a question that can be investigated while preserving uncertainty.",
+      "intendedDurationMilliseconds": 8000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000003",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Observation becomes a question worth testing.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000004",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A changing pattern is isolated from the surrounding field. The scene frames it as a question, not a conclusion.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "sequence": 3,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A visual match carries the pattern into a conceptual laboratory apparatus; components assemble into a bounded experimental setup.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the experiment design station",
+      "emotionalTone": "Purposeful",
+      "captureNote": "The apparatus and facility dressing are illustrative until Laboratories supplies exact source-backed scene assets and semantics.",
+      "intent": "Show that a question becomes investigable through an intentionally designed and bounded experiment.",
+      "intendedDurationMilliseconds": 10000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000005",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "An experiment gives the question a bounded method.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000006",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The scene transitions into a conceptual apparatus whose components assemble into a defined experimental arrangement.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000004",
+      "sequence": 4,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The view moves between the apparatus and abstract observation traces, making channels, units, limits, and provenance legible without asserting numerical results.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Between instrument and observation view",
+      "emotionalTone": "Precision",
+      "captureNote": "No numerical values or physical measurements are authored here. Laboratories must supply any factual values with exact experiment/run provenance.",
+      "intent": "Explain measurement as a sourced observation with units and limits, not as decorative data or an invented result.",
+      "intendedDurationMilliseconds": 10000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000007",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Instruments turn phenomena into observations—with units and limits.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000008",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A conceptual instrument view connects the apparatus to abstract traces. It displays no asserted measurement values.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000005",
+      "sequence": 5,
+      "kind": "reaction",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "Competing interpretations separate; assumptions and source trails become inspectable, and an unsupported conclusion is withheld.",
+      "reaction": "The visitor sees that a result can be questioned without discarding the observation that produced it.",
+      "dialogue": null,
+      "poseOrPosition": "Inspecting assumptions and evidence lineage",
+      "emotionalTone": "Disciplined skepticism",
+      "captureNote": "The comparison is an editorial illustration. No experimental outcome, uncertainty interval, or scientific conclusion is asserted.",
+      "intent": "Make uncertainty, assumptions, and provenance part of the story rather than hiding them behind a triumphant result.",
+      "intendedDurationMilliseconds": 11000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000009",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "A result must survive questions about assumptions and evidence.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000010",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Two possible interpretations appear beside assumption and provenance cues. Neither is presented as accepted without supporting evidence.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000006",
+      "sequence": 6,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The camera pulls back to reveal connected conceptual workspaces and disciplines around the investigation.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Looking across the research institution",
+      "emotionalTone": "Possibility",
+      "captureNote": "The institution is conceptual scene dressing. This beat does not claim a live portable host, connected facility, or running cross-repository integration.",
+      "intent": "Reveal the broader institution while preserving the distinction between each discipline's evidence and implementation authority.",
+      "intendedDurationMilliseconds": 9000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000011",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Many disciplines contribute. Each keeps its methods and records.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000012",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The view widens to a connected set of conceptual research spaces. No live facility state or runtime connection is shown.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000007",
+      "sequence": 7,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The camera settles at an open entrance as the title resolves: Singularity Laboratories — Explore. Experiment. Understand.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the visitor orientation point",
+      "emotionalTone": "Invitation",
+      "captureNote": "The visitor invitation is authored content. Entry, controls, host permissions, and media playback remain host-owned.",
+      "intent": "End the cinematic with a clear handoff that returns agency to the visitor.",
+      "intendedDurationMilliseconds": 8000,
+      "attribution": "StoryBuilder authored proposal; awaiting review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000013",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "You are the investigator. Explore. Experiment. Understand.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000014",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The camera stops at an open entrance. The title and invitation appear, and the visitor remains in control of whether to enter.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
