@@ -41,11 +41,33 @@ classDiagram
         +Guid VisualAssetRevisionId
         +string Role
     }
+    class VisualAssetRecord {
+        +Guid Id
+        +List~Guid~ SourceIds
+        +List~VisualAssetRevision~ Revisions
+    }
     class VisualAssetRevision {
         +Guid Id
         +int RevisionNumber
         +MediaRightsStatus RightsStatus
+        +string? RightsHolder
+        +string? AttributionText
+        +string? RightsStatement
+        +string? LicenseIdentifier
+        +string? LicenseUri
         +Guid? RightsEvidenceSourceId
+    }
+    class MediaRightsStatus {
+        <<enumeration>>
+        Unspecified
+        RequiresReview
+        DocumentedPermission
+        Licensed
+        PublicDomainClaim
+        Restricted
+    }
+    class SourceRecord {
+        +Guid Id
     }
     class PublicationOutlet {
         +Guid Id
@@ -68,7 +90,9 @@ classDiagram
     StoryWorkspaceBinaryDocument ..> SceneBeat
     StoryWorkspaceBinaryDocument ..> SceneBeatTextAlternative
     StoryWorkspaceBinaryDocument ..> SceneBeatMediaReference
+    StoryWorkspaceBinaryDocument ..> VisualAssetRecord
     StoryWorkspaceBinaryDocument ..> VisualAssetRevision
+    StoryWorkspaceBinaryDocument ..> SourceRecord
     StoryWorkspaceBinaryDocument ..> PublicationOutlet
     StoryWorkspaceBinaryDocument ..> InWorldPublicationEdition
     StoryWorkspaceBinaryDocument ..> VocabularyConcept
@@ -77,7 +101,10 @@ classDiagram
     SceneRecord o-- SceneBeat
     SceneBeat o-- SceneBeatTextAlternative
     SceneBeat o-- SceneBeatMediaReference
+    SceneBeatMediaReference --> VisualAssetRecord : asset ID
     SceneBeatMediaReference --> VisualAssetRevision : exact revision ID
+    SceneBeatTextAlternative --> SourceRecord : source IDs
+    VisualAssetRevision --> SourceRecord : rights evidence
     PublicationOutlet "1" --> "0..*" InWorldPublicationEdition : issues
     InWorldPublicationEdition "0..1" --> "0..1" InWorldPublicationEdition : supersedes
 ```

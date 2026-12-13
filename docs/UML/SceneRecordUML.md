@@ -78,9 +78,13 @@ classDiagram
     class SourceRecord {
         +Guid Id
     }
-    class StoryEvent {
+    class TimelineEventRecord {
         +Guid Id
-        +string Title
+        +Guid TimelineId
+        +long Sequence
+        +string Kind
+        +string Description
+        +DateTimeOffset RecordedAtUtc
     }
     class PlaceRecord {
         +Guid Id
@@ -90,7 +94,7 @@ classDiagram
     SceneBeat o-- SceneBeatTextAlternative : localized text
     SceneBeat o-- SceneBeatMediaReference : exact media revision
     SceneRecord --> PlaceRecord : optional canonical place ID
-    SceneBeat --> StoryEvent : references by stable ID
+    SceneBeat --> TimelineEventRecord : references by stable ID
     SceneBeatTextAlternative --> SourceRecord : source attribution
     SceneBeatMediaReference --> VisualAssetRecord : asset identity
     SceneBeatMediaReference --> VisualAssetRevision : pinned revision identity
