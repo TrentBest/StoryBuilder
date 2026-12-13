@@ -94,7 +94,7 @@ jobs:
           grep -F 'Every world begins with' _site/journey.html
           grep -F 'Continuity decision lab' _site/index.html
           grep -F 'storybuilder.pages-build.v1' _site/build.json
-          grep -F 'ciai.repository.v2' _site/repository.json
+          grep -F 'ciai.repository.v1' _site/repository.json
           grep -F 'ciai.progress.v1' _site/progress.json
           touch _site/.nojekyll
 
@@ -105,9 +105,9 @@ jobs:
 
   ciai-repository-contract:
     name: Validate CiAi repository and progress contracts
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-contracts.yml@e46c2b22676fcf0f04e6b832931d4f5ae4d92509
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-contracts.yml@99a28915ce1c9c959f4477e25d0fee9c442bbee7
     with:
-      ciai-ref: e46c2b22676fcf0f04e6b832931d4f5ae4d92509
+      ciai-ref: 99a28915ce1c9c959f4477e25d0fee9c442bbee7
 
 
   sith-publication-gate:
