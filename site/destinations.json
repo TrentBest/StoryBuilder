@@ -1497,6 +1497,30 @@
       ],
       "handoff": "SingularitySoldiers owns soldier dossiers, historical research, and archive presentation. raWWar owns operational simulation entities, orders, outcomes, and persistent consequences once a stable source contract exists. StoryBuilder owns fictional characters, campaigns, chronology, canon status, scene references, and narrative provenance. Historical sources, fictional framing, and operational records may cross-link but must not be silently merged.",
       "checkedRevision": "0fd113a2be20e49e511666add5293639b4c3c0d5"
+    },
+    {
+      "id": "commandai-exchange-console",
+      "name": "CommandAi — The Exchange Console / Command Foundry",
+      "owner": "TrentBest/TheSingularityWorkshop.CommandAi",
+      "narrativeRole": "An inspectable exchange console for bounded, provider-neutral atomic command proposals and correlated typed address-space exchanges. Responses remain untrusted intent; the host retains policy, authorization, and execution authority.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "checkedRevision": "d6e252f1803b939a770b9c663a49496c7fad7398",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/commit/d6e252f1803b939a770b9c663a49496c7fad7398",
+        "https://github.com/TrentBest/TheSingularityWorkshop.CommandAi/actions/runs/49079869331",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
+      ],
+      "limitations": [
+        "The Exchange Console and Command Foundry are browser teaching instruments. The Foundry simulates a local directed action graph; it does not execute physical actions or the .NET runtime.",
+        "Exact-head CI run #783 passed .NET build/tests, both quickstarts, core and optional MicroBundle package consumers, Pages artifact packaging, and eight Playwright/Chromium browser tests at d6e252f. Package publication and Pages deployment were skipped; no new public deployment or independent public-route observation is claimed.",
+        "CommandAi defines immutable proposals, typed exchange representations, correlation, and structural bounds. It does not dereference application addresses, interpret application semantics, authorize, schedule, dispatch, or execute; FSM_Execution and the trusted host retain those responsibilities.",
+        "StoryBuilder owns shared narrative continuity and destination placement; CommandAi owns the proposal and exchange domain. Navigation does not prove a runtime integration."
+      ],
+      "handoff": "From the Exchange Console, follow a bounded proposal into FSM_Execution and the trusted host only as a conceptual ownership handoff. A well-formed response remains untrusted intent until the host independently checks live state, policy, authorization, and approval. Return to the Tier 1 pipeline overview for the evidence and Gauntlet stages."
     }
   ]
 }
