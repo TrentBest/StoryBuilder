@@ -47,7 +47,23 @@ A repository may use fewer or more beats when its subject calls for it. The sequ
 - Visualize owns visualization capabilities and their semantic scene inputs; Renderer owns rendering representations and rendering behavior. A Pages scene must not claim either integration merely because it resembles their intended output.
 - The repository's own build and Pages workflow remains authoritative for its artifact and deployment gate.
 
-## 3. Shared navigation models
+## 3. Spatial 3D immersion baseline
+
+The Workshop's target public experience is a **spatial, immersive 3D environment**, not a conventional landing page with a decorative science-fiction theme. Each repository should open directly into a place or instrument that expresses its own domain. Its first cinematic should reveal what the repository does, show a source-backed capability, and hand control to the visitor.
+
+The shared baseline is:
+
+- **3D first:** use a navigable spatial scene as the primary visitor environment. A static illustration, CSS orbit, 2D dashboard, or scrolling explainer may support the experience but is not the completed target.
+- **FPS by default where spatial locomotion is meaningful:** WASD / arrow movement, look, and left-click interaction should be the common starting grammar. A repository may use a cockpit, tabletop, node instrument, or direct manipulation as its in-world interaction when walking would add no learning value.
+- **Diegetic interfaces:** status, evidence, help, documentation, controls, and repository connections should appear as instruments, projections, terminals, archives, signs, or other objects belonging to the environment. Keep conventional accessibility controls available without making them the visitor's primary mental model.
+- **Domain-specific spectacle:** the opening must demonstrate the actual repository domain. Do not reuse a generic space corridor for every repository.
+- **Agency quickly after spectacle:** provide Skip / Explore now immediately, then let visitors inspect, experiment, create, save, and continue to a relevant destination.
+- **Honest rendering ownership:** StoryBuilder coordinates story and handoffs. Renderer owns rendering representations; Visualize owns visualization and scene execution backends; the repository owns its domain data and proof. A page must not claim a Renderer or Visualize integration until its actual contract and runtime path are verified.
+- **Progressive capability:** where a repository cannot yet provide a true 3D runtime, label the current scene as a prototype or illustrative presentation and record the missing implementation. Do not silently downgrade the ecosystem target to a conventional website.
+
+The browser is a delivery surface, not the product metaphor. A 2D panel is welcome as a diegetic instrument inside the 3D environment; it should not replace the environment.
+
+## 4. Shared navigation models
 
 Each repository selects a primary navigation model that suits its environment. The models share consistent interaction intent, but they are not interchangeable implementations.
 
@@ -86,7 +102,7 @@ The interaction position belongs to the interactable's interaction contract, not
 - Respect pause, focus loss, and reduced-motion behavior.
 - Keep movement, collision, reachability, and interaction authority in the owning experience/runtime. A Pages presentation must label simplified or illustrative movement honestly.
 
-## 4. Cross-repository continuity
+## 5. Cross-repository continuity
 
 A visitor should recognize the Workshop without confusing one repository for another.
 
@@ -99,7 +115,7 @@ Every destination should provide:
 
 Navigation is not integration. A link, shared visual style, cinematic asset, or common input convention does not establish a package dependency or runtime connection.
 
-## 5. StoryBuilder coordination record
+## 6. StoryBuilder coordination record
 
 For each participating repository, StoryBuilder should maintain or link a concise record containing:
 
