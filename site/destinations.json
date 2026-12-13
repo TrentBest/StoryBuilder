@@ -486,7 +486,7 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49023203085",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49023203333",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/19",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/13b3c982dda05155cdbde0c81ce1ce558b566b5f",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/f2937323245286899d2816dbeab4e51ff94e49c3",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/src/TheSingularityWorkshop.Economy/MarketProductionScenario.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/MarketProductionScenarioTests.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/MARKET_PRODUCTION_SCENARIO.md"
@@ -504,10 +504,12 @@
         "The canonical route is intentionally null until an owner-authorized Pages deployment succeeds and the live destination is independently observed; artifact validation alone is not deployment.",
         "Exact Economy development head a1b660c40b2595d7a404adf624d503221ca47293 passed .NET build/tests, package creation, and packaged-documentation checks in run 49023203085; its Pages workflow passed all three deterministic evidence generators, repeat-run comparisons, Jekyll, Exchange Hall and credit-desk conformance, provenance stamping, and artifact upload in run 49023203333. The deploy job was skipped; this is not a public deployment.",
         "SimulationPurchaseBook successful receipts now expose the canonical SimulationLedgerReceipt; exact retries mark both receipt layers as replays. The stock and purchase history remain process-local, and this does not implement durable inventory, physical fulfilment, or distributed settlement.",
-        "Economy development head 13b3c982dda05155cdbde0c81ce1ce558b566b5f adds MarketProductionScenario: six participant accounts, two household roles, producer and supplier business roles, ledger-backed wages and supplier cost, four deterministic production batches, and a three-unit stock-backed sale whose purchase receipt links to the canonical ledger receipt. Exact-head CI has not yet been observed; treat the new scenario as awaiting validation.",
+        "The production-market fixture is intentionally bounded: resource quantities are not automatically valued in currency; the supplier transfer is a cash movement rather than a complete accrual expense model; no physical delivery, logistics, durable inventory, or distributed checkout is claimed.",
+        "Economy development head f2937323245286899d2816dbeab4e51ff94e49c3 adds MarketProductionScenario: two household roles, producer and supplier business roles, ledger-backed wages and supplier cash movement, four deterministic production batches, and a three-unit stock-backed sale with canonical ledger receipt provenance. Exact-head CI has not yet been observed; treat the new scenario as awaiting validation.",
+        "The scenario reports production inventory output separately from listing stock remaining. The produced quantity is copied into a process-local SimulationPurchaseBook listing; purchases decrement the listing's stock snapshot, not ProductionInventory. This is an explicit bounded handoff, not a shared mutable inventory or atomic production-to-fulfilment transaction.",
         "The production-market fixture is intentionally bounded: resource quantities are not automatically valued in currency; the supplier transfer is a cash movement rather than a complete accrual expense model; no physical delivery, logistics, durable inventory, or distributed checkout is claimed."
       ],
-      "checkedRevision": "13b3c982dda05155cdbde0c81ce1ce558b566b5f"
+      "checkedRevision": "f2937323245286899d2816dbeab4e51ff94e49c3"
     },
     {
       "id": "fleet-operations",
