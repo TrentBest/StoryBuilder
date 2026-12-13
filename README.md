@@ -78,6 +78,7 @@ dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --confi
 ## 🟪 05 Available documentation and theory
 
 - [Ecosystem Narrative Charter](docs/ECOSYSTEM_NARRATIVE_CHARTER.md) — the shared story, visitor experience contract, evidence rules, and cross-repository coordination protocol.
+- [Tier 1 ADP Narrative and Evidence Contract](docs/TIER1_ADP_NARRATIVE_AND_EVIDENCE_CONTRACT.md) — the eight-repository ADP journey, ownership map, evidence semantics, human decision boundary, and StoryBuilder coordination deliverables.
 - [SURPS Integration Boundary](docs/SURPS_INTEGRATION.md) — the ownership boundary and traceable campaign/sourcebook handoff between StoryBuilder, SURPS, Experiences, and the Workshop runtime.
 - [Cinematic Pages Experience Contract](docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) — shared opening-scene beats, factual integrity, media/accessibility rules, and publication boundaries.
 - [Repository Cinematic and Navigation Contract](docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) — repository-specific openings, FPS/RPG interaction conventions, and cross-repository visitor continuity.
