@@ -4,7 +4,7 @@ StoryBuilder is a narrative authoring and campaign-composition workbench. The ga
 
 ## Public Pages experience
 
-The Pages front door is the **Archive of Becoming** (site/archive-experience.html). The Pages workflow assembles it as the published index.html. It introduces the product through four connected movements:
+The Pages front door is the **Archive of Becoming** (site/archive-experience.html). The Pages workflow assembles it as the published index.html. The current implementation is a responsive, CSS-led 2D composition with orbital decoration and explanatory sections; it is **not** a true 3D scene, FPS controller, WebGL/WebGPU runtime, or diegetic spatial workbench. The next major presentation milestone is to replace this as the primary visitor environment with a repository-specific 3D Archive arrival and explorable authoring environment, coordinated with Renderer and Visualize under their actual contracts. The existing static route remains a fallback/reference until that implementation is verified. It introduces the product through four connected movements:
 
 1. **The Archive** — people, relationships, canonical places, source-backed claims, timelines, and observer knowledge.
 2. **Campaign Room** — preparation, participant agency, proposed choices, and the current boundary between campaign authoring and live GM operation.
