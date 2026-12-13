@@ -656,6 +656,26 @@ public sealed class StoryBuilderSession
     public SceneRecord UpdateScene(SceneRecord scene)
     {
         ArgumentNullException.ThrowIfNull(scene);
+        var current = Workspace.Scenes.FirstOrDefault(item => item.Id == scene.Id);
+        if (current is not null)
+        {
+            if (scene.RevisionId == current.RevisionId)
+            {
+                var nextRevision = current.CreateRevision();
+                scene = scene with
+                {
+                    RevisionId = nextRevision.RevisionId,
+                    RevisionNumber = nextRevision.RevisionNumber,
+                    SupersedesRevisionId = nextRevision.SupersedesRevisionId,
+                    UpdatedAtUtc = nextRevision.UpdatedAtUtc
+                };
+            }
+            else if (scene.RevisionNumber != current.RevisionNumber + 1 ||
+                     scene.SupersedesRevisionId != current.RevisionId)
+                throw new InvalidOperationException(
+                    "A replacement scene revision must advance exactly one revision and supersede the current revision.");
+        }
+
         Workspace.ReplaceScene(scene);
         Vocabulary.RemoveTarget(scene.Id);
         IndexScene(scene);

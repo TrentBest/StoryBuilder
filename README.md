@@ -23,6 +23,8 @@ StoryBuilder is a workbench for **creating and running stories**. It records how
 
 The tool is genre-neutral. Our far-future science-fiction setting is its first demanding demonstration—not a dependency of the product.
 
+The canonical [authored scene/beat contract](docs/AUTHORED_SCENE_BEAT_CONTRACT.md) exports versioned, provenance-aware scene snapshots for Visualize, Renderer, and other Experience consumers without introducing renderer or host dependencies into StoryBuilder.Core.
+
 ## 🟣 02 Why
 
 A story tool should not make someone write a dissertation before they can create a character. Start with a name, a role, a phrase, a few adjectives, or a rough action. Defaults and prompts help when wanted; synonyms help users find related language; every record can be revised later.

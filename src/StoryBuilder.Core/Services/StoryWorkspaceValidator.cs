@@ -46,6 +46,8 @@ public static class StoryWorkspaceValidator
             .Concat(workspace.VisualAssetReviews.Select(item => item.Id))
             .Concat(workspace.Manuscripts.SelectMany(item => item.Sections).Select(item => item.Id))
             .Concat(workspace.Scenes.SelectMany(item => item.Beats).Select(item => item.Id))
+            .Concat(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.TextAlternatives).Select(item => item.Id))
+            .Concat(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.MediaReferences).Select(item => item.Id))
             .Append(workspace.Experience.Id)
             .Concat(workspace.Experience.Decisions.Select(item => item.Id)).ToHashSet();
 
@@ -75,6 +77,11 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.OrganizationRelationships, item => item.Id, nameof(OrganizationRelationshipRecord));
         DuplicateIds(workspace.Places, item => item.Id, nameof(PlaceRecord));
         DuplicateIds(workspace.Scenes, item => item.Id, nameof(SceneRecord));
+        DuplicateIds(workspace.Scenes, item => item.RevisionId, "SceneRevision");
+        DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.TextAlternatives),
+            item => item.Id, nameof(SceneBeatTextAlternative));
+        DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.MediaReferences),
+            item => item.Id, nameof(SceneBeatMediaReference));
         DuplicateIds(workspace.Manuscripts, item => item.Id, nameof(ManuscriptEdition));
         DuplicateIds(workspace.PublishedEditions, item => item.Id, nameof(PublishedBookEdition));
         DuplicateIds(workspace.PublicationOutlets, item => item.Id, nameof(PublicationOutlet));
@@ -111,6 +118,8 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.Places.Select(item => (item.Id, nameof(PlaceRecord))));
         typedIds.AddRange(workspace.Scenes.Select(item => (item.Id, nameof(SceneRecord))));
         typedIds.AddRange(workspace.Scenes.SelectMany(item => item.Beats).Select(item => (item.Id, nameof(SceneBeat))));
+        typedIds.AddRange(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.TextAlternatives).Select(item => (item.Id, nameof(SceneBeatTextAlternative))));
+        typedIds.AddRange(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.MediaReferences).Select(item => (item.Id, nameof(SceneBeatMediaReference))));
         typedIds.AddRange(workspace.Manuscripts.Select(item => (item.Id, nameof(ManuscriptEdition))));
         typedIds.AddRange(workspace.PublishedEditions.Select(item => (item.Id, nameof(PublishedBookEdition))));
         typedIds.AddRange(workspace.PublicationOutlets.Select(item => (item.Id, nameof(PublicationOutlet))));
@@ -364,6 +373,18 @@ public static class StoryWorkspaceValidator
 
         foreach (var scene in workspace.Scenes)
         {
+            if (scene.RevisionId == Guid.Empty || scene.RevisionNumber < 1)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SceneRecord), scene.Id, "revision identity", scene.RevisionId,
+                    $"Scene '{scene.Id}' must have a non-empty revision identity and positive revision number."));
+            if (scene.SupersedesRevisionId == scene.RevisionId)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SceneRecord), scene.Id, "revision lineage", scene.RevisionId,
+                    $"Scene '{scene.Id}' cannot supersede its own current revision."));
+            if (scene.RevisionNumber == 1 && scene.SupersedesRevisionId is not null)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SceneRecord), scene.Id, "revision lineage", scene.SupersedesRevisionId.Value,
+                    $"Initial scene revision '{scene.Id}' cannot supersede an earlier revision."));
+            if (scene.RevisionNumber > 1 && scene.SupersedesRevisionId is null)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SceneRecord), scene.Id, "revision lineage", scene.RevisionId,
+                    $"Scene revision '{scene.RevisionId}' must identify the revision it supersedes."));
             if (scene.PlaceId is Guid placeId)
                 Missing(nameof(SceneRecord), scene.Id, "place", placeId, places);
 
@@ -373,6 +394,34 @@ public static class StoryWorkspaceValidator
                     Missing(nameof(SceneBeat), beat.Id, "actor character", actorId, characters);
                 foreach (var id in beat.EventIds)
                     Missing(nameof(SceneBeat), beat.Id, "event", id, events);
+                if (beat.Intent is not null && string.IsNullOrWhiteSpace(beat.Intent))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(SceneBeat), beat.Id, "intent", beat.Id,
+                        $"Scene beat '{beat.Id}' has an empty intent value."));
+                if (beat.IntendedDurationMilliseconds is <= 0)
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(SceneBeat), beat.Id, "intended duration", beat.Id,
+                        $"Scene beat '{beat.Id}' intended duration must be positive when supplied."));
+                foreach (var alternative in beat.TextAlternatives)
+                {
+                    if (string.IsNullOrWhiteSpace(alternative.LanguageTag) ||
+                        string.IsNullOrWhiteSpace(alternative.Text) ||
+                        string.IsNullOrWhiteSpace(alternative.Attribution))
+                        issues.Add(new WorkspaceIntegrityIssue(nameof(SceneBeatTextAlternative), alternative.Id, "text alternative",
+                            alternative.Id, $"Scene beat text alternative '{alternative.Id}' requires language, text, and attribution."));
+                    foreach (var sourceId in alternative.SourceIds)
+                        Missing(nameof(SceneBeatTextAlternative), alternative.Id, "source", sourceId, sources);
+                }
+                foreach (var mediaReference in beat.MediaReferences)
+                {
+                    if (string.IsNullOrWhiteSpace(mediaReference.Role))
+                        issues.Add(new WorkspaceIntegrityIssue(nameof(SceneBeatMediaReference), mediaReference.Id, "media role",
+                            mediaReference.Id, $"Scene beat media reference '{mediaReference.Id}' must identify its role."));
+                    Missing(nameof(SceneBeatMediaReference), mediaReference.Id, "visual asset", mediaReference.VisualAssetId, visualAssets);
+                    var owner = workspace.VisualAssets.FirstOrDefault(item => item.Id == mediaReference.VisualAssetId);
+                    if (owner is not null && !owner.Revisions.Any(item => item.Id == mediaReference.VisualAssetRevisionId))
+                        issues.Add(new WorkspaceIntegrityIssue(nameof(SceneBeatMediaReference), mediaReference.Id, "visual asset revision ownership",
+                            mediaReference.VisualAssetRevisionId,
+                            $"Scene beat media reference '{mediaReference.Id}' selects a revision that does not belong to visual asset '{mediaReference.VisualAssetId}'."));
+                }
             }
         }
 
@@ -390,9 +439,26 @@ public static class StoryWorkspaceValidator
                     issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRecord), asset.Id, "revision sequence", ordered[index].Id,
                         $"Visual asset '{asset.Id}' revisions must be sequential starting at 1."));
             foreach (var revision in asset.Revisions)
+            {
                 if (revision.ContentSha256 is not null && (revision.ContentSha256.Length != 64 || revision.ContentSha256.Any(character => !Uri.IsHexDigit(character))))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRevision), revision.Id, "content hash", revision.Id,
                         $"Visual revision '{revision.Id}' has an invalid SHA-256 hash."));
+                if (revision.RightsEvidenceSourceId is Guid rightsSourceId)
+                    Missing(nameof(VisualAssetRevision), revision.Id, "rights evidence source", rightsSourceId, sources);
+                if (!string.IsNullOrWhiteSpace(revision.LicenseUri) &&
+                    (!Uri.TryCreate(revision.LicenseUri, UriKind.Absolute, out var licenseUri) ||
+                     licenseUri.Scheme != Uri.UriSchemeHttps))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRevision), revision.Id, "license URI", revision.Id,
+                        $"Visual revision '{revision.Id}' license URI must be an absolute HTTPS URL."));
+                var hasRightsEvidence = !string.IsNullOrWhiteSpace(revision.RightsStatement) ||
+                    !string.IsNullOrWhiteSpace(revision.LicenseIdentifier) ||
+                    !string.IsNullOrWhiteSpace(revision.LicenseUri) ||
+                    revision.RightsEvidenceSourceId is not null;
+                if ((revision.RightsStatus is MediaRightsStatus.DocumentedPermission or
+                    MediaRightsStatus.Licensed or MediaRightsStatus.PublicDomainClaim) && !hasRightsEvidence)
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRevision), revision.Id, "rights evidence", revision.Id,
+                        $"Visual revision '{revision.Id}' declares a documented rights status without a rights statement, license reference, or evidence source."));
+            }
         }
 
         foreach (var composition in workspace.PageCompositions)

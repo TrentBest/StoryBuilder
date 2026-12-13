@@ -18,6 +18,17 @@ public enum VisualAssetReviewDecision
     ChangesRequested
 }
 
+/// <summary>Author-declared rights metadata for an exact media revision, not a legal determination or automatic permission.</summary>
+public enum MediaRightsStatus
+{
+    Unspecified,
+    RequiresReview,
+    DocumentedPermission,
+    Licensed,
+    PublicDomainClaim,
+    Restricted
+}
+
 /// <summary>A versioned visual artifact. Revisions are append-only; review decisions are separate records.</summary>
 public sealed record VisualAssetRecord
 {
@@ -42,6 +53,13 @@ public sealed record VisualAssetRevision
     public string? ContentSha256 { get; init; }
     public string? CreationPrompt { get; init; }
     public string? ProductionNotes { get; init; }
+    public MediaRightsStatus RightsStatus { get; init; } = MediaRightsStatus.Unspecified;
+    public string? RightsHolder { get; init; }
+    public string? AttributionText { get; init; }
+    public string? RightsStatement { get; init; }
+    public string? LicenseIdentifier { get; init; }
+    public string? LicenseUri { get; init; }
+    public Guid? RightsEvidenceSourceId { get; init; }
 }
 
 /// <summary>An append-only review decision tied to one exact asset revision.</summary>

@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 8;
+    private const int FormatVersion = 9;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or 6 or 7 or FormatVersion))
+        if (version is not (4 or 5 or 6 or 7 or 8 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -167,7 +167,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var premises = BinaryCodec.ReadList(stream, ReadPremise);
         var characters = BinaryCodec.ReadList(stream, ReadCharacter);
         var places = BinaryCodec.ReadList(stream, ReadPlace);
-        var scenes = BinaryCodec.ReadList(stream, ReadScene);
+        var scenes = BinaryCodec.ReadList(stream, item => ReadScene(item, formatVersion));
         var claims = BinaryCodec.ReadList(stream, ReadHistoricalClaim);
         var events = BinaryCodec.ReadList(stream, ReadStoryEvent);
         var observerKnowledge = BinaryCodec.ReadList(stream, ReadObserverKnowledge);
@@ -177,7 +177,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var issues = BinaryCodec.ReadList(stream, ReadContinuityIssue);
         var legacyProjectSourceJson = BinaryCodec.ReadString(stream);
         var publishedEditions = BinaryCodec.ReadList(stream, ReadPublishedEdition);
-        var visualAssets = BinaryCodec.ReadList(stream, ReadVisualAsset);
+        var visualAssets = BinaryCodec.ReadList(stream, item => ReadVisualAsset(item, formatVersion));
         var visualAssetReviews = BinaryCodec.ReadList(stream, ReadVisualAssetReview);
         var pageCompositions = BinaryCodec.ReadList(stream, ReadPageComposition);
         var organizations = BinaryCodec.ReadList(stream, item => ReadOrganization(item, formatVersion));
@@ -719,21 +719,36 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, value.Beats, WriteSceneBeat);
         BinaryCodec.WriteDateTimeOffset(stream, value.CreatedAtUtc);
         BinaryCodec.WriteDateTimeOffset(stream, value.UpdatedAtUtc);
+        BinaryCodec.WriteGuid(stream, value.RevisionId);
+        BinaryCodec.WriteInt32(stream, value.RevisionNumber);
+        BinaryCodec.WriteNullableGuid(stream, value.SupersedesRevisionId);
     }
 
-    private static SceneRecord ReadScene(IBinaryStream stream) => new()
+    private static SceneRecord ReadScene(IBinaryStream stream, int formatVersion)
     {
-        Id = BinaryCodec.ReadGuid(stream),
-        Title = BinaryCodec.ReadRequiredString(stream, nameof(SceneRecord.Title)),
-        Location = BinaryCodec.ReadString(stream),
-        PlaceId = BinaryCodec.ReadNullableGuid(stream),
-        Purpose = BinaryCodec.ReadString(stream),
-        CaptureMode = BinaryCodec.ReadEnum<SceneCaptureMode>(stream),
-        Status = BinaryCodec.ReadEnum<SceneStatus>(stream),
-        Beats = BinaryCodec.ReadList(stream, ReadSceneBeat),
-        CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
-        UpdatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
-    };
+        var id = BinaryCodec.ReadGuid(stream);
+        var scene = new SceneRecord
+        {
+            Id = id,
+            Title = BinaryCodec.ReadRequiredString(stream, nameof(SceneRecord.Title)),
+            Location = BinaryCodec.ReadString(stream),
+            PlaceId = BinaryCodec.ReadNullableGuid(stream),
+            Purpose = BinaryCodec.ReadString(stream),
+            CaptureMode = BinaryCodec.ReadEnum<SceneCaptureMode>(stream),
+            Status = BinaryCodec.ReadEnum<SceneStatus>(stream),
+            Beats = BinaryCodec.ReadList(stream, item => ReadSceneBeat(item, formatVersion)),
+            CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+            UpdatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+        };
+        if (formatVersion < 9)
+            return scene with { RevisionId = id, RevisionNumber = 1, SupersedesRevisionId = null };
+        return scene with
+        {
+            RevisionId = BinaryCodec.ReadGuid(stream),
+            RevisionNumber = BinaryCodec.ReadInt32(stream),
+            SupersedesRevisionId = BinaryCodec.ReadNullableGuid(stream)
+        };
+    }
 
     private static void WriteSceneBeat(IBinaryStream stream, SceneBeat value)
     {
@@ -751,28 +766,84 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteString(stream, value.Attribution);
         BinaryCodec.WriteEnum(stream, value.Status);
         BinaryCodec.WriteList(stream, value.EventIds, BinaryCodec.WriteGuid);
+        BinaryCodec.WriteString(stream, value.Intent);
+        BinaryCodec.WriteBoolean(stream, value.IntendedDurationMilliseconds.HasValue);
+        if (value.IntendedDurationMilliseconds.HasValue)
+            BinaryCodec.WriteInt32(stream, value.IntendedDurationMilliseconds.Value);
+        BinaryCodec.WriteList(stream, value.TextAlternatives, WriteSceneBeatTextAlternative);
+        BinaryCodec.WriteList(stream, value.MediaReferences, WriteSceneBeatMediaReference);
     }
 
-    private static SceneBeat ReadSceneBeat(IBinaryStream stream)
+    private static SceneBeat ReadSceneBeat(IBinaryStream stream, int formatVersion)
     {
         var beat = new SceneBeat
+        {
+            Id = BinaryCodec.ReadGuid(stream),
+            Sequence = BinaryCodec.ReadInt32(stream),
+            Kind = BinaryCodec.ReadEnum<SceneBeatKind>(stream),
+            ActorId = BinaryCodec.ReadNullableGuid(stream),
+            ActorLabel = BinaryCodec.ReadString(stream),
+            Action = BinaryCodec.ReadString(stream),
+            Reaction = BinaryCodec.ReadString(stream),
+            Dialogue = BinaryCodec.ReadString(stream),
+            PoseOrPosition = BinaryCodec.ReadString(stream),
+            EmotionalTone = BinaryCodec.ReadString(stream),
+            CaptureNote = BinaryCodec.ReadString(stream),
+            Attribution = BinaryCodec.ReadRequiredString(stream, nameof(SceneBeat.Attribution)),
+            Status = BinaryCodec.ReadEnum<CanonStatus>(stream)
+        };
+        var eventIds = BinaryCodec.ReadList(stream, BinaryCodec.ReadGuid);
+        if (formatVersion < 9)
+            return beat with { EventIds = eventIds };
+        var intent = BinaryCodec.ReadString(stream);
+        int? duration = BinaryCodec.ReadBoolean(stream) ? BinaryCodec.ReadInt32(stream) : null;
+        return beat with
+        {
+            EventIds = eventIds,
+            Intent = intent,
+            IntendedDurationMilliseconds = duration,
+            TextAlternatives = BinaryCodec.ReadList(stream, ReadSceneBeatTextAlternative),
+            MediaReferences = BinaryCodec.ReadList(stream, ReadSceneBeatMediaReference)
+        };
+    }
+
+    private static void WriteSceneBeatTextAlternative(IBinaryStream stream, SceneBeatTextAlternative value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteEnum(stream, value.Kind);
+        BinaryCodec.WriteString(stream, value.LanguageTag);
+        BinaryCodec.WriteString(stream, value.Text);
+        BinaryCodec.WriteString(stream, value.Attribution);
+        BinaryCodec.WriteGuidList(stream, value.SourceIds);
+    }
+
+    private static SceneBeatTextAlternative ReadSceneBeatTextAlternative(IBinaryStream stream) => new()
     {
         Id = BinaryCodec.ReadGuid(stream),
-        Sequence = BinaryCodec.ReadInt32(stream),
-        Kind = BinaryCodec.ReadEnum<SceneBeatKind>(stream),
-        ActorId = BinaryCodec.ReadNullableGuid(stream),
-        ActorLabel = BinaryCodec.ReadString(stream),
-        Action = BinaryCodec.ReadString(stream),
-        Reaction = BinaryCodec.ReadString(stream),
-        Dialogue = BinaryCodec.ReadString(stream),
-        PoseOrPosition = BinaryCodec.ReadString(stream),
-        EmotionalTone = BinaryCodec.ReadString(stream),
-        CaptureNote = BinaryCodec.ReadString(stream),
-        Attribution = BinaryCodec.ReadRequiredString(stream, nameof(SceneBeat.Attribution)),
-        Status = BinaryCodec.ReadEnum<CanonStatus>(stream)
-        };
-        return beat with { EventIds = BinaryCodec.ReadList(stream, BinaryCodec.ReadGuid) };
+        Kind = BinaryCodec.ReadEnum<SceneBeatTextKind>(stream),
+        LanguageTag = BinaryCodec.ReadRequiredString(stream, nameof(SceneBeatTextAlternative.LanguageTag)),
+        Text = BinaryCodec.ReadRequiredString(stream, nameof(SceneBeatTextAlternative.Text)),
+        Attribution = BinaryCodec.ReadRequiredString(stream, nameof(SceneBeatTextAlternative.Attribution)),
+        SourceIds = BinaryCodec.ReadGuidList(stream)
+    };
+
+    private static void WriteSceneBeatMediaReference(IBinaryStream stream, SceneBeatMediaReference value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.VisualAssetId);
+        BinaryCodec.WriteGuid(stream, value.VisualAssetRevisionId);
+        BinaryCodec.WriteString(stream, value.Role);
+        BinaryCodec.WriteString(stream, value.UsageNote);
     }
+
+    private static SceneBeatMediaReference ReadSceneBeatMediaReference(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        VisualAssetId = BinaryCodec.ReadGuid(stream),
+        VisualAssetRevisionId = BinaryCodec.ReadGuid(stream),
+        Role = BinaryCodec.ReadRequiredString(stream, nameof(SceneBeatMediaReference.Role)),
+        UsageNote = BinaryCodec.ReadString(stream)
+    };
 
     private static void WriteHistoricalClaim(IBinaryStream stream, HistoricalClaim value)
     {
@@ -985,7 +1056,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, value.Revisions, WriteVisualAssetRevision);
     }
 
-    private static VisualAssetRecord ReadVisualAsset(IBinaryStream stream) => new()
+    private static VisualAssetRecord ReadVisualAsset(IBinaryStream stream, int formatVersion) => new()
     {
         Id = BinaryCodec.ReadGuid(stream),
         Title = BinaryCodec.ReadRequiredString(stream, nameof(VisualAssetRecord.Title)),
@@ -994,7 +1065,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         SceneId = BinaryCodec.ReadNullableGuid(stream),
         ManuscriptSectionId = BinaryCodec.ReadNullableGuid(stream),
         SourceIds = BinaryCodec.ReadGuidList(stream),
-        Revisions = BinaryCodec.ReadList(stream, ReadVisualAssetRevision)
+        Revisions = BinaryCodec.ReadList(stream, item => ReadVisualAssetRevision(item, formatVersion))
     };
 
     private static void WriteVisualAssetRevision(IBinaryStream stream, VisualAssetRevision value)
@@ -1006,18 +1077,40 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteString(stream, value.ContentSha256);
         BinaryCodec.WriteString(stream, value.CreationPrompt);
         BinaryCodec.WriteString(stream, value.ProductionNotes);
+        BinaryCodec.WriteEnum(stream, value.RightsStatus);
+        BinaryCodec.WriteString(stream, value.RightsHolder);
+        BinaryCodec.WriteString(stream, value.AttributionText);
+        BinaryCodec.WriteString(stream, value.RightsStatement);
+        BinaryCodec.WriteString(stream, value.LicenseIdentifier);
+        BinaryCodec.WriteString(stream, value.LicenseUri);
+        BinaryCodec.WriteNullableGuid(stream, value.RightsEvidenceSourceId);
     }
 
-    private static VisualAssetRevision ReadVisualAssetRevision(IBinaryStream stream) => new()
+    private static VisualAssetRevision ReadVisualAssetRevision(IBinaryStream stream, int formatVersion)
     {
-        Id = BinaryCodec.ReadGuid(stream),
-        RevisionNumber = BinaryCodec.ReadInt32(stream),
-        AssetLocation = BinaryCodec.ReadRequiredString(stream, nameof(VisualAssetRevision.AssetLocation)),
-        MediaType = BinaryCodec.ReadRequiredString(stream, nameof(VisualAssetRevision.MediaType)),
-        ContentSha256 = BinaryCodec.ReadString(stream),
-        CreationPrompt = BinaryCodec.ReadString(stream),
-        ProductionNotes = BinaryCodec.ReadString(stream)
-    };
+        var revision = new VisualAssetRevision
+        {
+            Id = BinaryCodec.ReadGuid(stream),
+            RevisionNumber = BinaryCodec.ReadInt32(stream),
+            AssetLocation = BinaryCodec.ReadRequiredString(stream, nameof(VisualAssetRevision.AssetLocation)),
+            MediaType = BinaryCodec.ReadRequiredString(stream, nameof(VisualAssetRevision.MediaType)),
+            ContentSha256 = BinaryCodec.ReadString(stream),
+            CreationPrompt = BinaryCodec.ReadString(stream),
+            ProductionNotes = BinaryCodec.ReadString(stream)
+        };
+        if (formatVersion < 9)
+            return revision;
+        return revision with
+        {
+            RightsStatus = BinaryCodec.ReadEnum<MediaRightsStatus>(stream),
+            RightsHolder = BinaryCodec.ReadString(stream),
+            AttributionText = BinaryCodec.ReadString(stream),
+            RightsStatement = BinaryCodec.ReadString(stream),
+            LicenseIdentifier = BinaryCodec.ReadString(stream),
+            LicenseUri = BinaryCodec.ReadString(stream),
+            RightsEvidenceSourceId = BinaryCodec.ReadNullableGuid(stream)
+        };
+    }
 
     private static void WriteVisualAssetReview(IBinaryStream stream, VisualAssetReview value)
     {

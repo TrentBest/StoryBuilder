@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/contracts/authored-scene-beat.v1.schema.json",
+  "title": "StoryBuilder Authored Scene/Beat Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "workspaceId",
+    "sceneId",
+    "sceneRevisionId",
+    "sceneRevisionNumber",
+    "supersedesRevisionId",
+    "title",
+    "location",
+    "placeId",
+    "purpose",
+    "captureMode",
+    "status",
+    "beats"
+  ],
+  "properties": {
+    "schema": {
+      "const": "storybuilder.authored-scene-beat.v1"
+    },
+    "workspaceId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sceneId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sceneRevisionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sceneRevisionNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedesRevisionId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "title": {
+      "type": "string"
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "placeId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "purpose": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "captureMode": {
+      "type": "string",
+      "enum": [
+        "freeform",
+        "played",
+        "beatByBeat",
+        "poseSequence",
+        "claymation"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "sketch",
+        "inProgress",
+        "readyForReview",
+        "accepted",
+        "archived"
+      ]
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/beat"
+      }
+    }
+  },
+  "$defs": {
+    "textAlternative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "languageTag",
+        "text",
+        "attribution",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "caption",
+            "transcript",
+            "accessibilityDescription"
+          ]
+        },
+        "languageTag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    "mediaReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "visualAssetId",
+        "visualAssetRevisionId",
+        "role",
+        "usageNote",
+        "assetLocation",
+        "mediaType",
+        "contentSha256",
+        "assetSourceIds",
+        "rightsStatus",
+        "rightsHolder",
+        "attributionText",
+        "rightsStatement",
+        "licenseIdentifier",
+        "licenseUri",
+        "rightsEvidenceSourceId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "visualAssetId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "visualAssetRevisionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "usageNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assetLocation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contentSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "assetSourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "rightsStatus": {
+          "type": "string",
+          "enum": [
+            "unspecified",
+            "requiresReview",
+            "documentedPermission",
+            "licensed",
+            "publicDomainClaim",
+            "restricted"
+          ]
+        },
+        "rightsHolder": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attributionText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rightsStatement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licenseIdentifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licenseUri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "rightsEvidenceSourceId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sequence",
+        "kind",
+        "actorId",
+        "actorLabel",
+        "action",
+        "reaction",
+        "dialogue",
+        "poseOrPosition",
+        "emotionalTone",
+        "captureNote",
+        "intent",
+        "intendedDurationMilliseconds",
+        "attribution",
+        "status",
+        "eventIds",
+        "textAlternatives",
+        "mediaReferences"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "action",
+            "reaction",
+            "dialogue",
+            "pose",
+            "transition",
+            "narration"
+          ]
+        },
+        "actorId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "actorLabel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reaction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dialogue": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "poseOrPosition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "emotionalTone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "captureNote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "intent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "intendedDurationMilliseconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string"
+        },
+        "eventIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "textAlternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/textAlternative"
+          }
+        },
+        "mediaReferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mediaReference"
+          }
+        }
+      }
+    }
+  }
+}

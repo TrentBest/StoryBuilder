@@ -38,3 +38,8 @@ var fullDraft = composer.ComposeNarration(scene);
 ```
 
 The two methods use the same per-beat formatter, so whole-scene preview and individually mapped blocks do not drift in sentence formatting.
+
+
+## Versioned consumer snapshot
+
+`AuthoredSceneBeatManifestExporter` provides a read-only, versioned snapshot for external Experience and presentation consumers. It exports the selected current scene revision, ordered beat identities, intent, optional timing, text alternatives, event links, and exact visual-asset revision metadata. The export is not a playback plan or renderer command stream. See [the authored scene/beat contract](AUTHORED_SCENE_BEAT_CONTRACT.md) and its [JSON Schema](../contracts/authored-scene-beat.v1.schema.json).
