@@ -51,3 +51,75 @@ The manifest is authored data. It does not claim that a scene was played, that a
 A consumer should select an explicit scene identity and current revision, retain the exact exported manifest bytes/digest, map beat identity/order/intent to local stations or authored moments, keep local geometry/camera/controls/playback/domain behavior in the consumer, display source revision and media rights state where relevant, and report missing fields as a contract request rather than inventing a parallel schema.
 
 See [StoryBuilder issue #32](https://github.com/TrentBest/StoryBuilder/issues/32) for cross-repository acceptance and [issue #35](https://github.com/TrentBest/StoryBuilder/issues/35) for the Renderer Observer's Edge experience handoff.
+
+
+## Minimal neutral example
+
+This fixed-ID example demonstrates the v1 shape without binding the scene to a specific renderer or host. The media reference is intentionally marked `requiresReview`; it is not a permission grant or an assertion that the asset may be reproduced.
+
+```json
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "00000000-0000-4000-8000-000000000001",
+  "sceneId": "00000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "00000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "The Observatory Threshold",
+  "location": "An orbital observatory",
+  "placeId": null,
+  "purpose": "Give the visitor a clear arrival point before exploration.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "sequence": 1,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor",
+      "action": "The archive doors open onto a layered observatory.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the threshold",
+      "emotionalTone": "Curiosity",
+      "captureNote": "Illustrative authoring example only.",
+      "intent": "Establish a stable point of arrival before the visitor changes focus.",
+      "intendedDurationMilliseconds": 2400,
+      "attribution": "StoryBuilder contract example",
+      "status": "draft",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000000-0000-4000-8000-000000000005",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The observatory opens beyond the archive doors.",
+          "attribution": "StoryBuilder contract example",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": [
+        {
+          "id": "00000000-0000-4000-8000-000000000006",
+          "visualAssetId": "00000000-0000-4000-8000-000000000007",
+          "visualAssetRevisionId": "00000000-0000-4000-8000-000000000008",
+          "role": "Opening environment reference",
+          "usageNote": "Illustrative only; review rights before use.",
+          "assetLocation": "assets/example-observatory.webp",
+          "mediaType": "image/webp",
+          "contentSha256": null,
+          "assetSourceIds": [],
+          "rightsStatus": "requiresReview",
+          "rightsHolder": null,
+          "attributionText": null,
+          "rightsStatement": null,
+          "licenseIdentifier": null,
+          "licenseUri": null,
+          "rightsEvidenceSourceId": null
+        }
+      ]
+    }
+  ]
+}
+```

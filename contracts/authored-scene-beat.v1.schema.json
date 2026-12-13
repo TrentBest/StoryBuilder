@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/TrentBest/StoryBuilder/development/contracts/authored-scene-beat.v1.schema.json",
+  "$id": "urn:storybuilder:authored-scene-beat:v1",
   "title": "StoryBuilder Authored Scene/Beat Manifest v1",
   "type": "object",
   "additionalProperties": false,

@@ -14,6 +14,39 @@ classDiagram
         -WriteWorkspace(stream, workspace)
         -ReadWorkspace(stream, formatVersion) StoryWorkspace
     }
+    class SceneRecord {
+        +Guid Id
+        +Guid RevisionId
+        +int RevisionNumber
+        +Guid? SupersedesRevisionId
+    }
+    class SceneBeat {
+        +Guid Id
+        +int Sequence
+        +string? Intent
+        +int? IntendedDurationMilliseconds
+        +List~SceneBeatTextAlternative~ TextAlternatives
+        +List~SceneBeatMediaReference~ MediaReferences
+    }
+    class SceneBeatTextAlternative {
+        +Guid Id
+        +SceneBeatTextKind Kind
+        +string LanguageTag
+        +string Text
+        +List~Guid~ SourceIds
+    }
+    class SceneBeatMediaReference {
+        +Guid Id
+        +Guid VisualAssetId
+        +Guid VisualAssetRevisionId
+        +string Role
+    }
+    class VisualAssetRevision {
+        +Guid Id
+        +int RevisionNumber
+        +MediaRightsStatus RightsStatus
+        +Guid? RightsEvidenceSourceId
+    }
     class PublicationOutlet {
         +Guid Id
         +string Name
@@ -33,21 +66,36 @@ classDiagram
     StoryWorkspaceBinaryDocument ..> StoryWorkspace
     StoryWorkspaceBinaryDocument ..> SceneRecord
     StoryWorkspaceBinaryDocument ..> SceneBeat
+    StoryWorkspaceBinaryDocument ..> SceneBeatTextAlternative
+    StoryWorkspaceBinaryDocument ..> SceneBeatMediaReference
+    StoryWorkspaceBinaryDocument ..> VisualAssetRevision
     StoryWorkspaceBinaryDocument ..> PublicationOutlet
     StoryWorkspaceBinaryDocument ..> InWorldPublicationEdition
     StoryWorkspaceBinaryDocument ..> VocabularyConcept
     StoryWorkspaceBinaryDocument ..> BinaryCodec
     StoryWorkspaceBinaryDocument ..> StoryBuilderSession
+    SceneRecord o-- SceneBeat
+    SceneBeat o-- SceneBeatTextAlternative
+    SceneBeat o-- SceneBeatMediaReference
+    SceneBeatMediaReference --> VisualAssetRevision : exact revision ID
     PublicationOutlet "1" --> "0..*" InWorldPublicationEdition : issues
     InWorldPublicationEdition "0..1" --> "0..1" InWorldPublicationEdition : supersedes
 ```
 
 ## Current SBW1 format
 
-The payload begins with the `SBW1` marker. The current writer emits **format 7**. The reader accepts formats **4, 5, 6, and 7** and rejects unsupported versions. The version gates currently add publication-approval attestations in format 6 and composition-manifest provenance in format 7.
+The payload begins with the `SBW1` marker. The current writer emits **format 9**. The reader accepts formats **4, 5, 6, 7, 8, and 9** and rejects unsupported versions.
 
-Format 7 is the checked-in implementation contract on the `development` branch. Compatibility claims for other versions must be backed by reader code and fixtures; do not infer support from a version number mentioned elsewhere. The workspace record stream is domain-specific and deterministic for its ordered records; it is not a general-purpose object graph serializer.
+Version gates are cumulative:
 
-The schema persists the current workspace model, including scene/beat records, manuscript publication snapshots, visual asset provenance and review decisions, exact page-composition revision selections, organizations, in-world publication outlets and editions, explicit vocabulary synonyms, publication approvals, and composition-manifest provenance. Runtime FSM handles and UI state are not serialized.
+- **Format 5:** accepted narration provenance.
+- **Format 6:** publication-approval attestations.
+- **Format 7:** composition-manifest provenance.
+- **Format 8:** organization founding/active-period descriptions, direct source references, and attributed organization relationships.
+- **Format 9:** scene revision identity/lineage; beat intent and optional duration; caption, transcript, and accessibility-description alternatives with source IDs; exact visual-asset revision references; and rights metadata on each immutable visual-asset revision.
+
+Format-4-through-8 payload layouts remain unchanged. Legacy scene records receive `RevisionId = SceneRecord.Id`, `RevisionNumber = 1`, and no superseded revision. Legacy beats receive empty intent/text/media fields, and legacy media revisions restore with rights status `Unspecified`.
+
+The workspace record stream is domain-specific and deterministic for its ordered records; it is not a general-purpose object graph serializer. It persists the current workspace model, including scene/beat records, manuscript publication snapshots, visual asset provenance and review decisions, exact page-composition revision selections, organizations and their relationships, in-world publication outlets and editions, explicit vocabulary synonyms, publication approvals, and composition-manifest provenance. Runtime FSM handles and UI state are not serialized.
 
 When changing a persisted record, update the writer and reader together, preserve every explicitly supported legacy format, and add byte-level compatibility fixtures plus deterministic round-trip tests. Never append fields to an existing record layout without a versioned migration.
