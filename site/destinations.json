@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "98a5d49079980eb6d0968d021d38a010bbe2da65",
+  "checkedRevision": "1cdb5e2174be396a321bbf3d7ce1d63a937a1d80",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -438,7 +438,8 @@
       "limitations": [
         "The browser-accepted Fabrication Yard is a bounded authored scenario, not an unrestricted persistent planetary RTS.",
         "At source ceec21adece553931e846afc04d9f8742147ffd3, Simulation #527 passed on Ubuntu 24.04, macOS 15, and Windows 2025; Pages #809 passed Blazor WebAssembly packaging and live Chromium acceptance. Artifact #16659685987 is 20,839,637 bytes with SHA-256 9a6e87e199922e3a968c876ecc5c41229b2667ebd71fedda080ced95d0dfe060.",
-        "The stateful vehicle commissioning candidate passed Simulation #532 across all three operating systems. Pages #814 is still exercising the current artifact path; do not present the garage/proving-ground sequence as operational until the browser consumes live session evidence and gates fleet dispatch.",
+        "The stateful vehicle commissioning candidate passed Simulation #532 across all three operating systems. Pages #814 passed deterministic projection validation and live Chromium acceptance, then uploaded its artifact; deployment was skipped.",
+        "The subsequent traversal-backed proving-course candidate passed Simulation #534 across three operating systems. The follow-up correction binding the commissioning receipt to the exact vehicle ID is awaiting exact-source CI; do not present identity-bound commissioning as verified yet. Pages #816 is not yet accepted as the final artifact for that correction.",
         "The starter-refinery path is command/batch processing, not timed production; the lander-upgrade journey is not yet player-facing.",
         "The proposed six-resource roster, including Veyrium/Aetherium, and optional biome biomass remain proposals rather than canonical simulation data.",
         "Physics-backed corridor feasibility, durable world persistence, faction war, wonder effects, terrain-backed excavation, and an unrestricted playable world remain unimplemented.",
@@ -1432,26 +1433,20 @@
         "https://github.com/TrentBest/StoryBuilder/issues/39",
         "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/PAGES_EXPERIENCE.md",
         "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/YUAN_HOST_SCENE_MODEL.md",
-        "https://github.com/TrentBest/SingularitySoldiers/commit/694176bd08676e6d90df8a65968e8403938396f0",
-        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49074649610",
         "https://github.com/TrentBest/SingularitySoldiers/commit/0fd113a2be20e49e511666add5293639b4c3c0d5",
-        "https://github.com/TrentBest/SingularitySoldiers/blob/development/experience.declaration.json",
-        "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/IMPLEMENTATION_STATUS.md",
-        "https://github.com/TrentBest/SingularitySoldiers/commit/47cf59193a0cd2d4bc7aeb8e3f90c34840bc8b5b",
-        "https://github.com/TrentBest/SingularitySoldiers/issues/2",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/61"
+        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49075536499",
+        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49075536519"
       ],
       "limitations": [
-        "The current Pages candidate is a 2D ray-cast pseudo-3D prototype; spatial 3D, Renderer/Visualize integration, surveyed camp geometry, and measured formation counts are not established.",
-        "Archive Verification #330 and Sith Policy #328 passed on the reported candidate, but exact-head Pages artifact validation and browser/mobile/screen-reader acceptance remain outstanding.",
-        "The Yuan Host scene is historical research/reconstruction owned by SingularitySoldiers, not StoryBuilder fictional canon and not a raWWar operational record.",
-        "No raWWar operational event feed or authoritative event IDs are available; local service-event examples are synthetic teaching fixtures.",
-        "No public deployment is claimed; canonicalRoute remains null pending owner-authorized deployment and independent route observation.",
-        "Archive Verification #356 passed at source revision 94f87a61a34fa58d5c4a977d7d8405d144a1209f, but subsequent declaration/documentation commits require fresh exact-head validation.",
-        "StoryBuilder assigned and registered destination ID singularity-soldiers-archive. The consumer declaration records that identity; schema/declaration acceptance remains pending. Canonical route remains null, and candidate source revision 47cf59193a0cd2d4bc7aeb8e3f90c34840bc8b5b is not yet accepted or frozen.",
-        "Visualize source inspection confirms a generic C# scene-snapshot model; a supported browser/WebGPU bridge for arbitrary Experience-owned content remains unverified. See Visualize issue #61."
+        "The current Yuan Host field exhibit is a 2D ray-cast pseudo-3D prototype; spatial 3D, Renderer/Visualize integration, surveyed camp geometry, and measured formation counts are not established.",
+        "Archive Verification #356 and Sith Policy #354 passed on candidate source 0fd113a2be20e49e511666add5293639b4c3c0d5. These checks do not establish desktop/mobile/screen-reader acceptance or historical source review.",
+        "The companion declaration records the StoryBuilder destination ID, but schema acceptance remains pending and sourceRevision remains null until an owner-reviewed revision is frozen.",
+        "The Yuan Host scene is SingularitySoldiers-owned historical research/reconstruction, not StoryBuilder fictional canon and not a raWWar operational record.",
+        "Service-event records are synthetic teaching fixtures. No raWWar operational event feed or authoritative event IDs are available.",
+        "No public deployment is claimed; canonicalRoute remains null pending owner-authorized deployment and independent route observation."
       ],
-      "handoff": "SingularitySoldiers owns soldier dossiers, historical research, and its archive presentation. raWWar owns operational simulation entities, orders, outcomes, and persistent consequences once a stable source contract exists. StoryBuilder owns fictional characters, campaigns, chronology, canon status, scene references, and narrative provenance. Historical sources, fictional framing, and operational records may cross-link but must not be silently merged."
+      "handoff": "SingularitySoldiers owns soldier dossiers, historical research, and archive presentation. raWWar owns operational simulation entities, orders, outcomes, and persistent consequences once a stable source contract exists. StoryBuilder owns fictional characters, campaigns, chronology, canon status, scene references, and narrative provenance. Historical sources, fictional framing, and operational records may cross-link but must not be silently merged.",
+      "checkedRevision": "0fd113a2be20e49e511666add5293639b4c3c0d5"
     }
   ]
 }
