@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -101,6 +102,21 @@ def audit_page(root: Path, page: Path) -> tuple[list[str], tuple[int, int, int]]
             f"expected exactly one Jazz Hands style block, found {audit.jazz_hands_style_count}"
         )
     content = page.read_text(encoding="utf-8")
+    if relative_page == "journey.html":
+        scene_count = len(re.findall(r'<section\\b[^>]*\\bclass="[^"]*\\bscene\\b', content))
+        dot_count = len(re.findall(r'<button\\b[^>]*\\bclass="[^"]*\\bdot\\b', content))
+        count_match = re.search(r'<span class="count" id="count">\\s*\\d+\\s*/\\s*(\\d+)\\s*</span>', content)
+        fill_match = re.search(r'\\.fill\\{[^}]*\\bwidth:([0-9.]+)%', content)
+        if scene_count == 0:
+            audit.errors.append("journey must contain at least one authored scene")
+        if dot_count != scene_count:
+            audit.errors.append(
+                f"journey must have one scene-navigation control per scene ({dot_count} controls for {scene_count} scenes)"
+            )
+        if count_match is None or int(count_match.group(1)) != scene_count:
+            audit.errors.append("journey's initial progress label must match its authored scene count")
+        if fill_match is None or abs(float(fill_match.group(1)) - (100.0 / scene_count if scene_count else 0.0)) > 0.01:
+            audit.errors.append("journey's initial progress fill must represent exactly its first scene")
     if "JAZZ HANDS" not in content or "👐" not in content:
         audit.errors.append("Jazz Hands signature must visibly include its mark and label")
     if "@media(prefers-reduced-motion:reduce)" not in content:
