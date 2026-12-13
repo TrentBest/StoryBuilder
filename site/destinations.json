@@ -444,7 +444,7 @@
       "id": "exchange-market-hall",
       "name": "Economy Exchange / Market Hall",
       "owner": "TrentBest/TheSingularityWorkshop.Economy",
-      "narrativeRole": "The Exchange / Market Hall: a source-backed economic institution where visitors inspect fictional currency, canonical simulated-ledger operations, commerce, production, project finance, private credit, and deterministic market-economy evidence, with explicit provenance from purchase stock changes to cash-journal receipts.",
+      "narrativeRole": "The Exchange / Market Hall: a source-backed economic institution where visitors inspect fictional currency, canonical simulated-ledger operations, commerce, production economics, project finance, private credit, and a deterministic production-to-market cycle spanning two households, two businesses, resource transformation, wages, supplier costs, and stock-backed sales.",
       "canonicalRoute": null,
       "readiness": "unverified",
       "evidence": [
@@ -485,9 +485,13 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/SimulationPurchaseBookTests.cs",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49023203085",
         "https://github.com/TrentBest/TheSingularityWorkshop.Economy/actions/runs/49023203333",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/19"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/19",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/13b3c982dda05155cdbde0c81ce1ce558b566b5f",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/src/TheSingularityWorkshop.Economy/MarketProductionScenario.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/tests/TheSingularityWorkshop.Economy.Tests/MarketProductionScenarioTests.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/MARKET_PRODUCTION_SCENARIO.md"
       ],
-      "handoff": "Economy owns reusable economic semantics, typed fictional value, the canonical simulated-cash journal and receipts, commerce, production economics, project-finance records, bounded credit models, deterministic market-economy event semantics, and the process-local SimulationPurchaseBook stock/cash coordinator. Successful purchase receipts expose the canonical ledger receipt; this does not grant fulfillment or physical-delivery authority. Experiences own gameplay policy, authorization, legal/jurisdiction rules, and presentation. ConstructorBots owns physical inventory, logistics, production scheduling, and fulfilment. StoryBuilder owns shared narrative continuity and destination placement. The Exchange Hall browser instruments render source-derived evidence but do not execute the C# domain or establish runtime integration.",
+      "handoff": "Economy owns reusable economic semantics, typed fictional value, the canonical simulated-cash journal and receipts, commerce, production economics, project-finance records, bounded credit models, deterministic market-economy event semantics, and process-local purchase coordination. The new production-market fixture demonstrates resource transformation, wages, supplier cash movement, and a stock-backed sale without conflating material quantities with monetary valuation. Experiences own gameplay policy, authorization, legal/jurisdiction rules, and presentation. ConstructorBots owns physical inventory, logistics, production scheduling, and fulfilment. StoryBuilder owns shared narrative continuity and destination placement. The Exchange Hall browser instruments render source-derived evidence but do not execute the C# domain or establish runtime integration.",
       "limitations": [
         "Latest development revision 30323fe0b5f5b7b3add3e8a0296a9869a8827f08 passes .NET build/tests and package documentation verification in run 48461610496.",
         "Pages workflow run 48461610711 passed both deterministic C# evidence generators, Jekyll, Exchange Hall arrival and Private Credit Desk conformance, provenance stamping, and artifact upload. The 420,489-byte github-pages artifact has SHA-256 6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041. Its deploy job was skipped; artifact validation is not deployment.",
@@ -496,14 +500,14 @@
         "The latest development head c0a097c8e48d3e9aa289e17d72d3541724439451 only refreshes generated Sith Policy evidence; the latest functional source revision 30323fe0b5f5b7b3add3e8a0296a9869a8827f08 is the revision validated by the cited .NET and Pages runs.",
         "Sith Policy remains non-compliant because the repository currently has three branches: development, master, and feature/production-capability. PR #29 is still an open draft. Branch reconciliation is owner-controlled; no branch deletion or PR merge is authorized.",
         "The Observatory is a read-only rendering of CI-generated C# scenario evidence. The scenario models six fictional account roles and seven receipt-linked operations with ledger-derived balances; it does not implement lending, deposit creation, securities, external payments, durable persistence, or real-money settlement.",
-        "The Market Economy Scenario is the first bounded deterministic slice: six account roles and seven receipt-linked operations. It currently models one household, one employer, and one merchant; the broader two-household/two-business scenario, physical inventory/production, operating costs, sales/fulfilment, and liability-aware lending remain open under Economy issue #30.",
         "Dedicated MarketEconomyScenario API and UML/event-flow references are now indexed and linked from the Observatory. The browser instrument remains a read-only renderer of CI-generated C# evidence.",
         "The canonical route is intentionally null until an owner-authorized Pages deployment succeeds and the live destination is independently observed; artifact validation alone is not deployment.",
         "Exact Economy development head a1b660c40b2595d7a404adf624d503221ca47293 passed .NET build/tests, package creation, and packaged-documentation checks in run 49023203085; its Pages workflow passed all three deterministic evidence generators, repeat-run comparisons, Jekyll, Exchange Hall and credit-desk conformance, provenance stamping, and artifact upload in run 49023203333. The deploy job was skipped; this is not a public deployment.",
         "SimulationPurchaseBook successful receipts now expose the canonical SimulationLedgerReceipt; exact retries mark both receipt layers as replays. The stock and purchase history remain process-local, and this does not implement durable inventory, physical fulfilment, or distributed settlement.",
-        "The Market Economy Scenario remains a bounded first slice of six account roles and seven receipt-linked operations, currently with one household, one employer, and one merchant. The broader two-household/two-business scenario, physical inventory/production, operating costs, sales/fulfilment, and liability-aware lending remain open under Economy issue #30."
+        "Economy development head 13b3c982dda05155cdbde0c81ce1ce558b566b5f adds MarketProductionScenario: six participant accounts, two household roles, producer and supplier business roles, ledger-backed wages and supplier cost, four deterministic production batches, and a three-unit stock-backed sale whose purchase receipt links to the canonical ledger receipt. Exact-head CI has not yet been observed; treat the new scenario as awaiting validation.",
+        "The production-market fixture is intentionally bounded: resource quantities are not automatically valued in currency; the supplier transfer is a cash movement rather than a complete accrual expense model; no physical delivery, logistics, durable inventory, or distributed checkout is claimed."
       ],
-      "checkedRevision": "a1b660c40b2595d7a404adf624d503221ca47293"
+      "checkedRevision": "13b3c982dda05155cdbde0c81ce1ce558b566b5f"
     },
     {
       "id": "fleet-operations",
