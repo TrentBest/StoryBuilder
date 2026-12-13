@@ -65,10 +65,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 </section>
 <section class="scene" data-title="The Stage">
 <div class="eyebrow">04 / The Stage</div><h2>Make events happen. Keep their order.</h2>
-<p class="lead">A scene is built from ordered action, reaction, dialogue, and pose beats.</p>
-<p class="copy">Narration can be composed per beat while preserving links to the source events. The result is more than polished prose: it retains a traceable relationship between what was recorded and how it was told.</p>
-<div class="signal">Change the telling without losing the event it came from.</div>
-<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_CAPTURE.md">Scene capture</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_COMPOSER.md">Composition model</a></p>
+<p class="lead">A scene is a revisioned authored sequence of stable beats: action, reaction, dialogue, pose, and the intent that gives each beat its place.</p>
+<p class="copy">Each beat can carry optional timing, caption/transcript/accessibility alternatives, canonical event links, and exact visual-asset revision references. The versioned JSON manifest preserves authored order and provenance for other Experience consumers without prescribing their renderer, playback engine, or host.</p>
+<div class="signal">Change the telling without losing the identity, revision, or source trail behind it.</div>
+<p class="copy"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/AUTHORED_SCENE_BEAT_CONTRACT.md">Authored scene/beat contract</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/contracts/authored-scene-beat.v1.schema.json">Versioned JSON Schema</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_CAPTURE.md">Scene capture</a> · <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/SCENE_COMPOSER.md">Composition model</a></p>
 <div class="actions"><button class="btn primary next">Check continuity →</button></div>
 </section>
 <section class="scene" data-title="Continuity">
@@ -126,7 +126,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,350px);gap:cl
 <p class="copy"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/74">Immutable reader artifact contract</a> · <a href="https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/76">Warehouse Studio workstream</a></p>
 <div class="actions"><a class="btn primary" href="https://github.com/TrentBest/StoryBuilder/tree/development/samples/StoryBuilder.WebDemo">Explore the workbench source</a><a class="btn" href="./archive.html">Visit the Workshop archive</a></div>
 </section>
-<div class="progress" aria-label="Journey progress"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">01 / 08</span></div>
+<div class="progress" aria-label="Journey progress"><div class="track"><div class="fill" id="fill"></div></div><span class="count" id="count">01 / 10</span></div>
 <div class="stepnav" aria-label="Choose a journey scene"><button class="dot" aria-label="Arrival" aria-current="true">1</button><button class="dot" aria-label="Premise">2</button><button class="dot" aria-label="World and cast">3</button><button class="dot" aria-label="The Stage">4</button><button class="dot" aria-label="Continuity">5</button><button class="dot" aria-label="Rules and worlds">6</button><button class="dot" aria-label="Campaign Room">7</button><button class="dot" aria-label="Visual assets and page composition">8</button><button class="dot" aria-label="Publication">9</button><button class="dot" aria-label="Reader">10</button></div>
 </div>
 <aside class="aside"><div class="eyebrow">The governing idea</div><h3>Keep the chain intact.</h3><p>Each stage adds capability without erasing the provenance of what came before.</p><ul><li>Source records remain distinct from generated prose.</li><li>Proposals remain distinct from accepted decisions.</li><li>Authored history remains distinct from observer knowledge.</li><li>Publication remains distinct from mutable workspace state.</li><li>Reader manifestation remains distinct from authoring authority.</li></ul><span class="signal">A successful Pages build proves this experience was assembled. It does not prove every product capability or neighboring integration.</span><p><a href="https://github.com/TrentBest/StoryBuilder/issues/21">Follow the shared Workshop coordination ↗</a></p></aside>
