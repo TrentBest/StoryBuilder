@@ -1058,7 +1058,10 @@
         "https://github.com/TrentBest/FSM_API/commit/71ba598e09f82571478d67ea2610f9faf4934bca",
         "https://github.com/TrentBest/FSM_API/commit/53b04a1fbf82baaffb66f2eb39ad8e16ab9a413c",
         "https://github.com/TrentBest/FSM_API/commit/0230f3260f4e71b7a4855ab0026d2e3ccc3cf568",
-        "https://github.com/TrentBest/FSM_API/commit/83e407d1c85ed2c6af6bca5e03ff56dd64b62340"
+        "https://github.com/TrentBest/FSM_API/commit/83e407d1c85ed2c6af6bca5e03ff56dd64b62340",
+        "https://github.com/TrentBest/FSM_API/commit/675fe9d6756fe6ad3cbfd3439171fc7c0d20445d",
+        "https://github.com/TrentBest/FSM_API/commit/ad2de3fecc551d7f72531efad86d4224d1155b7c",
+        "https://github.com/TrentBest/FSM_API/blob/development/.github/workflows/pages.yml"
       ],
       "limitations": [
         "The Behavior Control Room remains a browser-side teaching model; the Four Realms Atlas remains a static metadata visualization. Neither runs the .NET FSM_API runtime in-browser.",
@@ -1071,10 +1074,10 @@
         "FSM_API documentation-only follow-up db8944eac3066079a7e27547ea4b8b99b28eb6d7 reconciles the implemented deterministic 2D radial layout with the design brief and removes stale Phase 1 acceptance wording. No new workflow result is yet associated with this documentation commit; the previously validated source/artifact evidence remains pinned to 0256ef9d16311999da94b03a8ae1f7d77da96e7b.",
         "Extractor 0.2.0 now decodes IL InlineMethod operands into a separate methodReferences collection. Local MethodDef-to-MethodDef references are visualized as dashed static-reference roads; MemberRef and MethodSpec targets remain explicit in the manifest. These are static references, not runtime traces.",
         "Extractor 0.2.0 resolves generic MethodSpecification records to local MethodDef targets when the metadata proves that relationship; external MemberReference and unresolved MethodSpecification targets remain explicit and are not drawn as local roads.",
-        "The latest FSM_API development revision is 83e407d1c85ed2c6af6bca5e03ff56dd64b62340. No exact-head FSM_API workflow result has yet been observed for this implementation; prior validation remains pinned to 0256ef9d16311999da94b03a8ae1f7d77da96e7b."
+        "The latest FSM_API development revision is ad2de3fecc551d7f72531efad86d4224d1155b7c. The Pages workflow now explicitly rejects a generated manifest with no static IL method-reference evidence; no exact-head FSM_API workflow result has yet been observed, so implementation validation remains pending."
       ],
       "handoff": "FSM_API owns exact-assembly identity, metadata extraction, classification evidence, runtime truth, and the atlas manifest. StoryBuilder owns shared canon, nation/realm narrative, chronology, scene/beat records, visitor journey, continuity, and destination placement. The atlas is a pinned build artifact; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied.",
-      "checkedRevision": "83e407d1c85ed2c6af6bca5e03ff56dd64b62340"
+      "checkedRevision": "ad2de3fecc551d7f72531efad86d4224d1155b7c"
     },
     {
       "id": "execution-workbench",
