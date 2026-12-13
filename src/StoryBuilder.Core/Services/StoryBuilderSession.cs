@@ -659,21 +659,16 @@ public sealed class StoryBuilderSession
         var current = Workspace.Scenes.FirstOrDefault(item => item.Id == scene.Id);
         if (current is not null)
         {
-            if (scene.RevisionId == current.RevisionId)
+            // UpdateScene is the authoritative replacement boundary. Even a caller holding
+            // an older scene snapshot produces a new revision that supersedes the current one.
+            var nextRevision = current.CreateRevision();
+            scene = scene with
             {
-                var nextRevision = current.CreateRevision();
-                scene = scene with
-                {
-                    RevisionId = nextRevision.RevisionId,
-                    RevisionNumber = nextRevision.RevisionNumber,
-                    SupersedesRevisionId = nextRevision.SupersedesRevisionId,
-                    UpdatedAtUtc = nextRevision.UpdatedAtUtc
-                };
-            }
-            else if (scene.RevisionNumber != current.RevisionNumber + 1 ||
-                     scene.SupersedesRevisionId != current.RevisionId)
-                throw new InvalidOperationException(
-                    "A replacement scene revision must advance exactly one revision and supersede the current revision.");
+                RevisionId = nextRevision.RevisionId,
+                RevisionNumber = nextRevision.RevisionNumber,
+                SupersedesRevisionId = nextRevision.SupersedesRevisionId,
+                UpdatedAtUtc = nextRevision.UpdatedAtUtc
+            };
         }
 
         Workspace.ReplaceScene(scene);

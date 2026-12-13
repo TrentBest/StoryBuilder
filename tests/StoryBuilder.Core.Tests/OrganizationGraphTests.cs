@@ -9,7 +9,7 @@ namespace StoryBuilder.Core.Tests;
 public sealed class OrganizationGraphTests
 {
     [Fact]
-    public void OrganizationMetadataAndAttributedRelationshipsRoundTripInFormatEight()
+    public void OrganizationMetadataAndAttributedRelationshipsRoundTripInFormatNine()
     {
         var session = new StoryBuilderSession("Organization graph");
         var source = new SourceRecord { Title = "Imperial archive", SourceType = "Archive" };
