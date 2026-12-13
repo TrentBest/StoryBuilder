@@ -1551,7 +1551,7 @@
         "https://github.com/TrentBest/StoryBuilder/issues/21"
       ],
       "limitations": [
-        "The current development head 503e1f628dc2439d2cc7bcafa0941de350f953bd adds loading and inspection of an authored vehicle catalogue; exact-head build #2070 passed. CiAi exact-commit observer #491 was still running at review, Pages run #186 was cancelled, and Sith #1007 failed closed on branch policy.",
+        "The current development head 503e1f628dc2439d2cc7bcafa0941de350f953bd adds loading and inspection of an authored vehicle catalogue; exact-head build #2070 passed. CiAi observer #491 failed its final evidence assertion with workflow-definition.content-mismatch after source-run resolution, provenance retrieval, and observer build succeeded. This is not a source-build failure or a passing evidence verdict. Pages #186 was cancelled and Sith #1007 failed closed on branch policy.",
         "The catalogue is read-only inspection with immutable selection. It does not establish owned fleet inventory, hangar presence, a verified mesh URI/axis/origin/pivot, live vehicle operation, or a raWWar Renderer/Physics integration.",
         "Visualize owns reusable subject preview; GUI/host owns catalogue controls and input routing; raWWar owns vehicle meaning and selection semantics; StoryBuilder owns narrative continuity and destination placement. No live 3D vehicle preview or current-head Pages deployment is claimed."
       ],
