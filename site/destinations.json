@@ -1436,7 +1436,10 @@
         "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49074649610",
         "https://github.com/TrentBest/SingularitySoldiers/commit/0fd113a2be20e49e511666add5293639b4c3c0d5",
         "https://github.com/TrentBest/SingularitySoldiers/blob/development/experience.declaration.json",
-        "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/IMPLEMENTATION_STATUS.md"
+        "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/IMPLEMENTATION_STATUS.md",
+        "https://github.com/TrentBest/SingularitySoldiers/commit/47cf59193a0cd2d4bc7aeb8e3f90c34840bc8b5b",
+        "https://github.com/TrentBest/SingularitySoldiers/issues/2",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/61"
       ],
       "limitations": [
         "The current Pages candidate is a 2D ray-cast pseudo-3D prototype; spatial 3D, Renderer/Visualize integration, surveyed camp geometry, and measured formation counts are not established.",
@@ -1444,8 +1447,9 @@
         "The Yuan Host scene is historical research/reconstruction owned by SingularitySoldiers, not StoryBuilder fictional canon and not a raWWar operational record.",
         "No raWWar operational event feed or authoritative event IDs are available; local service-event examples are synthetic teaching fixtures.",
         "No public deployment is claimed; canonicalRoute remains null pending owner-authorized deployment and independent route observation.",
-        "StoryBuilder assigned and registered destination ID singularity-soldiers-archive. The consumer declaration now records that identity; schema/declaration acceptance remains pending. Canonical route remains null, and the candidate source revision is not yet accepted or frozen.",
-        "Archive Verification #356 passed at source revision 94f87a61a34fa58d5c4a977d7d8405d144a1209f, but subsequent declaration/documentation commits require fresh exact-head validation."
+        "Archive Verification #356 passed at source revision 94f87a61a34fa58d5c4a977d7d8405d144a1209f, but subsequent declaration/documentation commits require fresh exact-head validation.",
+        "StoryBuilder assigned and registered destination ID singularity-soldiers-archive. The consumer declaration records that identity; schema/declaration acceptance remains pending. Canonical route remains null, and candidate source revision 47cf59193a0cd2d4bc7aeb8e3f90c34840bc8b5b is not yet accepted or frozen.",
+        "Visualize source inspection confirms a generic C# scene-snapshot model; a supported browser/WebGPU bridge for arbitrary Experience-owned content remains unverified. See Visualize issue #61."
       ],
       "handoff": "SingularitySoldiers owns soldier dossiers, historical research, and its archive presentation. raWWar owns operational simulation entities, orders, outcomes, and persistent consequences once a stable source contract exists. StoryBuilder owns fictional characters, campaigns, chronology, canon status, scene references, and narrative provenance. Historical sources, fictional framing, and operational records may cross-link but must not be silently merged."
     }
