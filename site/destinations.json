@@ -1413,6 +1413,30 @@
       ],
       "handoff": "ProtocolAi owns protocol/symbol identities, immutable vocabulary definitions, deterministic encoding/resolution, structural compatibility reports, and typed EventEnvelope v1 contracts. GrammarAi owns structural grammar; CommandAi owns typed intent; HeadlessAi owns configured provider communication; FSM_Execution and the host own context, policy, authorization, and execution. StoryBuilder owns the shared narrative and destination register. Navigation is not runtime integration.",
       "checkedRevision": "fe471d2fd13f43a511cad41ddb7e4a7997670fe8"
+    },
+    {
+      "id": "singularity-soldiers-archive",
+      "name": "SingularitySoldiers — The Service Archive",
+      "owner": "TrentBest/SingularitySoldiers",
+      "narrativeRole": "A soldier-focused historical and campaign archive that connects personal service dossiers to a wider chronology while keeping historical research, fictional canon, and operational simulation evidence distinct.",
+      "canonicalRoute": null,
+      "readiness": "unverified",
+      "evidence": [
+        "https://github.com/TrentBest/SingularitySoldiers",
+        "https://github.com/TrentBest/StoryBuilder/issues/39",
+        "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/PAGES_EXPERIENCE.md",
+        "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/YUAN_HOST_SCENE_MODEL.md",
+        "https://github.com/TrentBest/SingularitySoldiers/commit/694176bd08676e6d90df8a65968e8403938396f0",
+        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49074649610"
+      ],
+      "limitations": [
+        "The current Pages candidate is a 2D ray-cast pseudo-3D prototype; spatial 3D, Renderer/Visualize integration, surveyed camp geometry, and measured formation counts are not established.",
+        "Archive Verification #330 and Sith Policy #328 passed on the reported candidate, but exact-head Pages artifact validation and browser/mobile/screen-reader acceptance remain outstanding.",
+        "The Yuan Host scene is historical research/reconstruction owned by SingularitySoldiers, not StoryBuilder fictional canon and not a raWWar operational record.",
+        "No raWWar operational event feed or authoritative event IDs are available; local service-event examples are synthetic teaching fixtures.",
+        "No public deployment is claimed; canonicalRoute remains null pending owner-authorized deployment and independent route observation."
+      ],
+      "handoff": "SingularitySoldiers owns soldier dossiers, historical research, and its archive presentation. raWWar owns operational simulation entities, orders, outcomes, and persistent consequences once a stable source contract exists. StoryBuilder owns fictional characters, campaigns, chronology, canon status, scene references, and narrative provenance. Historical sources, fictional framing, and operational records may cross-link but must not be silently merged."
     }
   ]
 }
