@@ -5,7 +5,7 @@
 
 ## Why these systems belong together
 
-StoryBuilder gives a world continuity: history, places, people, institutions, claims, scenes, campaigns, participant choices, and consequences. SURPS gives roleplaying worlds reusable semantics for entities, capabilities, attributes, behavior, interactions, environments, and rules. Experiences supplies the portable identity and composition boundary for a runnable world.
+StoryBuilder gives a world narrative continuity: history, places, people, institutions, claims, revisioned scenes and beats, campaigns, participant choices, and consequences. Its versioned `storybuilder.authored-scene-beat.v1` manifest exports stable authored identities, order, intent, optional timing, text alternatives, event links, and exact visual-asset revision/provenance references. SURPS gives roleplaying worlds reusable semantics for entities, capabilities, attributes, behavior, interactions, environments, rules, MicroBundles, and audience-specific book views. Experiences supplies the portable identity and composition boundary for a runnable world.
 
 The goal is a world that is narratively coherent and governed by explicit, inspectable roleplaying semantics—without merging their authority or identity models.
 
@@ -57,9 +57,13 @@ Initially, a traceable cross-reference is sufficient. Do not claim live runtime 
 
 ## Current implementation truth
 
-- StoryBuilder implements character/place authoring, scene and manuscript composition, campaign records, participant-choice proposals, continuity review, and local workspace persistence. See the [README](../README.md), [Campaign Builder and GM Workbench](CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md), and [Story Domain Contract](STORY_DOMAIN_CONTRACT.md).
-- SURPS has a playable CORE Spying tabletop module, a Missing Ledger scenario, MicroBundle-owned records, audience-specific book views, and a provenance-bearing projection. Cross-repository record federation and complete portable Experience-manifest execution remain separate work.
-- No end-to-end StoryBuilder-to-SURPS runtime exchange is asserted here. A navigation link is discoverability, not integration evidence.
+- StoryBuilder implements character/place authoring, revisioned scene/beat composition, the renderer-neutral [authored scene/beat v1 contract](AUTHORED_SCENE_BEAT_CONTRACT.md) and [JSON Schema](../contracts/authored-scene-beat.v1.schema.json), manuscript composition, campaign records, participant-choice proposals, continuity review, and local workspace persistence. The `SBW1` writer emits format 9 and the reader accepts formats 4–9. Media-rights fields are author-declared provenance metadata, not legal determinations or playback grants. See the [README](../README.md), [Campaign Builder and GM Workbench](CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md), and [Story Domain Contract](STORY_DOMAIN_CONTRACT.md).
+- SURPS has a first playable CORE Spying tabletop module, the Missing Ledger scenario, a repository-local MicroBundle registry, book-selection views, and provenance-preserving projections. Its current [StoryBuilder integration boundary](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/storybuilder-integration.md) documents an authoritative in-memory scene lifecycle, revision-checked interaction intents, observer-scoped projections, JSON-portable session snapshots, and an in-memory semantic event journal. Those SURPS runtime semantics are not yet connected to StoryBuilder campaign persistence through a verified adapter; portable Experience composition and durable cross-domain commit remain separate gates.
+- No end-to-end StoryBuilder-to-SURPS runtime exchange is asserted here. A navigation link, shared vocabulary, authored manifest, or sourcebook reference is interoperability preparation—not evidence of a live adapter, shared session, durable transaction, or accepted campaign outcome.
+
+## Authored scene/beat input
+
+StoryBuilder's canonical [authored scene/beat contract](AUTHORED_SCENE_BEAT_CONTRACT.md) and [v1 JSON Schema](../contracts/authored-scene-beat.v1.schema.json) are the neutral narrative boundary. A consumer should pin the exact scene revision and exported JSON bytes, preserve beat UUIDs and authored order, and treat event IDs and media-rights declarations as references/author-declared metadata. The manifest does not define SURPS entities, rule procedures, scene mutations, observer projections, host authorization, or durable outcomes. SURPS or a trusted host may map authored content into its own domain model without importing StoryBuilder.Core or creating a competing narrative schema.
 
 ## Pages and publication boundary
 
