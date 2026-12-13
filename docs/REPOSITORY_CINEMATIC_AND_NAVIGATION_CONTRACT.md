@@ -132,7 +132,7 @@ For each participating repository, StoryBuilder should maintain or link a concis
 
 StoryBuilder may propose a narrative or shared contract change. The owning repository validates technical claims and implements its own experience. Do not overwrite another repository's Pages, source, README, or roadmap merely to create visual uniformity.
 
-## 6. Acceptance checks
+## 7. Acceptance checks
 
 A repository experience is ready for visitor review when:
 
@@ -149,7 +149,7 @@ A repository experience is ready for visitor review when:
 
 A successful Pages build proves only that the Pages artifact was assembled and validated by that workflow. It does not, by itself, prove runtime controls, cinematic playback, media rights, rendering quality, or integration with another repository.
 
-## 7. Initial pilot strategy
+## 8. Initial pilot strategy
 
 Use one representative experience to validate each navigation model before asking every repository to implement both:
 
