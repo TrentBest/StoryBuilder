@@ -1,5 +1,5 @@
 {
-  "schema": "ciai.repository.v2",
+  "schema": "ciai.repository.v1",
   "repository": "TrentBest/StoryBuilder",
   "observerProfile": null,
   "badges": [
