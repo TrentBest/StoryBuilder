@@ -2,6 +2,7 @@
 
 - [Pages Experience](docs/PAGES_EXPERIENCE.md) — public site architecture, CiAi artifact deployment, source provenance, and evidence semantics.
 - [Authored Scene/Beat Contract](docs/AUTHORED_SCENE_BEAT_CONTRACT.md) — canonical revisioned scene/beat authoring, neutral v1 JSON export, media provenance, and consumer boundaries.
+- [Laboratories Opening Proposal](docs/LABORATORIES_OPENING_AUTHORING_PROPOSAL.md) — seven proposed beats for “From the Unknown to Evidence,” with review status and scientific/media evidence boundaries.
 - [Tier 1 ADP Narrative and Evidence Contract](docs/TIER1_ADP_NARRATIVE_AND_EVIDENCE_CONTRACT.md) — Tier 1 repository ownership, Signal → Evidence → Decision → Execution → Gauntlet, and the human-approval/evidence boundaries StoryBuilder must portray.
 - [Repository Cinematic and Navigation Contract](docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) — repository-specific cinematic openings, FPS/RPG interaction conventions, media ownership, accessibility, and cross-repository visitor continuity.
 - [Repository Experience Roster](docs/REPOSITORY_EXPERIENCE_ROSTER.md) — StoryBuilder's coordination index for repository-specific introductions, navigation pilots, ownership, and evidence-backed readiness.
