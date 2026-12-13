@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "1cdb5e2174be396a321bbf3d7ce1d63a937a1d80",
+  "checkedRevision": "5b99b6e7e5cd57421f9556b993efd3fcde7756e9",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -1141,6 +1141,38 @@
         "The public route remains unverified until an owner-authorized deployment succeeds and the route is independently observed."
       ],
       "handoff": "FSM_Execution owns workflow semantics, asynchronous orchestration, task leases, correlation, cancellation, audit, evidence-gated decisions, and authoritative outcomes. FSM_API owns finite-state mechanics and workflow-run CurrentState; task-state migration remains pending. FSM_COS owns RuntimeAssembly composition; HeadlessAi owns model invocation; CiAi owns exact-run CI evidence and policy. StoryBuilder owns shared narrative placement and provenance, not execution semantics."
+    },
+    {
+      "id": "headlessai-signal-laboratory",
+      "name": "HeadlessAi — Signal Laboratory",
+      "owner": "TrentBest/TheSingularityWorkshop.HeadlessAi",
+      "narrativeRole": "A signal laboratory for provider-neutral AI endpoint invocation: visitors trace how a host-owned request is adapted to an explicit HTTP protocol, bounded, sent, and normalized back as untrusted content. The instrument makes the distinction between model response and host authority visible.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/site/index.html",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/architecture-boundaries.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/development/docs/provider-adapters.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/107e7fef68bded67d8280651799a6e553b3b84f2/src/TheSingularityWorkshop.HeadlessAi/HeadlessAiAgent.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/107e7fef68bded67d8280651799a6e553b3b84f2/src/TheSingularityWorkshop.HeadlessAi/OpenAiResponsesAdapter.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/107e7fef68bded67d8280651799a6e553b3b84f2/src/TheSingularityWorkshop.HeadlessAi/GeminiGenerateContentAdapter.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/blob/107e7fef68bded67d8280651799a6e553b3b84f2/src/TheSingularityWorkshop.HeadlessAi/AnthropicMessagesAdapter.cs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/commit/107e7fef68bded67d8280651799a6e553b3b84f2",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/actions/runs/49076195877",
+        "https://github.com/TrentBest/TheSingularityWorkshop.HeadlessAi/issues/19",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
+      ],
+      "limitations": [
+        "The Signal Laboratory is a static browser teaching instrument. Its protocol panels and sample exchanges are deterministic fixtures; they do not execute the .NET assembly, call live providers, use credentials, or prove provider availability.",
+        "The current HeadlessAi core owns configured HTTP invocation, protocol adaptation, request/response bounds, cancellation, timeout, and normalized response extraction. It does not own workflow lifecycle, durable conversation state, retries, tool execution, permissions, or consequential actions.",
+        "The exact development revision 107e7fef68bded67d8280651799a6e553b3b84f2 passed Build, Test, Coverage, and Pack run #993; the Pages artifact packaging job passed in the same run. NuGet publication and Pages deployment were skipped.",
+        "The canonical route remains null until a separately authorized Pages deployment succeeds and the public route is independently observed.",
+        "Navigation to FSM_Execution, CiAi, ProtocolAi, or other Workshop systems does not establish a package dependency or a verified runtime integration."
+      ],
+      "handoff": "HeadlessAi owns provider-neutral endpoint invocation and provider protocol adaptation. The host supplies intent and credentials, interprets returned content, and owns validation, policy, memory, budgets, and action authority. FSM_Execution owns durable workflow lifecycle and orchestration; CiAi owns CI evidence and governed development handoffs; StoryBuilder owns shared narrative continuity and destination navigation. A model response is data, not permission.",
+      "checkedRevision": "107e7fef68bded67d8280651799a6e553b3b84f2"
     },
     {
       "id": "visualization-laboratory",
