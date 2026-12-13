@@ -20,6 +20,39 @@ The opening is not a logo animation or generic trailer. It is a compressed expla
 
 The visitor then becomes an explorer rather than a passive viewer.
 
+## Shared Workshop grammar: frame, instrument, proof, and route
+
+The shared language is a connective frame, not a site template. It should make destinations recognizable as parts of one Workshop while preserving each repository's own visual identity and technical authority.
+
+### Shared frame (StoryBuilder-coordinated)
+
+- A recognizable Workshop/Jazz Hands identity and an accessible route back to the Workshop atlas/front door.
+- Consistent expectations for readable typography, focus visibility, responsive behavior, reduced motion, skip/replay, captions or text equivalents, and optional sound.
+- A compact evidence vocabulary and clear separation between the destination's authored world and verified implementation facts.
+- Contextual navigation to related destinations using stable StoryBuilder destination identities; a link is a visitor handoff, not an integration claim.
+
+### Destination instrument (repository-owned)
+
+- The owning repository chooses its own place, metaphor, opening, scene assets, controls, demonstration, domain vocabulary, and technical content.
+- The destination supplies authoritative structured data and source-backed claims. Shared chrome must not duplicate domain records, invent capabilities, or impose an unnecessary package dependency.
+- A cockpit, observatory, archive, warehouse, city, laboratory, or other instrument is preferable to a generic dashboard when it expresses the real domain. FPS is a useful default only where spatial locomotion teaches something; a direct instrument or point-and-click model may be more truthful.
+
+### Evidence surface (joint presentation, domain-owned facts)
+
+- The first useful view should identify the repository, its purpose, and current evidence state without requiring the visitor to complete a cinematic.
+- Each material capability claim is classified as implemented, verified, illustrative, planned, or fictional framing, and links to the owning source/docs/tests/workflow or artifact.
+- Show exact source SHA and workflow/run/attempt identity for generated evidence when available. Keep build/test, artifact assembly, deployment, public-route observation, and runtime/device acceptance as separate states.
+- A diagram or projection must be derived from real structured data or visibly labelled conceptual/synthetic. Stale, missing, skipped, or mismatched evidence must never be displayed as a pass.
+
+### Destination identity and navigation
+
+- StoryBuilder owns stable destination identity, canonical narrative placement, authored scene/beat identity, shared chronology, and cross-destination continuity.
+- The owning repository owns its implementation, technical truth, and evidence. Consumers should link to or pin exact owner revisions rather than copy domain data or create a competing identity system.
+- Keep `canonicalRoute` unset until a deployment is authorized, succeeds, and the public route is independently observed. Keep readiness partial/unverified while those gates remain open.
+- Every destination provides an accessible return path and contextual next step. The route back to the Workshop is part of the visitor story, not proof of a runtime integration.
+
+This grammar can be implemented in static Pages without a hosted service or new dependency. It describes visitor continuity and evidence presentation; it does not grant publication authority or certify the destination's technical behavior.
+
 ## Ownership boundaries
 
 - **StoryBuilder** owns shared narrative vocabulary, scene/beat grammar, continuity, visitor handoff semantics, and the Workshop destination journey.
