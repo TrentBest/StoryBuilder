@@ -65,6 +65,38 @@ Use FPS navigation (WASD/arrows, look, and left-click interaction) when walking 
 
 A 2D or static Pages artifact may serve as an interim evidence instrument, but it must be labelled honestly and must not be called a completed 3D/FPS experience. Renderer owns rendering representations; Visualize owns visualization/scene execution backends; the host owns device access and presentation. StoryBuilder owns narrative intent, scene/beat identity, continuity, and handoffs—not those implementations.
 
+## Reference implementation: FSM_UserIO
+
+[FSM_UserIO](https://github.com/TrentBest/FSM_UserIO) is the current Tier 1 reference for the **human interaction boundary** and the Workshop's strongest existing example of a repository-specific first-person spatial teaching experience. It is a reference pattern, not a new shared dependency and not a reason to move domain code into StoryBuilder.
+
+The reference has two separate dimensions:
+
+1. **Semantic contract:** keep capability, observation, expression/proposal, intent, correlation context, payload, host feedback, authority, and execution distinct. Native adapters own device acquisition and lifecycle; the platform-neutral core must not depend on UI/device frameworks.
+2. **Visitor interaction:** a captioned opening, navigable 3D field, meaningful proximity-based interactions, inspectable evidence, explicit local-teaching-model labels, and a non-3D/keyboard-accessible route. This is the bar for a useful immersive demonstration—not a claim that the browser scene runs the .NET assembly.
+
+### Tier 1 adoption map
+
+Each repository should adopt the relevant **semantic boundary and interaction lessons** without copying FSM_UserIO's implementation or surrendering its own domain:
+
+| Tier 1 repository | Apply the FSM_UserIO lesson | Must remain owned locally |
+|---|---|---|
+| CiAi | Treat human requests and approvals as distinct, correlated observations/proposals; expose evidence and decision state without turning intent or a green workflow into permission. | Pipeline identity, membership, entitlements, repository policy, evidence verdicts, and governed Pages policy. |
+| FSM_Execution | Accept only host-authorized bounded requests; return lifecycle and outcome feedback with durable correlation to the accepted request. | Scheduling, orchestration, leases, execution lifecycle, durable run evidence, and approval handoff. |
+| ServerApp | Adapt real input/device availability at the authenticated host boundary; keep consent, source lifecycle, and authorization explicit. | Authentication, authorization, device/OS access, process isolation, and trusted hosting. |
+| HeadlessAi | Treat model output as an untrusted expression/proposal, never as a user intent, identity, or authority grant by itself. | Provider invocation, bounded turns, response adaptation, cancellation, and model-provider policy. |
+| CommandAi | Preserve source/correlation context when a human interaction becomes a typed atomic proposal; structural validity is not acceptance or execution. | Versioned command representation, codec, address-space exchange, and bounded atomic command semantics. |
+| ProtocolAi | Carry stable identity, correlation, and provenance across boundaries; an identifier is not authentication or permission. | Protocol identities, envelope contracts, event metadata, and wire compatibility. |
+| GrammarAi | Validate the structure of a proposed interaction/command shape while leaving meaning, truth, and permission to the owning application/host. | Production grammar, typed structural schemas, and structural validation. |
+| Profiles | Resolve the relevant stable participant/profile and observer-specific projection without treating profile identity or disclosure metadata as host authorization. | Entity/profile semantics, identity links, claims, disclosure rules, and observer representations. |
+
+These are design directions for each owner to validate against its own implementation and tests. They do not assert that all eight integrations exist today. Do not add a direct FSM_UserIO package dependency merely to consume the pattern.
+
+### Mobile is part of the interaction contract
+
+The existing BLACKOUT PROTOCOL page had a basic touch fallback; that was not equivalent to a comfortable mobile FPS control system. The current development work replaces the discrete four-button pad with an analog virtual joystick, keeps drag-to-look separate on open scene space, enlarges primary touch actions, and adds safe-area/short-landscape layout rules. See [FSM_UserIO mobile-first issue #14](https://github.com/TrentBest/FSM_UserIO/issues/14) and its [experience brief](https://github.com/TrentBest/FSM_UserIO/blob/development/docs/EXPERIENCE_BRIEF.md).
+
+The source implementation is not the same as device acceptance. iOS Safari and Android Chrome, portrait and landscape, pointer cancellation, rotation, safe-area overlap, and accessibility still require real-device verification. Until those checks pass, the mobile experience remains **implemented but unverified**. The core library still does not discover connected devices or negotiate live source capabilities; platform/host adapters must report actual availability rather than infer it from a user-agent string.
+
 ## StoryBuilder deliverables
 
 For each Tier 1 destination, StoryBuilder maintains:
