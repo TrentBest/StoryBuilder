@@ -143,3 +143,18 @@ Fresh GitHub comparisons at this checkpoint:
 - `development...feature/surps-storybuilder-pages`: **16 commits ahead** on the feature branch and **1,004 behind** development; status `diverged`; shared merge base `f5d2aa856af9f94c82e8d3e016ce38b7f96347bc`. The compare still identifies only the previously reviewed eight paths; the branch is not a safe merge source.
 
 These live values supersede older numerical snapshots above. Sith publication eligibility remains blocked by the extra feature branch. The owner retains responsibility for manually deleting it after review. No branch was deleted, merged, reset, or force-pushed; `master` remains untouched.
+
+## Exact-head implementation and Pages evidence — 13 December 2026 (latest)
+
+The live canonical development head was advanced with a test-only correction:
+
+- `development`: `f352dc0f627c2becefd8f3aef2a9d176dfa0e21b` — adds the explicit xUnit import to `VocabularyIndexTests.cs`. The preceding exact-head .NET workflow failed because this test file used `[Fact]` and `Assert` without importing xUnit; all production projects and the WebDemo had already built successfully.
+- Exact-head .NET workflow [#49223213341](https://github.com/TrentBest/StoryBuilder/actions/runs/49223213341) passed after the correction. Domain/adapter builds, Quickstart, WebDemo, Core tests, Story Forge tests, browser-test build, and browser reload/host-restart persistence verification all completed successfully. The CiAi repository manifest, weighted progress, and AgentOnboarding contract checks also passed.
+- Exact-head Pages workflow [#49223213323](https://github.com/TrentBest/StoryBuilder/actions/runs/49223213323) passed static artifact assembly, Jazz Hands stamping, destination validation, and CiAi contract checks. Artifact `github-pages`, ID `16722146325`, is 76,378 bytes with SHA-256 `2dc21d46ce15f3166c102acf22b2a49b97d6d032171cb3e175b68fa45e39d233`; it expires at `2026-12-15T05:56:53Z`. This is a validated artifact, not a public deployment. The deployment gate was skipped because this was an ordinary push.
+- Sith Policy [#49223213019](https://github.com/TrentBest/StoryBuilder/actions/runs/49223213019) failed closed because the live branch inventory still contains `development`, `master`, and `feature/surps-storybuilder-pages`. The feature branch remains an owner-review retirement candidate; no branch was deleted or rewritten.
+- Live graph comparison after the correction: `master...development` remains `diverged`, with development 2,719 commits ahead and 59 behind; shared merge base remains `3eef29a7b6c8b016db02c6d1acd44170585211c5`. `development...feature/surps-storybuilder-pages` remains `diverged`, with the feature branch 16 commits ahead and 1,099 behind; the same eight previously reviewed paths remain the only feature-branch deltas.
+- PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. It is not authorized for merge; keep implementation on `development` and preserve `master`.
+
+The 3D Archive replacement remains tracked separately in [issue #49](https://github.com/TrentBest/StoryBuilder/issues/49). The current Pages front door remains the CSS-led 2D Archive with the ten-scene journey as a separate route; the 3D vertical slice is not yet implemented. Keep the existing route as the accessible fallback until the domain-backed browser scene, chronology mutation, SBA1 persistence proof, and accessibility acceptance pass.
+
+No merge, release, package publication, Pages deployment, force-push, `master` update, or branch deletion was performed.
