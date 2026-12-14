@@ -103,6 +103,27 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.Manuscripts.SelectMany(item => item.Sections), item => item.Id, nameof(ManuscriptSection));
         DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats), item => item.Id, nameof(SceneBeat));
 
+        void ValidateCanonStatuses<T>(IEnumerable<T> records, Func<T, Guid> getId, Func<T, CanonStatus> getStatus, string recordType)
+        {
+            foreach (var record in records)
+                if (!Enum.IsDefined(getStatus(record)))
+                    issues.Add(new WorkspaceIntegrityIssue(recordType, getId(record), "canon status", getId(record),
+                        $"'{recordType}' record '{getId(record)}' has an undefined canon status."));
+        }
+
+        ValidateCanonStatuses(workspace.Experience.Decisions, item => item.Id, item => item.Status, nameof(DesignDecision));
+        ValidateCanonStatuses(workspace.HistoricalClaims, item => item.Id, item => item.Status, nameof(HistoricalClaim));
+        ValidateCanonStatuses(workspace.Events, item => item.Id, item => item.Status, nameof(StoryEvent));
+        ValidateCanonStatuses(workspace.Organizations, item => item.Id, item => item.Status, nameof(OrganizationRecord));
+        ValidateCanonStatuses(workspace.OrganizationRelationships, item => item.Id, item => item.Status, nameof(OrganizationRelationshipRecord));
+        ValidateCanonStatuses(workspace.Campaigns, item => item.Id, item => item.Status, nameof(CampaignRecord));
+        ValidateCanonStatuses(workspace.Adventures, item => item.Id, item => item.Status, nameof(AdventureRecord));
+        ValidateCanonStatuses(workspace.Quests, item => item.Id, item => item.Status, nameof(QuestRecord));
+        ValidateCanonStatuses(workspace.QuestObjectives, item => item.Id, item => item.Status, nameof(QuestObjectiveRecord));
+        ValidateCanonStatuses(workspace.ParticipantActions, item => item.Id, item => item.Status, nameof(ParticipantAction));
+        ValidateCanonStatuses(workspace.ContinuityIssues, item => item.Id, item => item.Status, nameof(ContinuityIssue));
+        ValidateCanonStatuses(workspace.Premises, item => item.Id, item => item.Status, nameof(StoryPremise));
+
         // IDs are workspace-wide identities. Per-collection checks above catch duplicates
         // within a type; this catches a GUID reused by different record types, which would
         // make generic related-record links ambiguous.
@@ -572,6 +593,9 @@ public static class StoryWorkspaceValidator
 
         foreach (var item in workspace.CampaignSessions)
         {
+            if (!Enum.IsDefined(item.Status))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(CampaignSessionRecord), item.Id, "session status", item.Id,
+                    $"Campaign session '{item.Id}' has an undefined lifecycle status."));
             Missing(nameof(CampaignSessionRecord), item.Id, "campaign", item.CampaignId, campaigns);
             if (item.Sequence < 1)
                 issues.Add(new WorkspaceIntegrityIssue(nameof(CampaignSessionRecord), item.Id, "sequence", item.Id, "Campaign session sequence must be positive."));
