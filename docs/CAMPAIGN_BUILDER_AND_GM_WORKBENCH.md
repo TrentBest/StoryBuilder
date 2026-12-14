@@ -172,7 +172,7 @@ The first proof can use a deterministic test resolver behind an interface. That 
 
 ## Current implementation versus target
 
-Implemented today: campaign records and participant-action proposals in StoryBuilder.Core; a simple Campaign Room for creating campaigns, recording choices, and requesting lifecycle transitions; broader story events, timelines, causality, observer knowledge, scenes, places, and persistence.
+Implemented today: campaign records and participant-action proposals in StoryBuilder.Core; campaign-owned adventures, quests, ordered objectives, sourcebook edition pins, and campaign session lifecycle records; a Campaign Room for creating campaigns, recording participant choices, requesting lifecycle transitions, and editing a session's shared recap draft separately from GM-only working notes; broader story events, timelines, causality, observer knowledge, scenes, places, and persistence. Session recap and GM notes are editable fields on the session record; they are not an append-only event journal, immutable closeout snapshot, or participant disclosure system.
 
 The first campaign-planning records are now implemented: campaign-owned adventures, quests, ordered objectives, optional scene/event references, and exact sourcebook edition pins. The complete product is still in progress: live GM dashboard, immutable session snapshots, typed rules-evaluation requests/results, encounter orchestration, campaign permissions, participant-facing projections, and end-to-end save/restore of a running campaign.
 
