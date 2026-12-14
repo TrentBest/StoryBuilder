@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "594b738cd6ba636090e21329a141557c02955f90",
+  "checkedRevision": "bfd3d80eedcf23b56e47e7ac1e465e650d3bd886",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
