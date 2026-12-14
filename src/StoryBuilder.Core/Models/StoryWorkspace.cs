@@ -673,6 +673,8 @@ public sealed class StoryWorkspace
         ArgumentNullException.ThrowIfNull(item);
         if (!_campaigns.Any(x => x.Id == item.CampaignId))
             throw new KeyNotFoundException($"Campaign '{item.CampaignId}' must exist before a session can be updated.");
+        if (!Enum.IsDefined(item.Status))
+            throw new ArgumentOutOfRangeException(nameof(item), item.Status, "Campaign session status must be defined.");
         var current = _campaignSessions.FirstOrDefault(x => x.Id == item.Id)
             ?? throw new KeyNotFoundException($"No campaign session with ID '{item.Id}' exists.");
         if (current.Status != item.Status && !CanTransitionCampaignSession(current.Status, item.Status))
