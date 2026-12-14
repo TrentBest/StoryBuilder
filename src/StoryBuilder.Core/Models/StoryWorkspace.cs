@@ -457,12 +457,14 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(premise);
         EnsureUnique(_premises.Select(x => x.Id), premise.Id, nameof(premise));
+        ValidateCanonStatus(premise.Status, nameof(premise));
         _premises.Add(premise);
     }
 
     public void ReplacePremise(StoryPremise premise)
     {
         ArgumentNullException.ThrowIfNull(premise);
+        ValidateCanonStatus(premise.Status, nameof(premise));
         ReplaceById(_premises, premise.Id, premise, nameof(premise));
     }
 
@@ -477,12 +479,14 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(organization);
         EnsureUnique(_organizations.Select(x => x.Id), organization.Id, nameof(organization));
+        ValidateCanonStatus(organization.Status, nameof(organization));
         _organizations.Add(organization);
     }
 
     public void ReplaceOrganization(OrganizationRecord organization)
     {
         ArgumentNullException.ThrowIfNull(organization);
+        ValidateCanonStatus(organization.Status, nameof(organization));
         ReplaceById(_organizations, organization.Id, organization, nameof(organization));
     }
 
@@ -490,6 +494,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(relationship);
         EnsureUnique(_organizationRelationships.Select(x => x.Id), relationship.Id, nameof(relationship));
+        ValidateCanonStatus(relationship.Status, nameof(relationship));
         if (!_organizations.Any(item => item.Id == relationship.SourceOrganizationId))
             throw new KeyNotFoundException($"Source organization '{relationship.SourceOrganizationId}' does not exist in this workspace.");
         if (!_organizations.Any(item => item.Id == relationship.TargetOrganizationId))
@@ -557,6 +562,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(claim);
         EnsureUnique(_historicalClaims.Select(x => x.Id), claim.Id, nameof(claim));
+        ValidateCanonStatus(claim.Status, nameof(claim));
         _historicalClaims.Add(claim);
     }
 
@@ -564,6 +570,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(storyEvent);
         EnsureUnique(_events.Select(x => x.Id), storyEvent.Id, nameof(storyEvent));
+        ValidateCanonStatus(storyEvent.Status, nameof(storyEvent));
         if (storyEvent.TimelineId is Guid timelineId && !_timelines.Any(timeline => timeline.Id == timelineId))
             throw new KeyNotFoundException($"Timeline '{timelineId}' must exist before an event can be assigned to it.");
         if (!Enum.IsDefined(storyEvent.PlacementKind))
@@ -585,6 +592,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(campaign);
         EnsureUnique(_campaigns.Select(x => x.Id), campaign.Id, nameof(campaign));
+        ValidateCanonStatus(campaign.Status, nameof(campaign));
 
         foreach (var id in campaign.ParticipantCharacterIds)
             if (!_characters.Any(item => item.Id == id))
@@ -608,6 +616,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(item);
         EnsureUnique(_adventures.Select(x => x.Id), item.Id, nameof(item));
+        ValidateCanonStatus(item.Status, nameof(item));
         if (!_campaigns.Any(x => x.Id == item.CampaignId)) throw new KeyNotFoundException($"Campaign '{item.CampaignId}' must exist before an adventure can be added.");
         if (item.Sequence < 1) throw new ArgumentOutOfRangeException(nameof(item));
         _adventures.Add(item);
@@ -616,6 +625,7 @@ public sealed class StoryWorkspace
     public void ReplaceAdventure(AdventureRecord item)
     {
         ArgumentNullException.ThrowIfNull(item);
+        ValidateCanonStatus(item.Status, nameof(item));
         if (!_campaigns.Any(x => x.Id == item.CampaignId)) throw new KeyNotFoundException($"Campaign '{item.CampaignId}' does not exist.");
         if (item.Sequence < 1) throw new ArgumentOutOfRangeException(nameof(item));
         if (_quests.Any(x => x.AdventureId == item.Id && x.CampaignId != item.CampaignId)) throw new InvalidOperationException("Adventure campaign ownership cannot change while quests reference it.");
@@ -626,6 +636,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(item);
         EnsureUnique(_quests.Select(x => x.Id), item.Id, nameof(item));
+        ValidateCanonStatus(item.Status, nameof(item));
         if (!_campaigns.Any(x => x.Id == item.CampaignId)) throw new KeyNotFoundException($"Campaign '{item.CampaignId}' must exist before a quest can be added.");
         if (item.AdventureId is Guid adventureId && !_adventures.Any(x => x.Id == adventureId && x.CampaignId == item.CampaignId))
             throw new KeyNotFoundException($"Adventure '{adventureId}' must belong to campaign '{item.CampaignId}'.");
@@ -636,6 +647,7 @@ public sealed class StoryWorkspace
     public void ReplaceQuest(QuestRecord item)
     {
         ArgumentNullException.ThrowIfNull(item);
+        ValidateCanonStatus(item.Status, nameof(item));
         if (!_campaigns.Any(x => x.Id == item.CampaignId)) throw new KeyNotFoundException($"Campaign '{item.CampaignId}' does not exist.");
         if (item.AdventureId is Guid adventureId && !_adventures.Any(x => x.Id == adventureId && x.CampaignId == item.CampaignId))
             throw new KeyNotFoundException($"Adventure '{adventureId}' must belong to campaign '{item.CampaignId}'.");
@@ -699,6 +711,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(item);
         EnsureUnique(_questObjectives.Select(x => x.Id), item.Id, nameof(item));
+        ValidateCanonStatus(item.Status, nameof(item));
         if (!_quests.Any(x => x.Id == item.QuestId && x.CampaignId == item.CampaignId)) throw new KeyNotFoundException($"Quest '{item.QuestId}' must belong to campaign '{item.CampaignId}'.");
         if (item.Sequence < 1) throw new ArgumentOutOfRangeException(nameof(item));
         if (item.RelatedSceneId is Guid sceneId && !_scenes.Any(x => x.Id == sceneId)) throw new KeyNotFoundException($"Scene '{sceneId}' does not exist.");
@@ -747,6 +760,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(action);
         ValidateParticipantActionReferences(action);
+        ValidateCanonStatus(action.Status, nameof(action));
         ReplaceById(_participantActions, action.Id, action, nameof(action));
     }
 
@@ -755,6 +769,7 @@ public sealed class StoryWorkspace
         ArgumentNullException.ThrowIfNull(action);
         EnsureUnique(_participantActions.Select(x => x.Id), action.Id, nameof(action));
         ValidateParticipantActionReferences(action);
+        ValidateCanonStatus(action.Status, nameof(action));
         _participantActions.Add(action);
     }
 
@@ -779,6 +794,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(issue);
         EnsureUnique(_continuityIssues.Select(x => x.Id), issue.Id, nameof(issue));
+        ValidateCanonStatus(issue.Status, nameof(issue));
         _continuityIssues.Add(issue);
     }
 
@@ -862,6 +878,12 @@ public sealed class StoryWorkspace
             throw new InvalidOperationException("Page composition regions must fit within normalized page bounds (0..1).");
         if (composition.DiscoveryHintDelaySeconds is < 0 or > 120)
             throw new InvalidOperationException("Discovery hint delay must be between 0 and 120 seconds.");
+    }
+
+    private static void ValidateCanonStatus(CanonStatus status, string parameterName)
+    {
+        if (!Enum.IsDefined(status))
+            throw new ArgumentOutOfRangeException(parameterName, status, "Canon status must be defined.");
     }
 
     private static bool IsNormalized(PageCompositionRegion region) =>
