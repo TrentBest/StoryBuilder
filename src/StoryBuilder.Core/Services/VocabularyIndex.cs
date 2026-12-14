@@ -41,14 +41,29 @@ public sealed class VocabularyIndex
     public void ImportConcepts(IEnumerable<VocabularyConcept> concepts)
     {
         ArgumentNullException.ThrowIfNull(concepts);
-        foreach (var concept in concepts)
+
+        // Materialize and validate the complete import before changing the index. This keeps
+        // a malformed later concept (or synonym) from leaving an earlier partial restore.
+        var importedConcepts = concepts.ToArray();
+        foreach (var concept in importedConcepts)
         {
             if (string.IsNullOrWhiteSpace(concept.CanonicalTerm))
                 throw new ArgumentException("A persisted vocabulary concept must have a canonical term.", nameof(concepts));
             ValidateCategory(concept.Category, nameof(concepts));
+            if (concept.Synonyms is null)
+                throw new ArgumentException("A persisted vocabulary concept must provide a synonym collection.", nameof(concepts));
 
             foreach (var synonym in concept.Synonyms)
-                AddSynonym(concept.CanonicalTerm, synonym, concept.Category);
+                ValidateTerm(synonym, nameof(concepts));
+        }
+
+        lock (_gate)
+        {
+            foreach (var concept in importedConcepts)
+            {
+                foreach (var synonym in concept.Synonyms)
+                    AddSynonym(concept.CanonicalTerm, synonym, concept.Category);
+            }
         }
     }
 
