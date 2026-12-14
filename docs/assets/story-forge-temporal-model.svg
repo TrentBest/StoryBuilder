@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
   <title id="title">Story Forge temporal model</title>
-  <desc id="desc">Three distinct rows show world story time, publication order, and coverage of story time by chapters and immutable editions.</desc>
+  <desc id="desc">Conceptual three-row overview of world chronology, manuscript/publication order, and edition coverage; causality and knowledge/disclosure are separate orders.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071322"/><stop offset="1" stop-color="#142a3f"/></linearGradient>
     <linearGradient id="coverage" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee" stop-opacity=".85"/><stop offset="1" stop-color="#818cf8" stop-opacity=".85"/></linearGradient>
@@ -11,7 +11,7 @@
   </defs>
   <rect width="1200" height="700" rx="24" fill="url(#bg)"/>
   <text x="56" y="58" class="head">STORY FORGE / TEMPORAL MODEL</text>
-  <text x="56" y="86" class="sub">One world chronology. Many ways to tell it. Published snapshots stay fixed.</text>
+  <text x="56" y="86" class="sub">Conceptual overview: chronology, manuscript order, and edition coverage. Causality and knowledge/disclosure are separate orders.</text>
   <rect x="42" y="116" width="1116" height="164" rx="16" fill="#0b1b2b" stroke="#29465f"/>
   <text x="68" y="151" class="label">01 / STORY TIME</text><text x="68" y="175" class="small">When events happen in the authored world</text>
   <line x1="112" y1="224" x2="1090" y2="224" stroke="#a9c4db" stroke-width="2" marker-end="url(#arrow)"/>
