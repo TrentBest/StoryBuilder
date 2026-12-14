@@ -49,6 +49,14 @@ public sealed class StoryBuilderSession
         Vocabulary.ImportConcepts(concepts ?? Array.Empty<VocabularyConcept>());
     }
 
+    /// <summary>Replaces the StoryBuilder implementation definition through workspace authoring validation.</summary>
+    public ExperienceDefinition UpdateExperienceDefinition(ExperienceDefinition experience)
+    {
+        Workspace.ReplaceExperienceDefinition(experience);
+        NotifyChanged();
+        return Workspace.Experience;
+    }
+
     /// <summary>Attaches an immutable, exact sourcebook edition to a campaign.</summary>
     public SourcebookAttachment AttachSourcebook(SourcebookAttachment attachment)
     {
