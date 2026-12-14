@@ -755,7 +755,9 @@
         "https://github.com/TrentBest/WebPage/actions/runs/49223531158",
         "https://github.com/TrentBest/WebPage/blob/development/docs/ECOSYSTEM_DEPENDENCY_MATRIX.md",
         "https://github.com/TrentBest/WebPage/blob/development/tests/browser-smoke.mjs",
-        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/89843721e815c7c07cca98d88da28e45c8345da2"
+        "https://github.com/TrentBest/TheSingularityWorkshop.Economy/commit/89843721e815c7c07cca98d88da28e45c8345da2",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49224017163",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/49224016902"
       ],
       "limitations": [
         "The root catalogue is responsive and vertically scrolling; the cinematic is a threshold, not a complete fixed-stage/no-scroll observatory.",
@@ -763,8 +765,9 @@
         "Experiences owns puzzle rules, solving/uniqueness, candidate state, player sessions, and playable manifestations. StoryBuilder owns narrative canon, provenance, authored clues, and destination continuity.",
         "Experiences development documentation head is c47794c8b2b884c540c3ac4c67cb09038fdc1ab1. The WebPage host build stages the exact Experiences development source and records its SHA in artifact provenance.",
         "The WebPage Pages deployment remains behind its explicit manual authorization gate. canonicalRoute stays null until an authorized deployment and independent live-route observation.",
-        "WebPage development source 0a6e53d060edc0bfccb05ba5cbed972103a7df36 contains the domain-backed Sudoku player, base-path-aware navigation smoke coverage, corrected Razor input capture, and the documented source-mode Economy dice boundary. Exact-head Pages artifact run 49223531559 passed (artifact 16721873502; SHA-256 63edc9d1c09f198339e0e7306145ecb476ca186abef263aa08d1dd6bc0ea652f). Source-mode integration within .NET Tests run 49223531335 passed; the separate browser-journey step in that run is still in progress at this register update.",
-        "Sith Policy run 49223531158 passed. Pages deployment remains skipped; no live public-route observation is claimed. canonicalRoute remains null and readiness remains partial until owner-authorized deployment and independent live-route verification."
+        "Sith Policy run 49223531158 passed. Pages deployment remains skipped; no live public-route observation is claimed. canonicalRoute remains null and readiness remains partial until owner-authorized deployment and independent live-route verification.",
+        "WebPage development source 0a6e53d060edc0bfccb05ba5cbed972103a7df36 has complete exact-head verification: .NET Tests run 49223531335 passed, including the browser journey, Release build, SingularityHub 871/871, LivingGui 5/5, Pong 1/1, and the separate source-mode integration job (877 tests total across the three test assemblies). Pages artifact run 49223531559 passed (artifact 16721873502; SHA-256 63edc9d1c09f198339e0e7306145ecb476ca186abef263aa08d1dd6bc0ea652f).",
+        "StoryBuilder destination-register Pages build run 49224017163 passed (artifact 16721029384; SHA-256 28a4bc8b82b6bde84f52aebb21ddd12f3fccb1c9993645e1d1e5262f5c5a724d). StoryBuilder Sith Policy run 49224016902 failed closed because feature/surps-storybuilder-pages remains in addition to development/master; no branch was deleted. Both WebPage and StoryBuilder Pages deployment jobs were skipped, so no public route is claimed. canonicalRoute remains null and readiness remains partial."
       ],
       "handoff": "The Observatory is a destination in the shared Workshop map; StoryBuilder owns Archive placement and return continuity. Experiences owns the implementation, playable domain contracts, exhibit content, tests, and technical evidence. Navigation does not imply a StoryBuilder runtime dependency."
     },
