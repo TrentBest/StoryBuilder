@@ -237,6 +237,45 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
     [Fact]
+    public void AddVisualAssetReviewRequiresReviewerAndDefinedDecision()
+    {
+        var workspace = new StoryWorkspace();
+        var asset = new VisualAssetRecord
+        {
+            Title = "Reviewed illustration",
+            Revisions = [new VisualAssetRevision { RevisionNumber = 1, AssetLocation = "assets/reviewed.png" }]
+        };
+        workspace.AddVisualAsset(asset);
+        var stored = Assert.Single(workspace.VisualAssets);
+        var revision = Assert.Single(stored.Revisions);
+
+        Assert.Throws<ArgumentException>(() => workspace.AddVisualAssetReview(new VisualAssetReview
+        {
+            AssetId = stored.Id,
+            RevisionId = revision.Id,
+            Reviewer = " "
+        }));
+        Assert.Throws<ArgumentOutOfRangeException>(() => workspace.AddVisualAssetReview(new VisualAssetReview
+        {
+            AssetId = stored.Id,
+            RevisionId = revision.Id,
+            Reviewer = "Reviewer",
+            Decision = (VisualAssetReviewDecision)999
+        }));
+        Assert.Empty(workspace.VisualAssetReviews);
+
+        workspace.AddVisualAssetReview(new VisualAssetReview
+        {
+            AssetId = stored.Id,
+            RevisionId = revision.Id,
+            Reviewer = "Reviewer",
+            Decision = VisualAssetReviewDecision.Approved
+        });
+
+        Assert.Single(workspace.VisualAssetReviews);
+    }
+
+    [Fact]
     public void AddVisualAssetRejectsNonContiguousInitialRevisionNumbers()
     {
         var workspace = new StoryWorkspace();
