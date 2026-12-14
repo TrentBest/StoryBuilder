@@ -529,4 +529,79 @@ public sealed class StoryWorkspaceValidatorTests
         Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
     }
 
+    [Fact]
+    public void AddAndReplaceRejectUndefinedOrganizationRelationshipKinds()
+    {
+        var workspace = new StoryWorkspace();
+        var source = new OrganizationRecord { Name = "Source" };
+        var target = new OrganizationRecord { Name = "Target" };
+        workspace.AddOrganization(source);
+        workspace.AddOrganization(target);
+        var relationship = new OrganizationRelationshipRecord
+        {
+            SourceOrganizationId = source.Id,
+            TargetOrganizationId = target.Id
+        };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddOrganizationRelationship(relationship with { Kind = (OrganizationRelationshipKind)999 }));
+        Assert.Empty(workspace.OrganizationRelationships);
+
+        workspace.AddOrganizationRelationship(relationship);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceOrganizationRelationship(relationship with { Kind = (OrganizationRelationshipKind)999 }));
+        Assert.Equal(relationship, Assert.Single(workspace.OrganizationRelationships));
+    }
+
+    [Fact]
+    public void AddAndReplaceRejectUndefinedTimelinePlacementKinds()
+    {
+        var workspace = new StoryWorkspace();
+        var storyEvent = new StoryEvent { Title = "Placement checked" };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddEvent(storyEvent with { PlacementKind = (TimelinePlacementKind)999 }));
+        Assert.Empty(workspace.Events);
+
+        workspace.AddEvent(storyEvent);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceEvent(storyEvent with { PlacementKind = (TimelinePlacementKind)999 }));
+        Assert.Equal(storyEvent, Assert.Single(workspace.Events));
+    }
+
+    [Fact]
+    public void ValidatorReportsUndefinedRestoredOrganizationAndEventEnums()
+    {
+        var workspace = new StoryWorkspace();
+        var source = new OrganizationRecord { Name = "Source" };
+        var target = new OrganizationRecord { Name = "Target" };
+        workspace.AddOrganization(source);
+        workspace.AddOrganization(target);
+        var relationship = new OrganizationRelationshipRecord
+        {
+            SourceOrganizationId = source.Id,
+            TargetOrganizationId = target.Id,
+            Kind = (OrganizationRelationshipKind)999
+        };
+        var storyEvent = new StoryEvent
+        {
+            Title = "Restored event",
+            PlacementKind = (TimelinePlacementKind)999
+        };
+
+        var relationships = (List<OrganizationRelationshipRecord>)typeof(StoryWorkspace)
+            .GetField("_organizationRelationships", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(workspace)!;
+        var events = (List<StoryEvent>)typeof(StoryWorkspace)
+            .GetField("_events", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .GetValue(workspace)!;
+        relationships.Add(relationship);
+        events.Add(storyEvent);
+
+        var issues = StoryWorkspaceValidator.Validate(workspace);
+
+        Assert.Contains(issues, issue => issue.OwnerId == relationship.Id && issue.Relationship == "relationship kind");
+        Assert.Contains(issues, issue => issue.OwnerId == storyEvent.Id && issue.Relationship == "timeline placement kind");
+    }
+
 }
