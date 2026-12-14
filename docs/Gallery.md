@@ -30,7 +30,9 @@ The WebDemo uses real StoryBuilder domain records through StoryBuilderAuthoringB
 
 The WebDemo stores the combined workspace and Story Forge temporal archive through LocalStoryWorkspaceRepository as an atomic .sbwa aggregate. The aggregate composes the canonical SBW1 workspace and SFG1 temporal archive; its source identity map is embedded and hash-bound. Uploaded visual media remains in a separate configurable host directory. Browser acceptance tests verify restoration after browser reload and host-process restart.
 
-This is host-local persistence, not cloud sync, account isolation, simultaneous multi-user collaboration, or a backup service. Native AnyApp still uses its workspace-only path and has not yet adopted the aggregate temporal archive.
+The opt-in native AnyApp source-mode host also uses the aggregate repository contract and persists the combined workspace/temporal archive. This does **not** mean the native authoring UI is feature-complete: its temporal-authoring controls remain bounded, and ordinary Experience/FSM_COS package-launch integration remains open. AnyApp's two-process probe verifies restoration of a timeline, provenance-bearing temporal event, and time-bounded entity-state fact after restart. See [Runtime and Package Boundaries](ARCHITECTURE.md), [Story Forge ownership and migration](STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), and [AnyApp issue #69](https://github.com/TrentBest/AnyApp/issues/69) for the host boundary and handoff evidence.
+
+This is host-local persistence, not cloud sync, account isolation, simultaneous multi-user collaboration, or a backup service.
 
 ## Domain proof points
 
