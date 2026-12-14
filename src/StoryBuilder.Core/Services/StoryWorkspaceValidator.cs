@@ -478,6 +478,20 @@ public static class StoryWorkspaceValidator
             else if (composition.VisualAssetRevisionId is not null)
                 issues.Add(new WorkspaceIntegrityIssue(nameof(PageComposition), composition.Id, "visual asset", composition.VisualAssetRevisionId.Value,
                     $"Page composition '{composition.Id}' selects a visual revision without selecting its visual asset."));
+
+            if (!Enum.IsDefined(composition.Orientation))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(PageComposition), composition.Id, "orientation", composition.Id,
+                    $"Page composition '{composition.Id}' has an undefined orientation."));
+            if (!Enum.IsDefined(composition.ImageFit))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(PageComposition), composition.Id, "image fit", composition.Id,
+                    $"Page composition '{composition.Id}' has an undefined image fit."));
+            if (!IsNormalized(composition.TextRegion) || !IsNormalized(composition.ImageRegion) ||
+                (composition.DiscoveryRegion is not null && !IsNormalized(composition.DiscoveryRegion)))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(PageComposition), composition.Id, "normalized regions", composition.Id,
+                    $"Page composition '{composition.Id}' contains a region outside normalized page bounds (0..1)."));
+            if (composition.DiscoveryHintDelaySeconds is < 0 or > 120)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(PageComposition), composition.Id, "discovery hint delay", composition.Id,
+                    $"Page composition '{composition.Id}' discovery hint delay must be between 0 and 120 seconds."));
         }
 
         foreach (var review in workspace.VisualAssetReviews)
@@ -491,6 +505,9 @@ public static class StoryWorkspaceValidator
             if (string.IsNullOrWhiteSpace(review.Reviewer))
                 issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetReview), review.Id, "reviewer attribution", review.Id,
                     $"Visual review '{review.Id}' must identify its reviewer."));
+            if (!Enum.IsDefined(review.Decision))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetReview), review.Id, "review decision", review.Id,
+                    $"Visual review '{review.Id}' has an undefined decision."));
         }
 
         foreach (var knowledge in workspace.ObserverKnowledge)
