@@ -636,4 +636,89 @@ public sealed class StoryWorkspaceValidatorTests
         Assert.Contains(issues, issue => issue.OwnerId == storyEvent.Id && issue.Relationship == "timeline placement kind");
     }
 
+    [Fact]
+    public void WorkspaceAuthoringRejectsUndefinedCanonAndSessionStatusesWithoutMutation()
+    {
+        var workspace = new StoryWorkspace();
+        var source = new OrganizationRecord { Name = "Source" };
+        var target = new OrganizationRecord { Name = "Target" };
+        workspace.AddOrganization(source);
+        workspace.AddOrganization(target);
+        var relationship = new OrganizationRelationshipRecord
+        {
+            SourceOrganizationId = source.Id,
+            TargetOrganizationId = target.Id
+        };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddOrganization( source with { Status = (CanonStatus)999 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddOrganizationRelationship(relationship with { Status = (CanonStatus)999 }));
+        workspace.AddOrganizationRelationship(relationship);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceOrganizationRelationship(relationship with { Status = (CanonStatus)999 }));
+        Assert.Equal(relationship, Assert.Single(workspace.OrganizationRelationships));
+
+        var premise = new StoryPremise { Title = "Premise" };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddPremise(premise with { Status = (CanonStatus)999 }));
+        workspace.AddPremise(premise);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplacePremise(premise with { Status = (CanonStatus)999 }));
+        Assert.Equal(premise, Assert.Single(workspace.Premises));
+
+        var claim = new HistoricalClaim { Statement = "A claim" };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddClaim(claim with { Status = (CanonStatus)999 }));
+        var storyEvent = new StoryEvent { Title = "Event" };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddEvent(storyEvent with { Status = (CanonStatus)999 }));
+        workspace.AddEvent(storyEvent);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceEvent(storyEvent with { Status = (CanonStatus)999 }));
+        Assert.Equal(storyEvent, Assert.Single(workspace.Events));
+
+        var campaign = new CampaignRecord { Name = "Campaign" };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddCampaign(campaign with { Status = (CanonStatus)999 }));
+        workspace.AddCampaign(campaign);
+        var adventure = new AdventureRecord { CampaignId = campaign.Id };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddAdventure(adventure with { Status = (CanonStatus)999 }));
+        workspace.AddAdventure(adventure);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceAdventure(adventure with { Status = (CanonStatus)999 }));
+
+        var quest = new QuestRecord { CampaignId = campaign.Id, AdventureId = adventure.Id };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddQuest(quest with { Status = (CanonStatus)999 }));
+        workspace.AddQuest(quest);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceQuest(quest with { Status = (CanonStatus)999 }));
+
+        var objective = new QuestObjectiveRecord { CampaignId = campaign.Id, QuestId = quest.Id };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddQuestObjective(objective with { Status = (CanonStatus)999 }));
+        workspace.AddQuestObjective(objective);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceQuestObjective(objective with { Status = (CanonStatus)999 }));
+
+        var action = new ParticipantAction { CampaignId = campaign.Id };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddParticipantAction(action with { Status = (CanonStatus)999 }));
+        workspace.AddParticipantAction(action);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceParticipantAction(action with { Status = (CanonStatus)999 }));
+        Assert.Equal(action, Assert.Single(workspace.ParticipantActions));
+
+        var continuityIssue = new ContinuityIssue { Description = "Review" };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddContinuityIssue(continuityIssue with { Status = (CanonStatus)999 }));
+
+        var session = new CampaignSessionRecord { CampaignId = campaign.Id };
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddCampaignSession(session with { Status = (CampaignSessionStatus)999 }));
+        Assert.Empty(workspace.CampaignSessions);
+        Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
+    }
+
 }
