@@ -738,6 +738,7 @@ public sealed class StoryWorkspace
     public void ReplaceParticipantAction(ParticipantAction action)
     {
         ArgumentNullException.ThrowIfNull(action);
+        ValidateParticipantActionReferences(action);
         ReplaceById(_participantActions, action.Id, action, nameof(action));
     }
 
@@ -745,13 +746,18 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(action);
         EnsureUnique(_participantActions.Select(x => x.Id), action.Id, nameof(action));
+        ValidateParticipantActionReferences(action);
+        _participantActions.Add(action);
+    }
+
+    private void ValidateParticipantActionReferences(ParticipantAction action)
+    {
         if (!_campaigns.Any(item => item.Id == action.CampaignId))
             throw new KeyNotFoundException($"Campaign '{action.CampaignId}' must exist before a participant action can be recorded.");
         if (action.CharacterId is Guid characterId && !_characters.Any(item => item.Id == characterId))
             throw new KeyNotFoundException($"Character '{characterId}' must exist before a participant action can reference it.");
         if (action.ResultingEventId is Guid eventId && !_events.Any(item => item.Id == eventId))
             throw new KeyNotFoundException($"Event '{eventId}' must exist before a participant action can reference it.");
-        _participantActions.Add(action);
     }
 
     public void AddSource(SourceRecord source)
