@@ -195,6 +195,9 @@ public static class StoryWorkspaceValidator
 
         foreach (var relationship in workspace.OrganizationRelationships)
         {
+            if (!Enum.IsDefined(relationship.Kind))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(OrganizationRelationshipRecord), relationship.Id, "relationship kind",
+                    relationship.Id, $"Organization relationship '{relationship.Id}' has an undefined kind."));
             Missing(nameof(OrganizationRelationshipRecord), relationship.Id, "source organization",
                 relationship.SourceOrganizationId, organizations);
             Missing(nameof(OrganizationRelationshipRecord), relationship.Id, "target organization",
@@ -257,6 +260,9 @@ public static class StoryWorkspaceValidator
 
         foreach (var storyEvent in workspace.Events)
         {
+            if (!Enum.IsDefined(storyEvent.PlacementKind))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(StoryEvent), storyEvent.Id, "timeline placement kind",
+                    storyEvent.Id, $"Story event '{storyEvent.Id}' has an undefined timeline placement kind."));
             if (storyEvent.TimelineId is Guid timelineId)
                 Missing(nameof(StoryEvent), storyEvent.Id, "timeline", timelineId, timelines);
             foreach (var id in storyEvent.ParticipantIds)
