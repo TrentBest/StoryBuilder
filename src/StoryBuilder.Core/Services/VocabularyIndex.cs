@@ -60,6 +60,7 @@ public sealed class VocabularyIndex
     {
         ValidateTerm(canonicalTerm, nameof(canonicalTerm));
         ValidateTerm(synonym, nameof(synonym));
+        ValidateCategory(category, nameof(category));
         lock (_gate)
         {
             var requestedCanonical = Normalize(canonicalTerm);
@@ -109,6 +110,9 @@ public sealed class VocabularyIndex
         int length = 0)
     {
         ValidateTerm(surfaceForm, nameof(surfaceForm));
+        ValidateCategory(category, nameof(category));
+        if (!Enum.IsDefined(status))
+            throw new ArgumentOutOfRangeException(nameof(status), status, "Vocabulary occurrence canon status must be defined.");
         var normalized = Normalize(surfaceForm);
         lock (_gate)
         {
@@ -222,6 +226,12 @@ public sealed class VocabularyIndex
     }
 
     private static string Normalize(string value) => string.Join(' ', value.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    private static void ValidateCategory(VocabularyCategory category, string parameterName)
+    {
+        if (!Enum.IsDefined(category))
+            throw new ArgumentOutOfRangeException(parameterName, category, "Vocabulary category must be defined.");
+    }
 
     private static void ValidateTerm(string? value, string parameterName)
     {
