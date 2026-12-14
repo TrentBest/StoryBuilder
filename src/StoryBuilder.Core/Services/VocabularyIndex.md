@@ -16,4 +16,4 @@ Record a term directly, or pass text to RecordText to tokenize its words and pre
 
 ## Boundary
 
-Synonym mapping is explicit and editable; the current core does not attempt automatic thesaurus generation, morphological analysis, or semantic inference. Text tokenization is intentionally simple, and it does not classify every prose word as an adjective. The index is in-memory and synchronous.
+Synonym mapping is explicit and editable; the current core does not attempt automatic thesaurus generation, morphological analysis, or semantic inference. Text tokenization is intentionally simple, and it does not classify every prose word as an adjective. Concept and occurrence authoring require defined `VocabularyCategory` values; occurrence recording also requires a defined `CanonStatus`. The index is in-memory and synchronous.
