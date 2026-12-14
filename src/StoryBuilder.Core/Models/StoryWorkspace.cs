@@ -819,19 +819,7 @@ public sealed class StoryWorkspace
     public void ReplacePageComposition(PageComposition composition)
     {
         ArgumentNullException.ThrowIfNull(composition);
-        if (!_manuscripts.SelectMany(item => item.Sections).Any(item => item.Id == composition.ManuscriptSectionId))
-            throw new KeyNotFoundException($"Manuscript section '{composition.ManuscriptSectionId}' does not exist.");
-        if (composition.VisualAssetId is Guid assetId && !_visualAssets.Any(item => item.Id == assetId))
-            throw new KeyNotFoundException($"Visual asset '{assetId}' does not exist.");
-        if (composition.VisualAssetRevisionId is Guid revisionId &&
-            (composition.VisualAssetId is not Guid selectedAssetId ||
-             !_visualAssets.Any(item => item.Id == selectedAssetId && item.Revisions.Any(revision => revision.Id == revisionId))))
-            throw new KeyNotFoundException($"Visual revision '{revisionId}' does not belong to the selected visual asset.");
-        if (!IsNormalized(composition.TextRegion) || !IsNormalized(composition.ImageRegion) ||
-            (composition.DiscoveryRegion is not null && !IsNormalized(composition.DiscoveryRegion)))
-            throw new InvalidOperationException("Page composition regions must fit within normalized page bounds (0..1).");
-        if (composition.DiscoveryHintDelaySeconds is < 0 or > 120)
-            throw new InvalidOperationException("Discovery hint delay must be between 0 and 120 seconds.");
+        ValidatePageComposition(composition);
         ReplaceById(_pageCompositions, composition.Id, composition, nameof(composition));
     }
 
@@ -839,6 +827,12 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(composition);
         EnsureUnique(_pageCompositions.Select(item => item.Id), composition.Id, nameof(composition));
+        ValidatePageComposition(composition);
+        _pageCompositions.Add(composition);
+    }
+
+    private void ValidatePageComposition(PageComposition composition)
+    {
         if (!_manuscripts.SelectMany(item => item.Sections).Any(item => item.Id == composition.ManuscriptSectionId))
             throw new KeyNotFoundException($"Manuscript section '{composition.ManuscriptSectionId}' does not exist.");
         if (composition.VisualAssetId is Guid assetId && !_visualAssets.Any(item => item.Id == assetId))
@@ -847,12 +841,15 @@ public sealed class StoryWorkspace
             (composition.VisualAssetId is not Guid selectedAssetId ||
              !_visualAssets.Any(item => item.Id == selectedAssetId && item.Revisions.Any(revision => revision.Id == revisionId))))
             throw new KeyNotFoundException($"Visual revision '{revisionId}' does not belong to the selected visual asset.");
+        if (!Enum.IsDefined(composition.Orientation))
+            throw new ArgumentOutOfRangeException(nameof(composition), composition.Orientation, "Page composition orientation must be defined.");
+        if (!Enum.IsDefined(composition.ImageFit))
+            throw new ArgumentOutOfRangeException(nameof(composition), composition.ImageFit, "Page composition image fit must be defined.");
         if (!IsNormalized(composition.TextRegion) || !IsNormalized(composition.ImageRegion) ||
             (composition.DiscoveryRegion is not null && !IsNormalized(composition.DiscoveryRegion)))
             throw new InvalidOperationException("Page composition regions must fit within normalized page bounds (0..1).");
         if (composition.DiscoveryHintDelaySeconds is < 0 or > 120)
             throw new InvalidOperationException("Discovery hint delay must be between 0 and 120 seconds.");
-        _pageCompositions.Add(composition);
     }
 
     private static bool IsNormalized(PageCompositionRegion region) =>
