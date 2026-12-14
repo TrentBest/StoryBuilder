@@ -778,6 +778,7 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(asset);
         EnsureUnique(_visualAssets.Select(x => x.Id), asset.Id, nameof(asset));
+        ValidateVisualAssetReferences(asset);
         var revisionNumbers = asset.Revisions.Select(item => item.RevisionNumber).Order().ToArray();
         if (revisionNumbers.Where((number, index) => number != index + 1).Any())
             throw new InvalidOperationException("Initial visual asset revisions must form a contiguous sequence starting at 1.");
@@ -789,6 +790,30 @@ public sealed class StoryWorkspace
             SourceIds = asset.SourceIds.ToList(),
             Revisions = asset.Revisions.ToList()
         });
+    }
+
+    private void ValidateVisualAssetReferences(VisualAssetRecord asset)
+    {
+        if (asset.CharacterId is Guid characterId && !_characters.Any(item => item.Id == characterId))
+            throw new KeyNotFoundException($"Character '{characterId}' does not exist in this workspace.");
+        if (asset.SceneId is Guid sceneId && !_scenes.Any(item => item.Id == sceneId))
+            throw new KeyNotFoundException($"Scene '{sceneId}' does not exist in this workspace.");
+        if (asset.ManuscriptSectionId is Guid sectionId &&
+            !_manuscripts.SelectMany(item => item.Sections).Any(item => item.Id == sectionId))
+            throw new KeyNotFoundException($"Manuscript section '{sectionId}' does not exist in this workspace.");
+        if (asset.SourceIds.Distinct().Count() != asset.SourceIds.Count)
+            throw new InvalidOperationException("Visual asset source references must be unique.");
+        foreach (var sourceId in asset.SourceIds)
+            if (!_sources.Any(item => item.Id == sourceId))
+                throw new KeyNotFoundException($"Source '{sourceId}' does not exist in this workspace.");
+        foreach (var revision in asset.Revisions)
+            ValidateVisualAssetRevisionReferences(revision);
+    }
+
+    private void ValidateVisualAssetRevisionReferences(VisualAssetRevision revision)
+    {
+        if (revision.RightsEvidenceSourceId is Guid sourceId && !_sources.Any(item => item.Id == sourceId))
+            throw new KeyNotFoundException($"Rights evidence source '{sourceId}' does not exist in this workspace.");
     }
 
     public void ReplacePageComposition(PageComposition composition)
@@ -854,6 +879,7 @@ public sealed class StoryWorkspace
         var index = _visualAssets.FindIndex(item => item.Id == assetId);
         if (index < 0) throw new KeyNotFoundException($"Visual asset '{assetId}' does not exist.");
         var asset = _visualAssets[index];
+        ValidateVisualAssetRevisionReferences(revision);
         if (revision.RevisionNumber != asset.Revisions.Count + 1)
             throw new InvalidOperationException("A visual asset revision must be appended using the next sequential revision number.");
         if (asset.Revisions.Any(item => item.Id == revision.Id))
