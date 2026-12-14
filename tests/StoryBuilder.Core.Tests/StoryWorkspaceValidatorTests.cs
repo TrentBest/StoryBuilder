@@ -276,6 +276,37 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
     [Fact]
+    public void AddAndReplacePageCompositionRequireDefinedEnumsAndValidRegions()
+    {
+        var workspace = new StoryWorkspace();
+        var manuscript = new ManuscriptEdition
+        {
+            Title = "Composition source",
+            Sections = [new ManuscriptSection { Title = "Opening", Body = "A page." }]
+        };
+        workspace.AddManuscript(manuscript);
+        var sectionId = manuscript.Sections[0].Id;
+        var composition = new PageComposition { ManuscriptSectionId = sectionId };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddPageComposition(composition with { Orientation = (PageCompositionOrientation)999 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddPageComposition(composition with { ImageFit = (PageCompositionFit)999 }));
+        Assert.Throws<InvalidOperationException>(() =>
+            workspace.AddPageComposition(composition with { TextRegion = new PageCompositionRegion { X = 0.9, Width = 0.2, Height = 0.2 } }));
+        Assert.Throws<InvalidOperationException>(() =>
+            workspace.AddPageComposition(composition with { DiscoveryHintDelaySeconds = 121 }));
+        Assert.Empty(workspace.PageCompositions);
+
+        workspace.AddPageComposition(composition);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplacePageComposition(composition with { ImageFit = (PageCompositionFit)999 }));
+        Assert.Throws<InvalidOperationException>(() =>
+            workspace.ReplacePageComposition(composition with { DiscoveryRegion = new PageCompositionRegion { X = double.NaN } }));
+        Assert.Equal(composition, Assert.Single(workspace.PageCompositions));
+    }
+
+    [Fact]
     public void AddVisualAssetRejectsNonContiguousInitialRevisionNumbers()
     {
         var workspace = new StoryWorkspace();
