@@ -772,4 +772,23 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
 
+    [Fact]
+    public void SessionUpdatesExperienceDefinitionThroughWorkspaceValidation()
+    {
+        var session = new StoryBuilderSession();
+        var changed = false;
+        session.Changed += () => changed = true;
+
+        var updated = session.UpdateExperienceDefinition(new ExperienceDefinition
+        {
+            Name = "Updated StoryBuilder",
+            Decisions = [new DesignDecision { Decision = "Preserve author intent." }]
+        });
+
+        Assert.Equal("Updated StoryBuilder", updated.Name);
+        Assert.Single(session.Workspace.Experience.Decisions);
+        Assert.True(changed);
+    }
+
+
 }
