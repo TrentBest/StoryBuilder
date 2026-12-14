@@ -1631,6 +1631,34 @@
       ],
       "handoff": "raWWar owns the living-war world, authored vehicle/chassis meaning, crew/readiness profiles, immutable selection, and operational simulation outcomes. Visualize owns reusable subject preview; GUI/host owns catalogue controls and input routing; Physics owns physical outcomes. StoryBuilder owns shared narrative canon, chronology, provenance, and destination placement. A link or catalogue record does not establish live simulation or Renderer/Physics integration.",
       "checkedRevision": "503e1f628dc2439d2cc7bcafa0941de350f953bd"
+    },
+    {
+      "id": "webpage-holiday-sudoku",
+      "name": "Holiday Sudoku — Winter Observatory",
+      "owner": "TrentBest/WebPage",
+      "narrativeRole": "A seasonal winter overture invites visitors into a familiar logic puzzle, then hands off to an authoritative Experiences-owned C# player session and an explainable deduction laboratory. The route demonstrates the Workshop boundary between domain truth, host adaptation, and diegetic presentation.",
+      "canonicalRoute": null,
+      "readiness": "partial",
+      "evidence": [
+        "https://github.com/TrentBest/WebPage",
+        "https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md",
+        "https://github.com/TrentBest/WebPage/blob/9150dc1abc7933bd69b7e2b8fb927e529ff1df2a/TheSingularityWorkshop/TheSingularityWorkshop.csproj",
+        "https://github.com/TrentBest/WebPage/blob/9150dc1abc7933bd69b7e2b8fb927e529ff1df2a/TheSingularityWorkshop/Pages/SudokuPlayer.razor",
+        "https://github.com/TrentBest/WebPage/blob/9150dc1abc7933bd69b7e2b8fb927e529ff1df2a/tests/holiday-sudoku-smoke.mjs",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/commit/c47794c8b2b884c540c3ac4c67cb09038fdc1ab1",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/c47794c8b2b884c540c3ac4c67cb09038fdc1ab1/src/LogicPuzzles/README.md",
+        "https://github.com/TrentBest/WebPage/actions/runs/49225932273",
+        "https://github.com/TrentBest/WebPage/actions/runs/49225931949",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
+      ],
+      "handoff": "Experiences owns Sudoku definitions, uniqueness, legal candidates, player entries, pencil marks, and supported deduction semantics. WebPage owns the thin host adapter, browser player route, Domain Lab presentation, static seasonal staging, and Pages artifact. StoryBuilder owns narrative continuity, visitor sequencing, and destination registration; the route does not add a StoryBuilder runtime dependency or duplicate Sudoku rules.",
+      "limitations": [
+        "The WebPage Pages artifact for exact source 9150dc1abc7933bd69b7e2b8fb927e529ff1df2a and Experiences source c47794c8b2b884c540c3ac4c67cb09038fdc1ab1 passed host/domain tests, Blazor WebAssembly publish, artifact assembly, and CiAi repository/progress contract validation. Artifact github-pages ID 16723128605 is a build artifact, not a deployment.",
+        "The separate Workshop repository-source integration workflow passed its full sibling-source build and source-mode Physics adapter tests. The companion .NET Tests workflow has not yet completed its queued test job.",
+        "The canonical public route remains null because no Pages deployment was authorized or independently observed.",
+        "Experiences documents the supported deduction engine as an explainable naked/hidden-single first-step detector, not a complete solver; complete search, hint policy, elimination history, difficulty metadata, and persistent browser notes remain open domain work.",
+        "The seasonal JavaScript board is a presentation overture/prototype. The operational player route uses the Experiences C# domain through the WebPage host adapter."
+      ]
     }
   ]
 }
