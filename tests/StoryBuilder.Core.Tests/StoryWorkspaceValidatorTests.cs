@@ -237,6 +237,65 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
     [Fact]
+    public void AddVisualAssetRejectsNonContiguousInitialRevisionNumbers()
+    {
+        var workspace = new StoryWorkspace();
+        var asset = new VisualAssetRecord
+        {
+            Title = "Archive illustration",
+            Revisions =
+            [
+                new VisualAssetRevision { RevisionNumber = 1, AssetLocation = "assets/archive-v1.png" },
+                new VisualAssetRevision { RevisionNumber = 3, AssetLocation = "assets/archive-v3.png" }
+            ]
+        };
+
+        Assert.Throws<InvalidOperationException>(() => workspace.AddVisualAsset(asset));
+        Assert.Empty(workspace.VisualAssets);
+    }
+
+    [Fact]
+    public void AddVisualAssetSnapshotsInitialRevisionAndSourceCollections()
+    {
+        var workspace = new StoryWorkspace();
+        var sourceId = Guid.NewGuid();
+        var firstRevision = new VisualAssetRevision
+        {
+            RevisionNumber = 1,
+            AssetLocation = "assets/archive-v1.png"
+        };
+        var secondRevision = new VisualAssetRevision
+        {
+            RevisionNumber = 2,
+            AssetLocation = "assets/archive-v2.png"
+        };
+        var sourceIds = new List<Guid> { sourceId };
+        var revisions = new List<VisualAssetRevision> { firstRevision, secondRevision };
+        var asset = new VisualAssetRecord
+        {
+            Title = "Archive illustration",
+            SourceIds = sourceIds,
+            Revisions = revisions
+        };
+
+        workspace.AddVisualAsset(asset);
+        sourceIds.Add(Guid.NewGuid());
+        revisions.Clear();
+
+        var stored = Assert.Single(workspace.VisualAssets);
+        Assert.Equal(new[] { sourceId }, stored.SourceIds);
+        Assert.Equal(new[] { firstRevision, secondRevision }, stored.Revisions);
+
+        workspace.AddVisualAssetRevision(stored.Id, new VisualAssetRevision
+        {
+            RevisionNumber = 3,
+            AssetLocation = "assets/archive-v3.png"
+        });
+
+        Assert.Equal(new[] { 1, 2, 3 }, workspace.VisualAssets.Single().Revisions.Select(item => item.RevisionNumber));
+    }
+
+    [Fact]
     public void ReplaceParticipantActionRejectsMissingReferencesAndPreservesExistingAction()
     {
         var workspace = new StoryWorkspace();
