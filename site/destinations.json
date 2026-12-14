@@ -701,7 +701,7 @@
       "id": "experiences-observatory",
       "name": "Experiences — The Observatory",
       "owner": "TrentBest/TheSingularityWorkshop.Experiences",
-      "narrativeRole": "The Workshop's discovery institution for authored games, puzzles, laboratories, learning journeys, and worlds. The root Observatory introduces the collection; individual exhibits retain their own domain rules and visitor scenes.",
+      "narrativeRole": "The Workshop's discovery institution for authored games, puzzles, laboratories, learning journeys, and worlds. Holiday Sudoku is the first featured Observatory exhibit: a winter overture leads into a domain-backed live player and a deeper C# reasoning lab. Individual exhibits retain their own domain rules and visitor scenes.",
       "canonicalRoute": null,
       "readiness": "partial",
       "evidence": [
@@ -710,13 +710,23 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/site/index.html",
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/development/docs/site/sudoku/index.html",
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/actions/runs/47693854083",
-        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7463755917"
+        "https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7463755917",
+        "https://github.com/TrentBest/WebPage/blob/development/docs/WEBPAGE_HOLIDAY_SUDOKU_SHOWCASE.md",
+        "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuPlayer.razor",
+        "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Services/SudokuPlayerExperienceService.cs",
+        "https://github.com/TrentBest/WebPage/blob/development/tests/holiday-sudoku-smoke.mjs",
+        "https://github.com/TrentBest/WebPage/commit/9c88dd39de5f03c5c68c83289ea12130bb2fd7de",
+        "https://github.com/TrentBest/WebPage/actions/runs/49218112962",
+        "https://github.com/TrentBest/WebPage/actions/runs/49218112395",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/commit/c47794c8b2b884c540c3ac4c67cb09038fdc1ab1"
       ],
       "limitations": [
-        "The Observatory and Holiday Sudoku exhibit overtures are source implementations. Exact-head build verification is pending at the recorded revision.",
         "The root catalogue is responsive and vertically scrolling; the cinematic is a threshold, not a complete fixed-stage/no-scroll observatory.",
         "No new Pages deployment or live public-route observation is claimed. The Pages workflow requires its explicit manual deployment gate.",
-        "Experiences owns puzzle rules, solving/uniqueness, candidate state, player sessions, and playable manifestations. StoryBuilder owns narrative canon, provenance, authored clues, and destination continuity."
+        "Experiences owns puzzle rules, solving/uniqueness, candidate state, player sessions, and playable manifestations. StoryBuilder owns narrative canon, provenance, authored clues, and destination continuity.",
+        "WebPage development head 9c88dd39de5f03c5c68c83289ea12130bb2fd7de now contains a Blazor Holiday Sudoku player route backed by Experiences SudokuGame and SudokuPencilMarks; its seasonal static page is an overture/showcase, not the authoritative player session. The exact-head .NET, Pages artifact, and Sith runs 49218112395, 49218112962, and 49218112538 were queued/pending at this register update; no passing result is claimed.",
+        "Experiences development documentation head is c47794c8b2b884c540c3ac4c67cb09038fdc1ab1. The WebPage host build stages the exact Experiences development source and records its SHA in artifact provenance.",
+        "The WebPage Pages deployment remains behind its explicit manual authorization gate. canonicalRoute stays null until an authorized deployment and independent live-route observation."
       ],
       "handoff": "The Observatory is a destination in the shared Workshop map; StoryBuilder owns Archive placement and return continuity. Experiences owns the implementation, playable domain contracts, exhibit content, tests, and technical evidence. Navigation does not imply a StoryBuilder runtime dependency."
     },
