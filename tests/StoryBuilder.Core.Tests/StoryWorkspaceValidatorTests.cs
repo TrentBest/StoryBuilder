@@ -236,4 +236,61 @@ public sealed class StoryWorkspaceValidatorTests
         Assert.Equal(2, workspace.Manuscripts.Count);
     }
 
+    [Fact]
+    public void ReplaceParticipantActionRejectsMissingReferencesAndPreservesExistingAction()
+    {
+        var workspace = new StoryWorkspace();
+        var campaign = new CampaignRecord { Name = "The expedition" };
+        var character = new CharacterProfile { Name = "Mara" };
+        var storyEvent = new StoryEvent { Title = "The signal" };
+        workspace.AddCampaign(campaign);
+        workspace.AddCharacter(character);
+        workspace.AddEvent(storyEvent);
+
+        var original = new ParticipantAction
+        {
+            CampaignId = campaign.Id,
+            CharacterId = character.Id,
+            ResultingEventId = storyEvent.Id,
+            Description = "Record the signal."
+        };
+        workspace.AddParticipantAction(original);
+
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.ReplaceParticipantAction(original with { CampaignId = Guid.NewGuid() }));
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.ReplaceParticipantAction(original with { CharacterId = Guid.NewGuid() }));
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.ReplaceParticipantAction(original with { ResultingEventId = Guid.NewGuid() }));
+
+        Assert.Equal(original, Assert.Single(workspace.ParticipantActions));
+        Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
+    }
+
+    [Fact]
+    public void ReplaceParticipantActionAcceptsExistingCampaignCharacterAndEvent()
+    {
+        var workspace = new StoryWorkspace();
+        var campaign = new CampaignRecord { Name = "The expedition" };
+        var character = new CharacterProfile { Name = "Mara" };
+        var storyEvent = new StoryEvent { Title = "The signal" };
+        workspace.AddCampaign(campaign);
+        workspace.AddCharacter(character);
+        workspace.AddEvent(storyEvent);
+
+        var original = new ParticipantAction { CampaignId = campaign.Id };
+        workspace.AddParticipantAction(original);
+        var replacement = original with
+        {
+            CharacterId = character.Id,
+            ResultingEventId = storyEvent.Id,
+            Description = "Mara records the signal."
+        };
+
+        workspace.ReplaceParticipantAction(replacement);
+
+        Assert.Equal(replacement, Assert.Single(workspace.ParticipantActions));
+        Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
+    }
+
 }
