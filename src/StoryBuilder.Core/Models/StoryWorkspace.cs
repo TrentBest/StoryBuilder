@@ -778,6 +778,8 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(asset);
         EnsureUnique(_visualAssets.Select(x => x.Id), asset.Id, nameof(asset));
+        if (!Enum.IsDefined(asset.Kind))
+            throw new ArgumentOutOfRangeException(nameof(asset), asset.Kind, "Visual asset kind must be defined.");
         ValidateVisualAssetReferences(asset);
         var revisionNumbers = asset.Revisions.Select(item => item.RevisionNumber).Order().ToArray();
         if (revisionNumbers.Where((number, index) => number != index + 1).Any())
@@ -812,6 +814,8 @@ public sealed class StoryWorkspace
 
     private void ValidateVisualAssetRevisionReferences(VisualAssetRevision revision)
     {
+        if (!Enum.IsDefined(revision.RightsStatus))
+            throw new ArgumentOutOfRangeException(nameof(revision), revision.RightsStatus, "Visual asset rights status must be defined.");
         if (revision.RightsEvidenceSourceId is Guid sourceId && !_sources.Any(item => item.Id == sourceId))
             throw new KeyNotFoundException($"Rights evidence source '{sourceId}' does not exist in this workspace.");
     }
