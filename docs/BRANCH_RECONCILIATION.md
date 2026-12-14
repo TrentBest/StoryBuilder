@@ -133,13 +133,13 @@ The latest GitHub inventory still contains exactly three refs: `development`, `m
 
 | Branch | Head | Disposition |
 |---|---|---|
-| `development` | `e4989a758d23590515df4280a5c44ef95728a5a8` | Active implementation branch; latest change corrects the SBW1 format description in the companion architecture guide. |
+| `development` | `55457e76b63090521a6145e83ae5ddb9927d576d` | Active implementation branch; latest change clarifies Archive evidence claims and pending shared Field Guide publication status. |
 | `master` | `89e79324a06aa917e4121f103280089072eb9b92` | Stable/default branch; unchanged. |
 | `feature/surps-storybuilder-pages` | `39aab9ec86a0ae86f134f61d0384005397093abe` | Divergent owner-review retirement candidate; no wholesale merge. |
 
 Fresh GitHub comparisons at this checkpoint:
 
-- `master...development`: **2,613 commits ahead** on development and **59 behind**; status `diverged`; shared merge base `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
-- `development...feature/surps-storybuilder-pages`: **16 commits ahead** on the feature branch and **993 behind** development; status `diverged`; shared merge base `f5d2aa856af9f94c82e8d3e016ce38b7f96347bc`. The compare still identifies only the previously reviewed eight paths; the branch is not a safe merge source.
+- `master...development`: **2,624 commits ahead** on development and **59 behind**; status `diverged`; shared merge base `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
+- `development...feature/surps-storybuilder-pages`: **16 commits ahead** on the feature branch and **1,004 behind** development; status `diverged`; shared merge base `f5d2aa856af9f94c82e8d3e016ce38b7f96347bc`. The compare still identifies only the previously reviewed eight paths; the branch is not a safe merge source.
 
 These live values supersede older numerical snapshots above. Sith publication eligibility remains blocked by the extra feature branch. The owner retains responsibility for manually deleting it after review. No branch was deleted, merged, reset, or force-pushed; `master` remains untouched.
