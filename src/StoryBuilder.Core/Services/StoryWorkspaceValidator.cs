@@ -427,6 +427,9 @@ public static class StoryWorkspaceValidator
 
         foreach (var asset in workspace.VisualAssets)
         {
+            if (!Enum.IsDefined(asset.Kind))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRecord), asset.Id, "asset kind", asset.Id,
+                    $"Visual asset '{asset.Id}' has an undefined kind."));
             if (asset.CharacterId is Guid characterId) Missing(nameof(VisualAssetRecord), asset.Id, "character", characterId, characters);
             if (asset.SceneId is Guid sceneId) Missing(nameof(VisualAssetRecord), asset.Id, "scene", sceneId, scenes);
             if (asset.ManuscriptSectionId is Guid sectionId && !workspace.Manuscripts.Any(item => item.Sections.Any(section => section.Id == sectionId)))
@@ -440,6 +443,9 @@ public static class StoryWorkspaceValidator
                         $"Visual asset '{asset.Id}' revisions must be sequential starting at 1."));
             foreach (var revision in asset.Revisions)
             {
+                if (!Enum.IsDefined(revision.RightsStatus))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRevision), revision.Id, "rights status", revision.Id,
+                        $"Visual revision '{revision.Id}' has an undefined rights status."));
                 if (revision.ContentSha256 is not null && (revision.ContentSha256.Length != 64 || revision.ContentSha256.Any(character => !Uri.IsHexDigit(character))))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(VisualAssetRevision), revision.Id, "content hash", revision.Id,
                         $"Visual revision '{revision.Id}' has an invalid SHA-256 hash."));
