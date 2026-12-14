@@ -458,7 +458,11 @@
         "https://github.com/TrentBest/ConstructorBots/actions/runs/49221834653",
         "https://github.com/TrentBest/ConstructorBots/actions/runs/49221834942",
         "https://github.com/TrentBest/ConstructorBots/actions/runs/49221834942/artifacts/16720304698",
-        "https://github.com/TrentBest/ConstructorBots/issues/30"
+        "https://github.com/TrentBest/ConstructorBots/issues/30",
+        "https://github.com/TrentBest/ConstructorBots/commit/be9269220dcc3562cd767ded35fb4cd1e781bf6f",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/49223830700",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/49223831027",
+        "https://github.com/TrentBest/ConstructorBots/actions/runs/49223831027/artifacts/16722148046"
       ],
       "limitations": [
         "The browser-accepted Fabrication Yard is a bounded authored scenario, not an unrestricted persistent planetary RTS.",
@@ -468,9 +472,9 @@
         "The proposed six-resource roster, including Veyrium/Aetherium, and optional biome biomass remain proposals rather than canonical simulation data.",
         "Physics-backed corridor feasibility, durable world persistence, faction war, wonder effects, terrain-backed excavation, and an unrestricted playable world remain unimplemented.",
         "No new public deployment is claimed; any previously deployed route may predate the current artifact.",
-        "At exact source c385faf6f203a83e9b16bbce166c0cd4c9cedc5b, Simulation #49221834653 passed on Ubuntu 24.04, macOS 15, and Windows 2025; Pages #49221834942 passed source-derived projection, WebAssembly packaging, live Chromium acceptance, and artifact upload. Artifact #16720304698 is 20,865,936 bytes (SHA-256 84fe892b9a5b64fd6748a5ecd5e87f2ec2c42de70a70f334417389bf9ea496d). Deployment was skipped; canonicalRoute remains null.",
-        "Vehicle and factory-unit commissioning receipts are bound to their originating Simulation world. Caller-recorded checkpoint summaries and foreign-world receipts are rejected; this is deterministic game acceptance, not Physics certification. The current architecture proving route is ground-only.",
-        "The cross-domain operational-admission audit and player-facing garage remain open in ConstructorBots issue #30; no public Pages deployment is claimed."
+        "At exact source be9269220dcc3562cd767ded35fb4cd1e781bf6f, Simulation #49223830700 passed on Ubuntu 24.04, macOS 15, and Windows 2025; Pages #49223831027 passed source-derived projection, WebAssembly packaging, live Chromium acceptance, and artifact upload #16722148046 (20,865,768 bytes; SHA-256 dbc715eacfa5312903f656ec6e3450c0c9a905ca532bde14c5497b67d52dd5c9). Deployment was skipped.",
+        "Newly built uncommissioned vehicles are blocked from resource acquisition, mine extraction, and cargo load/unload; commissioning receipts are world-bound. Public Simulation.Move still needs universal dispatch admission and a separate proving-course movement path. This is game-level acceptance, not Physics certification.",
+        "The player-operated garage, air/water domain-specific commissioning, and remaining cross-domain admission audit remain open in ConstructorBots issue #30; canonicalRoute remains null and readiness remains unverified."
       ],
       "handoff": "ConstructorBots owns simulation rules, construction/logistics, finite-source acquisition, physical cargo, refinery commands, and vehicle commissioning. StoryBuilder owns narrative pacing and continuity; Physics owns physical feasibility; Economy owns financial authority; Renderer and Visualize own visual realization. Provisional lost-age/ancient-constructor lore remains non-canon until accepted by StoryBuilder."
     },
