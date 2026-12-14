@@ -55,7 +55,7 @@ The live comparison `development...feature/surps-storybuilder-pages`, measured i
 
 The remaining deltas have been reviewed individually:
 
-- The feature README contains an obsolete workspace-format-2 statement and older integration/documentation links. Current development documents the actual SBW1 writer format 7 and reader formats 4–7; do not port the stale persistence claim.
+- The feature README contains an obsolete workspace-format-2 statement and older integration/documentation links. Current development documents the actual SBW1 writer format 9 and reader formats 4–9; do not port the stale persistence claim.
 - The feature documentation index has an older SURPS link, while current development already has the richer index and the current cinematic, navigation, roster, brief-template, and Story Forge references.
 - The feature Sith JSON is an old evidence snapshot. Its policy SVG and JSON are not a source of current branch-policy truth; current workflow output and the live branch inventory are authoritative.
 - The feature narrative charter, Pages contract, and SURPS integration document are older copies. Current development retains the more complete repository ownership, navigation, accessibility, deployment, and SURPS boundaries.
