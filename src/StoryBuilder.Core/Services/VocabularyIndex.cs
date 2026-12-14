@@ -45,6 +45,7 @@ public sealed class VocabularyIndex
         {
             if (string.IsNullOrWhiteSpace(concept.CanonicalTerm))
                 throw new ArgumentException("A persisted vocabulary concept must have a canonical term.", nameof(concepts));
+            ValidateCategory(concept.Category, nameof(concepts));
 
             foreach (var synonym in concept.Synonyms)
                 AddSynonym(concept.CanonicalTerm, synonym, concept.Category);
