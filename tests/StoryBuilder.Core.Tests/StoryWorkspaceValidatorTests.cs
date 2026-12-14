@@ -650,7 +650,7 @@ public sealed class StoryWorkspaceValidatorTests
             TargetOrganizationId = target.Id
         };
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            workspace.AddOrganization( source with { Status = (CanonStatus)999 }));
+            workspace.AddOrganization(source with { Id = Guid.NewGuid(), Status = (CanonStatus)999 }));
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             workspace.AddOrganizationRelationship(relationship with { Status = (CanonStatus)999 }));
         workspace.AddOrganizationRelationship(relationship);
@@ -717,7 +717,10 @@ public sealed class StoryWorkspaceValidatorTests
         var session = new CampaignSessionRecord { CampaignId = campaign.Id };
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             workspace.AddCampaignSession(session with { Status = (CampaignSessionStatus)999 }));
-        Assert.Empty(workspace.CampaignSessions);
+        workspace.AddCampaignSession(session);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.ReplaceCampaignSession(session with { Status = (CampaignSessionStatus)999 }));
+        Assert.Single(workspace.CampaignSessions);
         Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
     }
 
