@@ -83,17 +83,19 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
 </div>
 <div class="showcase-grid">
 <article class="showcase-card">
-<img src="assets/storybuilder/story-forge-temporal-model.svg" alt="Three rows distinguish world chronology, publication order, and chapter coverage of story time by immutable editions.">
-<h3>Time is not reading order</h3>
-<p>Three independent axes preserve the difference between when events happen, when readers encounter them, and which intervals an edition covers.</p>
+<img src="assets/storybuilder/story-forge-temporal-model.svg" alt="Conceptual three-row illustration of world chronology, publication order, and chapter or edition coverage of story time.">
+<h3>World time is not reader order</h3>
+<p>This conceptual three-row summary separates world chronology, reader-facing manuscript order, and edition coverage. StoryBuilder's fuller temporal model also distinguishes causality and observer knowledge/disclosure; this image is not a live workspace snapshot.</p>
 <a href="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-temporal-model">Learn to recreate this SVG ↗</a>
+<a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/TIMELINE_AUTHORING_MODEL.md">Read the temporal model contract ↗</a>
 <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/story-forge-temporal-model.svg">Source SVG ↗</a>
 </article>
 <article class="showcase-card">
-<img src="assets/storybuilder/story-forge-evidence-wall.svg" alt="Investigation board connecting source notes, event cards, character cards and claims through labeled relationship strings.">
+<img src="assets/storybuilder/story-forge-evidence-wall.svg" alt="Conceptual investigation board with source, event, character, claim, relation, and timeline cards joined by illustrative labeled strings.">
 <h3>Evidence has structure</h3>
-<p>Source notes, events, characters, claims, and timeline markers connect through labeled relationships—not anonymous lines or implied truth.</p>
+<p>Conceptual composition—not a generic persisted edge graph. Current Core stores source-backed HistoricalClaim records with related entity IDs, and StoryEvent records with distinct participant, organization-participant, causality, and source references. Organization-to-organization assertions have their own typed, directed OrganizationRelationshipRecord. Arbitrary typed edges between every record type are not currently modeled.</p>
 <a href="https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#storybuilder-evidence-wall">Learn to recreate this SVG ↗</a>
+<a href="https://github.com/TrentBest/StoryBuilder/blob/development/src/StoryBuilder.Core/Models/StoryWorkspace.cs">Inspect current Core record shapes ↗</a>
 <a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/assets/story-forge-evidence-wall.svg">Source SVG ↗</a>
 </article>
 <article class="showcase-card">
