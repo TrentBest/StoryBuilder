@@ -22,7 +22,7 @@ For point-in-time temporal queries, use `StoryBuilder.StoryForge.TemporalQueryEn
 
 For a canonical location, create a `PlaceRecord` and assign its ID to a scene with `StoryBuilderSession.AssignSceneToPlace`. The scene's free-form `Location` text remains available for older data and additional notes. Parent places must be created before child places.
 
-Use `StoryWorkspaceValidator.Validate` after assembling or restoring a workspace. It reports duplicate identities, dangling references, and invalid links without mutating the workspace or inventing replacements. Resolve reported issues explicitly when a consistent workspace is required.
+Use `StoryWorkspaceValidator.Validate` after assembling or restoring a workspace. It reports duplicate identities, dangling references, and invalid links without mutating the workspace or inventing replacements. Workspace add/replace operations also enforce the references they own; participant-action insertion and replacement both require an existing campaign and, when supplied, existing character and resulting-event identities. Resolve reported issues explicitly when a consistent workspace is required.
 
 ## Story meaning and portrayal
 
