@@ -259,6 +259,11 @@ public sealed class StoryWorkspaceValidatorTests
     {
         var workspace = new StoryWorkspace();
         var sourceId = Guid.NewGuid();
+        workspace.AddSource(new SourceRecord
+        {
+            Id = sourceId,
+            Title = "Archive illustration source"
+        });
         var firstRevision = new VisualAssetRevision
         {
             RevisionNumber = 1,
