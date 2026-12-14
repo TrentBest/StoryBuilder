@@ -509,6 +509,7 @@ public sealed class StoryWorkspace
     public void ReplaceOrganizationRelationship(OrganizationRelationshipRecord relationship)
     {
         ArgumentNullException.ThrowIfNull(relationship);
+        ValidateCanonStatus(relationship.Status, nameof(relationship));
         if (!_organizations.Any(item => item.Id == relationship.SourceOrganizationId))
             throw new KeyNotFoundException($"Source organization '{relationship.SourceOrganizationId}' does not exist in this workspace.");
         if (!_organizations.Any(item => item.Id == relationship.TargetOrganizationId))
@@ -581,6 +582,7 @@ public sealed class StoryWorkspace
     public void ReplaceEvent(StoryEvent storyEvent)
     {
         ArgumentNullException.ThrowIfNull(storyEvent);
+        ValidateCanonStatus(storyEvent.Status, nameof(storyEvent));
         if (storyEvent.TimelineId is Guid timelineId && !_timelines.Any(timeline => timeline.Id == timelineId))
             throw new KeyNotFoundException($"Timeline '{timelineId}' must exist before an event can be assigned to it.");
         if (!Enum.IsDefined(storyEvent.PlacementKind))
@@ -690,6 +692,8 @@ public sealed class StoryWorkspace
 
     private static void ValidateCampaignSession(CampaignSessionRecord item)
     {
+        if (!Enum.IsDefined(item.Status))
+            throw new ArgumentOutOfRangeException(nameof(item), item.Status, "Campaign session status must be defined.");
         if (item.Sequence < 1)
             throw new ArgumentOutOfRangeException(nameof(item), "Session sequence must be positive.");
         if ((item.Status is CampaignSessionStatus.Planned or CampaignSessionStatus.Prepared) &&
@@ -722,6 +726,7 @@ public sealed class StoryWorkspace
     public void ReplaceQuestObjective(QuestObjectiveRecord item)
     {
         ArgumentNullException.ThrowIfNull(item);
+        ValidateCanonStatus(item.Status, nameof(item));
         if (!_quests.Any(x => x.Id == item.QuestId && x.CampaignId == item.CampaignId)) throw new KeyNotFoundException($"Quest '{item.QuestId}' must belong to campaign '{item.CampaignId}'.");
         if (item.Sequence < 1) throw new ArgumentOutOfRangeException(nameof(item));
         if (item.RelatedSceneId is Guid sceneId && !_scenes.Any(x => x.Id == sceneId)) throw new KeyNotFoundException($"Scene '{sceneId}' does not exist.");
