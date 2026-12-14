@@ -125,3 +125,21 @@ No branch deletion, merge, force-push, master update, package publication, relea
 A fresh GitHub branch inventory reports exactly three branches: `development`, `master`, and `feature/surps-storybuilder-pages`. The live `master...development` comparison reports `diverged`, with `development` 2,526 commits ahead and 58 commits behind at the time of the check. The shared merge base remains `3eef29a7b6c8b016db02c6d1acd44170585211c5`. The development-side source is actively receiving domain, documentation, and Pages work; master-only changes still require deliberate semantic reconciliation.
 
 PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains an open development-to-master promotion request. It is not authorized for merge by the current Workshop coordination directive. Keep it open and unmerged while implementation continues on `development`. Sith Policy remains a publication barrier because the third branch exists. No branch deletion, reset, force-push, merge, master update, package publication, or deployment is authorized by this audit.
+
+
+## Live branch and graph recheck — 13 December 2026 (latest)
+
+The latest GitHub inventory still contains exactly three refs: `development`, `master`, and `feature/surps-storybuilder-pages`. Current heads are:
+
+| Branch | Head | Disposition |
+|---|---|---|
+| `development` | `e4989a758d23590515df4280a5c44ef95728a5a8` | Active implementation branch; latest change corrects the SBW1 format description in the companion architecture guide. |
+| `master` | `89e79324a06aa917e4121f103280089072eb9b92` | Stable/default branch; unchanged. |
+| `feature/surps-storybuilder-pages` | `39aab9ec86a0ae86f134f61d0384005397093abe` | Divergent owner-review retirement candidate; no wholesale merge. |
+
+Fresh GitHub comparisons at this checkpoint:
+
+- `master...development`: **2,613 commits ahead** on development and **59 behind**; status `diverged`; shared merge base `3eef29a7b6c8b016db02c6d1acd44170585211c5`.
+- `development...feature/surps-storybuilder-pages`: **16 commits ahead** on the feature branch and **993 behind** development; status `diverged`; shared merge base `f5d2aa856af9f94c82e8d3e016ce38b7f96347bc`. The compare still identifies only the previously reviewed eight paths; the branch is not a safe merge source.
+
+These live values supersede older numerical snapshots above. Sith publication eligibility remains blocked by the extra feature branch. The owner retains responsibility for manually deleting it after review. No branch was deleted, merged, reset, or force-pushed; `master` remains untouched.
