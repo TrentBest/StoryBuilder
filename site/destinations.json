@@ -1512,17 +1512,17 @@
         "https://github.com/TrentBest/StoryBuilder/issues/39",
         "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/PAGES_EXPERIENCE.md",
         "https://github.com/TrentBest/SingularitySoldiers/blob/development/docs/YUAN_HOST_SCENE_MODEL.md",
-        "https://github.com/TrentBest/SingularitySoldiers/commit/0fd113a2be20e49e511666add5293639b4c3c0d5",
-        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49075536499",
-        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49075536519"
+        "https://github.com/TrentBest/SingularitySoldiers/commit/22c1fd98f83983c9e6f7f9df4b6c80283664fac4",
+        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49183559419",
+        "https://github.com/TrentBest/SingularitySoldiers/actions/runs/49183559406"
       ],
       "limitations": [
         "The current Yuan Host field exhibit is a 2D ray-cast pseudo-3D prototype; spatial 3D, Renderer/Visualize integration, surveyed camp geometry, and measured formation counts are not established.",
-        "Archive Verification #356 and Sith Policy #354 passed on candidate source 0fd113a2be20e49e511666add5293639b4c3c0d5. These checks do not establish desktop/mobile/screen-reader acceptance or historical source review.",
         "The companion declaration records the StoryBuilder destination ID, but schema acceptance remains pending and sourceRevision remains null until an owner-reviewed revision is frozen.",
         "The Yuan Host scene is SingularitySoldiers-owned historical research/reconstruction, not StoryBuilder fictional canon and not a raWWar operational record.",
         "Service-event records are synthetic teaching fixtures. No raWWar operational event feed or authoritative event IDs are available.",
-        "No public deployment is claimed; canonicalRoute remains null pending owner-authorized deployment and independent route observation."
+        "No public deployment is claimed; canonicalRoute remains null pending owner-authorized deployment and independent route observation.",
+        "Exact-head Archive Verification #384 and Sith Policy #382 passed on candidate source 22c1fd98f83983c9e6f7f9df4b6c80283664fac4. Archive Verification executed static archive/documentation validation, JavaScript syntax checks, and Pages artifact staging/inspection; Sith Policy remains a read-only report and observed development + main branch deviation. These checks do not establish desktop/mobile/screen-reader acceptance or historical source review."
       ],
       "handoff": "SingularitySoldiers owns soldier dossiers, historical research, and archive presentation. raWWar owns operational simulation entities, orders, outcomes, and persistent consequences once a stable source contract exists. StoryBuilder owns fictional characters, campaigns, chronology, canon status, scene references, and narrative provenance. Historical sources, fictional framing, and operational records may cross-link but must not be silently merged.",
       "checkedRevision": "0fd113a2be20e49e511666add5293639b4c3c0d5"
