@@ -336,6 +336,38 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
     [Fact]
+    public void ValidatorReportsUndefinedRestoredCanonAndSessionStatuses()
+    {
+        var workspace = new StoryWorkspace
+        {
+            Experience = new ExperienceDefinition
+            {
+                Decisions = [new DesignDecision { Status = (CanonStatus)999 }]
+            }
+        };
+        var premiseField = typeof(StoryWorkspace).GetField("_premises",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            ?? throw new InvalidOperationException("Premise storage field was not found.");
+        ((List<StoryPremise>)premiseField.GetValue(workspace)!).Add(
+            new StoryPremise { Status = (CanonStatus)999 });
+
+        var sessionField = typeof(StoryWorkspace).GetField("_campaignSessions",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            ?? throw new InvalidOperationException("Campaign session storage field was not found.");
+        ((List<CampaignSessionRecord>)sessionField.GetValue(workspace)!).Add(
+            new CampaignSessionRecord { Status = (CampaignSessionStatus)999 });
+
+        var issues = StoryWorkspaceValidator.Validate(workspace);
+
+        Assert.Contains(issues, issue => issue.OwnerType == nameof(DesignDecision) &&
+            issue.Relationship == "canon status");
+        Assert.Contains(issues, issue => issue.OwnerType == nameof(StoryPremise) &&
+            issue.Relationship == "canon status");
+        Assert.Contains(issues, issue => issue.OwnerType == nameof(CampaignSessionRecord) &&
+            issue.Relationship == "session status");
+    }
+
+    [Fact]
     public void ValidatorReportsUndefinedRestoredVisualAssetEnums()
     {
         var workspace = new StoryWorkspace();
