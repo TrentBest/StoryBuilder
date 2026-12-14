@@ -307,6 +307,64 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
     [Fact]
+    public void AddVisualAssetRequiresDefinedKindAndRightsStatus()
+    {
+        var workspace = new StoryWorkspace();
+        var asset = new VisualAssetRecord { Title = "Enum-checked asset" };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddVisualAsset(asset with { Kind = (VisualAssetKind)999 }));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddVisualAsset(asset with
+            {
+                Revisions = [new VisualAssetRevision
+                {
+                    RevisionNumber = 1,
+                    RightsStatus = (MediaRightsStatus)999
+                }]
+            }));
+        Assert.Empty(workspace.VisualAssets);
+
+        workspace.AddVisualAsset(asset);
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            workspace.AddVisualAssetRevision(asset.Id, new VisualAssetRevision
+            {
+                RevisionNumber = 1,
+                RightsStatus = (MediaRightsStatus)999
+            }));
+        Assert.Empty(workspace.VisualAssets.Single().Revisions);
+    }
+
+    [Fact]
+    public void ValidatorReportsUndefinedRestoredVisualAssetEnums()
+    {
+        var workspace = new StoryWorkspace();
+        var asset = new VisualAssetRecord
+        {
+            Title = "Restored invalid asset",
+            Kind = (VisualAssetKind)999,
+            Revisions =
+            [
+                new VisualAssetRevision
+                {
+                    RevisionNumber = 1,
+                    RightsStatus = (MediaRightsStatus)999
+                }
+            ]
+        };
+        var field = typeof(StoryWorkspace).GetField("_visualAssets",
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            ?? throw new InvalidOperationException("Visual asset storage field was not found.");
+        var records = (List<VisualAssetRecord>)field.GetValue(workspace)!;
+        records.Add(asset);
+
+        var issues = StoryWorkspaceValidator.Validate(workspace);
+
+        Assert.Contains(issues, issue => issue.OwnerType == nameof(VisualAssetRecord) && issue.Relationship == "asset kind");
+        Assert.Contains(issues, issue => issue.OwnerType == nameof(VisualAssetRevision) && issue.Relationship == "rights status");
+    }
+
+    [Fact]
     public void AddVisualAssetRejectsNonContiguousInitialRevisionNumbers()
     {
         var workspace = new StoryWorkspace();
