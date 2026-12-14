@@ -198,3 +198,14 @@ StoryBuilder reviewed its two current GUI Field Guide chapters against the devel
 | `docs/assets/InWorldPublicationLineage.svg` | [Publication lineage](https://trentbest.github.io/TheSingularityWorkshop.GUI/tutorials/index.html#publication-lineage) | **Not yet reviewed** | Review immutable edition/correction claims against the publication model before acceptance. |
 
 The current GUI `development` Field Guide source contains 35 chapter anchors. The prior independently recorded public deployment [#684](https://github.com/TrentBest/TheSingularityWorkshop.GUI/actions/runs/48901778690) was the 33-lesson version; a 35-chapter deployment was not independently verified in this review. StoryBuilder's own exact-source Pages artifact [#49182215818](https://github.com/TrentBest/StoryBuilder/actions/runs/49182215818) packaged its corrected Archive and SVG assets, but deploy was skipped. GUI owns tutorial implementation/publication; StoryBuilder owns technical review of StoryBuilder claims; neither artifact is a substitute for public-route observation.
+
+## StoryBuilder exact-head Pages and browser evidence — 14 December 2026 UTC
+
+StoryBuilder development revision [`b4d8722e28d7d4e85a63c543fe694307ae13cc97`](https://github.com/TrentBest/StoryBuilder/commit/b4d8722e28d7d4e85a63c543fe694307ae13cc97) now has completed exact-revision validation:
+
+- [.NET/browser workflow #49201827776](https://github.com/TrentBest/StoryBuilder/actions/runs/49201827776) **passed**, including Core authoring/lifecycle/composition/persistence, Story Forge temporal tests, WebDemo browser tests, and persistence through browser reload and host restart.
+- [Pages build #49201827717](https://github.com/TrentBest/StoryBuilder/actions/runs/49201827717) **passed** static experience assembly, artifact upload, and CiAi repository/progress/AgentOnboarding contract validation. Artifact [16712542937](https://github.com/TrentBest/StoryBuilder/actions/runs/49201827717/artifacts/16712542937) is 74,761 bytes with SHA-256 `9beecd97284545ac4c86016701cace8dd65540ffb886c07815ce7990f74399b7`.
+- The Pages publication gate and deploy job were **skipped**; this is a validated artifact, not a public deployment.
+- [Sith Policy #49201827552](https://github.com/TrentBest/StoryBuilder/actions/runs/49201827552) **failed closed** because `feature/surps-storybuilder-pages` remains alongside `development` and `master`. The extra branch and associated draft PR are owner-review items; no branch or PR was changed.
+
+The Pages candidate is therefore build- and contract-validated, while publication remains blocked by the canonical-branch policy. Preserve the distinction between the successful artifact and the last public deployment. No deployment, merge, release, package publication, or branch deletion was performed.
