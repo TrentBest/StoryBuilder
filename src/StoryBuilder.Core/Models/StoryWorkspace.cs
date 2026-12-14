@@ -778,11 +778,17 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(asset);
         EnsureUnique(_visualAssets.Select(x => x.Id), asset.Id, nameof(asset));
-        if (asset.Revisions.Select(item => item.RevisionNumber).Distinct().Count() != asset.Revisions.Count || asset.Revisions.Any(item => item.RevisionNumber < 1))
-            throw new InvalidOperationException("Visual asset revision numbers must be unique positive integers.");
+        var revisionNumbers = asset.Revisions.Select(item => item.RevisionNumber).Order().ToArray();
+        if (revisionNumbers.Where((number, index) => number != index + 1).Any())
+            throw new InvalidOperationException("Initial visual asset revisions must form a contiguous sequence starting at 1.");
         if (asset.Revisions.Select(item => item.Id).Distinct().Count() != asset.Revisions.Count)
             throw new InvalidOperationException("Visual asset revision identities must be unique.");
-        _visualAssets.Add(asset);
+        // Snapshot caller-owned collections so later mutations cannot rewrite append-only history.
+        _visualAssets.Add(asset with
+        {
+            SourceIds = asset.SourceIds.ToList(),
+            Revisions = asset.Revisions.ToList()
+        });
     }
 
     public void ReplacePageComposition(PageComposition composition)
