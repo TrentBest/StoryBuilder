@@ -294,6 +294,18 @@
                                 {
                                     <p class="muted">Ended @campaignSession.EndedAtUtc.Value.ToLocalTime().ToString("g")</p>
                                 }
+                                <div class="field">
+                                    <label for="session-summary-@campaignSession.Id">Session summary · shared recap draft</label>
+                                    <textarea id="session-summary-@campaignSession.Id" @bind="sessionSummaries[campaignSession.Id]" placeholder="What actually happened? Keep this grounded in recorded play."></textarea>
+                                </div>
+                                <div class="field">
+                                    <label for="session-gm-notes-@campaignSession.Id">GM notes · private working notes</label>
+                                    <textarea id="session-gm-notes-@campaignSession.Id" @bind="sessionGameMasterNotes[campaignSession.Id]" placeholder="Unresolved rulings, hidden motives, continuity checks, and preparation for next time."></textarea>
+                                </div>
+                                <div class="row">
+                                    <button class="secondary" @onclick="() => SaveSessionNotes(campaignSession)">Save session notes</button>
+                                    <span class="muted">Notes are editable session fields, not an immutable event journal or participant-visible publication.</span>
+                                </div>
                                 <div class="row">
                                     @if (campaignSession.Status == CampaignSessionStatus.Planned)
                                     {
@@ -383,6 +395,8 @@
     private string selectedQuestId = string.Empty;
     private string planningMessage = string.Empty;
     private string sessionTitle = string.Empty;
+    private readonly Dictionary<Guid, string> sessionSummaries = new();
+    private readonly Dictionary<Guid, string> sessionGameMasterNotes = new();
 
     private IEnumerable<AdventureRecord> SelectedCampaignAdventures =>
         Guid.TryParse(selectedCampaignId, out var campaignId)
@@ -398,6 +412,11 @@
     {
         if (Session.Workspace.Campaigns.Count > 0)
             selectedCampaignId = Session.Workspace.Campaigns[0].Id.ToString("D");
+        foreach (var item in Session.Workspace.CampaignSessions)
+        {
+            sessionSummaries[item.Id] = item.Summary;
+            sessionGameMasterNotes[item.Id] = item.GameMasterNotes;
+        }
     }
 
     private void CreateCampaignSession()
@@ -405,6 +424,8 @@
         if (!Guid.TryParse(selectedCampaignId, out var campaignId) || string.IsNullOrWhiteSpace(sessionTitle))
             return;
         var item = Session.CreateCampaignSession(campaignId, sessionTitle.Trim());
+        sessionSummaries[item.Id] = item.Summary;
+        sessionGameMasterNotes[item.Id] = item.GameMasterNotes;
         sessionTitle = string.Empty;
         planningMessage = $"Session {item.Sequence} scheduled: {item.Title}.";
     }
@@ -413,6 +434,18 @@
     {
         var updated = Session.TransitionCampaignSession(item.Id, requestedStatus);
         planningMessage = $"Session '{updated.Title}' is now {updated.Status}.";
+    }
+
+    private void SaveSessionNotes(CampaignSessionRecord item)
+    {
+        var updated = Session.UpdateCampaignSession(item with
+        {
+            Summary = sessionSummaries.GetValueOrDefault(item.Id, item.Summary).Trim(),
+            GameMasterNotes = sessionGameMasterNotes.GetValueOrDefault(item.Id, item.GameMasterNotes).Trim()
+        });
+        sessionSummaries[updated.Id] = updated.Summary;
+        sessionGameMasterNotes[updated.Id] = updated.GameMasterNotes;
+        planningMessage = $"Session '{updated.Title}' notes saved. The GM notes remain separate from the shared recap.";
     }
 
     private void CreateAdventure()
