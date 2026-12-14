@@ -80,6 +80,30 @@ public sealed class AuthoringWorkflowTests
     }
 
     [Fact]
+    public void CampaignSessionCanSaveSharedRecapAndSeparateGameMasterNotes()
+    {
+        var session = new StoryBuilderSession("Campaign workspace");
+        var campaign = session.AddCampaign(new CampaignRecord { Name = "The Broken Star" });
+        var tableSession = session.CreateCampaignSession(campaign.Id, "The North Gate");
+        tableSession = session.TransitionCampaignSession(tableSession.Id, CampaignSessionStatus.Prepared);
+        tableSession = session.TransitionCampaignSession(tableSession.Id, CampaignSessionStatus.InProgress);
+
+        var updated = session.UpdateCampaignSession(tableSession with
+        {
+            Summary = "The party followed the signal.",
+            GameMasterNotes = "The keeper recognized the crest; players have not learned why."
+        });
+
+        Assert.Equal(CampaignSessionStatus.InProgress, updated.Status);
+        Assert.NotNull(updated.StartedAtUtc);
+        Assert.Null(updated.EndedAtUtc);
+        Assert.Equal("The party followed the signal.", updated.Summary);
+        Assert.Equal("The keeper recognized the crest; players have not learned why.", updated.GameMasterNotes);
+        Assert.Equal(updated, Assert.Single(session.Workspace.CampaignSessions));
+        Assert.Empty(StoryWorkspaceValidator.Validate(session.Workspace));
+    }
+
+    [Fact]
     public void SceneComposerBuildsAnEditableDraftFromOrderedBeats()
     {
         var composer = new SceneComposer();
