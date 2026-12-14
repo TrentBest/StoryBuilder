@@ -41,4 +41,36 @@ public sealed class VocabularyIndexTests
         Assert.Throws<ArgumentOutOfRangeException>(() => index.ImportConcepts(concepts));
         Assert.Empty(index.ExportConcepts());
     }
+
+    [Fact]
+    public void VocabularyIndexValidatesCompleteConceptImportBeforeMutatingIndex()
+    {
+        var index = new VocabularyIndex();
+        index.AddSynonym("starship", "vessel", VocabularyCategory.Noun);
+        index.Record("vessel", VocabularyCategory.Noun, Guid.NewGuid(), "Ship", "Name");
+
+        var concepts = new[]
+        {
+            new VocabularyConcept
+            {
+                CanonicalTerm = "craft",
+                Category = VocabularyCategory.Noun,
+                Synonyms = ["vehicle"]
+            },
+            new VocabularyConcept
+            {
+                CanonicalTerm = "invalid",
+                Category = VocabularyCategory.Noun,
+                Synonyms = [" "]
+            }
+        };
+
+        Assert.Throws<ArgumentException>(() => index.ImportConcepts(concepts));
+
+        var exported = Assert.Single(index.ExportConcepts());
+        Assert.Equal("starship", exported.CanonicalTerm);
+        Assert.Equal(["vessel"], exported.Synonyms);
+        var occurrence = Assert.Single(index.Occurrences);
+        Assert.Equal("starship", occurrence.CanonicalTerm);
+    }
 }
