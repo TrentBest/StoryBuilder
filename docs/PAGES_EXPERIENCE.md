@@ -93,3 +93,9 @@ The corresponding .NET workflow [#49183300208](https://github.com/TrentBest/Stor
 Sith Policy [#49183299918](https://github.com/TrentBest/StoryBuilder/actions/runs/49183299918) failed closed because the live branch inventory still includes `feature/surps-storybuilder-pages` beside `development` and `master`. The Pages branch-pair gate and deploy job were skipped. The artifact is not a live deployment; the public route has not been updated or independently observed. No branch deletion, merge, release, package publication, or deployment occurred.
 
 The public Archive remains a static 2D narrative/evidence experience. The interactive authoring workbench remains the local .NET WebDemo; spatial 3D presentation and Renderer/Visualize integration are not claimed by this artifact.
+
+## Shared SVG visitor journey
+
+The narrative sequence connecting StoryBuilder's three chapters in the GUI-owned Field Guide is documented in [Shared SVG Visitor Journey](SHARED_SVG_VISITOR_JOURNEY.md). The visitor progression is publication lineage (preserve the edition) → temporal model (separate world chronology, causality, manuscript order, and knowledge/disclosure) → evidence wall (inspect the actual claim, event, and organization-relationship contracts). It also defines a mobile-first discovery priority and return path without prescribing GUI's responsive layout implementation.
+
+StoryBuilder has accepted all three chapters for domain accuracy. GUI retains ownership of the Field Guide, its tutorial implementation, adaptive layout, validation, and Pages publication. The revised chapters are not called publicly updated until GUI verifies the exact deployment.
