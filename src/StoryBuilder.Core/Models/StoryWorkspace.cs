@@ -496,6 +496,8 @@ public sealed class StoryWorkspace
             throw new KeyNotFoundException($"Target organization '{relationship.TargetOrganizationId}' does not exist in this workspace.");
         if (relationship.SourceOrganizationId == relationship.TargetOrganizationId)
             throw new InvalidOperationException("An organization cannot have a relationship to itself.");
+        if (!Enum.IsDefined(relationship.Kind))
+            throw new ArgumentOutOfRangeException(nameof(relationship), relationship.Kind, "Organization relationship kind must be defined.");
         _organizationRelationships.Add(relationship);
     }
 
@@ -508,6 +510,8 @@ public sealed class StoryWorkspace
             throw new KeyNotFoundException($"Target organization '{relationship.TargetOrganizationId}' does not exist in this workspace.");
         if (relationship.SourceOrganizationId == relationship.TargetOrganizationId)
             throw new InvalidOperationException("An organization cannot have a relationship to itself.");
+        if (!Enum.IsDefined(relationship.Kind))
+            throw new ArgumentOutOfRangeException(nameof(relationship), relationship.Kind, "Organization relationship kind must be defined.");
         ReplaceById(_organizationRelationships, relationship.Id, relationship, nameof(relationship));
     }
 
@@ -562,6 +566,8 @@ public sealed class StoryWorkspace
         EnsureUnique(_events.Select(x => x.Id), storyEvent.Id, nameof(storyEvent));
         if (storyEvent.TimelineId is Guid timelineId && !_timelines.Any(timeline => timeline.Id == timelineId))
             throw new KeyNotFoundException($"Timeline '{timelineId}' must exist before an event can be assigned to it.");
+        if (!Enum.IsDefined(storyEvent.PlacementKind))
+            throw new ArgumentOutOfRangeException(nameof(storyEvent), storyEvent.PlacementKind, "Timeline placement kind must be defined.");
         _events.Add(storyEvent);
     }
 
@@ -570,6 +576,8 @@ public sealed class StoryWorkspace
         ArgumentNullException.ThrowIfNull(storyEvent);
         if (storyEvent.TimelineId is Guid timelineId && !_timelines.Any(timeline => timeline.Id == timelineId))
             throw new KeyNotFoundException($"Timeline '{timelineId}' must exist before an event can be assigned to it.");
+        if (!Enum.IsDefined(storyEvent.PlacementKind))
+            throw new ArgumentOutOfRangeException(nameof(storyEvent), storyEvent.PlacementKind, "Timeline placement kind must be defined.");
         ReplaceById(_events, storyEvent.Id, storyEvent, nameof(storyEvent));
     }
 
