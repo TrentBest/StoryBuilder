@@ -453,6 +453,28 @@ public sealed class StoryWorkspace
         _inWorldPublicationEditions.Add(edition);
     }
 
+    /// <summary>Replaces the build definition after validating and snapshotting its design decisions.</summary>
+    public void ReplaceExperienceDefinition(ExperienceDefinition experience)
+    {
+        ArgumentNullException.ThrowIfNull(experience);
+        if (experience.Decisions is null)
+            throw new ArgumentException("An experience must provide a design-decision collection.", nameof(experience));
+
+        var decisions = experience.Decisions.ToArray();
+        var decisionIds = new HashSet<Guid> { experience.Id };
+        foreach (var decision in decisions)
+        {
+            ArgumentNullException.ThrowIfNull(decision);
+            ValidateCanonStatus(decision.Status, nameof(experience));
+            if (!decisionIds.Add(decision.Id))
+                throw new InvalidOperationException($"Experience design decisions must have unique IDs distinct from the experience ID ('{decision.Id}').");
+        }
+
+        // Snapshot the caller-owned list so later edits to that list cannot bypass this
+        // authoring boundary or silently change the workspace's accepted decision set.
+        Experience = experience with { Decisions = decisions.ToList() };
+    }
+
     public void AddPremise(StoryPremise premise)
     {
         ArgumentNullException.ThrowIfNull(premise);
