@@ -296,6 +296,50 @@ public sealed class StoryWorkspaceValidatorTests
     }
 
     [Fact]
+    public void AddVisualAssetRejectsMissingOwnedReferencesWithoutMutatingWorkspace()
+    {
+        var workspace = new StoryWorkspace();
+        var missingId = Guid.NewGuid();
+        var asset = new VisualAssetRecord { Title = "Unbound asset" };
+
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.AddVisualAsset(asset with { CharacterId = missingId }));
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.AddVisualAsset(asset with { SceneId = missingId }));
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.AddVisualAsset(asset with { ManuscriptSectionId = missingId }));
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.AddVisualAsset(asset with { SourceIds = [missingId] }));
+        Assert.Throws<InvalidOperationException>(() =>
+            workspace.AddVisualAsset(asset with { SourceIds = [missingId, missingId] }));
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.AddVisualAsset(asset with
+            {
+                Revisions = [new VisualAssetRevision { RightsEvidenceSourceId = missingId }]
+            }));
+
+        Assert.Empty(workspace.VisualAssets);
+    }
+
+    [Fact]
+    public void AddVisualAssetRevisionRejectsMissingRightsEvidenceSourceWithoutAppending()
+    {
+        var workspace = new StoryWorkspace();
+        var asset = new VisualAssetRecord { Title = "Rights-reviewed asset" };
+        workspace.AddVisualAsset(asset);
+
+        Assert.Throws<KeyNotFoundException>(() =>
+            workspace.AddVisualAssetRevision(asset.Id, new VisualAssetRevision
+            {
+                RevisionNumber = 1,
+                AssetLocation = "assets/rights-reviewed.png",
+                RightsEvidenceSourceId = Guid.NewGuid()
+            }));
+
+        Assert.Empty(workspace.VisualAssets.Single().Revisions);
+    }
+
+    [Fact]
     public void ReplaceParticipantActionRejectsMissingReferencesAndPreservesExistingAction()
     {
         var workspace = new StoryWorkspace();
