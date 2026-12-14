@@ -865,6 +865,10 @@ public sealed class StoryWorkspace
     {
         ArgumentNullException.ThrowIfNull(review);
         EnsureUnique(_visualAssetReviews.Select(x => x.Id), review.Id, nameof(review));
+        if (string.IsNullOrWhiteSpace(review.Reviewer))
+            throw new ArgumentException("A visual asset review must identify its reviewer.", nameof(review));
+        if (!Enum.IsDefined(review.Decision))
+            throw new ArgumentOutOfRangeException(nameof(review), review.Decision, "A visual asset review must use a defined decision.");
         var asset = _visualAssets.FirstOrDefault(item => item.Id == review.AssetId)
             ?? throw new KeyNotFoundException($"Visual asset '{review.AssetId}' does not exist.");
         if (!asset.Revisions.Any(item => item.Id == review.RevisionId))
