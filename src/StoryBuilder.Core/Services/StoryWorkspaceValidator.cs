@@ -591,6 +591,12 @@ public static class StoryWorkspaceValidator
 
         return issues;
     }
+
+    private static bool IsNormalized(PageCompositionRegion region) =>
+        double.IsFinite(region.X) && double.IsFinite(region.Y) &&
+        double.IsFinite(region.Width) && double.IsFinite(region.Height) &&
+        region.X >= 0 && region.Y >= 0 && region.Width > 0 && region.Height > 0 &&
+        region.X + region.Width <= 1 && region.Y + region.Height <= 1;
 }
 
 /// <summary>A single unresolved cross-record reference found by <see cref="StoryWorkspaceValidator"/>.</summary>
