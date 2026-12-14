@@ -715,19 +715,23 @@
         "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuPlayer.razor",
         "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Services/SudokuPlayerExperienceService.cs",
         "https://github.com/TrentBest/WebPage/blob/development/tests/holiday-sudoku-smoke.mjs",
-        "https://github.com/TrentBest/WebPage/commit/ff5b81efad4993398586d1b78ae6e45b755e3db6",
+        "https://github.com/TrentBest/WebPage/commit/ac573ef0e57dc9824788ba099dbe3a610f66a6cd",
         "https://github.com/TrentBest/WebPage/actions/runs/49218112962",
         "https://github.com/TrentBest/WebPage/actions/runs/49218112395",
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/commit/c47794c8b2b884c540c3ac4c67cb09038fdc1ab1",
         "https://github.com/TrentBest/WebPage/actions/runs/49218562667",
         "https://github.com/TrentBest/WebPage/actions/runs/49218562307",
-        "https://github.com/TrentBest/WebPage/actions/runs/49218562363"
+        "https://github.com/TrentBest/WebPage/actions/runs/49218562363",
+        "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/wwwroot/hosted-routes/sudoku-player/index.html",
+        "https://github.com/TrentBest/WebPage/actions/runs/49218813760",
+        "https://github.com/TrentBest/WebPage/actions/runs/49218813133",
+        "https://github.com/TrentBest/WebPage/actions/runs/49218813110"
       ],
       "limitations": [
         "The root catalogue is responsive and vertically scrolling; the cinematic is a threshold, not a complete fixed-stage/no-scroll observatory.",
         "No new Pages deployment or live public-route observation is claimed. The Pages workflow requires its explicit manual deployment gate.",
         "Experiences owns puzzle rules, solving/uniqueness, candidate state, player sessions, and playable manifestations. StoryBuilder owns narrative canon, provenance, authored clues, and destination continuity.",
-        "WebPage development head ff5b81efad4993398586d1b78ae6e45b755e3db6 contains the Blazor Holiday Sudoku player route backed by Experiences SudokuGame and SudokuPencilMarks; its seasonal static page is an overture/showcase, not the authoritative player session. Exact-head .NET, Pages artifact, and Sith runs 49218562307, 49218562667, and 49218562363 are queued/pending at this register update; no passing result is claimed.",
+        "WebPage development head ac573ef0e57dc9824788ba099dbe3a610f66a6cd contains the Blazor Holiday Sudoku player route backed by Experiences SudokuGame and SudokuPencilMarks, plus a real static Pages bootstrap entrypoint for that route. Its seasonal static page is an overture/showcase, not the authoritative player session. Exact-head .NET, Pages artifact, and Sith runs 49218813133, 49218813760, and 49218813110 are queued/pending at this register update; no passing result is claimed.",
         "Experiences development documentation head is c47794c8b2b884c540c3ac4c67cb09038fdc1ab1. The WebPage host build stages the exact Experiences development source and records its SHA in artifact provenance.",
         "The WebPage Pages deployment remains behind its explicit manual authorization gate. canonicalRoute stays null until an authorized deployment and independent live-route observation."
       ],
