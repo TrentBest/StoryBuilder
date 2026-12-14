@@ -209,3 +209,15 @@ StoryBuilder development revision [`b4d8722e28d7d4e85a63c543fe694307ae13cc97`](h
 - [Sith Policy #49201827552](https://github.com/TrentBest/StoryBuilder/actions/runs/49201827552) **failed closed** because `feature/surps-storybuilder-pages` remains alongside `development` and `master`. The extra branch and associated draft PR are owner-review items; no branch or PR was changed.
 
 The Pages candidate is therefore build- and contract-validated, while publication remains blocked by the canonical-branch policy. Preserve the distinction between the successful artifact and the last public deployment. No deployment, merge, release, package publication, or branch deletion was performed.
+
+
+## StoryBuilder exact-head refresh — 14 December 2026 UTC
+
+This refresh supersedes the earlier StoryBuilder evidence entry above. Development head is now [`b601d6c29fedfc7e2a28cc97dc4843106aab29f0`](https://github.com/TrentBest/StoryBuilder/commit/b601d6c29fedfc7e2a28cc97dc4843106aab29f0).
+
+- [.NET/browser workflow #49205339254](https://github.com/TrentBest/StoryBuilder/actions/runs/49205339254) **passed** on this exact head. Domain core, FSM_API/MicroBundle/FSM_COS/persistence adapters, Story Forge temporal domain, console quickstart, interactive WebDemo, authoring/lifecycle/composition/persistence tests, temporal tests, Chromium browser tests, and persistence through browser reload and host restart all passed.
+- [Pages build #49205339337](https://github.com/TrentBest/StoryBuilder/actions/runs/49205339337) **passed** static experience assembly, CiAi repository/progress/AgentOnboarding contract validation, and artifact upload. Artifact [16714042136](https://github.com/TrentBest/StoryBuilder/actions/runs/49205339337/artifacts/16714042136) is 74,757 bytes with SHA-256 `631eadef2d3244e24f031a8139af08f2fedb969e237dbe59f35ed77005adffce`.
+- The Pages publication gate and deploy job were **skipped**. This is a validated artifact, not a public deployment.
+- [Sith Policy #49205339100](https://github.com/TrentBest/StoryBuilder/actions/runs/49205339100) **failed closed** because `feature/surps-storybuilder-pages` remains alongside `development` and `master`. The branch remains an owner-review item; no branch or PR operation was performed.
+
+The current StoryBuilder candidate has exact-head domain/browser and Pages-artifact evidence. The public deployment is still blocked by the canonical-branch gate; retain the distinction between successful validation and publication.
