@@ -724,4 +724,52 @@ public sealed class StoryWorkspaceValidatorTests
         Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
     }
 
+    [Fact]
+    public void ReplaceExperienceDefinitionValidatesAndSnapshotsDesignDecisions()
+    {
+        var workspace = new StoryWorkspace();
+        var original = workspace.Experience;
+        var decisionId = Guid.NewGuid();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => workspace.ReplaceExperienceDefinition(
+            new ExperienceDefinition
+            {
+                Decisions = [new DesignDecision { Status = (CanonStatus)999 }]
+            }));
+        Assert.Throws<InvalidOperationException>(() => workspace.ReplaceExperienceDefinition(
+            new ExperienceDefinition
+            {
+                Decisions =
+                [
+                    new DesignDecision { Id = decisionId },
+                    new DesignDecision { Id = decisionId }
+                ]
+            }));
+        var sharedIdentity = Guid.NewGuid();
+        Assert.Throws<InvalidOperationException>(() => workspace.ReplaceExperienceDefinition(
+            new ExperienceDefinition
+            {
+                Id = sharedIdentity,
+                Decisions = [new DesignDecision { Id = sharedIdentity }]
+            }));
+
+        Assert.Same(original, workspace.Experience);
+
+        var decisions = new List<DesignDecision>
+        {
+            new() { Decision = "Keep the domain boundary explicit." }
+        };
+        workspace.ReplaceExperienceDefinition(new ExperienceDefinition
+        {
+            Name = "StoryBuilder",
+            Decisions = decisions
+        });
+        decisions.Add(new DesignDecision { Decision = "Late caller mutation." });
+
+        Assert.Single(workspace.Experience.Decisions);
+        Assert.Equal("Keep the domain boundary explicit.", workspace.Experience.Decisions[0].Decision);
+        Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
+    }
+
+
 }
