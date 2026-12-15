@@ -947,6 +947,31 @@ public sealed class StoryBuilderSession
         return updated;
     }
 
+    /// <summary>Appends an attributed actual-play entry without promoting it to canonical world history.</summary>
+    public CampaignSessionJournalEntry AppendCampaignSessionJournalEntry(
+        Guid sessionId,
+        CampaignJournalEntryKind kind,
+        string actor,
+        string narrative,
+        DateTimeOffset? recordedAtUtc = null)
+    {
+        var session = Workspace.CampaignSessions.FirstOrDefault(item => item.Id == sessionId)
+            ?? throw new KeyNotFoundException($"Campaign session '{sessionId}' does not exist.");
+        var entry = new CampaignSessionJournalEntry
+        {
+            CampaignId = session.CampaignId,
+            SessionId = session.Id,
+            Sequence = Workspace.CampaignSessionJournal.Count(item => item.SessionId == sessionId) + 1,
+            Kind = kind,
+            Actor = NormalizeOptional(actor) ?? throw new ArgumentException("An actor is required.", nameof(actor)),
+            Narrative = NormalizeOptional(narrative) ?? throw new ArgumentException("A journal narrative is required.", nameof(narrative)),
+            RecordedAtUtc = recordedAtUtc ?? DateTimeOffset.UtcNow
+        };
+        Workspace.AppendCampaignSessionJournalEntry(entry);
+        NotifyChanged();
+        return entry;
+    }
+
     public AdventureRecord CreateAdventure(Guid campaignId, string? title = null, string? summary = null, int sequence = 1)
     {
         var campaign = Workspace.Campaigns.FirstOrDefault(x => x.Id == campaignId) ?? throw new KeyNotFoundException($"Campaign '{campaignId}' does not exist.");
