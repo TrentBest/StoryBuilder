@@ -20,7 +20,7 @@ The workspace stores organized actors as first-class `OrganizationRecord` entrie
 
 ## Campaign relationship integrity
 
-Campaigns may reference only characters, scenes, and events already present in the workspace. Participant actions must belong to an existing campaign and may reference only existing characters and resulting events. These relationships are checked when records are added, rather than waiting for a later persistence validation pass. Campaign relationship lists are copied and de-duplicated when the campaign is added so the workspace owns a stable set of references.
+Campaigns may reference only characters, scenes, and events already present in the workspace. Participant actions must belong to an existing campaign and may reference only existing characters and resulting events. These relationships are checked when records are added, rather than waiting for a later persistence validation pass. Campaign relationship lists are copied and de-duplicated on both add and replacement so the workspace owns a stable set of references. `ReplaceCampaign` validates status and every participant, scene, and event target before replacing the existing campaign; an invalid revision leaves the stored campaign unchanged.
 
 ## Campaign planning hierarchy
 
