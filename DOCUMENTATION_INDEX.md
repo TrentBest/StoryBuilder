@@ -13,6 +13,14 @@
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
 - [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md), [aggregate authoring snapshot](src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.md), and [WebDemo Story Forge archive state](samples/StoryBuilder.WebDemo/StoryForgeArchiveState.md) — temporal records, exact-coordinate queries, `SBA1` composition, atomic repository save/load, the interactive WebDemo workbench, and the remaining native AnyApp integration gate.
 
+## Source companion guides added in this domain audit
+
+- Scene authoring/export: [AuthoredSceneBeatManifest](src/StoryBuilder.Core/Models/AuthoredSceneBeatManifest.md), [AuthoredSceneBeatManifestExporter](src/StoryBuilder.Core/Services/AuthoredSceneBeatManifestExporter.md), [PageComposition](src/StoryBuilder.Core/Models/PageComposition.md), and [VisualAssetRecord](src/StoryBuilder.Core/Models/VisualAssetRecord.md).
+- Campaign and world: [CampaignSessionRecord](src/StoryBuilder.Core/Models/CampaignSessionRecord.md), [PlaceRecord](src/StoryBuilder.Core/Models/PlaceRecord.md), and [SourcebookAttachment](src/StoryBuilder.Core/Models/SourcebookAttachment.md).
+- Composition provenance and import: [CompositionManifestProvenance](src/StoryBuilder.Core/Models/CompositionManifestProvenance.md) and [CompositionManifestImporter](src/StoryBuilder.Core/Services/CompositionManifestImporter.md).
+- Immutable publication: [PublicationSnapshot](src/StoryBuilder.Core/Models/PublicationSnapshot.md), [PublicationSnapshotExporter](src/StoryBuilder.Core/Services/PublicationSnapshotExporter.md), [PublicationApprovalAttestation](src/StoryBuilder.Core/Models/PublicationApprovalAttestation.md), [PublicationApprovalService](src/StoryBuilder.Core/Services/PublicationApprovalService.md), [PublicationOutlet](src/StoryBuilder.Core/Models/PublicationOutlet.md), and [InWorldPublicationEdition](src/StoryBuilder.Core/Models/InWorldPublicationEdition.md).
+- FSM_COS host and local persistence: [StoryBuilderExperienceHost](src/StoryBuilder.FSM_COS/StoryBuilderExperienceHost.md), [StoryBuilderExperienceMicroBundle](src/StoryBuilder.FSM_COS/StoryBuilderExperienceMicroBundle.md), [StoryBuilderLocalExperienceSession](src/StoryBuilder.FSM_COS/StoryBuilderLocalExperienceSession.md), [LocalStoryWorkspaceRepository](src/StoryBuilder.Persistence/LocalStoryWorkspaceRepository.md), and [LegacyStoryProjectImporter](src/StoryBuilder.Persistence/LegacyStoryProjectImporter.md).
+
 | If you want to... | Start here |
 |---|---|
 | Learn the craft of composing a story, with examples and exercises | [Storycraft Workshop](docs/STORYCRAFT_WORKSHOP.md) |
@@ -38,7 +46,7 @@
 | Understand publication output versus physical printing | [Narrator Experience — Publication Boundary](docs/NARRATOR_EXPERIENCE.md#publication-boundary) |
 | Author in-world publications, immutable editions, provenance, and corrections | [In-World Publication Editions](docs/IN_WORLD_PUBLICATION_EDITIONS.md), [domain tests](tests/StoryBuilder.Core.Tests/InWorldPublicationEditionTests.md), [Vesper Reach proof](tests/StoryBuilder.Core.Tests/VesperReachAuthoredWorkspaceTests.md) |
 | Explore the casting-room concept | [Character Casting Studio](docs/CHARACTER_CASTING_STUDIO.md) |
-| Understand the timeline Process Group foundation | [Timeline Process Groups](docs/TIMELINE_PROCESS_GROUPS.md), [TimelineProcessGroup UML](docs/UML/TimelineProcessGroupUML.md), [Timeline tests](tests/StoryBuilder.Core.Tests/TimelineProcessGroupTests.cs) |
+| Understand the timeline Process Group foundation | [Timeline Process Groups](docs/TIMELINE_PROCESS_GROUPS.md), [TimelineProcessGroup UML](docs/UML/TimelineProcessGroupUML.md), [Timeline tests](tests/StoryBuilder.Core.Tests/TimelineProcessGroupTests.md) |
 | Link timeline events to actual book sections and scene beats | [Timeline renderer UML](docs/UML/StoryBuilderTimelineRendererUML.md), [Scene-beat link tests](tests/StoryBuilder.Core.Tests/SceneBeatEventLinkTests.md) |
 | Design timeline console and immutable editions | [Timeline Process Groups](docs/TIMELINE_PROCESS_GROUPS.md), [Timeline Authoring and Observer Model](docs/TIMELINE_AUTHORING_MODEL.md) |
 | Design plural timelines, time-travel branches, gestures, and multiverse history | [Timelines, Gestures, and Multiverse History](docs/TIMELINES_GESTURES_MULTIVERSE.md) |
