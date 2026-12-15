@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 9;
+    private const int FormatVersion = 10;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or 6 or 7 or 8 or FormatVersion))
+        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -154,6 +154,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.PublicationApprovalAttestations, WritePublicationApprovalAttestation);
         BinaryCodec.WriteList(stream, workspace.CompositionManifestProvenance, WriteCompositionManifestProvenance);
         BinaryCodec.WriteList(stream, workspace.OrganizationRelationships, WriteOrganizationRelationship);
+        BinaryCodec.WriteList(stream, workspace.CampaignSessionJournal, WriteCampaignSessionJournalEntry);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -197,6 +198,9 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var organizationRelationships = formatVersion >= 8
             ? BinaryCodec.ReadList(stream, ReadOrganizationRelationship)
             : [];
+        var campaignSessionJournal = formatVersion >= 10
+            ? BinaryCodec.ReadList(stream, ReadCampaignSessionJournalEntry)
+            : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -227,6 +231,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in quests) workspace.AddQuest(item);
         foreach (var item in questObjectives) workspace.AddQuestObjective(item);
         foreach (var item in campaignSessions) workspace.AddCampaignSession(item);
+        foreach (var item in campaignSessionJournal) workspace.AppendCampaignSessionJournalEntry(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
@@ -1428,4 +1433,29 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         Category = BinaryCodec.ReadEnum<VocabularyCategory>(stream),
         Synonyms = BinaryCodec.ReadStringList(stream)
     };
+
+    private static void WriteCampaignSessionJournalEntry(IBinaryStream stream, CampaignSessionJournalEntry item)
+    {
+        BinaryCodec.WriteGuid(stream, item.Id);
+        BinaryCodec.WriteGuid(stream, item.CampaignId);
+        BinaryCodec.WriteGuid(stream, item.SessionId);
+        BinaryCodec.WriteInt32(stream, item.Sequence);
+        BinaryCodec.WriteEnum(stream, item.Kind);
+        BinaryCodec.WriteString(stream, item.Actor);
+        BinaryCodec.WriteString(stream, item.Narrative);
+        BinaryCodec.WriteDateTimeOffset(stream, item.RecordedAtUtc);
+    }
+
+    private static CampaignSessionJournalEntry ReadCampaignSessionJournalEntry(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        CampaignId = BinaryCodec.ReadGuid(stream),
+        SessionId = BinaryCodec.ReadGuid(stream),
+        Sequence = BinaryCodec.ReadInt32(stream),
+        Kind = BinaryCodec.ReadEnum<CampaignJournalEntryKind>(stream),
+        Actor = BinaryCodec.ReadRequiredString(stream, nameof(CampaignSessionJournalEntry.Actor)),
+        Narrative = BinaryCodec.ReadRequiredString(stream, nameof(CampaignSessionJournalEntry.Narrative)),
+        RecordedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+    };
+
 }
