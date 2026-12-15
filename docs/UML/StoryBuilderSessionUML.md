@@ -23,6 +23,8 @@ classDiagram
         +UpdateAdventure(adventure) AdventureRecord
         +UpdateQuest(quest) QuestRecord
         +UpdateQuestObjective(objective) QuestObjectiveRecord
+        +AddCampaign(campaign) CampaignRecord
+        +UpdateCampaign(campaign) CampaignRecord
         +CreateCampaignSession(campaignId, title) CampaignSessionRecord
         +TransitionCampaignSession(sessionId, requestedStatus) CampaignSessionRecord
         +UpdateCampaignSession(session) CampaignSessionRecord
