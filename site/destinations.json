@@ -1653,7 +1653,11 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/c47794c8b2b884c540c3ac4c67cb09038fdc1ab1/src/LogicPuzzles/README.md",
         "https://github.com/TrentBest/WebPage/actions/runs/49225932273",
         "https://github.com/TrentBest/WebPage/actions/runs/49225931949",
-        "https://github.com/TrentBest/StoryBuilder/issues/26"
+        "https://github.com/TrentBest/StoryBuilder/issues/26",
+        "https://github.com/TrentBest/WebPage/commit/26460e76dcebd39bdac51a9738d9e274d0074a32",
+        "https://github.com/TrentBest/WebPage/commit/a890b1befa8ac8486eac6777d97810daaaccbdd0",
+        "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuDomainLab.razor",
+        "https://github.com/TrentBest/WebPage/blob/development/TheSingularityWorkshop/Pages/SudokuDomainLab.razor.css"
       ],
       "handoff": "Experiences owns Sudoku definitions, uniqueness, legal candidates, player entries, pencil marks, and supported deduction semantics. WebPage owns the thin host adapter, browser player route, Domain Lab presentation, static seasonal staging, and Pages artifact. StoryBuilder owns narrative continuity, visitor sequencing, and destination registration; the route does not add a StoryBuilder runtime dependency or duplicate Sudoku rules.",
       "limitations": [
@@ -1661,7 +1665,8 @@
         "The separate Workshop repository-source integration workflow #49225931949 passed its full sibling-source build and source-mode Physics adapter tests. The .NET Tests workflow #49225931949 also passed: SingularityHub 871/871, LivingGui 5/5, Pong 1/1.",
         "The canonical public route remains null because no Pages deployment was authorized or independently observed.",
         "Experiences documents the supported deduction engine as an explainable naked/hidden-single first-step detector, not a complete solver; complete search, hint policy, elimination history, difficulty metadata, and persistent browser notes remain open domain work.",
-        "The seasonal JavaScript board is a presentation overture/prototype. The operational player route uses the Experiences C# domain through the WebPage host adapter."
+        "The seasonal JavaScript board is a presentation overture/prototype. The operational player route uses the Experiences C# domain through the WebPage host adapter.",
+        "The latest Domain Lab slice exposes the immutable history's exact target-cell before/after transition and filled-cell counts in the browser, with Playwright assertions added. Implementation candidate 26460e76dcebd39bdac51a9738d9e274d0074a32 and documentation update a890b1befa8ac8486eac6777d97810daaaccbdd0 are recorded; exact-head .NET, Pages-artifact, and Sith Policy runs are pending/under observation (workflow runs 49431908571, 49431909094, and 49431908653). This is not yet a passing validation claim."
       ]
     }
   ]
