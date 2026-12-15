@@ -636,6 +636,30 @@ public sealed class StoryWorkspace
         });
     }
 
+    /// <summary>Replaces an existing campaign after validating its canonical character, scene, and event links.</summary>
+    public void ReplaceCampaign(CampaignRecord campaign)
+    {
+        ArgumentNullException.ThrowIfNull(campaign);
+        ValidateCanonStatus(campaign.Status, nameof(campaign));
+
+        foreach (var id in campaign.ParticipantCharacterIds)
+            if (!_characters.Any(item => item.Id == id))
+                throw new KeyNotFoundException($"Participant character '{id}' must exist before a campaign can reference it.");
+        foreach (var id in campaign.SceneIds)
+            if (!_scenes.Any(item => item.Id == id))
+                throw new KeyNotFoundException($"Scene '{id}' must exist before a campaign can reference it.");
+        foreach (var id in campaign.EventIds)
+            if (!_events.Any(item => item.Id == id))
+                throw new KeyNotFoundException($"Event '{id}' must exist before a campaign can reference it.");
+
+        ReplaceById(_campaigns, campaign.Id, campaign with
+        {
+            ParticipantCharacterIds = campaign.ParticipantCharacterIds.Distinct().ToList(),
+            SceneIds = campaign.SceneIds.Distinct().ToList(),
+            EventIds = campaign.EventIds.Distinct().ToList()
+        }, nameof(campaign));
+    }
+
     public void AddAdventure(AdventureRecord item)
     {
         ArgumentNullException.ThrowIfNull(item);
