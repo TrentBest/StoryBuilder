@@ -4,7 +4,7 @@
 
 ## Purpose
 
-StoryWorkspace groups the implementation record for an Experience with creator-owned StoryPremise proposals and related fictional records: timelines, characters, organizations and their attributed relationship graph, canonical places, scenes, claims, events, campaigns, adventures, quests, quest objectives, participant actions, sources, continuity issues, immutable published-book snapshots, and pinned sourcebook attachments. The collections remain distinct so implementation facts do not silently become fictional canon. Timeline definitions are canonical domain records; executable Process Groups are optional runtime projections. Branch timelines must reference a parent already present in the same workspace.
+StoryWorkspace groups the implementation record for an Experience with creator-owned StoryPremise proposals and related fictional records: timelines, characters, organizations and their attributed relationship graph, canonical places, scenes, claims, events, campaigns, adventures, quests, quest objectives, participant actions, campaign session journal entries, sources, continuity issues, immutable published-book snapshots, and pinned sourcebook attachments. The collections remain distinct so implementation facts do not silently become fictional canon. Timeline definitions are canonical domain records; executable Process Groups are optional runtime projections. Branch timelines must reference a parent already present in the same workspace.
 
 ## UML class card
 
@@ -16,7 +16,7 @@ This is an in-memory aggregate, not a database or serialization format. The host
 
 ## Organizations
 
-The workspace stores organized actors as first-class `OrganizationRecord` entries, separate from characters. Events retain `ParticipantIds` for characters and use `OrganizationParticipantIds` for houses, factions, governments, institutions, and other collectives. Historical claims can reference organizations through the generic `RelatedEntityIds` relationship. Organization lifecycle status remains explicit; imported/proposed material is not automatically accepted canon. Organization records preserve author-entered founding/active periods and direct source IDs. `OrganizationRelationshipRecord` stores directed, attributed, reviewable edges with source provenance. `ParentOf` and the normalized `PredecessorOf`/`SuccessorOf` graph are cycle-checked; the other relationship kinds do not imply hierarchy or automatic game behavior. `SBW1` format 9 persists this graph; the reader accepts formats 4–9 and preserves compatibility with formats 4–8.
+The workspace stores organized actors as first-class `OrganizationRecord` entries, separate from characters. Events retain `ParticipantIds` for characters and use `OrganizationParticipantIds` for houses, factions, governments, institutions, and other collectives. Historical claims can reference organizations through the generic `RelatedEntityIds` relationship. Organization lifecycle status remains explicit; imported/proposed material is not automatically accepted canon. Organization records preserve author-entered founding/active periods and direct source IDs. `OrganizationRelationshipRecord` stores directed, attributed, reviewable edges with source provenance. `ParentOf` and the normalized `PredecessorOf`/`SuccessorOf` graph are cycle-checked; the other relationship kinds do not imply hierarchy or automatic game behavior. `SBW1` format 9 persists this graph; the reader accepts formats 4–9 and preserves compatibility with formats 4–8. `SBW1` format 10 appends the campaign session journal after the format-9 fields; readers continue to accept formats 4–9.
 
 ## Campaign relationship integrity
 
@@ -30,3 +30,7 @@ Campaigns own adventures. Adventures group quests. Quests own ordered objectives
 ## Campaign sessions
 
 A campaign session is a dated unit of actual play, distinct from adventure preparation and quest intent. Its lifecycle is Planned → Prepared → InProgress → Completed, with cancellation permitted before or during play. Start/end timestamps are written by lifecycle transitions and validated by the workspace; completed sessions retain a summary and private Game Master notes. Session records do not automatically promote participant actions or proposed events into canon.
+
+## Campaign session journal
+
+`CampaignSessionJournalEntry` is append-only actual-play provenance, distinct from mutable session recap/GM notes and distinct from canonical `StoryEvent` history. Each entry has a stable ID, campaign and session IDs, a positive per-session sequence, a defined category, attributed actor, narrative, and non-default UTC timestamp. The workspace rejects unknown sessions, cross-campaign ownership, duplicate sequence numbers, invalid categories, missing attribution/narrative, and non-UTC timestamps before mutating the journal. The Core session API assigns the next sequence and emits the workspace change notification. `StoryWorkspaceBinaryDocument` writes these entries in format 10 and reads older formats 4–9 with an empty journal.
