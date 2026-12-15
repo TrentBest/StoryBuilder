@@ -874,6 +874,21 @@ public sealed class StoryBuilderSession
         return campaign;
     }
 
+    /// <summary>Revises campaign canon and refreshes its workspace-wide vocabulary occurrences.</summary>
+    public CampaignRecord UpdateCampaign(CampaignRecord campaign)
+    {
+        ArgumentNullException.ThrowIfNull(campaign);
+        Workspace.ReplaceCampaign(campaign);
+        var updated = Workspace.Campaigns.First(item => item.Id == campaign.Id);
+        Vocabulary.RemoveTarget(updated.Id);
+        Vocabulary.RecordText(updated.Name, VocabularyCategory.Other, updated.Id, updated.Name,
+            nameof(CampaignRecord.Name), context: updated.Description, status: updated.Status);
+        Vocabulary.RecordText(updated.Description, VocabularyCategory.Other, updated.Id, updated.Name,
+            nameof(CampaignRecord.Description), context: updated.Description, status: updated.Status);
+        NotifyChanged();
+        return updated;
+    }
+
     public CampaignSessionRecord CreateCampaignSession(Guid campaignId, string? title = null)
     {
         var campaign = Workspace.Campaigns.FirstOrDefault(x => x.Id == campaignId)
