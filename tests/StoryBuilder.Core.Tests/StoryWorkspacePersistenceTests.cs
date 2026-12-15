@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatNineRoundTripsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatTenRoundTripsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(9, payload[4]);
+        Assert.Equal(10, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -759,8 +759,13 @@ public sealed class StoryWorkspacePersistenceTests
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionNinePayload = output.ToArray();
-        Assert.Equal(9, versionNinePayload[4]);
+        var versionTenPayload = output.ToArray();
+        Assert.Equal(10, versionTenPayload[4]);
+
+        // Format 10 adds the append-only campaign journal count after the format-9 payload.
+        // Remove that trailing field to construct an authentic format-9 compatibility fixture.
+        var versionNinePayload = versionTenPayload[..^sizeof(int)];
+        versionNinePayload[4] = 9;
 
         // An empty workspace contains no scene or media revision extension bytes, so format 8
         // retains the exact historical layout apart from the version marker.
