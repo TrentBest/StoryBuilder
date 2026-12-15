@@ -7,12 +7,11 @@
   ],
   "actual_branches": [
     "development",
-    "feature/surps-storybuilder-pages",
     "master"
   ],
-  "branch_count": 3,
-  "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-14T20:57:25Z",
-  "workflow_run": "https://github.com/TrentBest/StoryBuilder/actions/runs/49390956756",
-  "triggering_commit": "89e79324a06aa917e4121f103280089072eb9b92"
+  "branch_count": 2,
+  "status": "COMPLIANT",
+  "evaluated_at": "2026-12-15T04:49:21Z",
+  "workflow_run": "https://github.com/TrentBest/StoryBuilder/actions/runs/49466021439",
+  "triggering_commit": "4a0fe8db5c90497c35859bbebc93e7092b6d9d44"
 }
