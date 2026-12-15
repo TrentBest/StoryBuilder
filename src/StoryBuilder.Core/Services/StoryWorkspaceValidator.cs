@@ -93,6 +93,7 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.Quests, item => item.Id, nameof(QuestRecord));
         DuplicateIds(workspace.QuestObjectives, item => item.Id, nameof(QuestObjectiveRecord));
         DuplicateIds(workspace.CampaignSessions, item => item.Id, nameof(CampaignSessionRecord));
+        DuplicateIds(workspace.CampaignSessionJournal, item => item.Id, nameof(CampaignSessionJournalEntry));
         DuplicateIds(workspace.HistoricalClaims, item => item.Id, nameof(HistoricalClaim));
         DuplicateIds(workspace.ObserverKnowledge, item => item.Id, nameof(ObserverKnowledgeRecord));
         DuplicateIds(workspace.ParticipantActions, item => item.Id, nameof(ParticipantAction));
@@ -152,6 +153,7 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.Quests.Select(item => (item.Id, nameof(QuestRecord))));
         typedIds.AddRange(workspace.QuestObjectives.Select(item => (item.Id, nameof(QuestObjectiveRecord))));
         typedIds.AddRange(workspace.CampaignSessions.Select(item => (item.Id, nameof(CampaignSessionRecord))));
+        typedIds.AddRange(workspace.CampaignSessionJournal.Select(item => (item.Id, nameof(CampaignSessionJournalEntry))));
         typedIds.AddRange(workspace.Premises.Select(item => (item.Id, nameof(StoryPremise))));
         typedIds.AddRange(workspace.HistoricalClaims.Select(item => (item.Id, nameof(HistoricalClaim))));
         typedIds.AddRange(workspace.ObserverKnowledge.Select(item => (item.Id, nameof(ObserverKnowledgeRecord))));
