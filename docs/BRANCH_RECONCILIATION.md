@@ -9,6 +9,23 @@ Permanent branches are exactly `master` and `development`.
 - No automation or assistant action deletes branches. The repository owner authorizes any retirement batch.
 - Never reconcile divergent histories by blindly merging, resetting, or force-pushing either canonical branch.
 
+
+## Current branch inventory — 14 December 2026
+
+The live GitHub branch listing now contains exactly the two canonical branches:
+
+| Branch | Head | Disposition |
+|---|---|---|
+| `development` | `1bb703df89c37960d6eb2c6c0a5fec14382fd239` | Active implementation and integration source |
+| `master` | `8d92b72d41080f81d5c1d4c375b3ae3b49e5f0c1` | Stable/default publication branch; unchanged by this audit |
+
+The former `feature/surps-storybuilder-pages` branch is no longer present in the live listing. This inventory records the observed state; it does not authorize or perform branch mutations.
+
+The current live comparison `master...development` reports **2778 commits ahead** on development and **61 commits behind**, with status `diverged`. The histories remain substantially divergent. PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) is open from `development` to `master`; this graph is not a safe basis for a wholesale merge. Continue selective reconciliation and require current-head CI evidence plus owner review before any merge decision.
+
+At this audit, the current-head .NET workflow and Pages artifact-build workflow passed. Pages deployment remained skipped because publication requires an explicit manual dispatch with `deploy: true`; no deployment was performed. The latest Sith policy run was still queued when this snapshot was captured, so this section records the branch inventory rather than claiming a completed gate run.
+
+---
 ## Reviewed branch snapshot — 8 December 2026 (live inventory and graph rechecked after commit `da39dfda0f7da602d9428f0e7f1ee0544c72e8fe`)
 
 The live branch listing contains three branches:
