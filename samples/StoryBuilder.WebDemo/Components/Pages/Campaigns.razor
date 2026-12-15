@@ -306,6 +306,30 @@
                                     <button class="secondary" @onclick="() => SaveSessionNotes(campaignSession)">Save session notes</button>
                                     <span class="muted">Notes are editable session fields, not an immutable event journal or participant-visible publication.</span>
                                 </div>
+                                <h4>Actual-play journal</h4>
+                                @foreach (var entry in Session.Workspace.CampaignSessionJournal.Where(item => item.SessionId == campaignSession.Id).OrderBy(item => item.Sequence))
+                                {
+                                    <div class="list-item">
+                                        <div class="row">
+                                            <strong>@entry.Sequence · @entry.Actor</strong>
+                                            <span class="chip">@entry.Kind</span>
+                                            <span class="muted">@entry.RecordedAtUtc.ToLocalTime().ToString("g")</span>
+                                        </div>
+                                        <p>@entry.Narrative</p>
+                                    </div>
+                                }
+                                <div class="field">
+                                    <label for="journal-actor-@campaignSession.Id">Recorded by</label>
+                                    <input id="journal-actor-@campaignSession.Id" @bind="journalActor" placeholder="Participant or Game Master" />
+                                </div>
+                                <div class="field">
+                                    <label for="journal-narrative-@campaignSession.Id">What happened?</label>
+                                    <textarea id="journal-narrative-@campaignSession.Id" @bind="journalNarrative" placeholder="Record an observation or declaration from actual play. This does not create canon."></textarea>
+                                </div>
+                                <div class="row">
+                                    <button class="secondary" @onclick="() => AppendJournalEntry(campaignSession)">Append journal entry</button>
+                                    <span class="muted">Append-only provenance; canonical world events require a separate explicit decision.</span>
+                                </div>
                                 <div class="row">
                                     @if (campaignSession.Status == CampaignSessionStatus.Planned)
                                     {
@@ -395,6 +419,8 @@
     private string selectedQuestId = string.Empty;
     private string planningMessage = string.Empty;
     private string sessionTitle = string.Empty;
+    private string journalActor = string.Empty;
+    private string journalNarrative = string.Empty;
     private readonly Dictionary<Guid, string> sessionSummaries = new();
     private readonly Dictionary<Guid, string> sessionGameMasterNotes = new();
 
@@ -446,6 +472,16 @@
         sessionSummaries[updated.Id] = updated.Summary;
         sessionGameMasterNotes[updated.Id] = updated.GameMasterNotes;
         planningMessage = $"Session '{updated.Title}' notes saved. The GM notes remain separate from the shared recap.";
+    }
+
+    private void AppendJournalEntry(CampaignSessionRecord item)
+    {
+        if (string.IsNullOrWhiteSpace(journalActor) || string.IsNullOrWhiteSpace(journalNarrative))
+            return;
+        var entry = Session.AppendCampaignSessionJournalEntry(
+            item.Id, CampaignJournalEntryKind.Observation, journalActor.Trim(), journalNarrative.Trim());
+        journalNarrative = string.Empty;
+        planningMessage = $"Journal entry {entry.Sequence} appended. It remains separate from canonical world history.";
     }
 
     private void CreateAdventure()
