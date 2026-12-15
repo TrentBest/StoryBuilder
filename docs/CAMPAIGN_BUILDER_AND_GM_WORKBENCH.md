@@ -30,6 +30,24 @@ Keep these concepts distinct:
 
 A campaign is not a linear script. Adventures, quests, scenes, and encounters are tools for preparing possibilities. Players can ignore hooks, change objectives, create new factions, destroy important places, or solve problems in unexpected ways. The system records what actually happened rather than rewriting play to fit the preparation.
 
+## Current implementation boundary
+
+The current development implementation provides a real, persisted foundation for campaign authoring and session operation:
+
+- `CampaignRecord`, `AdventureRecord`, `QuestRecord`, and `QuestObjectiveRecord` are workspace-owned records with stable IDs, campaign ownership, status, ordering, and validated references.
+- `ParticipantAction` records attributed choices, optional character identity, optional resulting-event identity, and an explicit canon status. The workbench supports proposing, accepting, rejecting, reopening, and deprecating choices through the lifecycle adapter.
+- `CampaignSessionRecord` supports scheduling and the validated `Planned → Prepared → InProgress → Completed / Cancelled` lifecycle, with execution timestamps.
+- The session desk stores an editable shared recap separately from editable GM working notes. These fields are not an append-only session journal.
+
+The following items in the product model above are **target-domain requirements, not claims of completed implementation**:
+
+- First-class encounter, clue, and contingency records and authoring workflows.
+- An append-only, attributed session event journal.
+- A first-class GM intervention/ruling record with actor, rationale, timestamp, affected records, and audit history.
+- A dedicated adjudication decision that records how a participant action was resolved and links an accepted outcome to a canonical `StoryEvent` without silently accepting canon.
+
+These are tracked in [issue #53 — auditable adjudication and GM intervention trail](https://github.com/TrentBest/StoryBuilder/issues/53). The implementation must preserve the distinction between preparation, participant proposal, GM ruling, and accepted world canon. It must also preserve the SURPS/runtime ownership boundary described below.
+
 ## Architectural boundaries
 
 StoryBuilder owns the campaign's authored and recorded story state:
