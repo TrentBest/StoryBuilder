@@ -379,7 +379,7 @@
                                     }
                                     else if (action.Status == CanonStatus.Proposed)
                                     {
-                                        <button @onclick="() => RequestActionStatus(action, CanonStatus.Accepted)">Accept as canon</button>
+                                        <button @onclick="() => RequestActionStatus(action, CanonStatus.Accepted)">Mark accepted (status only)</button>
                                         <button class="secondary" @onclick="() => RequestActionStatus(action, CanonStatus.Rejected)">Reject</button>
                                     }
                                     else if (action.Status == CanonStatus.Accepted)
@@ -548,7 +548,7 @@
         var reachedStatus = lifecycle.Request(requestedStatus);
         Session.UpdateParticipantAction(action with { Status = reachedStatus });
         message = reachedStatus == requestedStatus
-            ? $"Choice status is now {reachedStatus}."
+            ? $"Choice status is now {reachedStatus}. This status change does not record a GM ruling or create a canonical world event."
             : $"That transition is not available from {previousStatus}; the status was not changed.";
     }
 
