@@ -10,7 +10,7 @@ It also verifies deterministic authored-scene manifest export, fail-closed media
 
 ## Format boundary
 
-The document is versioned and bounded. It uses the FSM_Serialization byte-stream contract, while StoryBuilder owns the semantic field order. The writer emits schema version 9; the reader retains compatibility with versions 4–8. Version 5 persists accepted narration provenance, version 6 appends publication approvals, version 7 appends composition-manifest provenance, version 8 appends organization periods/sources and attributed relationships, and version 9 extends scene, beat, and visual-asset revision records. Older scene records receive a stable initial revision identity equal to their scene ID; their new beat fields default empty and legacy media rights restore as `Unspecified`.
+The document is versioned and bounded. It uses the FSM_Serialization byte-stream contract, while StoryBuilder owns the semantic field order. The writer emits schema version 10; the reader retains compatibility with versions 4–9. Version 10 appends the attributed campaign session journal; older documents restore an empty journal. Version 5 persists accepted narration provenance, version 6 appends publication approvals, version 7 appends composition-manifest provenance, version 8 appends organization periods/sources and attributed relationships, and version 9 extends scene, beat, and visual-asset revision records. Older scene records receive a stable initial revision identity equal to their scene ID; their new beat fields default empty and legacy media rights restore as `Unspecified`.
 
 ## Verification
 
