@@ -10,6 +10,7 @@ Coordinates canonical workspace edits, vocabulary indexing, timeline planning, m
 
 - Capture and revise a premise.
 - Create timelines, provisional planning points, and timeline-assigned events.
+- Revise campaign name, description, canon status, and canonical participant/scene/event links with `UpdateCampaign`; the session replaces the record only after workspace validation, de-duplicates links, and rebuilds that campaign's vocabulary occurrences.
 - Set de-duplicated Plot Twist alternatives and link/unlink the scenes and events each provisional point may affect.
 - Explicitly promote a planning point to one Proposed event with `PromotePlanningPointToEvent`; the point stores `PromotedEventId`, becomes Superseded, and repeated promotion returns the same event.
 - Revise existing world events with `UpdateTimelineEvent`; title and summary edits rebuild their vocabulary occurrences.
