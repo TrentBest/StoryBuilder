@@ -74,3 +74,10 @@
 
 The README is the front door. Source code and tests define current behavior; user guides describe verified behavior and must not promise capabilities that are not available in the running product.
 - [Profiles Integration Boundary](docs/PROFILES_INTEGRATION_BOUNDARY.md) — optional trusted host identity/persona mapping and publication disclosure contract.
+
+
+## Source-grounded UML and use-case diagrams
+
+- [Authored Scene/Beat Manifest](docs/UML/AuthoredSceneBeatManifestUML.md) — scene revision, beat, visual revision, and portable manifest export relationships.
+- [Publication Pipeline](docs/UML/StoryBuilderPublicationPipelineUML.md) — source import/provenance, frozen edition, snapshot, visual review, and author-approval handoff.
+- [Local Experience Host](docs/UML/StoryBuilderLocalExperienceHostUML.md) — local restore/save, FSM_COS composition, experience bundle, and authoring surface.
