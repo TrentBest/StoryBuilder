@@ -47,7 +47,7 @@ The following items in the product model above are **target-domain requirements,
 - A first-class GM intervention/ruling record with actor, rationale, timestamp, affected records, and audit history.
 - A dedicated adjudication decision that records how a participant action was resolved and links an accepted outcome to a canonical `StoryEvent` without silently accepting canon.
 
-These are tracked in [issue #53 — auditable adjudication and GM intervention trail](https://github.com/TrentBest/StoryBuilder/issues/53). The implementation must preserve the distinction between preparation, participant proposal, GM ruling, and accepted world canon. It must also preserve the SURPS/runtime ownership boundary described below.
+These are tracked in [issue #53 — auditable adjudication and GM intervention trail](https://github.com/TrentBest/StoryBuilder/issues/53) and specified in the [Campaign Adjudication and GM Intervention Contract](CAMPAIGN_ADJUDICATION_AND_GM_INTERVENTION_CONTRACT.md). That contract defines append-only decision records, typed affected-record references, explicit supersession, canonical-event linkage, validation, persistence compatibility, and verification requirements. It is a target contract, not a claim that these records are already implemented. The implementation must preserve the distinction between preparation, participant proposal, GM ruling, and accepted world canon. It must also preserve the SURPS/runtime ownership boundary described below.
 
 ## Architectural boundaries
 
