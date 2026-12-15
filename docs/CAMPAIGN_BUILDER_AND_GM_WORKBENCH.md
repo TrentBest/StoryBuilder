@@ -37,12 +37,13 @@ The current development implementation provides a real, persisted foundation for
 - `CampaignRecord`, `AdventureRecord`, `QuestRecord`, and `QuestObjectiveRecord` are workspace-owned records with stable IDs, campaign ownership, status, ordering, and validated references.
 - `ParticipantAction` records attributed choices, optional character identity, optional resulting-event identity, and an explicit canon status. The workbench supports proposing, accepting, rejecting, reopening, and deprecating choices through the lifecycle adapter.
 - `CampaignSessionRecord` supports scheduling and the validated `Planned → Prepared → InProgress → Completed / Cancelled` lifecycle, with execution timestamps.
-- The session desk stores an editable shared recap separately from editable GM working notes. These fields are not an append-only session journal.
+- The session desk stores an editable shared recap separately from editable GM working notes. These fields remain mutable summaries, not the journal of record.
+- `CampaignSessionJournalEntry` is an append-only, attributed actual-play entry linked to one campaign and one session. Entries carry a per-session sequence, category, actor, narrative, and UTC timestamp; the Core workspace rejects duplicate sequences and cross-campaign session links. Binary format 10 persists the journal while readers retain formats 4–9 compatibility. Journal entries are observations/provenance, not canonical `StoryEvent` records.
 
 The following items in the product model above are **target-domain requirements, not claims of completed implementation**:
 
 - First-class encounter, clue, and contingency records and authoring workflows.
-- An append-only, attributed session event journal.
+- A richer session event journal with structured event links, affected-record references, and immutable edit/retraction audit semantics beyond the current append-only narrative entry.
 - A first-class GM intervention/ruling record with actor, rationale, timestamp, affected records, and audit history.
 - A dedicated adjudication decision that records how a participant action was resolved and links an accepted outcome to a canonical `StoryEvent` without silently accepting canon.
 
