@@ -368,7 +368,7 @@
       "id": "assembly-hall",
       "name": "FSM_COS Assembly Hall",
       "owner": "TrentBest/TheSingularityWorkshop.FSM_COS",
-      "narrativeRole": "The composition boundary that resolves and validates MicroBundle capabilities into a dependency-ordered RuntimeAssembly for a host.",
+      "narrativeRole": "The Workshop's composition hall: a host-declared manifest is resolved, validated, and assembled into a dependency-ordered RuntimeAssembly before a distinct handoff to the host/execution owner.",
       "canonicalRoute": null,
       "readiness": "partial",
       "evidence": [
@@ -395,14 +395,23 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028327993",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028327990",
         "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328008",
-        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328336"
+        "https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/actions/runs/49028328336",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/aaa5a53c709b8a525e3a605ea37bc173720f844b",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507561",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507638",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507669",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/IMPLEMENTATION_DOCUMENTATION_MATRIX.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/EXPERIENCE_BRIEF.md",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md"
       ],
-      "handoff": "FSM_COS owns composition semantics; hosts own execution and presentation",
+      "handoff": "FSM_COS owns composition semantics and returns RuntimeAssembly; MicroBundleDomain owns neutral capability declarations; MicroBundleRepository owns immutable artifact bytes and storage; FSM_Execution and the trusted host own scheduling, authorization, and execution lifecycle. StoryBuilder owns scene/beat identities, atmosphere, continuity, arrival/departure/return routing, and destination canon. Navigation does not prove runtime integration.",
       "limitations": [
-        "The interactive captured-trace inspector and Pages artifact passed exact-head validation at the earlier site source; deployment was skipped, so no current public deployment is claimed.",
-        "The browser inspector projects captured .NET trace data; it is not live browser composition, a first-person 3D scene, or a RuntimeExperienceRegistry browser simulation.",
-        "Repository's portable REST adapter now reserves the fully validated transitive closure through FSM_COS ResolveOrAssignMany in one durable compare-and-swap snapshot. Exact-head Repository Build/Test, Package, CiAi, and Pages artifact workflows passed at b93a5ac; late cancellation may leave a complete unused slot batch, but never a partial prefix or published partial catalog.",
-        "The public FSM_COS package still exposes the numeric RuntimeManifest compatibility surface; direct portable Experience-manifest entry point, RuntimeAssembly-to-FSM_Execution adapter, first-person 3D, and Renderer/Visualize integration remain unimplemented. Sith branch cleanup is owner-controlled."
+        "The exact FSM_COS development source aaa5a53c709b8a525e3a605ea37bc173720f844b passed Pack/build/test, complete repository-source integration, and public-package compatibility in run #49489507561; CodeQL #49489507638 passed. Sith Policy #49489507669 failed closed because the extra owner-controlled fix/markdown-footer-validation branch remains. NuGet publication was skipped.",
+        "The source-only IPortableFsmCos.ExecutePortable and PortableRuntimeManifest are conditional on WORKSHOP_USE_REPOSITORY_SOURCES; the ordinary published package retains the numeric RuntimeManifest surface.",
+        "The captured .NET composition trace is real minimal-consumer output. The browser scenario, registry, and crane exhibits are deterministic teaching models, not live browser composition, runtime telemetry, or first-person 3D.",
+        "The first-person 3D Assembly Hall, live browser registry, Renderer/Visualize integration, and RuntimeAssembly-to-FSM_Execution adapter remain unimplemented. The adapter depends on an upstream typed contract; do not invent or duplicate FSM_Execution behavior.",
+        "FSM_COS Pages evidence currently validates an earlier artifact revision; no current-head Pages artifact, authorized deployment, or independently observed public route is claimed. canonicalRoute remains null until deployment is authorized and independently observed.",
+        "StoryBuilder owns the shared scene/beat roster, atmosphere, continuity, and visitor route. The repository brief is a technical proposal, not StoryBuilder-authored canon."
       ]
     },
     {
