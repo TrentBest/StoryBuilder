@@ -80,6 +80,43 @@ public sealed class AuthoringWorkflowTests
     }
 
     [Fact]
+    public void CampaignCanBeRevisedWithValidatedLinksAndRefreshedVocabulary()
+    {
+        var session = new StoryBuilderSession();
+        var character = session.CreateCharacter("Mara");
+        var scene = session.CreateScene("North Gate");
+        var timeline = session.CreateTimeline("Main");
+        var storyEvent = session.CreateTimelineEvent(timeline.Id, "The signal");
+        var campaign = session.AddCampaign(new CampaignRecord { Name = "The Broken Star", Description = "An old expedition." });
+
+        var updated = session.UpdateCampaign(campaign with
+        {
+            Name = "The Returning Star",
+            Description = "A renewed expedition.",
+            ParticipantCharacterIds = [character.Id, character.Id],
+            SceneIds = [scene.Id],
+            EventIds = [storyEvent.Id],
+            Status = CanonStatus.Proposed
+        });
+
+        Assert.Equal("The Returning Star", updated.Name);
+        Assert.Equal(new[] { character.Id }, updated.ParticipantCharacterIds);
+        Assert.Equal(new[] { scene.Id }, updated.SceneIds);
+        Assert.Equal(new[] { storyEvent.Id }, updated.EventIds);
+        Assert.Equal(updated, Assert.Single(session.Workspace.Campaigns));
+        Assert.Empty(session.Vocabulary.Search("Broken"));
+        Assert.Contains(session.Vocabulary.Search("Returning"), usage => usage.OccurrenceCount == 1);
+        Assert.Contains(session.Vocabulary.Search("renewed"), usage => usage.OccurrenceCount == 1);
+        Assert.Empty(StoryWorkspaceValidator.Validate(session.Workspace));
+
+        var invalid = updated with { Name = "Must Not Commit", SceneIds = [Guid.NewGuid()] };
+        Assert.Throws<KeyNotFoundException>(() => session.UpdateCampaign(invalid));
+        Assert.Equal(updated, Assert.Single(session.Workspace.Campaigns));
+        Assert.Contains(session.Vocabulary.Search("Returning"), usage => usage.OccurrenceCount == 1);
+        Assert.Empty(session.Vocabulary.Search("Must"));
+    }
+
+    [Fact]
     public void CampaignSessionCanSaveSharedRecapAndSeparateGameMasterNotes()
     {
         var session = new StoryBuilderSession("Campaign workspace");
