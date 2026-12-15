@@ -81,3 +81,14 @@ The README is the front door. Source code and tests define current behavior; use
 - [Authored Scene/Beat Manifest](docs/UML/AuthoredSceneBeatManifestUML.md) — scene revision, beat, visual revision, and portable manifest export relationships.
 - [Publication Pipeline](docs/UML/StoryBuilderPublicationPipelineUML.md) — source import/provenance, frozen edition, snapshot, visual review, and author-approval handoff.
 - [Local Experience Host](docs/UML/StoryBuilderLocalExperienceHostUML.md) — local restore/save, FSM_COS composition, experience bundle, and authoring surface.
+
+
+## Source companion test guides added in this audit
+
+- [Composition manifest importer tests](tests/StoryBuilder.Core.Tests/CompositionManifestImporterTests.md) · [Local repository tests](tests/StoryBuilder.Core.Tests/LocalStoryWorkspaceRepositoryTests.md) · [Narration draft contract tests](tests/StoryBuilder.Core.Tests/NarrationDraftContractsTests.md)
+- [Publication snapshot exporter tests](tests/StoryBuilder.Core.Tests/PublicationSnapshotExporterTests.md) · [Publication approval tests](tests/StoryBuilder.Core.Tests/PublicationApprovalServiceTests.md)
+- [Scene beat authoring tests](tests/StoryBuilder.Core.Tests/SceneBeatAuthoringContractTests.md) · [Scene composer tests](tests/StoryBuilder.Core.Tests/SceneComposerBeatTests.md)
+- [Experience host tests](tests/StoryBuilder.Core.Tests/StoryBuilderExperienceHostTests.md) · [Local experience session tests](tests/StoryBuilder.Core.Tests/StoryBuilderLocalExperienceSessionTests.md)
+- [Workspace validator tests](tests/StoryBuilder.Core.Tests/StoryWorkspaceValidatorTests.md) · [Vocabulary index tests](tests/StoryBuilder.Core.Tests/VocabularyIndexTests.md)
+- [StoryBuilder authoring archive tests](tests/StoryBuilder.StoryForge.Tests/StoryBuilderAuthoringBinaryDocumentTests.md) · [Story Forge persistence tests](tests/StoryBuilder.StoryForge.Tests/StoryForgePersistenceTests.md)
+- [WebDemo host/browser persistence tests](tests/StoryBuilder.WebDemo.BrowserTests/HostWorkspaceBrowserTests.md)
