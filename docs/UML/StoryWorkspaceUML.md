@@ -44,6 +44,7 @@ class StoryWorkspace {
   +AddClaim(claim)
   +AddEvent(storyEvent)
   +AddCampaign(campaign)
+  +ReplaceCampaign(campaign)
   +AddSourcebookAttachment(attachment)
   +AddAdventure(adventure)
   +ReplaceAdventure(adventure)
