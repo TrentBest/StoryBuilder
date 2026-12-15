@@ -1001,6 +1001,7 @@ public sealed class StoryWorkspace
         AdventureRecord adventure => adventure.Id,
         QuestRecord quest => quest.Id,
         QuestObjectiveRecord objective => objective.Id,
+        CampaignRecord campaign => campaign.Id,
         CampaignSessionRecord campaignSession => campaignSession.Id,
         _ => throw new InvalidOperationException($"ReplaceById does not support record type {typeof(T).Name}.")
     };
