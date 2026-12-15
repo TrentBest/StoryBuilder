@@ -26,6 +26,7 @@ class StoryWorkspace {
   +IReadOnlyList~QuestRecord~ Quests
   +IReadOnlyList~QuestObjectiveRecord~ QuestObjectives
   +IReadOnlyList~CampaignSessionRecord~ CampaignSessions
+  +IReadOnlyList~CampaignSessionJournalEntry~ CampaignSessionJournal
   +IReadOnlyList~ParticipantAction~ ParticipantActions
   +IReadOnlyList~SourceRecord~ Sources
   +IReadOnlyList~ContinuityIssue~ ContinuityIssues
@@ -54,6 +55,7 @@ class StoryWorkspace {
   +ReplaceQuestObjective(objective)
   +AddCampaignSession(session)
   +ReplaceCampaignSession(session)
+  +AppendCampaignSessionJournalEntry(entry)
   +AddParticipantAction(action)
   +AddSource(source)
   +AddContinuityIssue(issue)
@@ -84,6 +86,9 @@ StoryWorkspace o-- AdventureRecord
 StoryWorkspace o-- QuestRecord
 StoryWorkspace o-- QuestObjectiveRecord
 StoryWorkspace o-- CampaignSessionRecord
+StoryWorkspace o-- CampaignSessionJournalEntry
+CampaignSessionJournalEntry --> CampaignSessionRecord : belongs to
+CampaignSessionJournalEntry --> CampaignRecord : campaign scope
 CampaignSessionRecord --> CampaignRecord : belongs to
 AdventureRecord --> CampaignRecord : owned by
 QuestRecord --> CampaignRecord : owned by
