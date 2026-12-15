@@ -208,7 +208,7 @@ public sealed record StoryPremise
     /// An in-memory workspace boundary that groups the build record and fictional story records.
     /// Persistence and presentation are host responsibilities; the two record families remain distinct.
     /// </summary>
-public sealed class StoryWorkspace
+public sealed partial class StoryWorkspace
 {
     private readonly List<TimelineDefinition> _timelines = [];
     private readonly List<TimelinePlanningPoint> _planningPoints = [];
