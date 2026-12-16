@@ -46,7 +46,7 @@ public sealed record ParticipantActionAdjudication
     public string ParticipantSummary { get; init; } = string.Empty;
     public bool ParticipantSummaryVisible { get; init; }
     public DateTimeOffset RecordedAtUtc { get; init; } = DateTimeOffset.UtcNow;
-    public List<CampaignAffectedRecordReference> AffectedRecords { get; init; } = [];
+    public IReadOnlyList<CampaignAffectedRecordReference> AffectedRecords { get; init; } = Array.Empty<CampaignAffectedRecordReference>();
     public Guid? CanonicalStoryEventId { get; init; }
     public Guid? SupersedesAdjudicationId { get; init; }
 }
@@ -134,7 +134,7 @@ public sealed partial class StoryWorkspace
         }
 
         ValidateAffectedRecords(item.CampaignId, item.AffectedRecords);
-        _participantActionAdjudications.Add(item with { AffectedRecords = item.AffectedRecords.ToList() });
+        _participantActionAdjudications.Add(item with { AffectedRecords = Array.AsReadOnly(item.AffectedRecords.ToArray()) });
     }
 
     public void AddGameMasterIntervention(GameMasterInterventionRecord item)
