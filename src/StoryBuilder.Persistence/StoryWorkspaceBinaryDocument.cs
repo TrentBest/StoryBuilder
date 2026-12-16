@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 10;
+    private const int FormatVersion = 11;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or FormatVersion))
+        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -155,6 +155,8 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.CompositionManifestProvenance, WriteCompositionManifestProvenance);
         BinaryCodec.WriteList(stream, workspace.OrganizationRelationships, WriteOrganizationRelationship);
         BinaryCodec.WriteList(stream, workspace.CampaignSessionJournal, WriteCampaignSessionJournalEntry);
+        BinaryCodec.WriteList(stream, workspace.ParticipantActionAdjudications, WriteParticipantActionAdjudication);
+        BinaryCodec.WriteList(stream, workspace.GameMasterInterventions, WriteGameMasterIntervention);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -201,6 +203,12 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var campaignSessionJournal = formatVersion >= 10
             ? BinaryCodec.ReadList(stream, ReadCampaignSessionJournalEntry)
             : [];
+        var participantActionAdjudications = formatVersion >= 11
+            ? BinaryCodec.ReadList(stream, ReadParticipantActionAdjudication)
+            : [];
+        var gameMasterInterventions = formatVersion >= 11
+            ? BinaryCodec.ReadList(stream, ReadGameMasterIntervention)
+            : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -232,6 +240,8 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in questObjectives) workspace.AddQuestObjective(item);
         foreach (var item in campaignSessions) workspace.AddCampaignSession(item);
         foreach (var item in campaignSessionJournal) workspace.AppendCampaignSessionJournalEntry(item);
+        foreach (var item in participantActionAdjudications) workspace.AddParticipantActionAdjudication(item);
+        foreach (var item in gameMasterInterventions) workspace.AddGameMasterIntervention(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
@@ -1457,5 +1467,80 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         Narrative = BinaryCodec.ReadRequiredString(stream, nameof(CampaignSessionJournalEntry.Narrative)),
         RecordedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
     };
+
+    private static void WriteAffectedRecordReference(IBinaryStream stream, CampaignAffectedRecordReference item)
+    {
+        BinaryCodec.WriteEnum(stream, item.Kind);
+        BinaryCodec.WriteGuid(stream, item.RecordId);
+    }
+
+    private static CampaignAffectedRecordReference ReadAffectedRecordReference(IBinaryStream stream) => new()
+    {
+        Kind = BinaryCodec.ReadEnum<CampaignAffectedRecordKind>(stream),
+        RecordId = BinaryCodec.ReadGuid(stream)
+    };
+
+    private static void WriteParticipantActionAdjudication(IBinaryStream stream, ParticipantActionAdjudication item)
+    {
+        BinaryCodec.WriteGuid(stream, item.Id);
+        BinaryCodec.WriteGuid(stream, item.CampaignId);
+        BinaryCodec.WriteGuid(stream, item.ParticipantActionId);
+        BinaryCodec.WriteNullableGuid(stream, item.CampaignSessionId);
+        BinaryCodec.WriteEnum(stream, item.Decision);
+        BinaryCodec.WriteString(stream, item.GameMaster);
+        BinaryCodec.WriteString(stream, item.Rationale);
+        BinaryCodec.WriteString(stream, item.ParticipantSummary);
+        BinaryCodec.WriteBoolean(stream, item.ParticipantSummaryVisible);
+        BinaryCodec.WriteDateTimeOffset(stream, item.RecordedAtUtc);
+        BinaryCodec.WriteList(stream, item.AffectedRecords, WriteAffectedRecordReference);
+        BinaryCodec.WriteNullableGuid(stream, item.CanonicalStoryEventId);
+        BinaryCodec.WriteNullableGuid(stream, item.SupersedesAdjudicationId);
+    }
+
+    private static ParticipantActionAdjudication ReadParticipantActionAdjudication(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        CampaignId = BinaryCodec.ReadGuid(stream),
+        ParticipantActionId = BinaryCodec.ReadGuid(stream),
+        CampaignSessionId = BinaryCodec.ReadNullableGuid(stream),
+        Decision = BinaryCodec.ReadEnum<ParticipantActionDecisionKind>(stream),
+        GameMaster = BinaryCodec.ReadRequiredString(stream, nameof(ParticipantActionAdjudication.GameMaster)),
+        Rationale = BinaryCodec.ReadRequiredString(stream, nameof(ParticipantActionAdjudication.Rationale)),
+        ParticipantSummary = BinaryCodec.ReadString(stream) ?? string.Empty,
+        ParticipantSummaryVisible = BinaryCodec.ReadBoolean(stream),
+        RecordedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+        AffectedRecords = BinaryCodec.ReadList(stream, ReadAffectedRecordReference),
+        CanonicalStoryEventId = BinaryCodec.ReadNullableGuid(stream),
+        SupersedesAdjudicationId = BinaryCodec.ReadNullableGuid(stream)
+    };
+
+    private static void WriteGameMasterIntervention(IBinaryStream stream, GameMasterInterventionRecord item)
+    {
+        BinaryCodec.WriteGuid(stream, item.Id);
+        BinaryCodec.WriteGuid(stream, item.CampaignId);
+        BinaryCodec.WriteNullableGuid(stream, item.CampaignSessionId);
+        BinaryCodec.WriteEnum(stream, item.Kind);
+        BinaryCodec.WriteString(stream, item.GameMaster);
+        BinaryCodec.WriteString(stream, item.PrivateRationale);
+        BinaryCodec.WriteString(stream, item.ParticipantSummary);
+        BinaryCodec.WriteBoolean(stream, item.ParticipantSummaryVisible);
+        BinaryCodec.WriteDateTimeOffset(stream, item.RecordedAtUtc);
+        BinaryCodec.WriteList(stream, item.AffectedRecords, WriteAffectedRecordReference);
+    }
+
+    private static GameMasterInterventionRecord ReadGameMasterIntervention(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        CampaignId = BinaryCodec.ReadGuid(stream),
+        CampaignSessionId = BinaryCodec.ReadNullableGuid(stream),
+        Kind = BinaryCodec.ReadEnum<GameMasterInterventionKind>(stream),
+        GameMaster = BinaryCodec.ReadRequiredString(stream, nameof(GameMasterInterventionRecord.GameMaster)),
+        PrivateRationale = BinaryCodec.ReadRequiredString(stream, nameof(GameMasterInterventionRecord.PrivateRationale)),
+        ParticipantSummary = BinaryCodec.ReadString(stream) ?? string.Empty,
+        ParticipantSummaryVisible = BinaryCodec.ReadBoolean(stream),
+        RecordedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+        AffectedRecords = BinaryCodec.ReadList(stream, ReadAffectedRecordReference)
+    };
+
 
 }
