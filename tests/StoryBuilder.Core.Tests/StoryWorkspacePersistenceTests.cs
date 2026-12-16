@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatTenRoundTripsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatElevenRetainsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(10, payload[4]);
+        Assert.Equal(11, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -759,11 +759,18 @@ public sealed class StoryWorkspacePersistenceTests
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionTenPayload = output.ToArray();
-        Assert.Equal(10, versionTenPayload[4]);
+        var versionElevenPayload = output.ToArray();
+        Assert.Equal(11, versionElevenPayload[4]);
+
+        // Format 11 appends adjudication and intervention collection counts before the
+        // unchanged synonym list. Remove those two counts to reconstruct format 10.
+        var versionTenPayload = versionElevenPayload[..(versionElevenPayload.Length - 2 * sizeof(int))]
+            .Concat(versionElevenPayload[^sizeof(int)..]).ToArray();
+        versionTenPayload[4] = 10;
 
         // Format 10 adds the append-only campaign journal count after the format-9 payload.
-        // Remove that trailing field to construct an authentic format-9 compatibility fixture.
+        // Remove the final synonym count so the format-10 journal count is read as the
+        // empty synonym collection by the format-9 reader.
         var versionNinePayload = versionTenPayload[..^sizeof(int)];
         versionNinePayload[4] = 9;
 
