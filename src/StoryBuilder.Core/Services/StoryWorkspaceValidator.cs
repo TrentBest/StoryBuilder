@@ -94,6 +94,8 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.QuestObjectives, item => item.Id, nameof(QuestObjectiveRecord));
         DuplicateIds(workspace.CampaignSessions, item => item.Id, nameof(CampaignSessionRecord));
         DuplicateIds(workspace.CampaignSessionJournal, item => item.Id, nameof(CampaignSessionJournalEntry));
+        DuplicateIds(workspace.ParticipantActionAdjudications, item => item.Id, nameof(ParticipantActionAdjudication));
+        DuplicateIds(workspace.GameMasterInterventions, item => item.Id, nameof(GameMasterInterventionRecord));
         DuplicateIds(workspace.HistoricalClaims, item => item.Id, nameof(HistoricalClaim));
         DuplicateIds(workspace.ObserverKnowledge, item => item.Id, nameof(ObserverKnowledgeRecord));
         DuplicateIds(workspace.ParticipantActions, item => item.Id, nameof(ParticipantAction));
@@ -154,6 +156,8 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.QuestObjectives.Select(item => (item.Id, nameof(QuestObjectiveRecord))));
         typedIds.AddRange(workspace.CampaignSessions.Select(item => (item.Id, nameof(CampaignSessionRecord))));
         typedIds.AddRange(workspace.CampaignSessionJournal.Select(item => (item.Id, nameof(CampaignSessionJournalEntry))));
+        typedIds.AddRange(workspace.ParticipantActionAdjudications.Select(item => (item.Id, nameof(ParticipantActionAdjudication))));
+        typedIds.AddRange(workspace.GameMasterInterventions.Select(item => (item.Id, nameof(GameMasterInterventionRecord))));
         typedIds.AddRange(workspace.Premises.Select(item => (item.Id, nameof(StoryPremise))));
         typedIds.AddRange(workspace.HistoricalClaims.Select(item => (item.Id, nameof(HistoricalClaim))));
         typedIds.AddRange(workspace.ObserverKnowledge.Select(item => (item.Id, nameof(ObserverKnowledgeRecord))));
@@ -170,6 +174,95 @@ public static class StoryWorkspaceValidator
             issues.Add(new WorkspaceIntegrityIssue("Workspace", collision.Key, "cross-type duplicate identity",
                 collision.Key, $"Workspace ID '{collision.Key}' is reused across record types: {types}."));
         }
+
+
+        var adjudicationsById = workspace.ParticipantActionAdjudications.ToDictionary(item => item.Id);
+        var supersededIds = workspace.ParticipantActionAdjudications
+            .Where(item => item.SupersedesAdjudicationId is not null)
+            .Select(item => item.SupersedesAdjudicationId!.Value).ToHashSet();
+        foreach (var adjudication in workspace.ParticipantActionAdjudications)
+        {
+            Missing(nameof(ParticipantActionAdjudication), adjudication.Id, "campaign", adjudication.CampaignId, campaigns);
+            Missing(nameof(ParticipantActionAdjudication), adjudication.Id, "participant action", adjudication.ParticipantActionId, participantActions);
+            if (!Enum.IsDefined(adjudication.Decision) || string.IsNullOrWhiteSpace(adjudication.GameMaster) ||
+                string.IsNullOrWhiteSpace(adjudication.Rationale) || adjudication.RecordedAtUtc == default ||
+                adjudication.RecordedAtUtc.Offset != TimeSpan.Zero)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "decision metadata",
+                    adjudication.Id, "An adjudication requires a defined decision, GM attribution, rationale, and UTC timestamp."));
+            if (adjudication.CampaignSessionId is Guid sessionId)
+                Missing(nameof(ParticipantActionAdjudication), adjudication.Id, "campaign session", sessionId, campaignSessions);
+            if (adjudication.Decision == ParticipantActionDecisionKind.AcceptedIntoCanon)
+            {
+                if (adjudication.CanonicalStoryEventId is not Guid canonicalEventId)
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "canonical event",
+                        adjudication.Id, "An accepted adjudication must link a canonical StoryEvent."));
+                else
+                {
+                    Missing(nameof(ParticipantActionAdjudication), adjudication.Id, "canonical event", canonicalEventId, events);
+                    if (!workspace.Campaigns.Any(item => item.Id == adjudication.CampaignId && item.EventIds.Contains(canonicalEventId)))
+                        issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "campaign event ownership",
+                            canonicalEventId, "The accepted StoryEvent must be included in the adjudication's campaign event set."));
+                }
+            }
+            else if (adjudication.CanonicalStoryEventId is not null)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "unexpected canonical event",
+                    adjudication.CanonicalStoryEventId.Value, "Only an accepted adjudication may link a canonical StoryEvent."));
+
+            if (adjudication.SupersedesAdjudicationId is Guid priorId)
+            {
+                if (!adjudicationsById.TryGetValue(priorId, out var prior))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "superseded adjudication",
+                        priorId, "The superseded adjudication does not exist."));
+                else if (prior.CampaignId != adjudication.CampaignId || prior.ParticipantActionId != adjudication.ParticipantActionId)
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "supersession ownership",
+                        priorId, "A decision may only supersede an adjudication for the same action and campaign."));
+            }
+
+            foreach (var reference in adjudication.AffectedRecords)
+                if (!CampaignAffectedRecordExists(workspace, adjudication.CampaignId, reference))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "affected record",
+                        reference.RecordId, "An affected-record reference is missing or outside the owning campaign."));
+        }
+
+        foreach (var group in workspace.ParticipantActionAdjudications.GroupBy(item => item.ParticipantActionId))
+        {
+            var currentCount = group.Count(item => !supersededIds.Contains(item.Id));
+            if (currentCount > 1)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), group.Key, "multiple current decisions",
+                    group.Key, "A participant action has more than one unsuperseded adjudication."));
+        }
+
+        foreach (var intervention in workspace.GameMasterInterventions)
+        {
+            Missing(nameof(GameMasterInterventionRecord), intervention.Id, "campaign", intervention.CampaignId, campaigns);
+            if (intervention.CampaignSessionId is Guid sessionId)
+                Missing(nameof(GameMasterInterventionRecord), intervention.Id, "campaign session", sessionId, campaignSessions);
+            if (!Enum.IsDefined(intervention.Kind) || string.IsNullOrWhiteSpace(intervention.GameMaster) ||
+                string.IsNullOrWhiteSpace(intervention.PrivateRationale) || intervention.RecordedAtUtc == default ||
+                intervention.RecordedAtUtc.Offset != TimeSpan.Zero)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "intervention metadata",
+                    intervention.Id, "A GM intervention requires a defined kind, attribution, private rationale, and UTC timestamp."));
+            foreach (var reference in intervention.AffectedRecords)
+                if (!CampaignAffectedRecordExists(workspace, intervention.CampaignId, reference))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "affected record",
+                        reference.RecordId, "An affected-record reference is missing or outside the owning campaign."));
+        }
+
+        static bool CampaignAffectedRecordExists(StoryWorkspace source, Guid campaignId, CampaignAffectedRecordReference reference) =>
+            reference.Kind switch
+            {
+                CampaignAffectedRecordKind.Campaign => source.Campaigns.Any(item => item.Id == campaignId && item.Id == reference.RecordId),
+                CampaignAffectedRecordKind.CampaignSession => source.CampaignSessions.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
+                CampaignAffectedRecordKind.ParticipantAction => source.ParticipantActions.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
+                CampaignAffectedRecordKind.StoryEvent => source.Events.Any(item => item.Id == reference.RecordId) &&
+                    source.Campaigns.Any(item => item.Id == campaignId && item.EventIds.Contains(reference.RecordId)),
+                CampaignAffectedRecordKind.Character => source.Characters.Any(item => item.Id == reference.RecordId),
+                CampaignAffectedRecordKind.Scene => source.Scenes.Any(item => item.Id == reference.RecordId),
+                CampaignAffectedRecordKind.Adventure => source.Adventures.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
+                CampaignAffectedRecordKind.Quest => source.Quests.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
+                CampaignAffectedRecordKind.QuestObjective => source.QuestObjectives.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
+                _ => false
+            };
 
         foreach (var timeline in workspace.Timelines)
             if (timeline.ParentTimelineId is Guid parentId)
