@@ -188,6 +188,118 @@ public sealed class HostWorkspaceBrowserTests
         }
     }
 
+    [Fact]
+    public async Task CampaignJournalAdjudicationAndInterventionSurviveBrowserReloadAndHostRestart()
+    {
+        var repositoryRoot = FindRepositoryRoot();
+        var appDll = Path.Combine(repositoryRoot, "samples", "StoryBuilder.WebDemo", "bin", "Release", "net10.0", "StoryBuilder.WebDemo.dll");
+        Assert.True(File.Exists(appDll), $"WebDemo build output was not found: {appDll}");
+
+        var workspacePath = Path.Combine(Path.GetTempPath(), $"storybuilder-campaign-browser-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(workspacePath);
+        var address = $"http://127.0.0.1:{GetFreePort()}";
+        Process? host = null;
+
+        try
+        {
+            using var playwright = await Playwright.CreateAsync();
+            await using var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
+            var page = await browser.NewPageAsync();
+            page.SetDefaultTimeout(10_000);
+
+            host = StartHost(appDll, repositoryRoot, workspacePath, address);
+            await NavigateWhenReadyAsync(page, $"{address}/campaigns");
+
+            await page.GetByLabel("Campaign name").FillAsync("The North Gate");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Create campaign" }).ClickAsync();
+
+            await page.GetByLabel("What did the participant choose?").FillAsync("Mara questions the keeper.");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Record participant choice" }).ClickAsync();
+
+            await page.GetByLabel("Session title").FillAsync("The first watch");
+            await page.GetByRole(AriaRole.Button, new() { Name = "Schedule session for selected campaign" }).ClickAsync();
+            await page.GetByRole(AriaRole.Button, new() { Name = "Mark prepared" }).ClickAsync();
+            await page.GetByRole(AriaRole.Button, new() { Name = "Start session" }).ClickAsync();
+
+            const string journalText = "The keeper recognized the crest.";
+            await page.GetByLabel("Recorded by").FillAsync("Mara");
+            await page.GetByLabel("What happened?").FillAsync(journalText);
+            await page.GetByRole(AriaRole.Button, new() { Name = "Append journal entry" }).ClickAsync();
+
+            const string adjudicationRationale = "The question is deferred until the archive is examined.";
+            await page.GetByLabel("Decision").SelectOptionAsync("Deferred");
+            await page.GetByLabel("Private GM rationale").FillAsync(adjudicationRationale);
+            await page.GetByRole(AriaRole.Button, new() { Name = "Record GM decision" }).ClickAsync();
+
+            const string interventionRationale = "Pause play while the table checks in.";
+            await page.GetByLabel("Intervention kind").SelectOptionAsync("SafetyPause");
+            await page.GetByLabel("Private rationale").FillAsync(interventionRationale);
+            await page.GetByRole(AriaRole.Button, new() { Name = "Record GM intervention" }).ClickAsync();
+
+            await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText(adjudicationRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText(interventionRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await WaitForCampaignOperationsAsync(
+                workspacePath, "The North Gate", journalText, adjudicationRationale, interventionRationale);
+
+            var repository = new StoryBuilder.Persistence.LocalStoryWorkspaceRepository(workspacePath);
+            var saved = await repository.LoadAuthoringAsync(1);
+            var savedWorkspace = saved!.Session.Workspace;
+            Assert.Equal(CampaignSessionStatus.InProgress, Assert.Single(savedWorkspace.CampaignSessions).Status);
+            Assert.Equal(journalText, Assert.Single(savedWorkspace.CampaignSessionJournal).Narrative);
+            Assert.Equal(ParticipantActionDecisionKind.Deferred,
+                Assert.Single(savedWorkspace.ParticipantActionAdjudications).Decision);
+            Assert.Equal(interventionRationale,
+                Assert.Single(savedWorkspace.GameMasterInterventions).PrivateRationale);
+
+            await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
+            await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText(adjudicationRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText(interventionRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+
+            StopHost(host);
+            host = StartHost(appDll, repositoryRoot, workspacePath, address);
+            await NavigateWhenReadyAsync(page, $"{address}/campaigns");
+            await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText(adjudicationRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText(interventionRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+        }
+        finally
+        {
+            if (host is not null)
+                StopHost(host);
+            try { Directory.Delete(workspacePath, recursive: true); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+    }
+
+    private static async Task WaitForCampaignOperationsAsync(
+        string workspacePath,
+        string campaignName,
+        string journalText,
+        string adjudicationRationale,
+        string interventionRationale)
+    {
+        var repository = new StoryBuilder.Persistence.LocalStoryWorkspaceRepository(workspacePath);
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (DateTime.UtcNow < deadline)
+        {
+            var snapshot = await repository.LoadAuthoringAsync(1);
+            var workspace = snapshot?.Session?.Workspace;
+            if (workspace is not null &&
+                workspace.Campaigns.Any(item => item.Name == campaignName) &&
+                workspace.CampaignSessionJournal.Any(item => item.Narrative == journalText) &&
+                workspace.ParticipantActionAdjudications.Any(item => item.Rationale == adjudicationRationale) &&
+                workspace.GameMasterInterventions.Any(item => item.PrivateRationale == interventionRationale))
+                return;
+
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException("Campaign journal, adjudication, and intervention records were not persisted to the host workspace.");
+    }
+
     private static async Task ExpectWorkspaceContentAsync(IPage page, string title, string manuscriptId, string section, string body)
     {
         await page.GetByRole(AriaRole.Heading, new() { Name = title }).WaitForAsync();
