@@ -24,6 +24,10 @@ This is a consumer of CiAi's existing reusable artifact deployer. It is not evid
 
 Repository-specific opening cinematics and FPS/RPG interaction conventions are coordinated through the [Repository Cinematic and Navigation Contract](REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md). This static Pages artifact is not itself proof of a live 3D runtime, pathfinding, pointer capture, CreatorNetwork media playback, or Visualize/Renderer integration. Any such capability must be demonstrated and verified by its owning implementation.
 
+## Campaign decision exhibit
+
+The Archive's Campaign Room chapter includes **The GM's Docket**, a small interactive teaching instrument for the proposal → adjudication → canonical-event distinction. It demonstrates deferred, returned-for-revision, rejected, and accepted-into-canon outcomes, and lets the visitor inspect the explicit participant-summary visibility boundary. It is intentionally static explanatory content: it is not connected to a persisted workspace, does not create a StoryEvent, and does not evaluate SURPS rules. The source-backed implementation lives in the Core workspace/session APIs and the local WebDemo Campaign Room. See the [adjudication contract](CAMPAIGN_ADJUDICATION_AND_GM_INTERVENTION_CONTRACT.md) and [Campaign Room source companion](../samples/StoryBuilder.WebDemo/Components/Pages/Campaigns.razor.md).
+
 ## Evidence semantics
 
 The generated `build.json` identifies the exact source commit and Actions run that assembled the Pages artifact. It proves the provenance of this static site build. It does not prove:
