@@ -232,6 +232,8 @@ public static class StoryWorkspaceValidator
                     group.Key, "A participant action has more than one unsuperseded adjudication."));
         }
 
+        var interventionsById = workspace.GameMasterInterventions.GroupBy(item => item.Id)
+            .ToDictionary(group => group.Key, group => group.First());
         foreach (var intervention in workspace.GameMasterInterventions)
         {
             Missing(nameof(GameMasterInterventionRecord), intervention.Id, "campaign", intervention.CampaignId, campaigns);
@@ -246,7 +248,33 @@ public static class StoryWorkspaceValidator
                 if (!CampaignAffectedRecordExists(workspace, intervention.CampaignId, reference))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "affected record",
                         reference.RecordId, "An affected-record reference is missing or outside the owning campaign."));
+            foreach (var eventId in intervention.ResultingCanonicalEventIds)
+            {
+                Missing(nameof(GameMasterInterventionRecord), intervention.Id, "resulting canonical event", eventId, events);
+                if (!workspace.Campaigns.Any(item => item.Id == intervention.CampaignId && item.EventIds.Contains(eventId)))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "campaign event ownership",
+                        eventId, "A resulting canonical event must belong to the intervention's campaign."));
+            }
+            if (intervention.ResultingCanonicalEventIds.Distinct().Count() != intervention.ResultingCanonicalEventIds.Count)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "duplicate resulting event",
+                    intervention.Id, "An intervention contains duplicate resulting canonical event IDs."));
+            if (intervention.SupersedesInterventionId is Guid priorId)
+            {
+                if (!interventionsById.TryGetValue(priorId, out var prior))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "superseded intervention",
+                        priorId, "The superseded intervention does not exist."));
+                else if (prior.CampaignId != intervention.CampaignId)
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "supersession ownership",
+                        priorId, "An intervention may only supersede a record in the same campaign."));
+            }
         }
+        foreach (var duplicateSuccessor in workspace.GameMasterInterventions
+            .Where(item => item.SupersedesInterventionId is not null)
+            .GroupBy(item => item.SupersedesInterventionId))
+            if (duplicateSuccessor.Count() > 1)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), duplicateSuccessor.Key!.Value,
+                    "multiple superseding interventions", duplicateSuccessor.Key.Value,
+                    "An intervention cannot be superseded by more than one later intervention."));
 
         static bool CampaignAffectedRecordExists(StoryWorkspace source, Guid campaignId, CampaignAffectedRecordReference reference) =>
             reference.Kind switch
