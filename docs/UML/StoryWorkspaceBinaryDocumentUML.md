@@ -119,7 +119,8 @@ Version gates are cumulative:
 - **Format 6:** publication-approval attestations.
 - **Format 7:** composition-manifest provenance.
 - **Format 8:** organization founding/active-period descriptions, direct source references, and attributed organization relationships.
-- **Format 9:** scene revision identity/lineage; beat intent and optional duration; caption, transcript, and accessibility-description alternatives with source IDs; exact visual-asset revision references; and rights metadata on each immutable visual-asset revision.\n- **Format 10:** append-only attributed campaign-session journal entries, including stable identity, campaign/session ownership, per-session sequence, category, actor, narrative, and UTC timestamp. Older formats restore an empty journal.
+- **Format 9:** scene revision identity/lineage; beat intent and optional duration; caption, transcript, and accessibility-description alternatives with source IDs; exact visual-asset revision references; and rights metadata on each immutable visual-asset revision.
+- **Format 10:** append-only attributed campaign-session journal entries, including stable identity, campaign/session ownership, per-session sequence, category, actor, narrative, and UTC timestamp. Older formats restore an empty journal.
 - **Format 11:** append-only participant-action adjudications and independent GM interventions, including typed affected-record references, private rationale, explicit participant-summary visibility, canonical event links, and supersession lineage. Formats 4–10 restore empty adjudication/intervention collections.
 
 Format-4-through-8 payload layouts remain unchanged. Legacy scene records receive `RevisionId = SceneRecord.Id`, `RevisionNumber = 1`, and no superseded revision. Legacy beats receive empty intent/text/media fields, and legacy media revisions restore with rights status `Unspecified`.
