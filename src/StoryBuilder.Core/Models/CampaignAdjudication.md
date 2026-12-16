@@ -17,7 +17,7 @@ Defines auditable, append-only GM decisions for participant proposals and indepe
 - Acceptance into canon requires an existing `StoryEvent` with `CanonStatus.Accepted` already included in the owning campaign's event set. Non-accepting decisions cannot carry a canonical event link.
 - A later adjudication explicitly supersedes the one current decision for that action. The proposal and prior decisions remain unchanged.
 - Intervention event links must resolve to existing events already included in the same campaign. Supersession must point to an existing intervention in the same campaign.
-- Private rationale and participant-facing summary are separate fields; summary visibility is explicit.
+- Private rationale and participant-facing summary are separate fields; summary visibility is explicit. The visibility flag is projection metadata, not access control; the local WebDemo does not enforce multi-user GM/participant permissions.
 - All decision timestamps are non-default UTC values.
 - Rules evaluation remains with SURPS and the appropriate execution systems; StoryBuilder records provenance and decisions.
 
