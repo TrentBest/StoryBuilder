@@ -15,7 +15,7 @@ The first vertical slice is now present on `development`:
 - Campaign Room exposes status-only proposal lifecycle controls separately from auditable GM adjudication and independent GM intervention forms.
 - Focused Core tests cover append-only supersession, canonical event ownership, atomic rejection, intervention session ownership, and format-11 round-trip.
 
-The current workflow run is still in progress. Legacy-format fixtures (4–10), browser-level interaction coverage, and a final review of all validation paths remain required before this slice can be called complete. This status is intentionally evidence-bounded; it does not claim the Pages deployment is published.
+A focused Playwright scenario now drives the Campaign Room through campaign/session creation, an appended journal entry, a participant-action adjudication, and an independent GM intervention, then checks host persistence across browser reload and process restart. The existing persistence suite also reconstructs legacy formats 4–9 and verifies format 10 compatibility. The current-head .NET, Pages, and Sith workflows remain pending; browser execution and final validation-path review are not yet verified. This status is intentionally evidence-bounded; it does not claim the Pages deployment is published.
 
 ## Purpose
 
