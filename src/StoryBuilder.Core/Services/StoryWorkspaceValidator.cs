@@ -176,7 +176,7 @@ public static class StoryWorkspaceValidator
         }
 
 
-        var adjudicationsById = workspace.ParticipantActionAdjudications.ToDictionary(item => item.Id);
+        var adjudicationsById = workspace.ParticipantActionAdjudications.GroupBy(item => item.Id).ToDictionary(group => group.Key, group => group.First());
         var supersededIds = workspace.ParticipantActionAdjudications
             .Where(item => item.SupersedesAdjudicationId is not null)
             .Select(item => item.SupersedesAdjudicationId!.Value).ToHashSet();
