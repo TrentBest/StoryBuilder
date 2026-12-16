@@ -435,7 +435,7 @@
                                     </div>
                                     <label><input type="checkbox" @bind="adjudicationSummaryVisible" /> Show summary to participants</label>
                                     <button @onclick="() => RecordAdjudication(action, campaign)"
-                                            disabled="@string.IsNullOrWhiteSpace(adjudicationRationale) || (adjudicationDecision == nameof(ParticipantActionDecisionKind.AcceptedIntoCanon) && !Guid.TryParse(canonicalEventId, out _))">
+                                            disabled="@string.IsNullOrWhiteSpace(adjudicationRationale) || (adjudicationSummaryVisible && string.IsNullOrWhiteSpace(adjudicationParticipantSummary)) || (adjudicationDecision == nameof(ParticipantActionDecisionKind.AcceptedIntoCanon) && !campaign.EventIds.Any(eventId => eventId.ToString() == canonicalEventId))">
                                         Record GM decision
                                     </button>
                                     @foreach (var decision in Session.Workspace.ParticipantActionAdjudications.Where(item => item.ParticipantActionId == action.Id).OrderBy(item => item.RecordedAtUtc))
@@ -483,7 +483,7 @@
                             <textarea @bind="interventionParticipantSummary" placeholder="What should participants see?"></textarea>
                         </div>
                         <label><input type="checkbox" @bind="interventionSummaryVisible" /> Show summary to participants</label>
-                        <button @onclick="() => RecordIntervention(campaign)" disabled="@string.IsNullOrWhiteSpace(interventionRationale)">Record GM intervention</button>
+                        <button @onclick="() => RecordIntervention(campaign)" disabled="@string.IsNullOrWhiteSpace(interventionRationale) || (interventionSummaryVisible && string.IsNullOrWhiteSpace(interventionParticipantSummary))">Record GM intervention</button>
                         @if (!string.IsNullOrWhiteSpace(interventionMessage))
                         {
                             <p class="muted">@interventionMessage</p>
@@ -518,12 +518,12 @@
     private string adjudicationGameMaster = "Game Master";
     private string adjudicationRationale = string.Empty;
     private string adjudicationParticipantSummary = string.Empty;
-    private bool adjudicationSummaryVisible = true;
+    private bool adjudicationSummaryVisible;
     private string interventionKind = nameof(GameMasterInterventionKind.Other);
     private string interventionGameMaster = "Game Master";
     private string interventionRationale = string.Empty;
     private string interventionParticipantSummary = string.Empty;
-    private bool interventionSummaryVisible = true;
+    private bool interventionSummaryVisible;
     private string interventionMessage = string.Empty;
     private string adventureTitle = string.Empty;
     private string adventureSummary = string.Empty;
@@ -678,7 +678,7 @@
             .OrderByDescending(item => item.RecordedAtUtc)
             .FirstOrDefault();
 
-        var adjudication = Session.AddParticipantActionAdjudication(new ParticipantActionAdjudication
+        Session.AddParticipantActionAdjudication(new ParticipantActionAdjudication
         {
             CampaignId = campaign.Id,
             ParticipantActionId = action.Id,
@@ -697,7 +697,7 @@
         });
         adjudicationRationale = string.Empty;
         adjudicationParticipantSummary = string.Empty;
-        planningMessage = $"GM decision {adjudication.Id} appended. The participant proposal itself remains unchanged.";
+        message = "GM decision appended. The participant proposal itself remains unchanged.";
     }
 
     private void RecordIntervention(CampaignRecord campaign)
