@@ -1526,6 +1526,8 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteBoolean(stream, item.ParticipantSummaryVisible);
         BinaryCodec.WriteDateTimeOffset(stream, item.RecordedAtUtc);
         BinaryCodec.WriteList(stream, item.AffectedRecords, WriteAffectedRecordReference);
+        BinaryCodec.WriteGuidList(stream, item.ResultingCanonicalEventIds);
+        BinaryCodec.WriteNullableGuid(stream, item.SupersedesInterventionId);
     }
 
     private static GameMasterInterventionRecord ReadGameMasterIntervention(IBinaryStream stream) => new()
@@ -1539,7 +1541,9 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         ParticipantSummary = BinaryCodec.ReadString(stream) ?? string.Empty,
         ParticipantSummaryVisible = BinaryCodec.ReadBoolean(stream),
         RecordedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
-        AffectedRecords = BinaryCodec.ReadList(stream, ReadAffectedRecordReference)
+        AffectedRecords = BinaryCodec.ReadList(stream, ReadAffectedRecordReference),
+        ResultingCanonicalEventIds = BinaryCodec.ReadGuidList(stream),
+        SupersedesInterventionId = BinaryCodec.ReadNullableGuid(stream)
     };
 
 
