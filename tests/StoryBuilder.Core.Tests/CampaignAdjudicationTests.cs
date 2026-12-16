@@ -1,3 +1,4 @@
+using System.Buffers.Binary;
 using StoryBuilder.Core.Models;
 using StoryBuilder.Core.Services;
 using StoryBuilder.Persistence;
@@ -141,6 +142,97 @@ public sealed class CampaignAdjudicationTests
         Assert.Equal(intervention.Id, restoredIntervention.Id);
         Assert.Equal("Pause to check in with the table.", restoredIntervention.PrivateRationale);
         Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
+    }
+
+    [Fact]
+    public void FormatTenPayloadRestoresEmptyDecisionCollections()
+    {
+        var session = new StoryBuilderSession("Format ten compatibility");
+        session.AddCampaign(new CampaignRecord { Name = "Legacy campaign" });
+        using var currentOutput = new MemoryBinaryStream();
+        StoryWorkspaceBinaryDocument.FromSession(session).Pack(currentOutput);
+        var currentBytes = currentOutput.ToArray();
+
+        // Format 11 appends two empty collection counts immediately before the synonyms list.
+        var formatTenBytes = new byte[currentBytes.Length - sizeof(int) * 2];
+        Array.Copy(currentBytes, 0, formatTenBytes, 0, currentBytes.Length - sizeof(int) * 2);
+        Array.Copy(currentBytes, currentBytes.Length - sizeof(int), formatTenBytes,
+            formatTenBytes.Length - sizeof(int), sizeof(int));
+        BinaryPrimitives.WriteInt32LittleEndian(formatTenBytes.AsSpan(4, sizeof(int)), 10);
+
+        using var legacyInput = new MemoryBinaryStream(formatTenBytes);
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(legacyInput);
+
+        Assert.Empty(restored.Workspace.ParticipantActionAdjudications);
+        Assert.Empty(restored.Workspace.GameMasterInterventions);
+        Assert.Single(restored.Workspace.Campaigns);
+    }
+
+    [Fact]
+    public void IndependentInterventionCanLinkCampaignEventAndBeSuperseded()
+    {
+        var session = new StoryBuilderSession("Intervention lineage");
+        var storyEvent = new StoryEvent { Title = "The evacuation begins" };
+        session.Workspace.AddEvent(storyEvent);
+        var campaign = session.AddCampaign(new CampaignRecord
+        {
+            Name = "Station emergency",
+            EventIds = [storyEvent.Id]
+        });
+
+        var first = session.AddGameMasterIntervention(new GameMasterInterventionRecord
+        {
+            CampaignId = campaign.Id,
+            Kind = GameMasterInterventionKind.Retcon,
+            GameMaster = "GM",
+            PrivateRationale = "Correct the recorded evacuation trigger.",
+            ResultingCanonicalEventIds = [storyEvent.Id]
+        });
+        var second = session.AddGameMasterIntervention(new GameMasterInterventionRecord
+        {
+            CampaignId = campaign.Id,
+            Kind = GameMasterInterventionKind.ContinuityCorrection,
+            GameMaster = "GM",
+            PrivateRationale = "Clarify the correction without erasing its history.",
+            SupersedesInterventionId = first.Id
+        });
+
+        Assert.Equal(first.Id, second.SupersedesInterventionId);
+        Assert.Equal(storyEvent.Id, Assert.Single(first.ResultingCanonicalEventIds));
+        Assert.Equal(2, session.Workspace.GameMasterInterventions.Count);
+        Assert.Empty(StoryWorkspaceValidator.Validate(session.Workspace));
+    }
+
+    [Fact]
+    public void LaterAdjudicationMustExplicitlySupersedeCurrentDecision()
+    {
+        var session = new StoryBuilderSession("Explicit supersession");
+        var campaign = session.AddCampaign(new CampaignRecord { Name = "Campaign" });
+        var action = session.AddParticipantAction(new ParticipantAction
+        {
+            CampaignId = campaign.Id,
+            Description = "I signal the tower."
+        });
+        session.AddParticipantActionAdjudication(new ParticipantActionAdjudication
+        {
+            CampaignId = campaign.Id,
+            ParticipantActionId = action.Id,
+            Decision = ParticipantActionDecisionKind.Deferred,
+            GameMaster = "GM",
+            Rationale = "Awaiting more information."
+        });
+
+        Assert.Throws<InvalidOperationException>(() => session.AddParticipantActionAdjudication(
+            new ParticipantActionAdjudication
+            {
+                CampaignId = campaign.Id,
+                ParticipantActionId = action.Id,
+                Decision = ParticipantActionDecisionKind.Rejected,
+                GameMaster = "GM",
+                Rationale = "This must name the prior decision."
+            }));
+        Assert.Single(session.Workspace.ParticipantActionAdjudications);
     }
 
     [Fact]
