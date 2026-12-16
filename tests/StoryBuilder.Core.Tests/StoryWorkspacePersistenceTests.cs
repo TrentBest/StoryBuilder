@@ -773,11 +773,22 @@ public sealed class StoryWorkspacePersistenceTests
         // empty synonym collection by the format-9 reader.
         var versionNinePayload = versionTenPayload[..^sizeof(int)];
         versionNinePayload[4] = 9;
+        using var versionNineInput = new MemoryBinaryStream(versionNinePayload);
+        var versionNineRestored = new StoryWorkspaceBinaryDocument();
+        versionNineRestored.Unpack(versionNineInput);
+        Assert.Empty(versionNineRestored.Workspace.CampaignSessionJournal);
+        Assert.Empty(versionNineRestored.Workspace.ParticipantActionAdjudications);
+        Assert.Empty(versionNineRestored.Workspace.GameMasterInterventions);
 
         // An empty workspace contains no scene or media revision extension bytes, so format 8
         // retains the exact historical layout apart from the version marker.
         var versionEightPayload = versionNinePayload.ToArray();
         versionEightPayload[4] = 8;
+        using var versionEightInput = new MemoryBinaryStream(versionEightPayload);
+        var versionEightRestored = new StoryWorkspaceBinaryDocument();
+        versionEightRestored.Unpack(versionEightInput);
+        Assert.Empty(versionEightRestored.Workspace.OrganizationRelationships);
+        Assert.Empty(versionEightRestored.Workspace.CampaignSessionJournal);
 
         // Remove the format-8 organization relationship count before the unchanged synonym list.
         var versionSevenPayload = versionEightPayload[..(versionEightPayload.Length - 2 * sizeof(int))]
