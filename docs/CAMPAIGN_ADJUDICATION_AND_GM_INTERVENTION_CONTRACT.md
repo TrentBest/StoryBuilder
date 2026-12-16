@@ -1,8 +1,21 @@
 # Campaign Adjudication and GM Intervention Contract
 
-**Status:** Domain contract for the next Campaign Room vertical slice  
+**Status:** Implemented vertical slice in progress; repository verification pending  
 **Owner:** StoryBuilder  
 **Tracking:** [Issue #53 — auditable adjudication and GM intervention trail](https://github.com/TrentBest/StoryBuilder/issues/53)
+
+## Implementation status
+
+The first vertical slice is now present on `development`:
+
+- Core records: `ParticipantActionAdjudication`, `GameMasterInterventionRecord`, and typed `CampaignAffectedRecordReference`.
+- Workspace append APIs validate action/campaign/session ownership, campaign-owned canonical event links, affected-record scope, and explicit supersession before mutation. The original participant action remains unchanged.
+- Session APIs expose both append operations.
+- Binary format 11 appends both collections after the format-10 journal payload; older formats restore empty collections.
+- Campaign Room exposes status-only proposal lifecycle controls separately from auditable GM adjudication and independent GM intervention forms.
+- Focused Core tests cover append-only supersession, canonical event ownership, atomic rejection, intervention session ownership, and format-11 round-trip.
+
+The current workflow run is still in progress. Legacy-format fixtures (4–10), browser-level interaction coverage, and a final review of all validation paths remain required before this slice can be called complete. This status is intentionally evidence-bounded; it does not claim the Pages deployment is published.
 
 ## Purpose
 
@@ -51,9 +64,9 @@ An immutable decision concerning one participant action. The minimum persisted d
 
 A later decision may supersede an earlier decision, but the earlier record remains inspectable. At most one unsuperseded decision may be the current resolution of a given participant action. Re-adjudication must explicitly supersede the current decision.
 
-### GMInterventionRecord
+### GameMasterInterventionRecord
 
-An immutable record of a GM-initiated action that is not necessarily a response to a participant proposal. It carries a stable ID, campaign and optional session IDs, intervention kind, actor, rationale, UTC timestamp, typed affected-record references, and optional links to resulting canonical event IDs. It may explicitly supersede an earlier intervention when correcting the record.
+An immutable record of a GM-initiated action that is not necessarily a response to a participant proposal. The implementation carries a stable ID, campaign and optional session IDs, intervention kind, actor, private rationale, separately visible participant summary, UTC timestamp, typed affected-record references, optional links to existing campaign-owned canonical event IDs, and an optional superseded-intervention ID.
 
 An intervention is not automatically an adjudication. If it resolves a participant action, create the adjudication record as well and link the two records explicitly.
 
@@ -73,7 +86,7 @@ A reference consists of a supported record-kind discriminator and stable record 
 
 ## Persistence and compatibility
 
-The next binary schema revision must append the new collections after the existing format-10 payload. The writer advances to format 11; readers continue to accept formats 4–10 unchanged and restore empty adjudication/intervention collections for those older documents. Do not reinterpret or reorder existing fields.
+The writer now appends the adjudication and GM-intervention collections after the existing format-10 payload and writes format 11. Readers continue to accept formats 4–10 unchanged and restore empty adjudication/intervention collections for those older documents. Existing fields are not reordered or reinterpreted.
 
 Round-trip tests must cover format 11, and compatibility fixtures must prove that format-4-through-10 payloads still restore with empty new collections. Update the schema companion document, UML, domain/workbench documentation, documentation index, and Pages claims in the same change set.
 
