@@ -199,6 +199,9 @@ public static class StoryWorkspaceValidator
                 else
                 {
                     Missing(nameof(ParticipantActionAdjudication), adjudication.Id, "canonical event", canonicalEventId, events);
+                    if (!workspace.Events.Any(item => item.Id == canonicalEventId && item.Status == CanonStatus.Accepted))
+                        issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "canonical event status",
+                            canonicalEventId, "The accepted StoryEvent must itself have Accepted canon status."));
                     if (!workspace.Campaigns.Any(item => item.Id == adjudication.CampaignId && item.EventIds.Contains(canonicalEventId)))
                         issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "campaign event ownership",
                             canonicalEventId, "The accepted StoryEvent must be included in the adjudication's campaign event set."));
@@ -248,9 +251,15 @@ public static class StoryWorkspaceValidator
                 if (!CampaignAffectedRecordExists(workspace, intervention.CampaignId, reference))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "affected record",
                         reference.RecordId, "An affected-record reference is missing or outside the owning campaign."));
+            if (intervention.ParticipantSummaryVisible && string.IsNullOrWhiteSpace(intervention.ParticipantSummary))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "participant summary",
+                    intervention.Id, "A visible participant summary must contain text."));
             foreach (var eventId in intervention.ResultingCanonicalEventIds)
             {
                 Missing(nameof(GameMasterInterventionRecord), intervention.Id, "resulting canonical event", eventId, events);
+                if (!workspace.Events.Any(item => item.Id == eventId && item.Status == CanonStatus.Accepted))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "resulting event status",
+                        eventId, "A resulting canonical event must have Accepted canon status."));
                 if (!workspace.Campaigns.Any(item => item.Id == intervention.CampaignId && item.EventIds.Contains(eventId)))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "campaign event ownership",
                         eventId, "A resulting canonical event must belong to the intervention's campaign."));
@@ -284,8 +293,10 @@ public static class StoryWorkspaceValidator
                 CampaignAffectedRecordKind.ParticipantAction => source.ParticipantActions.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
                 CampaignAffectedRecordKind.StoryEvent => source.Events.Any(item => item.Id == reference.RecordId) &&
                     source.Campaigns.Any(item => item.Id == campaignId && item.EventIds.Contains(reference.RecordId)),
-                CampaignAffectedRecordKind.Character => source.Characters.Any(item => item.Id == reference.RecordId),
-                CampaignAffectedRecordKind.Scene => source.Scenes.Any(item => item.Id == reference.RecordId),
+                CampaignAffectedRecordKind.Character => source.Characters.Any(item => item.Id == reference.RecordId) &&
+                    source.Campaigns.Any(item => item.Id == campaignId && item.ParticipantCharacterIds.Contains(reference.RecordId)),
+                CampaignAffectedRecordKind.Scene => source.Scenes.Any(item => item.Id == reference.RecordId) &&
+                    source.Campaigns.Any(item => item.Id == campaignId && item.SceneIds.Contains(reference.RecordId)),
                 CampaignAffectedRecordKind.Adventure => source.Adventures.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
                 CampaignAffectedRecordKind.Quest => source.Quests.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
                 CampaignAffectedRecordKind.QuestObjective => source.QuestObjectives.Any(item => item.Id == reference.RecordId && item.CampaignId == campaignId),
