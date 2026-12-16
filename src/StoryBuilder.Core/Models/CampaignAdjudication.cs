@@ -98,6 +98,8 @@ public sealed partial class StoryWorkspace
             throw new ArgumentOutOfRangeException(nameof(item), item.Decision, "Adjudication decision must be defined.");
         if (string.IsNullOrWhiteSpace(item.GameMaster) || string.IsNullOrWhiteSpace(item.Rationale))
             throw new ArgumentException("An adjudication requires GM attribution and a private rationale.", nameof(item));
+        if (item.ParticipantSummaryVisible && string.IsNullOrWhiteSpace(item.ParticipantSummary))
+            throw new ArgumentException("A visible participant summary must contain text.", nameof(item));
         if (item.RecordedAtUtc == default || item.RecordedAtUtc.Offset != TimeSpan.Zero)
             throw new ArgumentException("An adjudication timestamp must be a non-default UTC timestamp.", nameof(item));
 
@@ -111,7 +113,7 @@ public sealed partial class StoryWorkspace
         if (item.Decision == ParticipantActionDecisionKind.AcceptedIntoCanon)
         {
             if (item.CanonicalStoryEventId is not Guid eventId ||
-                !_events.Any(x => x.Id == eventId) || !campaign.EventIds.Contains(eventId))
+                !_events.Any(x => x.Id == eventId && x.Status == CanonStatus.Accepted) || !campaign.EventIds.Contains(eventId))
                 throw new InvalidOperationException("An accepted adjudication must link an existing StoryEvent already included in the campaign's event set.");
         }
         else if (item.CanonicalStoryEventId is not null)
@@ -158,6 +160,8 @@ public sealed partial class StoryWorkspace
             throw new ArgumentOutOfRangeException(nameof(item), item.Kind, "Intervention kind must be defined.");
         if (string.IsNullOrWhiteSpace(item.GameMaster) || string.IsNullOrWhiteSpace(item.PrivateRationale))
             throw new ArgumentException("A GM intervention requires attribution and a private rationale.", nameof(item));
+        if (item.ParticipantSummaryVisible && string.IsNullOrWhiteSpace(item.ParticipantSummary))
+            throw new ArgumentException("A visible participant summary must contain text.", nameof(item));
         if (item.RecordedAtUtc == default || item.RecordedAtUtc.Offset != TimeSpan.Zero)
             throw new ArgumentException("An intervention timestamp must be a non-default UTC timestamp.", nameof(item));
         if (!_campaigns.Any(x => x.Id == item.CampaignId))
@@ -168,7 +172,7 @@ public sealed partial class StoryWorkspace
         ValidateAffectedRecords(item.CampaignId, item.AffectedRecords);
         var campaign = _campaigns.First(x => x.Id == item.CampaignId);
         if (item.ResultingCanonicalEventIds.Any(eventId =>
-            !_events.Any(storyEvent => storyEvent.Id == eventId) || !campaign.EventIds.Contains(eventId)))
+            !_events.Any(storyEvent => storyEvent.Id == eventId && storyEvent.Status == CanonStatus.Accepted) || !campaign.EventIds.Contains(eventId)))
             throw new InvalidOperationException("Every resulting canonical event must already exist and belong to the intervention campaign.");
         if (item.ResultingCanonicalEventIds.Distinct().Count() != item.ResultingCanonicalEventIds.Count)
             throw new ArgumentException("Resulting canonical event IDs must be unique.", nameof(item));
@@ -198,8 +202,10 @@ public sealed partial class StoryWorkspace
                 CampaignAffectedRecordKind.CampaignSession => _campaignSessions.Any(x => x.Id == reference.RecordId && x.CampaignId == campaignId),
                 CampaignAffectedRecordKind.ParticipantAction => _participantActions.Any(x => x.Id == reference.RecordId && x.CampaignId == campaignId),
                 CampaignAffectedRecordKind.StoryEvent => _events.Any(x => x.Id == reference.RecordId) && _campaigns.Any(x => x.Id == campaignId && x.EventIds.Contains(reference.RecordId)),
-                CampaignAffectedRecordKind.Character => _characters.Any(x => x.Id == reference.RecordId),
-                CampaignAffectedRecordKind.Scene => _scenes.Any(x => x.Id == reference.RecordId),
+                CampaignAffectedRecordKind.Character => _characters.Any(x => x.Id == reference.RecordId) &&
+                    _campaigns.Any(x => x.Id == campaignId && x.ParticipantCharacterIds.Contains(reference.RecordId)),
+                CampaignAffectedRecordKind.Scene => _scenes.Any(x => x.Id == reference.RecordId) &&
+                    _campaigns.Any(x => x.Id == campaignId && x.SceneIds.Contains(reference.RecordId)),
                 CampaignAffectedRecordKind.Adventure => _adventures.Any(x => x.Id == reference.RecordId && x.CampaignId == campaignId),
                 CampaignAffectedRecordKind.Quest => _quests.Any(x => x.Id == reference.RecordId && x.CampaignId == campaignId),
                 CampaignAffectedRecordKind.QuestObjective => _questObjectives.Any(x => x.Id == reference.RecordId && x.CampaignId == campaignId),
