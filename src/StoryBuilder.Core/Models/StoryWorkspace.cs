@@ -167,7 +167,7 @@ public sealed record QuestObjectiveRecord
     public Guid? TargetEventId { get; init; }
 }
 
-/// <summary>A participant-authored choice; it does not become canon until deliberately accepted.</summary>
+/// <summary>A participant-authored choice proposal. Status changes alone do not adjudicate it or create canonical world history.</summary>
 public sealed record ParticipantAction
 {
     public Guid Id { get; init; } = Guid.NewGuid();
