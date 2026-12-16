@@ -92,7 +92,7 @@ jobs:
           grep -F '#publication-lineage' _site/index.html
           grep -F 'The Archive' _site/index.html
           grep -F 'Every world begins with' _site/journey.html
-          grep -F 'Continuity decision lab' _site/index.html
+          grep -F "The GM's Docket" _site/index.html
           grep -F 'storybuilder.pages-build.v1' _site/build.json
           grep -F 'ciai.repository.v1' _site/repository.json
           grep -F 'ciai.progress.v1' _site/progress.json
