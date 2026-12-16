@@ -221,10 +221,16 @@ public static class StoryWorkspaceValidator
                         priorId, "A decision may only supersede an adjudication for the same action and campaign."));
             }
 
+            if (adjudication.ParticipantSummaryVisible && string.IsNullOrWhiteSpace(adjudication.ParticipantSummary))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "participant summary",
+                    adjudication.Id, "A visible participant summary must contain text."));
             foreach (var reference in adjudication.AffectedRecords)
                 if (!CampaignAffectedRecordExists(workspace, adjudication.CampaignId, reference))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "affected record",
                         reference.RecordId, "An affected-record reference is missing or outside the owning campaign."));
+            if (adjudication.AffectedRecords.Select(item => (item.Kind, item.RecordId)).Distinct().Count() != adjudication.AffectedRecords.Count)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), adjudication.Id, "duplicate affected record",
+                    adjudication.Id, "An adjudication contains duplicate typed affected-record references."));
         }
 
         foreach (var group in workspace.ParticipantActionAdjudications.GroupBy(item => item.ParticipantActionId))
@@ -234,6 +240,13 @@ public static class StoryWorkspaceValidator
                 issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), group.Key, "multiple current decisions",
                     group.Key, "A participant action has more than one unsuperseded adjudication."));
         }
+        foreach (var duplicateSuccessor in workspace.ParticipantActionAdjudications
+            .Where(item => item.SupersedesAdjudicationId is not null)
+            .GroupBy(item => item.SupersedesAdjudicationId))
+            if (duplicateSuccessor.Count() > 1)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(ParticipantActionAdjudication), duplicateSuccessor.Key!.Value,
+                    "multiple superseding adjudications", duplicateSuccessor.Key.Value,
+                    "An adjudication cannot be superseded by more than one later decision."));
 
         var interventionsById = workspace.GameMasterInterventions.GroupBy(item => item.Id)
             .ToDictionary(group => group.Key, group => group.First());
@@ -251,6 +264,9 @@ public static class StoryWorkspaceValidator
                 if (!CampaignAffectedRecordExists(workspace, intervention.CampaignId, reference))
                     issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "affected record",
                         reference.RecordId, "An affected-record reference is missing or outside the owning campaign."));
+            if (intervention.AffectedRecords.Select(item => (item.Kind, item.RecordId)).Distinct().Count() != intervention.AffectedRecords.Count)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "duplicate affected record",
+                    intervention.Id, "An intervention contains duplicate typed affected-record references."));
             if (intervention.ParticipantSummaryVisible && string.IsNullOrWhiteSpace(intervention.ParticipantSummary))
                 issues.Add(new WorkspaceIntegrityIssue(nameof(GameMasterInterventionRecord), intervention.Id, "participant summary",
                     intervention.Id, "A visible participant summary must contain text."));
