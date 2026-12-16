@@ -16,7 +16,7 @@
         <h2>Open a campaign room</h2>
         <div class="field">
             <label for="campaign-name">Campaign name</label>
-            <input id="campaign-name" @bind="campaignName" placeholder="The Lost Cartographers" />
+            <input id="campaign-name" @bind="campaignName" @bind:event="oninput" placeholder="The Lost Cartographers" />
         </div>
         <div class="field">
             <label for="campaign-description">Premise (optional)</label>
