@@ -38,7 +38,7 @@ A journal entry is an attributed observation. It is not, by itself, a ruling, an
 - An adjudication must reference exactly one existing participant action in the same campaign.
 - A decision that accepts an outcome into canon must reference an existing stable `StoryEvent` ID that is included in the owning campaign's event set. Non-accepting decisions must not claim a canonical resulting event.
 - Keep rules evaluation outside StoryBuilder. A ruling may cite an external result or state that it is a GM override, but StoryBuilder does not calculate SURPS outcomes, combat, physics, or simulation.
-- Keep GM-private rationale/notes separate from participant-visible recap and public narrative projections. Visibility must be explicit rather than inferred from a UI location.
+- Keep GM-private rationale/notes separate from participant-visible recap and public narrative projections. Visibility must be explicit rather than inferred from a UI location. The visibility flag is projection metadata, not an authorization boundary: the local WebDemo does not implement multi-user roles or enforce GM/participant access separation. A hosted participant projection must not expose private fields until its host authorization boundary exists.
 - Failed validation or append operations leave the workspace unchanged.
 
 ## Record responsibilities
