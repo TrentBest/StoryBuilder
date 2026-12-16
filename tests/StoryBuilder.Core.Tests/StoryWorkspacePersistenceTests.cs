@@ -763,8 +763,9 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Equal(11, versionElevenPayload[4]);
 
         // Format 11 appends adjudication and intervention collection counts before the
-        // unchanged synonym list. Remove those two counts to reconstruct format 10.
-        var versionTenPayload = versionElevenPayload[..(versionElevenPayload.Length - 2 * sizeof(int))]
+        // unchanged synonym list. Remove both workspace counts, preserving the final
+        // synonym count, to reconstruct format 10.
+        var versionTenPayload = versionElevenPayload[..(versionElevenPayload.Length - 3 * sizeof(int))]
             .Concat(versionElevenPayload[^sizeof(int)..]).ToArray();
         versionTenPayload[4] = 10;
 
