@@ -21,11 +21,11 @@ section.chapter{padding:5rem 0;border-top:1px solid #35506988;display:grid;grid-
 .chapter h2{font-size:clamp(2rem,4.4vw,4rem);line-height:1;letter-spacing:-.055em;margin:.5rem 0 1rem}.chapter p{color:var(--muted);max-width:760px}.chapter .number{font-size:.75rem;letter-spacing:.2em;color:var(--gold);font-weight:800;text-transform:uppercase}
 .panel{border:1px solid var(--line);border-radius:1.25rem;background:linear-gradient(145deg,#17283aee,#0e1a29ee);padding:clamp(1rem,3vw,2rem);box-shadow:0 25px 80px #0005}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.showcase-card{min-width:0;border:1px solid var(--line);border-radius:1rem;background:#0d1927;padding:1rem}.showcase-card img{display:block;width:100%;height:auto;border:1px solid #355069;border-radius:.7rem;background:#080e19}.showcase-card h3{margin:.9rem 0 .35rem;font-size:1.05rem;color:var(--ink)}.showcase-card p{font-size:.9rem}.showcase-card a{display:inline-block;margin:.35rem .6rem .1rem 0;font-size:.84rem;font-weight:700}.tile{border:1px solid #355069;border-radius:.8rem;padding:1rem;background:#0d1927}.tile b{display:block;color:var(--cyan);margin-bottom:.3rem}.tile span{font-size:.88rem;color:var(--muted)}
-select{width:100%;max-width:400px;background:#0c1826;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.75rem;font:inherit}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}.readout div{padding:.8rem;border:1px solid #355069;border-radius:.7rem}.readout strong{display:block;font-size:.7rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}.readout span{font-size:.88rem;color:var(--muted)}
+select{width:100%;max-width:400px;background:#0c1826;color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.75rem;font:inherit}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}.readout div{padding:.8rem;border:1px solid #355069;border-radius:.7rem}.readout strong{display:block;font-size:.7rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}.readout span{font-size:.88rem;color:var(--muted)}.decision-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:1rem 0}.flow-step{min-width:0;border:1px solid #355069;border-radius:.8rem;padding:.8rem .65rem;background:#0a1725;transition:border-color .25s,background .25s,box-shadow .25s}.flow-step strong{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}.flow-step span{display:block;margin-top:.25rem;font-size:.78rem;color:var(--muted)}.flow-step.active{border-color:var(--cyan);background:linear-gradient(140deg,#153449,#0d1927);box-shadow:0 0 24px #83e8ef22}.flow-step.active strong{color:var(--cyan)}.flow-step.active::after{content:"ACTIVE";display:block;margin-top:.45rem;color:var(--gold);font-size:.6rem;font-weight:850;letter-spacing:.16em}
 .evidence{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.tag{font-size:.78rem;border:1px solid #355069;border-radius:999px;padding:.35rem .65rem;color:#c7d9e7;background:#0b1724}.status{display:inline-flex;gap:.5rem;align-items:center;color:var(--green);font-size:.8rem}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
 footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;border-top:1px solid #35506988;color:var(--muted);font-size:.85rem}
 @media(max-width:1100px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:850px){.threshold{grid-template-columns:1fr;min-height:auto;padding:4rem 0}.orbit{height:380px;min-height:0;max-width:600px;width:100%;margin:auto}.threshold h1{font-size:clamp(3.3rem,15vw,6rem)}section.chapter{grid-template-columns:1fr;gap:1.2rem}.showcase-grid{grid-template-columns:1fr}}
-@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav{gap:.75rem}.grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr}.orbit{height:300px}.orbit-label{font-size:.62rem}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}nav{gap:.75rem}.grid{grid-template-columns:1fr}.readout{grid-template-columns:1fr}.decision-flow{grid-template-columns:1fr 1fr}.orbit{height:300px}.orbit-label{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -62,6 +62,12 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
 <div class="tile"><b>Participant proposal · Mara</b><span>“I open the sealed gate and follow the signal.” Stable proposal identity. Original words remain intact.</span></div>
 <label for="decision">GM decision</label>
 <select id="decision"><option value="deferred">Defer pending evidence</option><option value="revision">Return for revision</option><option value="rejected">Reject the proposal</option><option value="accepted">Accept into canon</option></select>
+<div class="decision-flow" aria-label="Decision lineage">
+<div class="flow-step active" id="step-proposal"><strong>01 · Proposal</strong><span>Participant words retained</span></div>
+<div class="flow-step active" id="step-ruling"><strong>02 · GM ruling</strong><span>Attributed decision appended</span></div>
+<div class="flow-step" id="step-canon"><strong>03 · Canon</strong><span>Existing accepted event linked</span></div>
+<div class="flow-step" id="step-summary"><strong>04 · Participant view</strong><span>Summary visibility is explicit</span></div>
+</div>
 <label for="summary-toggle"><input id="summary-toggle" type="checkbox"> Publish a participant-facing summary</label>
 <div class="readout" aria-live="polite"><div><strong>Decision record</strong><span id="record">Deferred</span></div><div><strong>Canonical event</strong><span id="canon">No event linked</span></div><div><strong>History</strong><span id="continuity">Proposal preserved; decision appended</span></div></div>
 <div class="tile" style="margin-top:.8rem"><b>Visibility boundary</b><span id="visibility">GM-private rationale only. No participant summary is published.</span></div>
@@ -131,6 +137,7 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
  const continuity=document.getElementById('continuity');
  const visibility=document.getElementById('visibility');
  const summaryToggle=document.getElementById('summary-toggle');
+ const activate=(id,on)=>document.getElementById(id).classList.toggle('active',on);
  const states={
   deferred:['Deferred','No event linked','Proposal preserved; decision appended'],
   revision:['Returned for revision','No event linked','A later decision must explicitly supersede this one'],
@@ -143,6 +150,10 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
   visibility.textContent=summaryToggle.checked
    ? 'Participant-facing summary visible by explicit choice; private GM rationale remains separate.'
    : 'GM-private rationale only. No participant summary is published.';
+  activate('step-proposal',true);
+  activate('step-ruling',true);
+  activate('step-canon',select.value==='accepted');
+  activate('step-summary',summaryToggle.checked);
  };
  select.addEventListener('change',renderDecision);
  summaryToggle.addEventListener('change',renderDecision);
