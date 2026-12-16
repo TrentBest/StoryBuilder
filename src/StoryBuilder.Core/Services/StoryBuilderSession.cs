@@ -1036,6 +1036,24 @@ public sealed class StoryBuilderSession
         return action;
     }
 
+    /// <summary>Appends an attributed GM adjudication without rewriting the participant's original action.</summary>
+    public ParticipantActionAdjudication AddParticipantActionAdjudication(ParticipantActionAdjudication adjudication)
+    {
+        ArgumentNullException.ThrowIfNull(adjudication);
+        Workspace.AddParticipantActionAdjudication(adjudication);
+        NotifyChanged();
+        return adjudication;
+    }
+
+    /// <summary>Appends a GM-initiated intervention with separate private and participant-facing text.</summary>
+    public GameMasterInterventionRecord AddGameMasterIntervention(GameMasterInterventionRecord intervention)
+    {
+        ArgumentNullException.ThrowIfNull(intervention);
+        Workspace.AddGameMasterIntervention(intervention);
+        NotifyChanged();
+        return intervention;
+    }
+
     private void RebuildVocabularyIndex()
     {
         foreach (var premise in Workspace.Premises) IndexPremise(premise);
