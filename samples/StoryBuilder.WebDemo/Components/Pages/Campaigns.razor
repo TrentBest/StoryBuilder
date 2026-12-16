@@ -55,7 +55,7 @@
             </div>
             <div class="field">
                 <label for="choice">What did the participant choose?</label>
-                <textarea id="choice" @bind="actionDescription" placeholder="We leave the sealed door unopened and follow the signal instead."></textarea>
+                <textarea id="choice" @bind="actionDescription" @bind:event="oninput" placeholder="We leave the sealed door unopened and follow the signal instead."></textarea>
             </div>
             <button @onclick="RecordAction" disabled="@string.IsNullOrWhiteSpace(actionDescription)">Record participant choice</button>
             @if (!string.IsNullOrWhiteSpace(message))
@@ -167,7 +167,7 @@
     {
         <div class="field">
             <label for="session-title">Session title</label>
-            <input id="session-title" @bind="sessionTitle" placeholder="The North Gate" />
+            <input id="session-title" @bind="sessionTitle" @bind:event="oninput" placeholder="The North Gate" />
         </div>
         <button @onclick="CreateCampaignSession" disabled="@string.IsNullOrWhiteSpace(sessionTitle)">Schedule session for selected campaign</button>
         <p class="muted">Sessions move through explicit preparation and play states. Starting and ending a session records timestamps; it does not automatically accept participant actions as canon.</p>
@@ -320,11 +320,11 @@
                                 }
                                 <div class="field">
                                     <label for="journal-actor-@campaignSession.Id">Recorded by</label>
-                                    <input id="journal-actor-@campaignSession.Id" @bind="journalActor" placeholder="Participant or Game Master" />
+                                    <input id="journal-actor-@campaignSession.Id" @bind="journalActor" @bind:event="oninput" placeholder="Participant or Game Master" />
                                 </div>
                                 <div class="field">
                                     <label for="journal-narrative-@campaignSession.Id">What happened?</label>
-                                    <textarea id="journal-narrative-@campaignSession.Id" @bind="journalNarrative" placeholder="Record an observation or declaration from actual play. This does not create canon."></textarea>
+                                    <textarea id="journal-narrative-@campaignSession.Id" @bind="journalNarrative" @bind:event="oninput" placeholder="Record an observation or declaration from actual play. This does not create canon."></textarea>
                                 </div>
                                 <div class="row">
                                     <button class="secondary" @onclick="() => AppendJournalEntry(campaignSession)">Append journal entry</button>
@@ -427,7 +427,7 @@
                                     </div>
                                     <div class="field">
                                         <label>Private GM rationale</label>
-                                        <textarea @bind="adjudicationRationale" placeholder="Record the reasoning and the evidence considered. This is not a rules-engine result."></textarea>
+                                        <textarea @bind="adjudicationRationale" @bind:event="oninput" placeholder="Record the reasoning and the evidence considered. This is not a rules-engine result."></textarea>
                                     </div>
                                     <div class="field">
                                         <label>Participant-facing summary (optional)</label>
@@ -476,7 +476,7 @@
                         </div>
                         <div class="field">
                             <label>Private rationale</label>
-                            <textarea @bind="interventionRationale" placeholder="Why is this intervention being recorded?"></textarea>
+                            <textarea @bind="interventionRationale" @bind:event="oninput" placeholder="Why is this intervention being recorded?"></textarea>
                         </div>
                         <div class="field">
                             <label>Participant-facing summary (optional)</label>
