@@ -79,7 +79,7 @@ A reference consists of a supported record-kind discriminator and stable record 
 - A participant action is proposed independently of adjudication.
 - A GM reviews it and appends a decision. The proposal remains unchanged.
 - A returned-for-revision proposal may be revised by the participant as a new proposal identity or an explicitly versioned proposal revision; do not silently mutate the original submitted text.
-- An accepted-into-canon decision is valid only when the canonical `StoryEvent` already exists and belongs to the campaign's event set. Event creation and adjudication acceptance must be one atomic workspace operation, or the event must be created as a proposal first and accepted only after validation. Never persist a dangling acceptance.
+- An accepted-into-canon decision is valid only when the `StoryEvent` already exists, has `CanonStatus.Accepted`, and belongs to the campaign's event set. Event creation and adjudication acceptance must be one atomic workspace operation, or the event must be created as a proposal first and accepted only after validation. Never persist a dangling acceptance.
 - Rejection and deferral do not create canonical events.
 - Reversal is a new decision that supersedes the prior one. It does not erase the historical ruling or automatically delete an event; any canon correction must be explicit and separately represented.
 - Append, supersession, and any related event-link changes validate before mutation and commit as one operation.
