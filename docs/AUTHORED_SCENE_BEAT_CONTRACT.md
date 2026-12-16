@@ -38,7 +38,7 @@ These are author-declared provenance fields, not legal determinations or automat
 
 ## Persistence and compatibility
 
-The internal `SBW1` workspace writer emits format 9. Formats 4–8 remain readable without changing their byte layouts. Older scenes receive a stable initial revision identity equal to their logical scene ID; their new beat fields default empty and their media rights status defaults to `unspecified`.
+The internal `SBW1` workspace writer emits format 11. Readers continue to accept formats 4–10 without changing their byte layouts; formats 10 and 11 append their respective journal and campaign-decision collections after earlier payload sections. Older scenes receive a stable initial revision identity equal to their logical scene ID; their new beat fields default empty and their media rights status defaults to `unspecified`. Format 11 adds append-only participant-action adjudication and GM-intervention records without changing the v1 scene/beat JSON contract.
 
 The versioned JSON manifest is a separate read-only consumer contract. Changing its shape requires a new schema identifier and schema file; do not silently repurpose v1.
 
