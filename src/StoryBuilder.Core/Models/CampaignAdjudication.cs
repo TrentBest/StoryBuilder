@@ -74,7 +74,7 @@ public sealed record GameMasterInterventionRecord
     public string ParticipantSummary { get; init; } = string.Empty;
     public bool ParticipantSummaryVisible { get; init; }
     public DateTimeOffset RecordedAtUtc { get; init; } = DateTimeOffset.UtcNow;
-    public List<CampaignAffectedRecordReference> AffectedRecords { get; init; } = [];
+    public IReadOnlyList<CampaignAffectedRecordReference> AffectedRecords { get; init; } = Array.Empty<CampaignAffectedRecordReference>();
 }
 
 public sealed partial class StoryWorkspace
@@ -125,12 +125,23 @@ public sealed partial class StoryWorkspace
                 throw new InvalidOperationException("An adjudication may only supersede a decision for the same action in the same campaign.");
             if (_participantActionAdjudications.Any(x => x.SupersedesAdjudicationId == previousId))
                 throw new InvalidOperationException("That adjudication has already been superseded.");
-            if (_participantActionAdjudications.Any(x => x.ParticipantActionId == item.ParticipantActionId && x.SupersedesAdjudicationId is null))
-                throw new InvalidOperationException("The prior current adjudication must be explicitly superseded.");
+            var alreadySuperseded = _participantActionAdjudications
+                .Where(x => x.SupersedesAdjudicationId is not null)
+                .Select(x => x.SupersedesAdjudicationId!.Value).ToHashSet();
+            var otherCurrent = _participantActionAdjudications.Any(x =>
+                x.ParticipantActionId == item.ParticipantActionId &&
+                x.Id != previousId && !alreadySuperseded.Contains(x.Id));
+            if (otherCurrent)
+                throw new InvalidOperationException("The prior current adjudication must be the only unsuperseded decision for this action.");
         }
-        else if (_participantActionAdjudications.Any(x => x.ParticipantActionId == item.ParticipantActionId && x.SupersedesAdjudicationId is null))
+        else
         {
-            throw new InvalidOperationException("A later adjudication must explicitly identify the current decision it supersedes.");
+            var alreadySuperseded = _participantActionAdjudications
+                .Where(x => x.SupersedesAdjudicationId is not null)
+                .Select(x => x.SupersedesAdjudicationId!.Value).ToHashSet();
+            if (_participantActionAdjudications.Any(x =>
+                x.ParticipantActionId == item.ParticipantActionId && !alreadySuperseded.Contains(x.Id)))
+                throw new InvalidOperationException("A later adjudication must explicitly identify the current decision it supersedes.");
         }
 
         ValidateAffectedRecords(item.CampaignId, item.AffectedRecords);
@@ -153,7 +164,7 @@ public sealed partial class StoryWorkspace
             !_campaignSessions.Any(x => x.Id == sessionId && x.CampaignId == item.CampaignId))
             throw new KeyNotFoundException("The intervention session must belong to the same campaign.");
         ValidateAffectedRecords(item.CampaignId, item.AffectedRecords);
-        _gameMasterInterventions.Add(item with { AffectedRecords = item.AffectedRecords.ToList() });
+        _gameMasterInterventions.Add(item with { AffectedRecords = Array.AsReadOnly(item.AffectedRecords.ToArray()) });
     }
 
     private void ValidateAffectedRecords(Guid campaignId, IReadOnlyCollection<CampaignAffectedRecordReference> references)
