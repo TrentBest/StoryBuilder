@@ -14,4 +14,4 @@ Verifies the first auditable campaign decision vertical slice.
 
 ## Remaining verification
 
-Legacy binary compatibility fixtures for formats 4–10, broader malformed-payload/supersession validation, and browser-level interaction coverage remain part of the verification gate. These tests do not establish a public Pages deployment or multi-user hosted persistence.
+A focused format-10 compatibility fixture now verifies empty adjudication/intervention restoration. Formats 4–9 remain covered by the existing persistence compatibility chain; broader malformed-payload/supersession validation and browser-level interaction coverage remain part of the verification gate. These tests do not establish a public Pages deployment or multi-user hosted persistence.
