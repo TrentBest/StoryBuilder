@@ -227,13 +227,13 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByRole(AriaRole.Button, new() { Name = "Append journal entry" }).ClickAsync();
 
             const string adjudicationRationale = "The question is deferred until the archive is examined.";
-            await page.GetByLabel("Decision").SelectOptionAsync("Deferred");
-            await page.GetByLabel("Private GM rationale").FillAsync(adjudicationRationale);
+            await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Decision" }).Locator("select").SelectOptionAsync("Deferred");
+            await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Private GM rationale" }).Locator("textarea").FillAsync(adjudicationRationale);
             await page.GetByRole(AriaRole.Button, new() { Name = "Record GM decision" }).ClickAsync();
 
             const string interventionRationale = "Pause play while the table checks in.";
-            await page.GetByLabel("Intervention kind").SelectOptionAsync("SafetyPause");
-            await page.GetByLabel("Private rationale").FillAsync(interventionRationale);
+            await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Intervention kind" }).Locator("select").SelectOptionAsync("SafetyPause");
+            await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Private rationale" }).Locator("textarea").FillAsync(interventionRationale);
             await page.GetByRole(AriaRole.Button, new() { Name = "Record GM intervention" }).ClickAsync();
 
             await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
