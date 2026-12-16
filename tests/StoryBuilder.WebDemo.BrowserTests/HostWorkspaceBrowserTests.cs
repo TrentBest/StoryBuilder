@@ -212,6 +212,8 @@ public sealed class HostWorkspaceBrowserTests
             await NavigateWhenReadyAsync(page, $"{address}/campaigns");
 
             await page.GetByLabel("Campaign name").FillAsync("The North Gate");
+            await page.WaitForFunctionAsync(
+                "() => [...document.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Create campaign' && !button.disabled)");
             await page.GetByRole(AriaRole.Button, new() { Name = "Create campaign" }).ClickAsync();
 
             await page.GetByLabel("What did the participant choose?").FillAsync("Mara questions the keeper.");
