@@ -412,7 +412,7 @@
                                                 <option value="">Choose an existing campaign event</option>
                                                 @foreach (var eventId in campaign.EventIds)
                                                 {
-                                                    var linkedEvent = Session.Workspace.Events.FirstOrDefault(item => item.Id == eventId);
+                                                    var linkedEvent = Session.Workspace.Events.FirstOrDefault(item => item.Id == eventId && item.Status == CanonStatus.Accepted);
                                                     if (linkedEvent is not null)
                                                     {
                                                         <option value="@eventId">@linkedEvent.Title</option>
