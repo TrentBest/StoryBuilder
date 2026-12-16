@@ -755,7 +755,7 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatNineReaderRetainsVersionEightSevenSixAndFiveCompatibility()
+    public void BinaryFormatNineReaderRetainsFormatsFourThroughNineCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
@@ -807,6 +807,15 @@ public sealed class StoryWorkspacePersistenceTests
         versionFiveRestored.Unpack(versionFiveInput);
         Assert.Empty(versionFiveRestored.Workspace.PublicationApprovalAttestations);
         Assert.Empty(versionFiveRestored.Workspace.CompositionManifestProvenance);
+
+        // The empty workspace contains no format-5 narration-acceptance extensions.
+        var versionFourPayload = versionFivePayload.ToArray();
+        versionFourPayload[4] = 4;
+        using var versionFourInput = new MemoryBinaryStream(versionFourPayload);
+        var versionFourRestored = new StoryWorkspaceBinaryDocument();
+        versionFourRestored.Unpack(versionFourInput);
+        Assert.Empty(versionFourRestored.Workspace.ParticipantActionAdjudications);
+        Assert.Empty(versionFourRestored.Workspace.GameMasterInterventions);
     }
 
 
