@@ -574,6 +574,6 @@
         var proposedStatus = lifecycle.Request(CanonStatus.Proposed);
         Session.UpdateParticipantAction(action with { Status = proposedStatus });
         actionDescription = string.Empty;
-        message = "Choice recorded as a proposal. It does not become canon until deliberately accepted.";
+        message = "Choice recorded as a proposal. Changing its status does not record a GM adjudication or create a canonical world event.";
     }
 }
