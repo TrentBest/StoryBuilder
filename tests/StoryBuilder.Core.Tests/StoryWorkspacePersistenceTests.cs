@@ -755,7 +755,7 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatNineReaderRetainsFormatsFourThroughNineCompatibility()
+    public void BinaryFormatElevenWriterPreservesFormatsFourThroughTenCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
@@ -768,10 +768,10 @@ public sealed class StoryWorkspacePersistenceTests
             .Concat(versionElevenPayload[^sizeof(int)..]).ToArray();
         versionTenPayload[4] = 10;
 
-        // Format 10 adds the append-only campaign journal count after the format-9 payload.
-        // Remove the final synonym count so the format-10 journal count is read as the
-        // empty synonym collection by the format-9 reader.
-        var versionNinePayload = versionTenPayload[..^sizeof(int)];
+        // Format 10 adds the campaign-session journal count immediately before the unchanged
+        // synonym list. Remove that count while preserving the final synonym count.
+        var versionNinePayload = versionTenPayload[..(versionTenPayload.Length - 2 * sizeof(int))]
+            .Concat(versionTenPayload[^sizeof(int)..]).ToArray();
         versionNinePayload[4] = 9;
         using var versionNineInput = new MemoryBinaryStream(versionNinePayload);
         var versionNineRestored = new StoryWorkspaceBinaryDocument();
