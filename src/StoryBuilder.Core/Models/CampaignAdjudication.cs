@@ -75,6 +75,8 @@ public sealed record GameMasterInterventionRecord
     public bool ParticipantSummaryVisible { get; init; }
     public DateTimeOffset RecordedAtUtc { get; init; } = DateTimeOffset.UtcNow;
     public IReadOnlyList<CampaignAffectedRecordReference> AffectedRecords { get; init; } = Array.Empty<CampaignAffectedRecordReference>();
+    public IReadOnlyList<Guid> ResultingCanonicalEventIds { get; init; } = Array.Empty<Guid>();
+    public Guid? SupersedesInterventionId { get; init; }
 }
 
 public sealed partial class StoryWorkspace
@@ -164,7 +166,26 @@ public sealed partial class StoryWorkspace
             !_campaignSessions.Any(x => x.Id == sessionId && x.CampaignId == item.CampaignId))
             throw new KeyNotFoundException("The intervention session must belong to the same campaign.");
         ValidateAffectedRecords(item.CampaignId, item.AffectedRecords);
-        _gameMasterInterventions.Add(item with { AffectedRecords = Array.AsReadOnly(item.AffectedRecords.ToArray()) });
+        var campaign = _campaigns.First(x => x.Id == item.CampaignId);
+        if (item.ResultingCanonicalEventIds.Any(eventId =>
+            !_events.Any(storyEvent => storyEvent.Id == eventId) || !campaign.EventIds.Contains(eventId)))
+            throw new InvalidOperationException("Every resulting canonical event must already exist and belong to the intervention campaign.");
+        if (item.ResultingCanonicalEventIds.Distinct().Count() != item.ResultingCanonicalEventIds.Count)
+            throw new ArgumentException("Resulting canonical event IDs must be unique.", nameof(item));
+        if (item.SupersedesInterventionId is Guid previousId)
+        {
+            var previous = _gameMasterInterventions.FirstOrDefault(x => x.Id == previousId)
+                ?? throw new KeyNotFoundException("The intervention being superseded must already exist.");
+            if (previous.CampaignId != item.CampaignId)
+                throw new InvalidOperationException("An intervention may only supersede a record in the same campaign.");
+            if (_gameMasterInterventions.Any(x => x.SupersedesInterventionId == previousId))
+                throw new InvalidOperationException("That intervention has already been superseded.");
+        }
+        _gameMasterInterventions.Add(item with
+        {
+            AffectedRecords = Array.AsReadOnly(item.AffectedRecords.ToArray()),
+            ResultingCanonicalEventIds = Array.AsReadOnly(item.ResultingCanonicalEventIds.ToArray())
+        });
     }
 
     private void ValidateAffectedRecords(Guid campaignId, IReadOnlyCollection<CampaignAffectedRecordReference> references)
