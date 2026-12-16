@@ -27,6 +27,8 @@ class StoryWorkspace {
   +IReadOnlyList~QuestObjectiveRecord~ QuestObjectives
   +IReadOnlyList~CampaignSessionRecord~ CampaignSessions
   +IReadOnlyList~CampaignSessionJournalEntry~ CampaignSessionJournal
+  +IReadOnlyList~ParticipantActionAdjudication~ ParticipantActionAdjudications
+  +IReadOnlyList~GameMasterInterventionRecord~ GameMasterInterventions
   +IReadOnlyList~ParticipantAction~ ParticipantActions
   +IReadOnlyList~SourceRecord~ Sources
   +IReadOnlyList~ContinuityIssue~ ContinuityIssues
@@ -56,6 +58,8 @@ class StoryWorkspace {
   +AddCampaignSession(session)
   +ReplaceCampaignSession(session)
   +AppendCampaignSessionJournalEntry(entry)
+  +AddParticipantActionAdjudication(adjudication)
+  +AddGameMasterIntervention(intervention)
   +AddParticipantAction(action)
   +AddSource(source)
   +AddContinuityIssue(issue)
@@ -98,6 +102,14 @@ QuestObjectiveRecord --> SceneRecord : optional scene context
 QuestObjectiveRecord --> StoryEvent : optional target event
 SourcebookAttachment --> CampaignRecord : pins exact edition for
 StoryWorkspace o-- ParticipantAction
+StoryWorkspace o-- ParticipantActionAdjudication
+StoryWorkspace o-- GameMasterInterventionRecord
+ParticipantActionAdjudication --> ParticipantAction : adjudicates
+ParticipantActionAdjudication --> StoryEvent : accepted outcome only
+ParticipantActionAdjudication --> ParticipantActionAdjudication : supersedes
+GameMasterInterventionRecord --> CampaignSessionRecord : optional session
+GameMasterInterventionRecord --> StoryEvent : optional resulting canonical events
+GameMasterInterventionRecord --> GameMasterInterventionRecord : optional supersession
 StoryWorkspace o-- SourceRecord
 StoryWorkspace o-- ContinuityIssue
 TimelineDefinition "0..1" --> "0..*" TimelineDefinition : branch lineage
