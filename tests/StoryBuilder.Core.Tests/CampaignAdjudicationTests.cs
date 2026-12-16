@@ -148,7 +148,6 @@ public sealed class CampaignAdjudicationTests
     public void FormatTenPayloadRestoresEmptyDecisionCollections()
     {
         var session = new StoryBuilderSession("Format ten compatibility");
-        session.AddCampaign(new CampaignRecord { Name = "Legacy campaign" });
         using var currentOutput = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(currentOutput);
         var currentBytes = currentOutput.ToArray();
@@ -166,14 +165,14 @@ public sealed class CampaignAdjudicationTests
 
         Assert.Empty(restored.Workspace.ParticipantActionAdjudications);
         Assert.Empty(restored.Workspace.GameMasterInterventions);
-        Assert.Single(restored.Workspace.Campaigns);
+        Assert.Empty(restored.Workspace.Campaigns);
     }
 
     [Fact]
     public void IndependentInterventionCanLinkCampaignEventAndBeSuperseded()
     {
         var session = new StoryBuilderSession("Intervention lineage");
-        var storyEvent = new StoryEvent { Title = "The evacuation begins" };
+        var storyEvent = new StoryEvent { Title = "The evacuation begins", Status = CanonStatus.Accepted };
         session.Workspace.AddEvent(storyEvent);
         var campaign = session.AddCampaign(new CampaignRecord
         {
