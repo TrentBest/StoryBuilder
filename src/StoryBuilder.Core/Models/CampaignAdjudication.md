@@ -14,7 +14,7 @@ Defines auditable, append-only GM decisions for participant proposals and indepe
 
 - Records are appended through `StoryWorkspace` and `StoryBuilderSession`; there is no replace operation.
 - A participant action and optional session must belong to the same campaign.
-- Acceptance into canon requires an existing `StoryEvent` already included in the owning campaign's event set. Non-accepting decisions cannot carry a canonical event link.
+- Acceptance into canon requires an existing `StoryEvent` with `CanonStatus.Accepted` already included in the owning campaign's event set. Non-accepting decisions cannot carry a canonical event link.
 - A later adjudication explicitly supersedes the one current decision for that action. The proposal and prior decisions remain unchanged.
 - Intervention event links must resolve to existing events already included in the same campaign. Supersession must point to an existing intervention in the same campaign.
 - Private rationale and participant-facing summary are separate fields; summary visibility is explicit.
