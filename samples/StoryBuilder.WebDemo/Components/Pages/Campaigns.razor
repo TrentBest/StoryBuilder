@@ -393,9 +393,113 @@
                                         <button class="secondary" @onclick="() => RequestActionStatus(action, CanonStatus.Proposed)">Re-propose</button>
                                     }
                                 </div>
+                                <div class="panel stack">
+                                    <h4>GM adjudication · append-only decision</h4>
+                                    <div class="field">
+                                        <label>Decision</label>
+                                        <select @bind="adjudicationDecision">
+                                            <option value="AcceptedIntoCanon">Accept into canon</option>
+                                            <option value="Rejected">Reject</option>
+                                            <option value="ReturnedForRevision">Return for revision</option>
+                                            <option value="Deferred">Defer</option>
+                                        </select>
+                                    </div>
+                                    @if (adjudicationDecision == nameof(ParticipantActionDecisionKind.AcceptedIntoCanon))
+                                    {
+                                        <div class="field">
+                                            <label>Canonical StoryEvent already linked to this campaign</label>
+                                            <select @bind="canonicalEventId">
+                                                <option value="">Choose an existing campaign event</option>
+                                                @foreach (var eventId in campaign.EventIds)
+                                                {
+                                                    var linkedEvent = Session.Workspace.Events.FirstOrDefault(item => item.Id == eventId);
+                                                    if (linkedEvent is not null)
+                                                    {
+                                                        <option value="@eventId">@linkedEvent.Title</option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    }
+                                    <div class="field">
+                                        <label>GM attribution</label>
+                                        <input @bind="adjudicationGameMaster" />
+                                    </div>
+                                    <div class="field">
+                                        <label>Private GM rationale</label>
+                                        <textarea @bind="adjudicationRationale" placeholder="Record the reasoning and the evidence considered. This is not a rules-engine result."></textarea>
+                                    </div>
+                                    <div class="field">
+                                        <label>Participant-facing summary (optional)</label>
+                                        <textarea @bind="adjudicationParticipantSummary" placeholder="A concise explanation suitable for the shared campaign record."></textarea>
+                                    </div>
+                                    <label><input type="checkbox" @bind="adjudicationSummaryVisible" /> Show summary to participants</label>
+                                    <button @onclick="() => RecordAdjudication(action, campaign)"
+                                            disabled="@string.IsNullOrWhiteSpace(adjudicationRationale) || (adjudicationDecision == nameof(ParticipantActionDecisionKind.AcceptedIntoCanon) && !Guid.TryParse(canonicalEventId, out _))">
+                                        Record GM decision
+                                    </button>
+                                    @foreach (var decision in Session.Workspace.ParticipantActionAdjudications.Where(item => item.ParticipantActionId == action.Id).OrderBy(item => item.RecordedAtUtc))
+                                    {
+                                        <div class="list-item">
+                                            <div class="row"><strong>@decision.Decision</strong><span class="chip">GM: @decision.GameMaster</span></div>
+                                            <p class="muted">Private rationale: @decision.Rationale</p>
+                                            @if (decision.ParticipantSummaryVisible && !string.IsNullOrWhiteSpace(decision.ParticipantSummary))
+                                            {
+                                                <p>Participant summary: @decision.ParticipantSummary</p>
+                                            }
+                                            @if (decision.SupersedesAdjudicationId is Guid supersededId)
+                                            {
+                                                <p class="muted">Supersedes decision @supersededId</p>
+                                            }
+                                        </div>
+                                    }
+                                </div>
                             </div>
                         }
                     }
+                    <div class="panel stack">
+                        <h3>GM intervention · independent of participant proposals</h3>
+                        <div class="field">
+                            <label>Intervention kind</label>
+                            <select @bind="interventionKind">
+                                <option value="Ruling">Ruling</option>
+                                <option value="Retcon">Retcon</option>
+                                <option value="ContinuityCorrection">Continuity correction</option>
+                                <option value="SafetyPause">Safety pause</option>
+                                <option value="SessionDirection">Session direction</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>GM attribution</label>
+                            <input @bind="interventionGameMaster" />
+                        </div>
+                        <div class="field">
+                            <label>Private rationale</label>
+                            <textarea @bind="interventionRationale" placeholder="Why is this intervention being recorded?"></textarea>
+                        </div>
+                        <div class="field">
+                            <label>Participant-facing summary (optional)</label>
+                            <textarea @bind="interventionParticipantSummary" placeholder="What should participants see?"></textarea>
+                        </div>
+                        <label><input type="checkbox" @bind="interventionSummaryVisible" /> Show summary to participants</label>
+                        <button @onclick="() => RecordIntervention(campaign)" disabled="@string.IsNullOrWhiteSpace(interventionRationale)">Record GM intervention</button>
+                        @if (!string.IsNullOrWhiteSpace(interventionMessage))
+                        {
+                            <p class="muted">@interventionMessage</p>
+                        }
+                        @foreach (var intervention in Session.Workspace.GameMasterInterventions.Where(item => item.CampaignId == campaign.Id).OrderBy(item => item.RecordedAtUtc))
+                        {
+                            <div class="list-item">
+                                <div class="row"><strong>@intervention.Kind</strong><span class="chip">GM: @intervention.GameMaster</span></div>
+                                <p class="muted">Private rationale: @intervention.PrivateRationale</p>
+                                @if (intervention.ParticipantSummaryVisible && !string.IsNullOrWhiteSpace(intervention.ParticipantSummary))
+                                {
+                                    <p>Participant summary: @intervention.ParticipantSummary</p>
+                                }
+                            </div>
+                        }
+                    </div>
                 </div>
             }
         </div>
@@ -409,6 +513,18 @@
     private string selectedCharacterId = string.Empty;
     private string actionDescription = string.Empty;
     private string message = string.Empty;
+    private string adjudicationDecision = nameof(ParticipantActionDecisionKind.Deferred);
+    private string canonicalEventId = string.Empty;
+    private string adjudicationGameMaster = "Game Master";
+    private string adjudicationRationale = string.Empty;
+    private string adjudicationParticipantSummary = string.Empty;
+    private bool adjudicationSummaryVisible = true;
+    private string interventionKind = nameof(GameMasterInterventionKind.Other);
+    private string interventionGameMaster = "Game Master";
+    private string interventionRationale = string.Empty;
+    private string interventionParticipantSummary = string.Empty;
+    private bool interventionSummaryVisible = true;
+    private string interventionMessage = string.Empty;
     private string adventureTitle = string.Empty;
     private string adventureSummary = string.Empty;
     private string selectedAdventureId = string.Empty;
@@ -539,6 +655,76 @@
         campaignName = string.Empty;
         campaignDescription = string.Empty;
         message = "Campaign created. It is ready for participant choices.";
+    }
+
+    private void RecordAdjudication(ParticipantAction action, CampaignRecord campaign)
+    {
+        if (!Enum.TryParse<ParticipantActionDecisionKind>(adjudicationDecision, out var decision) ||
+            string.IsNullOrWhiteSpace(adjudicationGameMaster) ||
+            string.IsNullOrWhiteSpace(adjudicationRationale))
+            return;
+
+        Guid? eventId = decision == ParticipantActionDecisionKind.AcceptedIntoCanon &&
+            Guid.TryParse(canonicalEventId, out var parsedEventId) &&
+            campaign.EventIds.Contains(parsedEventId)
+                ? parsedEventId
+                : null;
+        if (decision == ParticipantActionDecisionKind.AcceptedIntoCanon && eventId is null)
+            return;
+
+        var previous = Session.Workspace.ParticipantActionAdjudications
+            .Where(item => item.ParticipantActionId == action.Id)
+            .Where(item => !Session.Workspace.ParticipantActionAdjudications.Any(next => next.SupersedesAdjudicationId == item.Id))
+            .OrderByDescending(item => item.RecordedAtUtc)
+            .FirstOrDefault();
+
+        var adjudication = Session.AddParticipantActionAdjudication(new ParticipantActionAdjudication
+        {
+            CampaignId = campaign.Id,
+            ParticipantActionId = action.Id,
+            Decision = decision,
+            GameMaster = adjudicationGameMaster.Trim(),
+            Rationale = adjudicationRationale.Trim(),
+            ParticipantSummary = adjudicationParticipantSummary.Trim(),
+            ParticipantSummaryVisible = adjudicationSummaryVisible && !string.IsNullOrWhiteSpace(adjudicationParticipantSummary),
+            CanonicalStoryEventId = eventId,
+            SupersedesAdjudicationId = previous?.Id,
+            AffectedRecords = [new CampaignAffectedRecordReference
+            {
+                Kind = CampaignAffectedRecordKind.ParticipantAction,
+                RecordId = action.Id
+            }]
+        });
+        adjudicationRationale = string.Empty;
+        adjudicationParticipantSummary = string.Empty;
+        planningMessage = $"GM decision {adjudication.Id} appended. The participant proposal itself remains unchanged.";
+    }
+
+    private void RecordIntervention(CampaignRecord campaign)
+    {
+        if (!Enum.TryParse<GameMasterInterventionKind>(interventionKind, out var kind) ||
+            string.IsNullOrWhiteSpace(interventionGameMaster) ||
+            string.IsNullOrWhiteSpace(interventionRationale))
+            return;
+
+        var activeSession = Session.Workspace.CampaignSessions
+            .Where(item => item.CampaignId == campaign.Id && item.Status == CampaignSessionStatus.InProgress)
+            .OrderByDescending(item => item.Sequence)
+            .FirstOrDefault();
+
+        Session.AddGameMasterIntervention(new GameMasterInterventionRecord
+        {
+            CampaignId = campaign.Id,
+            CampaignSessionId = activeSession?.Id,
+            Kind = kind,
+            GameMaster = interventionGameMaster.Trim(),
+            PrivateRationale = interventionRationale.Trim(),
+            ParticipantSummary = interventionParticipantSummary.Trim(),
+            ParticipantSummaryVisible = interventionSummaryVisible && !string.IsNullOrWhiteSpace(interventionParticipantSummary)
+        });
+        interventionRationale = string.Empty;
+        interventionParticipantSummary = string.Empty;
+        interventionMessage = "GM intervention appended to the campaign record.";
     }
 
     private void RequestActionStatus(ParticipantAction action, CanonStatus requestedStatus)
