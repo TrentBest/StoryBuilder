@@ -57,11 +57,15 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
 </div></div>
 </section>
 <section class="chapter" id="campaign">
-<div><div class="number">02 / Campaign Room</div><h2>Preparation is not destiny.</h2><p>Prepare adventures, quests, objectives, casts, clues, and contingencies. Then let participants change the situation. The record of play should describe what actually happened—not force the players back onto a prepared plot.</p><p>The current Campaign Room supports campaign, adventure, quest, objective, and session records; validated session lifecycle transitions; and attributed participant-choice proposals. Its append-only actual-play journal records observations by session, actor, sequence, and time—without silently creating canonical world events. A full live GM console, structured encounter/clue/contingency authoring, rules adjudication, and campaign permissions remain future work. SURPS owns roleplaying ontology and rules; StoryBuilder owns the campaign's narrative history.</p><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md">Explore the GM Workbench direction ↗</a></div>
-<div class="panel"><h3>Continuity decision lab</h3><p>Change the disposition of this teaching example and inspect how the labels change. This is an illustrative model, not a live persisted workspace operation.</p>
-<label for="decision">Historical claim: “The eastern relay was the first to fall.”</label>
-<select id="decision"><option value="proposed">Keep as a proposal</option><option value="accepted">Accept with attribution</option><option value="rejected">Reject the claim</option></select>
-<div class="readout" aria-live="polite"><div><strong>Record status</strong><span id="record">Proposed</span></div><div><strong>Canon treatment</strong><span id="canon">Not established</span></div><div><strong>Continuity</strong><span id="continuity">Decision pending</span></div></div>
+<div><div class="number">02 / Campaign Room</div><h2>Preparation is not destiny.</h2><p>Prepare adventures, quests, objectives, casts, clues, and contingencies. Then let participants change the situation. The record of play should describe what actually happened—not force the players back onto a prepared plot.</p><p>The Campaign Room now combines campaign/adventure/quest/session preparation with an append-only actual-play journal, auditable participant-action adjudications, and independent GM interventions. A decision preserves the original participant proposal, attributes the GM, separates private rationale from an explicitly visible participant summary, and names its affected records. Acceptance requires an already accepted <code>StoryEvent</code> in the campaign's own event set; status-only controls are not canon. StoryBuilder records the ruling—it does not calculate SURPS outcomes.</p><div class="actions"><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md">Explore the GM Workbench ↗</a><a href="https://github.com/TrentBest/StoryBuilder/blob/development/docs/CAMPAIGN_ADJUDICATION_AND_GM_INTERVENTION_CONTRACT.md">Inspect the decision contract ↗</a></div></div>
+<div class="panel"><h3>The GM's Docket · decision instrument</h3><p>Follow one participant proposal through a GM decision. The proposal remains unchanged; the selected decision creates a separate append-only record. This is a static teaching model, not a live persisted workspace operation.</p>
+<div class="tile"><b>Participant proposal · Mara</b><span>“I open the sealed gate and follow the signal.” Stable proposal identity. Original words remain intact.</span></div>
+<label for="decision">GM decision</label>
+<select id="decision"><option value="deferred">Defer pending evidence</option><option value="revision">Return for revision</option><option value="rejected">Reject the proposal</option><option value="accepted">Accept into canon</option></select>
+<label for="summary-toggle"><input id="summary-toggle" type="checkbox"> Publish a participant-facing summary</label>
+<div class="readout" aria-live="polite"><div><strong>Decision record</strong><span id="record">Deferred</span></div><div><strong>Canonical event</strong><span id="canon">No event linked</span></div><div><strong>History</strong><span id="continuity">Proposal preserved; decision appended</span></div></div>
+<div class="tile" style="margin-top:.8rem"><b>Visibility boundary</b><span id="visibility">GM-private rationale only. No participant summary is published.</span></div>
+<p class="muted">Accepting does not invent an event: it links an existing accepted <code>StoryEvent</code> already owned by the campaign. A later ruling supersedes the current decision without erasing it.</p>
 </div>
 </section>
 <section class="chapter" id="composition">
@@ -125,12 +129,23 @@ footer{max-width:1440px;margin:auto;padding:2rem clamp(1rem,5vw,5rem) 4rem;borde
  const record=document.getElementById('record');
  const canon=document.getElementById('canon');
  const continuity=document.getElementById('continuity');
+ const visibility=document.getElementById('visibility');
+ const summaryToggle=document.getElementById('summary-toggle');
  const states={
-  proposed:['Proposed','Not established','Decision pending'],
-  accepted:['Accepted','Accepted with attribution','Source and scope remain visible'],
-  rejected:['Rejected','Not canon','Retained as a rejected claim']
+  deferred:['Deferred','No event linked','Proposal preserved; decision appended'],
+  revision:['Returned for revision','No event linked','A later decision must explicitly supersede this one'],
+  rejected:['Rejected','No event linked','Rejection retained in decision history'],
+  accepted:['Accepted into canon','Existing accepted StoryEvent linked','Proposal preserved; canon event is referenced, not invented']
  };
- select.addEventListener('change',()=>{const s=states[select.value];record.textContent=s[0];canon.textContent=s[1];continuity.textContent=s[2];});
+ const renderDecision=()=>{
+  const s=states[select.value];
+  record.textContent=s[0];canon.textContent=s[1];continuity.textContent=s[2];
+  visibility.textContent=summaryToggle.checked
+   ? 'Participant-facing summary visible by explicit choice; private GM rationale remains separate.'
+   : 'GM-private rationale only. No participant summary is published.';
+ };
+ select.addEventListener('change',renderDecision);
+ summaryToggle.addEventListener('change',renderDecision);
  fetch('./build.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Build record unavailable');return r.json();}).then(b=>{
   const status=document.getElementById('build-status');
   const detail=document.getElementById('build-detail');
