@@ -23,4 +23,4 @@ Defines auditable, append-only GM decisions for participant proposals and indepe
 
 ## Persistence and verification
 
-Binary format 11 appends adjudication and intervention collections after the format-10 session journal. Formats 4–10 restore empty collections. See [Campaign Adjudication and GM Intervention Contract](../../../../docs/CAMPAIGN_ADJUDICATION_AND_GM_INTERVENTION_CONTRACT.md), [StoryWorkspace UML](../../../../docs/UML/StoryWorkspaceUML.md), and [CampaignAdjudicationTests](../../../../tests/StoryBuilder.Core.Tests/CampaignAdjudicationTests.md).
+Binary format 11 appends adjudication and intervention collections after the format-10 session journal. Formats 4–10 restore empty collections. See [Campaign Adjudication and GM Intervention Contract](../../../docs/CAMPAIGN_ADJUDICATION_AND_GM_INTERVENTION_CONTRACT.md), [StoryWorkspace UML](../../../docs/UML/StoryWorkspaceUML.md), and [CampaignAdjudicationTests](../../../tests/StoryBuilder.Core.Tests/CampaignAdjudicationTests.md).
