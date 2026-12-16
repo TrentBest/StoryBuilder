@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using StoryBuilder.Core.Models;
 using System.Net;
 using System.Net.Sockets;
 using Microsoft.Playwright;
