@@ -45,7 +45,6 @@ The current development implementation provides a real, persisted foundation for
 
 The following items in the product model above are **target-domain requirements, not claims of completed implementation**:
 
-- First-class encounter, clue, and contingency records and authoring workflows.
 - A richer session event journal with structured event links and affected-record references beyond the current append-only narrative entry.
 - First-class encounter, clue, and contingency records and authoring workflows.
 
