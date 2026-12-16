@@ -244,7 +244,7 @@ public sealed class HostWorkspaceBrowserTests
 
             var repository = new StoryBuilder.Persistence.LocalStoryWorkspaceRepository(workspacePath);
             var saved = await repository.LoadAuthoringAsync(1);
-            var savedWorkspace = saved!.Session.Workspace;
+            var savedWorkspace = saved!.Session!.Workspace;
             Assert.Equal(CampaignSessionStatus.InProgress, Assert.Single(savedWorkspace.CampaignSessions).Status);
             Assert.Equal(journalText, Assert.Single(savedWorkspace.CampaignSessionJournal).Narrative);
             Assert.Equal(ParticipantActionDecisionKind.Deferred,
