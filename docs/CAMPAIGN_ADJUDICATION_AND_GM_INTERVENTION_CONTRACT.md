@@ -1,6 +1,6 @@
 # Campaign Adjudication and GM Intervention Contract
 
-**Status:** Implemented vertical slice in progress; repository verification pending  
+**Status:** Implemented and verified on development commit `92344ea9ace811dae66a1fc821c5a3c8b1d2427c`  
 **Owner:** StoryBuilder  
 **Tracking:** [Issue #53 — auditable adjudication and GM intervention trail](https://github.com/TrentBest/StoryBuilder/issues/53)
 
@@ -89,6 +89,17 @@ A reference consists of a supported record-kind discriminator and stable record 
 The writer now appends the adjudication and GM-intervention collections after the existing format-10 payload and writes format 11. Readers continue to accept formats 4–10 unchanged and restore empty adjudication/intervention collections for those older documents. Existing fields are not reordered or reinterpreted.
 
 Round-trip tests must cover format 11, and compatibility fixtures must prove that format-4-through-10 payloads still restore with empty new collections. Update the schema companion document, UML, domain/workbench documentation, documentation index, and Pages claims in the same change set.
+
+## Verification record — 17 December 2026
+
+The exact-head .NET workflow [#49966518872](https://github.com/TrentBest/StoryBuilder/actions/runs/49966518872) passed on `92344ea9ace811dae66a1fc821c5a3c8b1d2427c`. This workflow includes Core/Story Forge tests, WebDemo and browser-test builds, and the Campaign Room browser persistence scenario (including reload/host restart). The focused tests and format-10 compatibility fixture described above are included in that verified run. The adjacent [Pages artifact workflow #49966518767](https://github.com/TrentBest/StoryBuilder/actions/runs/49966518767) and [Sith Policy workflow #49966518392](https://github.com/TrentBest/StoryBuilder/actions/runs/49966518392) also passed on the same exact head. This is source/build/test evidence only: it does not establish public deployment, hosted multi-user authorization, or persistence beyond the implemented local host.
+
+## Remaining domain work
+
+- Structured journal links and explicit correction/retraction semantics.
+- First-class encounter, clue, and contingency records and authoring workflows.
+- Stronger malformed-payload and supersession-chain tests where the current suite does not yet exercise every contract bullet.
+- Multi-user authorization and participant projection remain host responsibilities, not current WebDemo capabilities.
 
 ## Required verification
 
