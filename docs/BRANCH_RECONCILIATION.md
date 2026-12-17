@@ -1,3 +1,30 @@
+## Live branch and graph checkpoint — 16 December 2026
+
+Exact live refs observed on GitHub:
+
+| Branch | Head | Disposition |
+|---|---|---|
+| `development` | `48951a396bb99ff3ca6055b5fc9d2852cf781074` | Active implementation and integration source |
+| `master` | `a010c24ea524826b2aa61d2105b333313464d429` | Stable/default publication branch; not modified by this work |
+
+The live branch listing contains exactly these two canonical branches. The former `feature/surps-storybuilder-pages` ref is absent. No branch cleanup is needed at this checkpoint.
+
+The fresh GitHub comparison `master...development` reports **2,899 commits ahead** on development and **63 commits behind** (master-only), with status `diverged`. The shared merge base remains `3eef29a7b6c8b016db02c6d1acd44170585211c5`. These counts supersede the 14 December snapshot below and must be refreshed before any reconciliation decision. PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open from `development` to `master`; the graph is not a safe basis for wholesale merge, reset, or force-push.
+
+The 63 master-only commits are not 63 independent product features. The current compare inventory groups their surviving file deltas into the earlier AnyApp-first / `StoryProject` JSON implementation and tests, the master-only Core workflow, Sith policy evidence, the DataWarehouse browser-experience note, and associated README/Gallery/ledger updates. Preserve those semantics for selective review; do not copy the older `StoryProject` store over the richer canonical `StoryWorkspace` model.
+
+Exact-head evidence for development commit `48951a396bb99ff3ca6055b5fc9d2852cf781074`:
+
+- [StoryBuilder Pages run #49965455949](https://github.com/TrentBest/StoryBuilder/actions/runs/49965455949) passed artifact assembly, validation, and CiAi manifest/progress contracts. The publication branch gate and deployment jobs were skipped; this is not a new Pages deployment.
+- [Sith Policy run #49965455672](https://github.com/TrentBest/StoryBuilder/actions/runs/49965455672) passed with the exact canonical two-branch inventory.
+- [.NET run #49965455916](https://github.com/TrentBest/StoryBuilder/actions/runs/49965455916) had completed the domain/adapter builds, Quickstart/WebDemo builds, Core tests, and Story Forge tests; the browser-test build and Chromium/persistence acceptance steps were still running when this checkpoint was recorded. Do not call the full exact-head .NET/browser workflow passed until its final conclusion is successful.
+
+The latest development change scopes Campaign Room browser diagnostics correctly after the immediately preceding exact-head browser-test build failed. Keep the new Campaign Room persistence scenario as a required acceptance gate.
+
+No merge, release, package publication, Pages deployment, force-push, `master` update, or branch deletion was performed.
+
+---
+
 # Branch Reconciliation
 
 ## Policy
