@@ -237,6 +237,7 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByRole(AriaRole.Button, new() { Name = "Record GM decision" }).ClickAsync();
             await page.GetByText("GM decision appended. The participant proposal itself remains unchanged.", new PageGetByTextOptions { Exact = true }).WaitForAsync();
             Assert.Empty(browserErrors);
+            await WaitForCampaignAdjudicationAsync(workspacePath, adjudicationRationale);
 
             const string interventionRationale = "Pause play while the table checks in.";
             await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Intervention kind" }).Locator("select").SelectOptionAsync("SafetyPause");
@@ -279,6 +280,22 @@ public sealed class HostWorkspaceBrowserTests
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
         }
+    }
+
+    private static async Task WaitForCampaignAdjudicationAsync(string workspacePath, string rationale)
+    {
+        var repository = new StoryBuilder.Persistence.LocalStoryWorkspaceRepository(workspacePath);
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+        while (DateTime.UtcNow < deadline)
+        {
+            var snapshot = await repository.LoadAuthoringAsync(1);
+            if (snapshot?.Session?.Workspace.ParticipantActionAdjudications.Any(item => item.Rationale == rationale) == true)
+                return;
+
+            await Task.Delay(100);
+        }
+
+        throw new TimeoutException("The GM decision handler reported success, but the adjudication was not persisted to the host workspace.");
     }
 
     private static async Task WaitForCampaignOperationsAsync(
