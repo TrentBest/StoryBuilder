@@ -244,8 +244,8 @@ public sealed class HostWorkspaceBrowserTests
             await page.GetByRole(AriaRole.Button, new() { Name = "Record GM intervention" }).ClickAsync();
 
             await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await page.GetByText(adjudicationRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await page.GetByText(interventionRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText($"Private rationale: {adjudicationRationale}", new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText($"Private rationale: {interventionRationale}", new PageGetByTextOptions { Exact = true }).WaitForAsync();
             await WaitForCampaignOperationsAsync(
                 workspacePath, "The North Gate", journalText, adjudicationRationale, interventionRationale);
 
@@ -261,15 +261,15 @@ public sealed class HostWorkspaceBrowserTests
 
             await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.DOMContentLoaded });
             await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await page.GetByText(adjudicationRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await page.GetByText(interventionRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText($"Private rationale: {adjudicationRationale}", new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText($"Private rationale: {interventionRationale}", new PageGetByTextOptions { Exact = true }).WaitForAsync();
 
             StopHost(host);
             host = StartHost(appDll, repositoryRoot, workspacePath, address);
             await NavigateWhenReadyAsync(page, $"{address}/campaigns");
             await page.GetByText(journalText, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await page.GetByText(adjudicationRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
-            await page.GetByText(interventionRationale, new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText($"Private rationale: {adjudicationRationale}", new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            await page.GetByText($"Private rationale: {interventionRationale}", new PageGetByTextOptions { Exact = true }).WaitForAsync();
         }
         finally
         {
