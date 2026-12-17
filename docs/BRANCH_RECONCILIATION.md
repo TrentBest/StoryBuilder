@@ -1,3 +1,38 @@
+## Live branch and verified campaign checkpoint — 17 December 2026 UTC
+
+Current source refs observed after the campaign documentation alignment:
+
+| Branch | Head | Disposition |
+|---|---|---|
+| `development` | `149c954b68bd2f13f69783daafe4609824afa0b0` | Active implementation and integration source |
+| `master` | `a010c24ea524826b2aa61d2105b333313464d429` | Stable/default publication branch; untouched |
+
+The live branch inventory contains exactly `development` and `master`. The live `master...development` comparison is `diverged`: development is **2,905 commits ahead** and **63 behind**, with shared merge base `3eef29a7b6c8b016db02c6d1acd44170585211c5`. PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open and unmerged. No branch deletion or cleanup is needed.
+
+### Completed exact-head baseline
+
+All three checks passed on development commit `92344ea9ace811dae66a1fc821c5a3c8b1d2427c`:
+
+- [.NET / browser #49966518872](https://github.com/TrentBest/StoryBuilder/actions/runs/49966518872) — success.
+- [StoryBuilder Pages artifact #49966518767](https://github.com/TrentBest/StoryBuilder/actions/runs/49966518767) — success; artifact assembly/validation only, no deployment.
+- [Sith Policy #49966518392](https://github.com/TrentBest/StoryBuilder/actions/runs/49966518392) — success.
+
+The baseline includes the Campaign Room browser persistence acceptance scenario. Documentation now records this verified status and distinguishes it from the remaining product-domain gaps.
+
+### Documentation follow-up verification
+
+Three campaign documentation files were aligned with the successful baseline:
+
+- `docs/CAMPAIGN_ADJUDICATION_AND_GM_INTERVENTION_CONTRACT.md`
+- `docs/CAMPAIGN_BUILDER_AND_GM_WORKBENCH.md`
+- `tests/StoryBuilder.Core.Tests/CampaignAdjudicationTests.md`
+
+The latest documentation commit is `149c954b68bd2f13f69783daafe4609824afa0b0`. Its exact-head .NET run [#49970242767](https://github.com/TrentBest/StoryBuilder/actions/runs/49970242767) is queued, Pages artifact run [#49970242773](https://github.com/TrentBest/StoryBuilder/actions/runs/49970242773) is pending, and Sith Policy run [#49970242416](https://github.com/TrentBest/StoryBuilder/actions/runs/49970242416) is pending. These are not yet passes. Intermediate runs for the preceding docs commits were cancelled by newer commits and are not treated as evidence.
+
+No merge, release, NuGet publication, Pages deployment, force-push, `master` update, or branch deletion was performed.
+
+---
+
 ## Live branch and graph checkpoint — 17 December 2026
 
 Exact live refs observed on GitHub:
