@@ -27,6 +27,8 @@ public sealed class HostWorkspaceBrowserTests
             using var playwright = await Playwright.CreateAsync();
             await using var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions { Headless = true });
             var page = await browser.NewPageAsync();
+            var browserErrors = new List<string>();
+            page.PageError += (_, error) => browserErrors.Add(error);
             page.SetDefaultTimeout(10_000);
 
             host = StartHost(appDll, repositoryRoot, workspacePath, address);
@@ -233,6 +235,8 @@ public sealed class HostWorkspaceBrowserTests
             await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Decision" }).Locator("select").SelectOptionAsync("Deferred");
             await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Private GM rationale" }).Locator("textarea").FillAsync(adjudicationRationale);
             await page.GetByRole(AriaRole.Button, new() { Name = "Record GM decision" }).ClickAsync();
+            await page.GetByText("GM decision appended. The participant proposal itself remains unchanged.", new PageGetByTextOptions { Exact = true }).WaitForAsync();
+            Assert.Empty(browserErrors);
 
             const string interventionRationale = "Pause play while the table checks in.";
             await page.Locator(".field").Filter(new LocatorFilterOptions { HasText = "Intervention kind" }).Locator("select").SelectOptionAsync("SafetyPause");
