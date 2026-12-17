@@ -1,3 +1,29 @@
+## Live branch and graph checkpoint — 17 December 2026
+
+Exact live refs observed on GitHub:
+
+| Branch | Head | Disposition |
+|---|---|---|
+| `development` | `4ac380ca2a4259fdf95aa89511e326f4bf9d2038` | Active implementation and integration source |
+| `master` | `a010c24ea524826b2aa61d2105b333313464d429` | Stable/default publication branch; not modified by this work |
+
+The live branch listing contains exactly these two canonical branches. No branch cleanup is needed at this checkpoint.
+
+The fresh GitHub comparison `master...development` reports **2,901 commits ahead** on development and **63 commits behind** (master-only), with status `diverged`. The shared merge base remains `3eef29a7b6c8b016db02c6d1acd44170585211c5`. PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open from `development` to `master`; this graph is not a safe basis for wholesale merge, reset, or force-push. These counts are a point-in-time observation and must be refreshed before any reconciliation decision.
+
+Exact-head evidence for development commit `4ac380ca2a4259fdf95aa89511e326f4bf9d2038`:
+
+- [.NET / browser run #49966216407](https://github.com/TrentBest/StoryBuilder/actions/runs/49966216407) is queued; its jobs have not executed any steps.
+- [StoryBuilder Pages run #49966216489](https://github.com/TrentBest/StoryBuilder/actions/runs/49966216489) is pending. No Pages deployment is claimed.
+- [Sith Policy run #49966216217](https://github.com/TrentBest/StoryBuilder/actions/runs/49966216217) is pending.
+- The immediately preceding documentation-only revision's [Sith Policy run #49966058720](https://github.com/TrentBest/StoryBuilder/actions/runs/49966058720) passed. This does not substitute for the current-head gate.
+
+The current development head includes the Campaign Room browser locator correction for the labelled `Private rationale:` text. The exact-head browser acceptance scenario remains required; queue state is not a pass.
+
+No merge, release, package publication, Pages deployment, force-push, `master` update, or branch deletion was performed.
+
+---
+
 ## Live branch and graph checkpoint — 16 December 2026
 
 Exact live refs observed on GitHub:
