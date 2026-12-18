@@ -83,6 +83,7 @@ dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --confi
 - [Tier 1 ADP Narrative and Evidence Contract](docs/TIER1_ADP_NARRATIVE_AND_EVIDENCE_CONTRACT.md) — the eight-repository ADP journey, ownership map, evidence semantics, human decision boundary, and StoryBuilder coordination deliverables.
 - [SURPS Integration Boundary](docs/SURPS_INTEGRATION.md) — the ownership boundary and traceable campaign/sourcebook handoff between StoryBuilder, SURPS, Experiences, and the Workshop runtime.
 - [Cinematic Pages Experience Contract](docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) — shared opening-scene beats, factual integrity, media/accessibility rules, and publication boundaries.
+- [ConstructorBots — The Yard Awakens](docs/CONSTRUCTOR_BOTS_THE_YARD_AWAKENS.md) — the proposed Construction Foundry opening, exact-source commissioning evidence, and live Yard hand-off contract.
 - [Repository Cinematic and Navigation Contract](docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) — repository-specific openings, FPS/RPG interaction conventions, and cross-repository visitor continuity.
 - [Repository Experience Roster](docs/REPOSITORY_EXPERIENCE_ROSTER.md) — candidate destinations, pilot status, ownership, and evidence-backed readiness.
 
