@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "bfd3d80eedcf23b56e47e7ac1e465e650d3bd886",
+  "checkedRevision": "ccb6a831c5d550a90586a8fa8e3bc7ade8333cf7",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -131,16 +131,22 @@
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49142386931",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49142386973",
         "https://github.com/TrentBest/StoryBuilder/actions/runs/49142386718",
-        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md"
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md",
+        "https://github.com/TrentBest/StoryBuilder/commit/ccb6a831c5d550a90586a8fa8e3bc7ade8333cf7",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/50205622476",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/50205622488",
+        "https://github.com/TrentBest/StoryBuilder/actions/runs/50205622257",
+        "https://github.com/TrentBest/StoryBuilder/issues/49",
+        "https://github.com/TrentBest/StoryBuilder/issues/26"
       ],
       "handoff": "Return to the Workshop after exploring StoryBuilder's ten-scene authoring journey. The WebDemo and opt-in native AnyApp source-mode host persist the SBA1 aggregate (SBW1 workspace plus SFG1 temporal archive) through LocalStoryWorkspaceRepository. Browser reload/host-restart acceptance and AnyApp's separate-process restore probe verify temporal data and provenance restoration. The native UI remains a bounded authoring surface; complete temporal-authoring UI coverage and ordinary package-launch integration remain open. Pages artifact validation is not deployment, and no canonical public route is claimed.",
       "limitations": [
-        "The WebDemo coordinator and /story-forge workbench persist the SBA1 aggregate (SBW1 workspace plus SFG1 temporal archive) through LocalStoryWorkspaceRepository; browser acceptance verifies temporal query restoration after reload and host-process restart. The opt-in native AnyApp source-mode host also uses the aggregate repository API, and AnyApp's two-process probe verifies timeline, provenance-bearing temporal event, time-bounded entity-state fact, stable identity, and query restoration after restart. The native UI remains a bounded authoring surface; complete temporal-authoring UI coverage and ordinary package-launch integration remain open.",
-        "StoryBuilder .NET run #2204 and Pages artifact run #939 passed for exact development source 67f356f32c68a21007f808d1b5f6a2679b6cc65e. Pages artifact validation is not deployment; no independent public-route observation is recorded, so canonicalRoute remains null.",
-        "Sith Policy run #1458 fails closed because development, master, and feature/surps-storybuilder-pages remain. Branch retirement is owner-controlled; no branch was deleted.",
-        "The ten-scene Pages journey is a static guided experience, not a live 3D/FPS runtime and not proof of Renderer or Visualize integration."
+        "Exact-head .NET 10/Core, Story Forge, WebDemo browser, and persistence-through-reload/host-restart tests passed on ccb6a831c5d550a90586a8fa8e3bc7ade8333cf7 (run 50205622476). The Pages artifact and CiAi manifest/progress validation passed (run 50205622488); Sith's exact development + master branch-pair policy passed (run 50205622257).",
+        "The Pages source-validation and deploy jobs are conditional on a manual workflow_dispatch on development with deploy=true; they were skipped on the ordinary push. No manual deployment was initiated and no independent public-route observation is recorded, so canonicalRoute remains null and readiness remains partial.",
+        "The Archive front door is a static explanatory 2D experience, not a live WebDemo workspace, a production 3D/FPS runtime, or proof of Renderer/Visualize integration. The 3D replacement remains tracked in StoryBuilder issue #49.",
+        "The WebDemo Campaign Room includes an auditable adjudication/intervention vertical slice. Its participant-facing visibility flag is projection metadata, not multi-user authorization; SURPS remains rules authority and no durable StoryBuilder↔SURPS runtime adapter is claimed."
       ],
-      "checkedRevision": "67f356f32c68a21007f808d1b5f6a2679b6cc65e"
+      "checkedRevision": "ccb6a831c5d550a90586a8fa8e3bc7ade8333cf7"
     },
     {
       "id": "singularity-city",
