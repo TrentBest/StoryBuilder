@@ -1,6 +1,6 @@
 # ConstructorBots — The Yard Awakens
 
-**Status:** narrative and cinematic treatment proposal; ready for ConstructorBots review. Not accepted fictional canon, not a runtime implementation, and not yet a persisted/exported StoryBuilder scene manifest.
+**Status:** narrative and cinematic treatment proposal; updated against the latest ConstructorBots implementation/evidence and awaiting technical capture-point review. Not accepted fictional canon, not a runtime implementation, and not yet a persisted/exported StoryBuilder scene manifest.
 
 **Working destination:** The Construction Foundry  
 **Working opening title:** The Yard Awakens  
@@ -59,7 +59,7 @@ The cinematic should make the visitor feel the scale of the world, then delibera
 
 **Visitor understanding:** A machine must prove this build before it is trusted with operational work.
 
-**Truth boundary:** This is deterministic in-game acceptance, not real-world Physics certification. Keep the cinematic dependent on the already verified Ground Garage flow. The newer route-evidence refinement is still under exact-source verification at the time of this proposal; do not make that refinement a release dependency until its tests and Pages acceptance pass.
+**Truth boundary:** This is deterministic in-game acceptance, not real-world Physics certification. The assembly and architecture commissioning receipts now bind to Simulation-owned route evidence: domain, start/end nodes, ordered route IDs, expected node sequence, and a route fingerprint. Consumption re-resolves the exact route and terminal position before commissioning; Ground also rechecks junction eligibility. This refinement is exact-source verified: Simulation [#50208773906](https://github.com/TrentBest/ConstructorBots/actions/runs/50208773906) passed on Ubuntu 24.04, Windows 2025, and macOS 15; CiAi [#50208774422](https://github.com/TrentBest/ConstructorBots/actions/runs/50208774422) passed at the same source `15915003b8fc685147ad1af78bfe4cce1fdac66b`; Pages [#50208790668](https://github.com/TrentBest/ConstructorBots/actions/runs/50208790668) passed the route-evidence acceptance gates at the immediately following workflow-only commit `a355d710e2da000bcdfd2da0265cb7cdff5bb9cd`. Keep this as deterministic in-game acceptance, not Physics certification. The narrower remaining regression gap is assembly-specific Air/Water stale-topology mutation coverage; the visitor-operated Garage remains Ground-only.
 
 ### 6. Work begins — 0:41–0:50
 
@@ -111,6 +111,20 @@ The Foundry should feel like one institution in the larger Workshop, not a tour 
 
 Keep the provisional lost-age / ancient-constructor fiction unresolved. It may appear as a clearly attributed rumour, recovered fragment, or future mystery only after StoryBuilder accepts the relevant canon. It must not be used as an explanation for implemented mechanics by implication.
 
+## Camera and live-handoff contract
+
+The cinematic must hand off to the real Yard without pretending that StoryBuilder owns the simulation camera or that the cinematic has transferred authoritative game state. The following is the proposed consumer-facing contract for ConstructorBots to confirm or refine:
+
+1. **Arrival anchor:** resolve the final camera pose from the live Yard's own initial visitor view (or a ConstructorBots-owned named camera anchor). Do not invent world coordinates in this narrative document. The target is the actual Yard's initial playable orientation and horizon.
+2. **Ready condition:** do not reveal **TAKE THE CONTROLS** until the browser host has mounted the live Yard, initialized the local Simulation session, and made its controls available. A loading/failure state must retain a retry and a direct Garage link.
+3. **Composition match:** the last authored frame should align horizon, heading, and major foreground silhouette with the live Yard entry view. If exact pose matching is not supported, use a deliberate cut at the same visual landmark rather than a fake continuous camera move.
+4. **Authority boundary:** cinematic-only props, staged cargo, camera actors, and overlay telemetry never seed or mutate the live Simulation. The Yard initializes from its own documented scenario/session path.
+5. **Input handoff:** release cinematic camera/input capture before enabling Yard controls; do not leave pointer lock, keyboard focus, audio, or animation ownership stranded across the transition.
+6. **Exit behavior:** Skip / Explore now bypasses the authored sequence and enters the same Yard-ready path. Replay returns to the cinematic without resetting or silently mutating a running Simulation session.
+7. **Fallback:** if the live Yard cannot initialize, preserve a truthful unavailable state and links to the verified evidence and Garage route; never substitute a screenshot and call it playable.
+
+**Reliable narrative capture targets:** the deployed Yard entry; the Ground Garage's typed build selection and calculated resultant; the ordered Ground proving route; the commissioning state transition after receipt consumption; and the supported post-commissioning work/recall loop. These are target states, not a claim that ConstructorBots has supplied stable cinematic camera anchors. The ConstructorBots owner must identify actual selectors/state hooks, camera constraints, and whether the embedded Yard can expose a controlled handoff pose before the shot list is locked.
+
 ## Production and acceptance gates
 
 Before calling the cinematic complete:
@@ -119,9 +133,9 @@ Before calling the cinematic complete:
 - Every beat has a skip/replay path, captions or equivalent text, and a reduced-motion/quiet route.
 - The final hand-off reaches the live Yard quickly and reliably on desktop and mobile.
 - The visible Simulation details are either live/source-derived or explicitly labelled as authored illustration.
-- The proving beat uses the current verified Ground Garage contract; any newer route-bound commissioning detail waits for exact-source CI and browser acceptance.
+- The proving beat uses the exact-source-verified route-bound Ground Garage contract; keep the remaining Air/Water stale-topology regression gap visible only in technical evidence, not as a playable visitor feature.
 - The destination links back to the Workshop and to the evidence that supports its technical claims.
-- ConstructorBots confirms the exact supported capture points and any camera/scene integration constraints before the treatment is frozen.
+- ConstructorBots confirms exact supported capture points and camera/scene integration constraints before the treatment is frozen.
 
 ## Canonical authoring status
 
@@ -129,4 +143,4 @@ This Markdown treatment is a StoryBuilder coordination artifact, not a substitut
 
 ## Current deployed destination
 
-ConstructorBots reported successful Pages deployment at [https://trentbest.github.io/ConstructorBots/](https://trentbest.github.io/ConstructorBots/) from exact source `e752a86fcdb889eef38a5f04fdc1efa2828c90e9`, Pages run [#50222479851](https://github.com/TrentBest/ConstructorBots/actions/runs/50222479851). The deployed page embeds the actual browser-local Ground Fabrication Yard and links directly to the Yard and Garage. This is the hand-off target for the cinematic; it is not evidence of persistent hosted-world state or a full planetary RTS.
+ConstructorBots reported successful Pages deployment at [https://trentbest.github.io/ConstructorBots/](https://trentbest.github.io/ConstructorBots/) from exact source `e752a86fcdb889eef38a5f04fdc1efa2828c90e9`, Pages run [#50222479851](https://github.com/TrentBest/ConstructorBots/actions/runs/50222479851). The deployed page embeds the actual browser-local Ground Fabrication Yard and links directly to the Yard and Garage. The later explicit construction-archetype mapping passed Simulation [#50224728057](https://github.com/TrentBest/ConstructorBots/actions/runs/50224728057), CiAi [#50224728336](https://github.com/TrentBest/ConstructorBots/actions/runs/50224728336), and Pages [#50224728349](https://github.com/TrentBest/ConstructorBots/actions/runs/50224728349) at exact feature source `afa544399b10462c96c51c1a962740fa7ee9cc16`; Pages deployed successfully and evaluated the public URL. The mapping remains explicit and bounded. The route-bound commissioning refinement has separate exact-source evidence above. These deployments do not establish persistent hosted-world state or a full planetary RTS.
