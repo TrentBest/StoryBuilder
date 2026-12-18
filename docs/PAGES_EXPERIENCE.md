@@ -11,8 +11,10 @@ The site is built from `site/` and published as one Pages artifact. The reposito
 1. A push to `development` or a pull request targeting `development` runs the Pages build.
 2. The build copies `site/` into the output directory, publishes the Archive of Becoming as `index.html`, preserves the ten-scene authoring journey as `journey.html`, writes `build.json` with repository/ref/full SHA/workflow/run/attempt identity, and validates the entry point and provenance record.
 3. The build uploads the complete artifact using a pinned GitHub Action.
-4. Only a manual dispatch on `development` with the explicit boolean input `deploy=true` calls CiAi's reusable `deploy-pages.yml` workflow.
-5. Pull requests and ordinary pushes build and validate but do not deploy. A manual dispatch with `deploy=false` also builds and validates without deploying.
+4. Only a manual dispatch on `development` with the explicit boolean input `deploy=true` is eligible to call CiAi's reusable `deploy-pages.yml` workflow.
+5. Before deployment, a separate publication gate queries GitHub Actions for a completed, successful `dotnet` push run whose `head_sha` exactly matches the Pages candidate SHA. That workflow builds the Core, adapters, Quickstart, WebDemo, Story Forge, and browser-test projects, then runs Core, Story Forge, and browser acceptance tests. A green Pages artifact alone is not sufficient publication evidence.
+6. The existing Sith gate independently requires exactly the canonical `development` and `master` branches. The deployment job requires the artifact build, CiAi repository/progress contract, exact-source .NET/browser gate, and Sith gate all to succeed.
+7. Pull requests and ordinary pushes build and validate but do not deploy. A manual dispatch with `deploy=false` also builds and validates without deploying.
 
 The final artifact deployer remains pinned to CiAi commit `1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf`; this is a separate contract from repository-manifest validation. The deployment workflow is pinned immutably and must be deliberately reviewed before any future change.
 
