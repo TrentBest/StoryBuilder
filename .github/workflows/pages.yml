@@ -110,6 +110,29 @@ jobs:
       ciai-ref: 99a28915ce1c9c959f4477e25d0fee9c442bbee7
 
 
+  source-validation-gate:
+    name: Require exact-source .NET and browser acceptance success
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Require a successful .NET workflow for this exact source SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_url="$(gh api "repos/$GH_REPO/actions/runs?head_sha=$SOURCE_SHA&per_page=100" --jq '[.workflow_runs[] | select(.name == "dotnet" and .event == "push" and .status == "completed" and .conclusion == "success")] | sort_by(.created_at) | last | .html_url // empty')"
+          if [[ -z "$run_url" ]]; then
+            printf '::error::No successful dotnet workflow exists for exact Pages source SHA %s. Run and pass .NET/browser validation before publication.\n' "$SOURCE_SHA"
+            exit 1
+          fi
+          echo "PASS: exact-source .NET and browser acceptance evidence: $run_url"
+
   sith-publication-gate:
     name: Require the canonical branch pair before deployment
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
@@ -134,7 +157,7 @@ jobs:
 
   deploy:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
-    needs: [build, ciai-repository-contract, sith-publication-gate]
+    needs: [build, ciai-repository-contract, source-validation-gate, sith-publication-gate]
     permissions:
       pages: write
       id-token: write
