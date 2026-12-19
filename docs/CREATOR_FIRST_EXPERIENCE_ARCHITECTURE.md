@@ -52,6 +52,29 @@ The current persistence path sharpens the placement decision:
 
 The domain decision remains: keep `ExperienceDefinition` as tool/build intent; model first-class Experience composition separately; reference works and presentations by stable typed identity rather than copying their content. No runtime composition or persistence support is claimed until the full save/restore path and validation are implemented and tested.
 
+## Composition terminology and existing package capability
+
+A further source audit found an important naming collision: StoryBuilder already has a substantial **composition package** pipeline, but that is not the same domain feature as nested Experience containment.
+
+The existing implementation is real and should be reused where appropriate:
+
+- `CompositionPackageManifest` and `CompositionPackageConfiguration` capture a resolved package, selected MicroBundles, capability/version requirements, output profile, content revision, hashes, and arbitration identity.
+- `CompositionPackageValidator` validates those captured decisions against the content/configuration hashes and host capabilities; it does not rerun Workshop arbitration.
+- `CompositionPackageCompiler` and `CompositionPackageReader` emit and validate separate versioned binary manifest, configuration, and workspace-content artifacts. The reader restores the workspace only after package validation.
+- Tests cover round-trip restoration, tamper rejection, missing required bundles, dependency closure, and deterministic repeated book consumption.
+
+These contracts answer **what resolved content/configuration package is being delivered and whether a host can consume it**. They do not yet provide a first-class Experience graph with parent/child Experience identities, authored containment order, contained-work references, presentation references, or cycle prevention.
+
+There is a second distinct contract: the **AnyApp Experience launch manifest** identifies a host/runtime launch target and requested MicroBundles. It is neither the StoryBuilder package nor the proposed nested Experience graph. The existing documentation correctly records that registering StoryBuilder's bundle alone does not make it launchable in AnyApp; compatible surface/presentation dispatch and native-host integration evidence remain required.
+
+Accordingly, the #63 implementation should not duplicate or rename these existing package/launch contracts. It should define the missing Experience containment layer and explicit adapters between:
+1. authored Experience composition and work/presentation references;
+2. StoryBuilder workspace/authoring persistence;
+3. resolved composition package artifacts; and
+4. host-specific launch/runtime lifecycle.
+
+Each adapter must preserve identity and provenance and must fail closed when a referenced revision or required capability is unavailable. Package compilation is not proof of host activation, and a launch manifest is not proof of authored Experience containment.
+
 ## Medium-neutral production
 
 The long-term creative domain includes books, comics, scripts, plays, performance, music, sound, film, animation, games, simulations, interactive installations, virtual places, learning experiences, and other digitally expressible works.
