@@ -16,4 +16,4 @@ Create a session for a record, then request Proposed, Accepted, Rejected, Draft,
 
 ## Boundary
 
-This is a lifecycle demonstration, not yet a universal persistence workflow or an FSM_COS MicroBundle. The host remains responsible for saving the resulting status to the associated domain record and for disposing or scheduling FSM instances appropriately.
+This is a lifecycle demonstration, not yet a universal persistence workflow or an FSM_COS MicroBundle. The host remains responsible for saving the resulting status to the associated domain record. Dispose is idempotent and destroys this session's uniquely owned FSM definition and all of its instances; it does not affect other sessions.
