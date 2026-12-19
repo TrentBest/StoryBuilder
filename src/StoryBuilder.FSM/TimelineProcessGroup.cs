@@ -13,6 +13,7 @@ public sealed class TimelineProcessGroup : IStoryProcessGroup, IDisposable
     private readonly object _eventGate = new();
     private readonly TimelineProcessGroupContext _context;
     private readonly FSMHandle _handle;
+    private readonly string _definitionName;
     private readonly string _processingGroup;
     private long _updateCount;
     private bool _disposed;
@@ -30,8 +31,8 @@ public sealed class TimelineProcessGroup : IStoryProcessGroup, IDisposable
         // FSM_API updates every handle in a processing group, so each adapter needs
         // a unique group even when multiple adapters project the same definition.
         var runtimeId = Guid.NewGuid().ToString("N");
-        var definitionName = $"StoryBuilder.Timeline.Runtime.{runtimeId}";
-        _processingGroup = definitionName;
+        _definitionName = $"StoryBuilder.Timeline.Runtime.{runtimeId}";
+        _processingGroup = _definitionName;
         _context = new TimelineProcessGroupContext(Id, Name, Record);
 
         var builder = FSM_API.Create.CreateFiniteStateMachine(definitionName, -1, _processingGroup)
@@ -73,7 +74,8 @@ public sealed class TimelineProcessGroup : IStoryProcessGroup, IDisposable
 
         _disposed = true;
         _context.IsValid = false;
-        FSM_API.Interaction.DestroyInstance(_handle);
+        // This adapter owns a unique definition and processing group; retire the definition and its instances.
+        FSM_API.Interaction.DestroyFiniteStateMachine(_definitionName, _processingGroup);
     }
 
     private void Record(string kind, string description)
