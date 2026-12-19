@@ -49,7 +49,7 @@ public sealed class TimelineProcessGroupTests
     }
 
     [Fact]
-    public void DisposingTimelineDestroysOnlyItsOwnedHandleAndIsIdempotent()
+    public void DisposingTimelineDestroysOnlyItsOwnedDefinitionAndIsIdempotent()
     {
         using var first = new TimelineProcessGroup(new TimelineDefinition { Name = "Retired timeline" });
         using var second = new TimelineProcessGroup(new TimelineDefinition { Name = "Surviving timeline" });
