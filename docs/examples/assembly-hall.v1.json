@@ -1,0 +1,349 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "10000000-0000-4000-8000-000000000001",
+  "sceneId": "10000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "10000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "The Assembly Hall — From Request to Runtime Assembly",
+  "location": "Assembly Hall, Workshop district",
+  "placeId": null,
+  "purpose": "Welcome the visitor into FSM_COS as the Workshop's composition boundary. Make the journey from manifest to validated, dependency-safe, bounded composition and explicit handoff memorable, inspectable, and honest about what is not yet integrated.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Workshop threshold opens onto a vast, quiet Assembly Hall. Suspended manifest fragments resolve into a single incoming request.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Entering from the Workshop threshold; the visitor remains free to move or leave.",
+      "emotionalTone": "Wonder and orientation",
+      "captureNote": "Proposed editorial scene. The environment is illustrative; technical labels and outcomes must be bound to the owning FSM_COS source/evidence.",
+      "intent": "Establish the Assembly Hall as a place where independently authored capabilities become a composed runtime, without implying that the scene itself executes them.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000001",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Many capabilities. One deliberate composition.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000002",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A quiet, spacious hall opens beyond the Workshop threshold. Small luminous fragments gather into one manifest at the center.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "sequence": 2,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "At Host Intake, the manifest's runtime identity, requested roots, exact versions, and host-supplied catalog become inspectable.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the intake dais; the visitor can inspect the request before proceeding.",
+      "emotionalTone": "Curiosity",
+      "captureNote": "Map only to current RuntimeManifest and host-catalog contracts. Do not invent a live host action.",
+      "intent": "Make the request and its identity visible before any dependency is loaded.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000003",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "First, understand exactly what was requested.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000004",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A manifest rests on an intake table. Its runtime identity, requested bundle roots, versions, and host catalog are presented as inspectable records.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Dependency Atrium unfolds from the requested roots into the complete reachable prerequisite closure; prerequisite paths illuminate before dependent capabilities.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Moving along the dependency branches; focus can shift between a root and its prerequisites.",
+      "emotionalTone": "Discovery",
+      "captureNote": "Dependency paths must derive from the captured source-backed trace or explicitly labelled fixture. The diagram is a projection, not a second dependency authority.",
+      "intent": "Reveal that composition is a graph-resolution problem, not a flat shopping list.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000005",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "A requested capability brings its prerequisites with it.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000006",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Branching paths extend from each requested root to its required dependencies. Dependency-first paths are visually distinguished from the roots.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000004",
+      "sequence": 4,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Validation Gate tests identity, version, dependency relationships, cycles, and resource bounds. Invalid cases remain visibly distinct rather than collapsing into a generic failure.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At a gate with separate inspection apertures for valid and invalid composition cases.",
+      "emotionalTone": "Tension and confidence",
+      "captureNote": "The current browser lab contains seven deterministic fixture-backed outcomes. Label these as teaching fixtures; do not imply the browser executes MicroBundles.",
+      "intent": "Show that unsafe or incomplete composition is rejected before successful assembly.",
+      "intendedDurationMilliseconds": 3500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000007",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Identity, versions, relationships, cycles, and limits must hold.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000008",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Separate apertures show successful validation and distinct failure cases: missing root, missing transitive dependency, cycle, version mismatch, invalid manifest, and exhausted arbitration.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000005",
+      "sequence": 5,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Load Sequence raises prerequisites before dependents, making the dependency-safe order visible as each load stage completes.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Along a vertical sequence of staged capability platforms.",
+      "emotionalTone": "Anticipation",
+      "captureNote": "Use the actual captured .NET composition trace where available. A fixture-derived browser sequence must remain labelled as such.",
+      "intent": "Teach the difference between resolving a dependency graph and loading its bundles in a safe order.",
+      "intendedDurationMilliseconds": 3500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000009",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Prerequisites load before the capabilities that depend on them.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000010",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A staged sequence rises from prerequisite bundles to dependent bundles. Each stage is associated with its captured or fixture provenance.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000006",
+      "sequence": 6,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "At the Arbitration Core, composed capabilities negotiate through bounded rounds. Convergence and exhaustion are shown as different outcomes; no endless loop is concealed.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the center of the hall, facing a bounded ring of arbitration rounds.",
+      "emotionalTone": "Focus and resolution",
+      "captureNote": "Arbitration behavior and round limits must be source-backed. The browser scenario lab is illustrative and must say so.",
+      "intent": "Make bounded convergence, explicit exhaustion, and deterministic failure understandable as first-class domain behavior.",
+      "intendedDurationMilliseconds": 3500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000011",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Capabilities negotiate. The process is bounded. The outcome is explicit.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000012",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A ring of numbered rounds advances toward convergence. A separate exhausted state remains visible when the configured bound is reached.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000007",
+      "sequence": 7,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A completed RuntimeAssembly is presented at a clear handoff boundary. Beyond it, the path toward FSM_Execution is visible as a separate institution, not portrayed as an already integrated execution path.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the Assembly Handoff bridge; the visitor can inspect the boundary without crossing into an unimplemented integration.",
+      "emotionalTone": "Achievement with restraint",
+      "captureNote": "The typed RuntimeAssembly-to-FSM_Execution adapter remains unimplemented. Portray the contract boundary and status honestly; do not simulate live execution as fact.",
+      "intent": "Celebrate successful composition while preserving the ownership boundary between composition and execution.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000013",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Composition is complete. Execution belongs beyond this handoff.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000014",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A finished assembly rests at the near side of a bridge. A distinct, labelled boundary marks the separate execution domain beyond it.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000008",
+      "sequence": 8,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Experience Registry Gallery retains multiple composition results and lets the host select or clear a runtime identity. The active marker changes selection metadata only.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Among several assembly pedestals, with an explicit selected-runtime marker.",
+      "emotionalTone": "Agency",
+      "captureNote": "The registry browser projection is illustrative and disconnected from the C# registry. Activation is selection metadata, not execution; removal is not disposal.",
+      "intent": "Show that multiple compositions can coexist and that selection, execution, and retirement are separate operations.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000015",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Choose which composed identity the host selects—not what executes.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000016",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Several assembly pedestals represent retained composition results. One marker indicates the selected runtime identity; no bundle execution or disposal is depicted.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000009",
+      "sequence": 9,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor follows an inspection catwalk past source, contracts, theory, tests, and exact-revision evidence, then returns through the same threshold to the Workshop.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "On the inspection catwalk, with an unobstructed return route to the Workshop.",
+      "emotionalTone": "Clarity and invitation",
+      "captureNote": "All technical claims link to owner-maintained source and evidence. The visitor may skip, replay, or leave; no audio is required.",
+      "intent": "End with agency: the visitor can inspect the implementation, explore freely, or return to the Workshop and build something of their own.",
+      "intendedDurationMilliseconds": 3500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "30000000-0000-4000-8000-000000000017",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Inspect the evidence. Explore freely. Then build something of your own.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "30000000-0000-4000-8000-000000000018",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "An open catwalk presents source links, contracts, theory, tests, and revision evidence. The same doorway remains visible as a clear route back to the Workshop.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
