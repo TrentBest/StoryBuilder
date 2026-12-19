@@ -38,6 +38,20 @@ Do not silently overload this existing `ExperienceDefinition` with every new res
 
 The workspace already distinguishes useful adjacent concepts including `StoryPremise`, `SceneRecord`, `CampaignRecord`, `ManuscriptEdition`, `PublishedBookEdition`, `InWorldPublicationEdition`, `PageComposition`, and `VisualAssetRecord`. These are not interchangeable with an Experience container. `PlaceRecord` describes in-world spatial place and must not become the parent/child Experience hierarchy.
 
+## Persistence audit update (2026-12-18)
+
+The current persistence path sharpens the placement decision:
+
+- `StoryWorkspaceBinaryDocument` is the SBW1 workspace document. Its current writer emits format version 11; the reader explicitly accepts versions 4 through 11 and applies version-gated reads for appended collections.
+- The workspace document writes exactly one `ExperienceDefinition` immediately after workspace identity/name. The existing record is therefore part of the long-lived workspace contract, not a safe place to smuggle a second, incompatible container meaning.
+- `LocalStoryWorkspaceRepository` uses SBW1 for working copies and can wrap the same workspace in the canonical SBA1 authoring snapshot alongside the Story Forge archive and optional source identity map. A composition feature must survive both the ordinary working-copy path and the canonical authoring save/restore path.
+- `StoryWorkspaceValidator` already centralizes workspace-wide identity and relationship integrity. New composition references should join that validation boundary rather than create a parallel permissive validation path.
+- The repository tree currently exposes persistence tests that synthesize older empty-format payloads by removing appended fields from a current payload. That is useful regression coverage, but it is not an authentic archived v4–v10 fixture set and must not be represented as one.
+
+**Implementation gate:** do not bump SBW1 or add an unversioned sidecar/extension to evade the version contract. First establish authentic historical payload fixtures (or document, with evidence, that none exist and agree on a defensible migration policy), then add explicit migration tests. The new composition aggregate must be represented in SBA1 as well as SBW1 unless the domain decision deliberately places it in a separately versioned authoring document with clear atomicity and recovery semantics.
+
+The domain decision remains: keep `ExperienceDefinition` as tool/build intent; model first-class Experience composition separately; reference works and presentations by stable typed identity rather than copying their content. No runtime composition or persistence support is claimed until the full save/restore path and validation are implemented and tested.
+
 ## Medium-neutral production
 
 The long-term creative domain includes books, comics, scripts, plays, performance, music, sound, film, animation, games, simulations, interactive installations, virtual places, learning experiences, and other digitally expressible works.
