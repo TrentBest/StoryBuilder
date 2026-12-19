@@ -14,7 +14,7 @@ See [TimelineProcessGroup UML](../../docs/UML/TimelineProcessGroupUML.md) for th
 
 Create one adapter per TimelineDefinition, insert it into a host's StoryProcessGroupDriver (or another host implementing the same contract), and let the host call Update. Each adapter update reaches FSM_API for that runtime instance's isolated processing group.
 
-The adapter owns the FSM_API handle it creates. The host must call Dispose when the adapter is permanently retired. Removing it from StoryProcessGroupDriver only stops future driver passes; removal does not dispose the adapter. Dispose is idempotent and destroys the owned FSM_API instance.
+The adapter owns the FSM_API handle it creates. The host must call Dispose when the adapter is permanently retired. Removing it from StoryProcessGroupDriver only stops future driver passes; removal does not dispose the adapter. Dispose is idempotent and destroys the adapter's uniquely owned FSM_API definition and all associated instances. The definition is unique per adapter, so retiring one projection does not affect another projection of the same canonical timeline.
 
 ## Runtime evidence
 
