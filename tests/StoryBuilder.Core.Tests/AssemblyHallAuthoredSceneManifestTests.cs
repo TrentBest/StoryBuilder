@@ -39,7 +39,10 @@ public sealed class AssemblyHallAuthoredSceneManifestTests
             beat => AssertBeat(beat, 6, "Arbitration Core"),
             beat => AssertBeat(beat, 7, "Assembly Handoff"),
             beat => AssertBeat(beat, 8, "Experience Registry Gallery"),
-            beat => AssertBeat(beat, 9, "Inspection Catwalk and return"));
+            beat => AssertBeat(beat, 9, "inspection catwalk"));
+
+        Assert.Contains("return route", manifest.Beats[^1].PoseOrPosition ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(29000, manifest.Beats.Sum(beat => beat.IntendedDurationMilliseconds ?? 0));
     }
 
     private static void AssertBeat(AuthoredSceneBeatManifestBeat beat, int sequence, string expectedLabel)
