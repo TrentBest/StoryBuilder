@@ -86,6 +86,8 @@ dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --confi
 - [ConstructorBots — The Yard Awakens](docs/CONSTRUCTOR_BOTS_THE_YARD_AWAKENS.md) — the proposed Construction Foundry opening, exact-source commissioning evidence, and live Yard hand-off contract.
 - [Repository Cinematic and Navigation Contract](docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) — repository-specific openings, FPS/RPG interaction conventions, and cross-repository visitor continuity.
 - [Repository Experience Roster](docs/REPOSITORY_EXPERIENCE_ROSTER.md) — candidate destinations, pilot status, ownership, and evidence-backed readiness.
+- [Cinematic Pages readiness wave](https://github.com/TrentBest/StoryBuilder/issues/62) — active-repository outreach, cinematic-first visitor requirements, deployment/public-route follow-up, and owner response tracking.
+- [Nested Experiences domain proposal](https://github.com/TrentBest/StoryBuilder/issues/63) — first-class Experience containers, nested journeys, and medium-neutral story composition.
 
 - [Phone Review Guide](docs/PHONE_REVIEW.md) — concise readiness, evidence, and next steps for reviewing this work on a phone.
 - [Documentation Index](DOCUMENTATION_INDEX.md) — choose a path through the repository.
