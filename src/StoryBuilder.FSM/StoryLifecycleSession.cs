@@ -18,23 +18,24 @@ public sealed class StoryLifecycleContext : IStateContext
 /// </summary>
 public sealed class StoryLifecycleSession : IDisposable
 {
-    private const string DefinitionName = "StoryBuilder.RecordLifecycle";
-    private const string ProcessingGroup = "StoryBuilder.RecordLifecycle";
-    private static readonly object DefinitionGate = new();
-    private static bool _definitionCreated;
+    private readonly string _definitionName;
+    private readonly string _processingGroup;
     private readonly StoryLifecycleContext _context;
     private readonly FSMHandle _handle;
 
     public StoryLifecycleSession(string? name = null)
     {
-        EnsureDefinition();
+        var runtimeId = Guid.NewGuid().ToString("N");
+        _definitionName = $"StoryBuilder.RecordLifecycle.Runtime.{runtimeId}";
+        _processingGroup = _definitionName;
+        BuildDefinition();
         _context = new StoryLifecycleContext
         {
             Name = string.IsNullOrWhiteSpace(name) ? "Story record review" : name.Trim()
         };
-        _handle = FSM_API.Create.CreateInstance(DefinitionName, _context, ProcessingGroup);
+        _handle = FSM_API.Create.CreateInstance(_definitionName, _context, _processingGroup);
         // FSM_API enters the initial state on the first update; initialize it before accepting requests.
-        FSM_API.Interaction.Update(ProcessingGroup);
+        FSM_API.Interaction.Update(_processingGroup);
     }
 
     public CanonStatus CurrentStatus => _context.CurrentStatus;
@@ -63,37 +64,27 @@ public sealed class StoryLifecycleSession : IDisposable
         FSM_API.Interaction.DestroyInstance(_handle);
     }
 
-    private static void EnsureDefinition()
+    private void BuildDefinition()
     {
-        if (_definitionCreated)
-            return;
-
-        lock (DefinitionGate)
-        {
-            if (_definitionCreated)
-                return;
-
-            var builder = FSM_API.Create.CreateFiniteStateMachine(DefinitionName, -1, ProcessingGroup)
-                .State(nameof(CanonStatus.Draft), ctx => Enter(ctx, CanonStatus.Draft), _ => { }, _ => { })
-                .State(nameof(CanonStatus.Proposed), ctx => Enter(ctx, CanonStatus.Proposed), _ => { }, _ => { })
-                .State(nameof(CanonStatus.Accepted), ctx => Enter(ctx, CanonStatus.Accepted), _ => { }, _ => { })
-                .State(nameof(CanonStatus.Rejected), ctx => Enter(ctx, CanonStatus.Rejected), _ => { }, _ => { })
-                .State(nameof(CanonStatus.Deprecated), ctx => Enter(ctx, CanonStatus.Deprecated), _ => { }, _ => { })
-                .WithInitialState(nameof(CanonStatus.Draft));
+        var builder = FSM_API.Create.CreateFiniteStateMachine(_definitionName, -1, _processingGroup)
+            .State(nameof(CanonStatus.Draft), ctx => Enter(ctx, CanonStatus.Draft), _ => { }, _ => { })
+            .State(nameof(CanonStatus.Proposed), ctx => Enter(ctx, CanonStatus.Proposed), _ => { }, _ => { })
+            .State(nameof(CanonStatus.Accepted), ctx => Enter(ctx, CanonStatus.Accepted), _ => { }, _ => { })
+            .State(nameof(CanonStatus.Rejected), ctx => Enter(ctx, CanonStatus.Rejected), _ => { }, _ => { })
+            .State(nameof(CanonStatus.Deprecated), ctx => Enter(ctx, CanonStatus.Deprecated), _ => { }, _ => { })
+            .WithInitialState(nameof(CanonStatus.Draft));
 
             builder
-                .Transition(nameof(CanonStatus.Draft), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
-                .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Draft), ctx => Requested(ctx, CanonStatus.Draft))
-                .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Accepted), ctx => Requested(ctx, CanonStatus.Accepted))
-                .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Rejected), ctx => Requested(ctx, CanonStatus.Rejected))
-                .Transition(nameof(CanonStatus.Rejected), nameof(CanonStatus.Draft), ctx => Requested(ctx, CanonStatus.Draft))
-                .Transition(nameof(CanonStatus.Rejected), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
-                .Transition(nameof(CanonStatus.Accepted), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
-                .Transition(nameof(CanonStatus.Accepted), nameof(CanonStatus.Deprecated), ctx => Requested(ctx, CanonStatus.Deprecated));
+            .Transition(nameof(CanonStatus.Draft), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
+            .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Draft), ctx => Requested(ctx, CanonStatus.Draft))
+            .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Accepted), ctx => Requested(ctx, CanonStatus.Accepted))
+            .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Rejected), ctx => Requested(ctx, CanonStatus.Rejected))
+            .Transition(nameof(CanonStatus.Rejected), nameof(CanonStatus.Draft), ctx => Requested(ctx, CanonStatus.Draft))
+            .Transition(nameof(CanonStatus.Rejected), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
+            .Transition(nameof(CanonStatus.Accepted), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
+            .Transition(nameof(CanonStatus.Accepted), nameof(CanonStatus.Deprecated), ctx => Requested(ctx, CanonStatus.Deprecated));
 
-            builder.BuildDefinition();
-            _definitionCreated = true;
-        }
+        builder.BuildDefinition();
     }
 
     private static void Enter(IStateContext context, CanonStatus status) =>
