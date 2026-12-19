@@ -6,7 +6,8 @@ StoryBuilder currently has a small host-neutral stepping seam:
 
 - `IStoryProcessGroup` describes a group that can be advanced.
 - `StoryProcessGroupDriver` stores non-owning references and calls `Update` on a stable snapshot when its host invokes `Update`.
-- `TimelineProcessGroup` is an optional FSM_API-backed implementation that owns one FSM_API instance/handle.\n- `StoryLifecycleSession` is an optional FSM_API-backed record lifecycle adapter that owns one FSM_API definition/handle and its runtime processing group.
+- `TimelineProcessGroup` is an optional FSM_API-backed implementation that owns one FSM_API instance/handle.
+- `StoryLifecycleSession` is an optional FSM_API-backed record lifecycle adapter that owns one FSM_API definition/handle and its runtime processing group.
 
 This is a local stepping utility and a deterministic test seam. It is not the production FSM_Foundry execution contract.
 
@@ -38,5 +39,6 @@ The current driver is not a StoryBuilder-to-Foundry adapter. Production executio
 - Removing a group prevents it from appearing in subsequent driver update snapshots.
 - Removing a group does not dispose it; the owning host can still inspect or explicitly dispose it.
 - Disposing a TimelineProcessGroup destroys its owned FSM_API instance, invokes its current state's exit callback, and later Update calls fail with ObjectDisposedException.
-- Two timeline adapters advance independently and retain timeline-scoped diagnostic observations, including when both adapters project the same canonical TimelineDefinition.\n- Two StoryLifecycleSession instances advance independently; requesting or disposing one does not step, invalidate, or dispose the other.
+- Two timeline adapters advance independently and retain timeline-scoped diagnostic observations, including when both adapters project the same canonical TimelineDefinition.
+- Two StoryLifecycleSession instances advance independently; requesting or disposing one does not step, invalidate, or dispose the other.
 - Hosts serialize driver mutation and update calls; concurrent scheduling is outside this utility's contract.
