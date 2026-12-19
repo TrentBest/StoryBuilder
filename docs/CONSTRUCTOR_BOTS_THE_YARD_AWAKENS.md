@@ -71,7 +71,7 @@ The cinematic should make the visitor feel the scale of the world, then delibera
 
 ### 7. Your turn — 0:50–0:55
 
-**Picture:** Settle to the visitor's ground-level position at the Yard. Match the final cinematic composition to the live Yard where practical; otherwise use a clean match-cut that preserves horizon and orientation. Fade away cinematic-only overlays and expose the actual playable experience.
+**Picture:** Resolve the authored sequence into a deliberate interface cut: the current live Yard is a browser-hosted Blazor interface, not a 3D camera scene. Fade the cinematic layer and reveal the real Yard at its documented entry route. Do not imply a continuous camera match, first-person pose transfer, or pointer-lock hand-off until ConstructorBots implements and verifies those capabilities. The live Garage's current vehicle visualization is a state-driven SVG side elevation, explicitly not a 3D or Physics result.
 
 **On-screen invitation:** **TAKE THE CONTROLS**
 
@@ -111,19 +111,38 @@ The Foundry should feel like one institution in the larger Workshop, not a tour 
 
 Keep the provisional lost-age / ancient-constructor fiction unresolved. It may appear as a clearly attributed rumour, recovered fragment, or future mystery only after StoryBuilder accepts the relevant canon. It must not be used as an explanation for implemented mechanics by implication.
 
-## Camera and live-handoff contract
+## Current browser-host audit and live-handoff contract
 
-The cinematic must hand off to the real Yard without pretending that StoryBuilder owns the simulation camera or that the cinematic has transferred authoritative game state. The following is the proposed consumer-facing contract for ConstructorBots to confirm or refine:
+The latest inspected ConstructorBots `development` source has a real browser-local .NET 10 Blazor Yard and Garage, but it does **not** expose a 3D camera scene or a documented camera-pose API. The outer Pages destination embeds `./fabrication-yard/` in an iframe and also provides direct fullscreen Yard and Garage links. The Yard is a DOM-driven command interface; the Garage's vehicle view is a state-driven SVG side elevation. Its own markup explicitly says that this is not photorealistic geometry or a Physics result.
 
-1. **Arrival anchor:** resolve the final camera pose from the live Yard's own initial visitor view (or a ConstructorBots-owned named camera anchor). Do not invent world coordinates in this narrative document. The target is the actual Yard's initial playable orientation and horizon.
-2. **Ready condition:** do not reveal **TAKE THE CONTROLS** until the browser host has mounted the live Yard, initialized the local Simulation session, and made its controls available. A loading/failure state must retain a retry and a direct Garage link.
-3. **Composition match:** the last authored frame should align horizon, heading, and major foreground silhouette with the live Yard entry view. If exact pose matching is not supported, use a deliberate cut at the same visual landmark rather than a fake continuous camera move.
-4. **Authority boundary:** cinematic-only props, staged cargo, camera actors, and overlay telemetry never seed or mutate the live Simulation. The Yard initializes from its own documented scenario/session path.
-5. **Input handoff:** release cinematic camera/input capture before enabling Yard controls; do not leave pointer lock, keyboard focus, audio, or animation ownership stranded across the transition.
-6. **Exit behavior:** Skip / Explore now bypasses the authored sequence and enters the same Yard-ready path. Replay returns to the cinematic without resetting or silently mutating a running Simulation session.
-7. **Fallback:** if the live Yard cannot initialize, preserve a truthful unavailable state and links to the verified evidence and Garage route; never substitute a screenshot and call it playable.
+That changes the current production hand-off: **use an interface transition, not a camera match-cut.** The 55-second authored sequence may portray a cinematic camera, but the final frame should resolve into the actual Yard interface. Do not claim a first-person camera transfer, pointer-lock hand-off, or 3D scene continuity. Those become valid targets only after ConstructorBots implements and verifies a real camera/scene host contract.
 
-**Reliable narrative capture targets:** the deployed Yard entry; the Ground Garage's typed build selection and calculated resultant; the ordered Ground proving route; the commissioning state transition after receipt consumption; and the supported post-commissioning work/recall loop. These are target states, not a claim that ConstructorBots has supplied stable cinematic camera anchors. The ConstructorBots owner must identify actual selectors/state hooks, camera constraints, and whether the embedded Yard can expose a controlled handoff pose before the shot list is locked.
+### Source-grounded capture points
+
+The current Garage markup exposes useful Chromium-test selectors. They are implementation/test anchors, not yet a versioned consumer API:
+
+- `garage-vehicle-stage`, `garage-vehicle-build-state`, and `garage-vehicle-visual` distinguish preview from a registered vehicle and expose its current SVG projection.
+- `garage-mobility`, `garage-powertrain`, and `garage-build` identify configuration and the calculate/build action.
+- `garage-vehicle-step` and `garage-checkpoints` expose accepted proving progress.
+- `garage-commissioning` exposes the receipt-consumed state; `garage-prove` advances the next checkpoint.
+- `garage-duty-status`, `garage-delivered`, `garage-mine-stock`, `garage-yard-ore`, `garage-assign-mine-duty`, `garage-deliver-ore`, and `garage-recall` expose the post-commissioning work loop.
+
+The Yard similarly exposes test selectors for dispatch, construction, mine duty, corridor design, and bridge traffic. These selectors can support capture and Chromium acceptance, but ConstructorBots must either declare them stable or provide a dedicated host-facing state contract before StoryBuilder treats them as durable integration points.
+
+### Handoff requirements to confirm
+
+1. **Ready condition:** the WebAssembly entry currently shows an initialization boot screen, while the outer page uses an iframe. No explicit parent-facing Yard-ready event or documented readiness selector was found. ConstructorBots should expose a reliable readiness signal before the opening removes its loading state and displays **TAKE THE CONTROLS**.
+2. **Navigation:** the current supported hand-off is to the live Yard route or its direct Garage route. Keep the fullscreen link available if the embedded frame is still starting.
+3. **Input and focus:** the current Yard/Garage uses ordinary DOM buttons and select controls; no pointer-lock or mouse-capture API was found. Move focus predictably to the destination heading or first useful control. If a future 3D host adds pointer lock, keyboard capture, or camera ownership, it must define an explicit release/activation sequence.
+4. **Skip and replay:** Skip should bypass only the authored opening and enter the same already-initialized Yard path. Replay should replay presentation only; it must not silently reset or reconstruct a live Simulation. The current host does not yet document a cinematic Skip/Replay contract.
+5. **Authority boundary:** cinematic-only props, staged cargo, actors, and telemetry never seed or mutate the live Simulation. The Yard initializes through its own scenario/session path.
+6. **Failure path:** if the embedded runtime cannot initialize, retain a truthful loading/unavailable state and the direct Yard/Garage links. Never substitute a screenshot and call it playable.
+
+### Manufacturing portrayal boundary
+
+ConstructorBots `development` now contains a headless `Simulation.VehicleManufacturing` path with explicit finite-resource recipes, deterministic work-operation identity, and typed MiningDrill/CargoHandling/HandCollection capabilities derived from mounted transactors. Its latest regression source is still awaiting exact-source Simulation/Pages verification. The slice does not yet provide physical inbound supply, durable restart recovery, factory-to-Garage delivery, or player-facing factory controls. Therefore Beat 4 may portray the domain concept, but must not depict this as an already playable browser factory or as a completed factory-to-Garage journey. Keep the direct Garage assembly/proving route as the current visitor-operated path.
+
+**Reliable current capture targets:** the deployed Yard entry; Garage preview/configuration/build; accepted Ground proving checkpoints; receipt-consumed commissioning; and supported mine-duty, delivery, and recall states. These are real DOM-backed states, not camera anchors. ConstructorBots remains responsible for deciding whether the selectors are stable and for implementing any future 3D camera/host transition.
 
 ## Production and acceptance gates
 
@@ -143,4 +162,4 @@ This Markdown treatment is a StoryBuilder coordination artifact, not a substitut
 
 ## Current deployed destination
 
-ConstructorBots reports the current public Pages destination at [https://trentbest.github.io/ConstructorBots/](https://trentbest.github.io/ConstructorBots/). The deployed Yard entry embeds the actual browser-local Ground Fabrication Yard and links directly to the Yard and Garage. The latest reported successful deployment is Pages [#50224728349](https://github.com/TrentBest/ConstructorBots/actions/runs/50224728349) at exact feature source `afa544399b10462c96c51c1a962740fa7ee9cc16`, with matching Simulation [#50224728057](https://github.com/TrentBest/ConstructorBots/actions/runs/50224728057) and CiAi [#50224728336](https://github.com/TrentBest/ConstructorBots/actions/runs/50224728336). That source includes the explicit typed construction-archetype mapping; the mapping remains bounded rather than a complete recipe catalog. The route-bound commissioning refinement has separate exact-source evidence above. The public deployment does not establish persistent hosted-world state or a full planetary RTS.
+ConstructorBots reports the public Pages destination at [https://trentbest.github.io/ConstructorBots/](https://trentbest.github.io/ConstructorBots/). The latest verified deployed browser baseline is Pages [#50229618567](https://github.com/TrentBest/ConstructorBots/actions/runs/50229618567) at exact source `9f15d029cd0ab685056d5eecec7c8472275d705b`; its .NET 10 WebAssembly build, source-derived projection, Chromium Yard/Garage journey, artifact upload, and deployment passed. The current entry embeds the actual browser-local Ground Yard and provides direct fullscreen Yard/Garage links. A later headless vehicle-manufacturing slice is present in `development` at regression source `99f12766affcbe3a8dc73b2078d8e9fabc72e292`; Simulation #801 and CiAi #135 were still queued/in progress at the latest check, so it is not yet called verified or deployed. Its current documented limits remain no inbound supply, durable restart recovery, physical factory-to-Garage delivery, or player-facing factory controls. The route-bound commissioning refinement has separate exact-source evidence above. The public browser experience remains bounded and local; it does not establish persistent hosted-world state or a full planetary RTS.
