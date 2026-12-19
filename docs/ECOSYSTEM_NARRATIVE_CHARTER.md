@@ -19,6 +19,38 @@ This is not a claim that every capability is complete today. It is the direction
 
 A visitor should understand that the repositories are independent products and technologies that can work together—not one monolithic application and not a collection of unrelated experiments.
 
+## 1A. The creator's promise
+
+The Workshop exists to reduce the cognitive friction between a person's creative intention and a finished, shareable digital work. StoryBuilder is intrinsic to this purpose: it helps creators express, structure, compose, adapt, present, and experience what they want to make. It is not limited to prose or conventional narrative media.
+
+The creative domain includes (without implying every output pipeline is already implemented) books, comics, scripts, plays, performances, music, sound, films, animation, games, simulations, interactive installations, virtual places, educational experiences, and other digitally expressible works. A creator should be able to begin with an intention rather than first learning the implementation details of a particular medium.
+
+The Workshop should make the creative process discoverable through diegetic tooling: the visitor encounters instruments in the context of the work they help create. A creator can inspect a working example, copy an editable starting point, modify it, combine it with other instruments, and build a distinct work. Public experiences should repeatedly make this invitation concrete: **you can create this too**. Copy-and-modify is a product pathway, not merely a slogan; examples should identify their source, license/permission, dependencies, and the smallest useful next step.
+
+### Creation, presentation, and the Experience container
+
+Keep three concepts distinct:
+
+- **Creative work / story:** the authored content, meaning, rules, events, expression, and continuity. A story may be expressed in several media without duplicating its canon.
+- **Experience:** the container and runtime context in which one or more works are presented, explored, performed, or played. Experiences can contain nested Experiences. A nested Experience may itself host multiple stories or modes.
+- **Presentation / medium:** one portrayal or delivery of a work, such as a manuscript, performance, film, score, game session, simulation, or interactive scene.
+
+The same work may be read, watched, heard, performed, played, or explored. The Experience determines the context and available interactions; it must not be confused with the work itself or with a spatial Place in a fictional world.
+
+### The wider world as creative material
+
+The long-term direction is to let the ecosystem ingest, preserve, describe, and recreate increasingly broad aspects of the real world as digital material. This includes historical and obsolete experiences: for example, a creator might stage a faithful dial-up modem connection as a foreground interaction, or preserve its sounds and rituals as ambient background detail inside a larger experience. Such recreations must distinguish captured evidence, authored interpretation, simulation, and live physical integration. This is a long-term direction, not a claim that universal world ingestion already exists.
+
+### Creator-first economics
+
+The Workshop's intended economic model is to help creators retain more of the value they generate. Any platform fee or transaction share should be transparent, nominal, fair, and sufficient to sustain operations and a reasonable return—not extractive by default. The exact rate, payment flows, legal obligations, taxes, refunds, chargebacks, creator rights, and marketplace safeguards require explicit product and operational decisions; this charter does not declare those mechanisms implemented or authorize financial activity.
+
+The design test is whether the ecosystem makes it easier for creators to make, distribute, reach audiences, and earn from their work without unnecessary platform friction or disproportionate intermediary costs.
+
+### The ecosystem grows through creators
+
+The Workshop's reach should grow through distinct, excellent Experiences made by many creators, not merely through more repositories or more page views. Each destination should help visitors discover both what its instrument does and what they could make with it. A successful journey leaves a visitor with curiosity, a practical starting point, and confidence that the same creative power is available to them.
+
 ## 2. The visitor's journey
 
 The ecosystem story has six connected movements:
