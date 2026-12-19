@@ -5,6 +5,8 @@
 
 This roster is a coordination index, not a claim that the listed experiences or integrations are already implemented. Every entry must be backed by an owner-reviewed brief and exact-revision evidence before being presented as ready.
 
+**Current coordination waves:** [Cinematic Pages readiness across active repositories](https://github.com/TrentBest/StoryBuilder/issues/62) tracks owner outreach, cinematic-first requirements, artifact/deployment/public-route truth, and next evidence. [Nested Experiences domain proposal](https://github.com/TrentBest/StoryBuilder/issues/63) tracks the distinction between an Experience container and the stories, scenes, and beats it contains.
+
 ## Current coordination
 
 | Repository / experience | Candidate introduction | Navigation direction | Coordination state | Evidence boundary / next step |
