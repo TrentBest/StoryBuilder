@@ -35,11 +35,11 @@ public sealed class TimelineProcessGroup : IStoryProcessGroup, IDisposable
         _processingGroup = _definitionName;
         _context = new TimelineProcessGroupContext(Id, Name, Record);
 
-        var builder = FSM_API.Create.CreateFiniteStateMachine(definitionName, -1, _processingGroup)
+        var builder = FSM_API.Create.CreateFiniteStateMachine(_definitionName, -1, _processingGroup)
             .State("Running", OnEnter, OnUpdate, OnExit)
             .WithInitialState("Running");
         builder.BuildDefinition();
-        _handle = FSM_API.Create.CreateInstance(definitionName, _context, _processingGroup);
+        _handle = FSM_API.Create.CreateInstance(_definitionName, _context, _processingGroup);
     }
 
     public TimelineDefinition Definition { get; }
