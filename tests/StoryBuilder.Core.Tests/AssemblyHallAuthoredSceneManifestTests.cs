@@ -19,9 +19,7 @@ public sealed class AssemblyHallAuthoredSceneManifestTests
 
         var manifest = JsonSerializer.Deserialize<AuthoredSceneBeatManifest>(
             File.ReadAllText(path),
-            options);
-
-        Assert.NotNull(manifest);
+            options) ?? throw new InvalidDataException("The Assembly Hall manifest could not be deserialized.");
         Assert.Equal(AuthoredSceneBeatManifest.CurrentSchema, manifest.Schema);
         Assert.Equal(Guid.Parse("10000000-0000-4000-8000-000000000001"), manifest.WorkspaceId);
         Assert.Equal(Guid.Parse("10000000-0000-4000-8000-000000000002"), manifest.SceneId);
@@ -33,7 +31,7 @@ public sealed class AssemblyHallAuthoredSceneManifestTests
 
         Assert.Collection(
             manifest.Beats,
-            beat => AssertBeat(beat, 1, "The threshold"),
+            beat => AssertBeat(beat, 1, "threshold"),
             beat => AssertBeat(beat, 2, "Host Intake"),
             beat => AssertBeat(beat, 3, "Dependency Atrium"),
             beat => AssertBeat(beat, 4, "Validation Gate"),
