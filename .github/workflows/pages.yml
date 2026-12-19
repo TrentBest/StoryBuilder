@@ -54,6 +54,7 @@ jobs:
           cp docs/assets/story-forge-temporal-model.svg _site/assets/storybuilder/story-forge-temporal-model.svg
           cp docs/assets/story-forge-evidence-wall.svg _site/assets/storybuilder/story-forge-evidence-wall.svg
           cp docs/assets/InWorldPublicationLineage.svg _site/assets/storybuilder/InWorldPublicationLineage.svg
+          cp docs/examples/assembly-hall.v1.json _site/assembly-hall.v1.json
           cp .ciai/repository.json _site/repository.json
           cp .ciai/progress.json _site/progress.json
           python - <<'PY'
@@ -87,6 +88,8 @@ jobs:
           test -s _site/assets/storybuilder/story-forge-temporal-model.svg
           test -s _site/assets/storybuilder/story-forge-evidence-wall.svg
           test -s _site/assets/storybuilder/InWorldPublicationLineage.svg
+          test -s _site/assembly-hall.v1.json
+          python -m json.tool _site/assembly-hall.v1.json > /dev/null
           grep -F '#storybuilder-temporal-model' _site/index.html
           grep -F '#storybuilder-evidence-wall' _site/index.html
           grep -F '#publication-lineage' _site/index.html
@@ -112,13 +115,14 @@ jobs:
 
   source-validation-gate:
     name: Require exact-source .NET and browser acceptance success
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy == true }}
+    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true) }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     permissions:
       actions: read
       contents: read
     steps:
-      - name: Require a successful .NET workflow for this exact source SHA
+      - name: Wait for successful .NET validation of this exact source SHA
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -126,12 +130,29 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          run_url="$(gh api "repos/$GH_REPO/actions/runs?head_sha=$SOURCE_SHA&per_page=100" --jq '[.workflow_runs[] | select(.name == "dotnet" and .event == "push" and .status == "completed" and .conclusion == "success")] | sort_by(.created_at) | last | .html_url // empty')"
-          if [[ -z "$run_url" ]]; then
-            printf '::error::No successful dotnet workflow exists for exact Pages source SHA %s. Run and pass .NET/browser validation before publication.\n' "$SOURCE_SHA"
-            exit 1
-          fi
-          echo "PASS: exact-source .NET and browser acceptance evidence: $run_url"
+          for attempt in $(seq 1 60); do
+            run_json="$(gh api "repos/$GH_REPO/actions/runs?head_sha=$SOURCE_SHA&per_page=100")"
+            state="$(jq -r '[.workflow_runs[] | select(.name == "dotnet" and .event == "push")] | sort_by(.created_at) | last | if . == null then "missing" else (.status + ":" + (.conclusion // "pending") + ":" + .html_url) end' <<< "$run_json")"
+            case "$state" in
+              completed:success:*)
+                echo "PASS: exact-source .NET/browser acceptance evidence: ${state#completed:success:}"
+                exit 0
+                ;;
+              completed:*)
+                echo "::error::Exact-source .NET workflow did not pass: $state"
+                exit 1
+                ;;
+              missing)
+                echo "Waiting for exact-source .NET workflow to register ($attempt/60)."
+                ;;
+              *)
+                echo "Waiting for exact-source .NET workflow ($state; $attempt/60)."
+                ;;
+            esac
+            sleep 10
+          done
+          echo "::error::Timed out waiting for exact-source .NET validation."
+          exit 1
 
   sith-publication-gate:
     name: Require the canonical branch pair before deployment
@@ -156,7 +177,7 @@ jobs:
 
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    if: github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
     needs: [build, ciai-repository-contract, source-validation-gate, sith-publication-gate]
     permissions:
       pages: write
