@@ -45,10 +45,10 @@ public sealed class StoryLifecycleSession : IDisposable
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         _context.RequestedStatus = requestedStatus;
-        FSM_API.Interaction.Update(ProcessingGroup);
+        FSM_API.Interaction.Update(_processingGroup);
         // FSM_API schedules the destination state's OnEnter for the next group update after a transition.
         if (!string.Equals(_handle.CurrentState, _context.CurrentStatus.ToString(), StringComparison.Ordinal))
-            FSM_API.Interaction.Update(ProcessingGroup);
+            FSM_API.Interaction.Update(_processingGroup);
         return _context.CurrentStatus;
     }
 
@@ -74,7 +74,7 @@ public sealed class StoryLifecycleSession : IDisposable
             .State(nameof(CanonStatus.Deprecated), ctx => Enter(ctx, CanonStatus.Deprecated), _ => { }, _ => { })
             .WithInitialState(nameof(CanonStatus.Draft));
 
-            builder
+        builder
             .Transition(nameof(CanonStatus.Draft), nameof(CanonStatus.Proposed), ctx => Requested(ctx, CanonStatus.Proposed))
             .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Draft), ctx => Requested(ctx, CanonStatus.Draft))
             .Transition(nameof(CanonStatus.Proposed), nameof(CanonStatus.Accepted), ctx => Requested(ctx, CanonStatus.Accepted))
