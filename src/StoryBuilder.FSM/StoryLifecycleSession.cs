@@ -61,7 +61,8 @@ public sealed class StoryLifecycleSession : IDisposable
 
         _disposed = true;
         _context.IsValid = false;
-        FSM_API.Interaction.DestroyInstance(_handle);
+        // This session owns a unique definition and processing group; remove both the handle and definition.
+        FSM_API.Interaction.DestroyFiniteStateMachine(_definitionName, _processingGroup);
     }
 
     private void BuildDefinition()
