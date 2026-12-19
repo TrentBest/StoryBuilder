@@ -45,7 +45,8 @@ public sealed class AssemblyHallAuthoredSceneManifestTests
     private static void AssertBeat(AuthoredSceneBeatManifestBeat beat, int sequence, string expectedLabel)
     {
         Assert.Equal(sequence, beat.Sequence);
-        Assert.Contains(expectedLabel, beat.Action ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+        var authoredDescription = $"{beat.Action} {beat.PoseOrPosition}";
+        Assert.Contains(expectedLabel, authoredDescription, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(CanonStatus.Proposed, beat.Status);
         Assert.Empty(beat.EventIds);
         Assert.Empty(beat.MediaReferences);
