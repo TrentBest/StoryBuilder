@@ -1185,7 +1185,11 @@
         "https://github.com/TrentBest/FSM_API/actions/runs/49181176091",
         "https://github.com/TrentBest/FSM_API/actions/runs/49181176091/artifacts/16704167641",
         "https://github.com/TrentBest/FSM_API/commit/22e6d949c824b9e31806c486b439c44b235d2015",
-        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/STORYBUILDER_FOUR_REALMS_HANDOFF.md"
+        "https://github.com/TrentBest/FSM_API/blob/development/Documentation/Experience/STORYBUILDER_FOUR_REALMS_HANDOFF.md",
+        "https://github.com/TrentBest/FSM_API/commit/c3dfd2db7be13c19991c5b91c4819597dd3a682e",
+        "https://github.com/TrentBest/FSM_API/actions/runs/50536452734",
+        "https://github.com/TrentBest/FSM_API/actions/runs/50536452839",
+        "https://github.com/TrentBest/FSM_API/actions/runs/50536453113"
       ],
       "limitations": [
         "The Behavior Control Room remains a browser-side teaching model; the Four Realms Atlas remains a static metadata visualization. Neither runs the .NET FSM_API runtime in-browser.",
@@ -1202,7 +1206,7 @@
         "At FSM_API source 62f9938724a3ebee90bcccc94d5c508142f85261, the Atlas visitor plate renders the exact generated peSections records: section names, RVA-space ranges and virtual sizes, plus separate raw-file pointer/size/end values. Core projection tests and visitor-hook assertions pass. These are PE header facts, not semantic terrain, method execution, or runtime traces. The inspector remains a static 2D view; matching PDB/SourceLink mapping and the cinematic/playable experience remain unimplemented."
       ],
       "handoff": "FSM_API owns exact-assembly identity, metadata extraction, classification evidence, runtime truth, and the atlas manifest. StoryBuilder owns shared canon, nation/realm narrative, chronology, scene/beat records, visitor journey, continuity, and destination placement. The atlas is a pinned build artifact; StoryBuilder must not infer code facts from fiction. Renderer, Visualize, Physics, and the browser host retain their own implementation domains. No runtime dependency or deployment is implied. Data and memory ownership is explicit: FSM_API is persistence-agnostic; DataWarehouse is the Workshop memory technology owned by consuming application/domain integrations; SingularityWarehouse is the separate AEC-facing external software/API adapter layer. Neither is an FSM_API runtime dependency or a substitute for the atlas.",
-      "checkedRevision": "4f0a6b3d9d1ff7dd04f8921e83059d1c07daa419"
+      "checkedRevision": "22e6d949c824b9e31806c486b439c44b235d2015"
     },
     {
       "id": "execution-workbench",
