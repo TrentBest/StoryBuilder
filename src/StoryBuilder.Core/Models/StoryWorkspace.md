@@ -6,6 +6,12 @@
 
 StoryWorkspace groups the implementation record for an Experience with creator-owned StoryPremise proposals and related fictional records: timelines, characters, organizations and their attributed relationship graph, canonical places, scenes, claims, events, campaigns, adventures, quests, quest objectives, participant actions, campaign session journal entries, append-only participant-action adjudications and GM interventions, sources, continuity issues, immutable published-book snapshots, and pinned sourcebook attachments. The collections remain distinct so implementation facts do not silently become fictional canon. Timeline definitions are canonical domain records; executable Process Groups are optional runtime projections. Branch timelines must reference a parent already present in the same workspace.
 
+## Experience definition boundary
+
+The workspace's single `ExperienceDefinition` describes the implementation/design record for an Experience or Tool being built: its name, purpose, audience, intended capabilities, constraints, and reviewable design decisions. It is not a nested runtime Experience container, and it does not currently declare parent/child Experiences, multiple contained creative works, medium-specific presentations, or host lifecycle.
+
+Do not interpret the singular `Experience` property as evidence that nested Experience composition is implemented. The proposed first-class Experience container is tracked separately in [StoryBuilder #63](https://github.com/TrentBest/StoryBuilder/issues/63) and documented in [Creator-First Experience Architecture](../../../docs/CREATOR_FIRST_EXPERIENCE_ARCHITECTURE.md). Existing story, scene, campaign, manuscript, publication, page-composition, and visual-asset records retain their own distinct meanings.
+
 ## UML class card
 
 See the focused [StoryWorkspace UML](../../../docs/UML/StoryWorkspaceUML.md) for the class diagram and use case.
