@@ -53,7 +53,7 @@ The initial contract should be declarative. It describes what is composed and in
 
 1. Every Experience ID is unique within its aggregate.
 2. A parent must exist in the same aggregate; self-parenting is invalid.
-3. The parent relation must be acyclic. Validate the entire graph on add/replace and workspace restore, not only the immediate edge.
+3. The parent relation must be acyclic. The explicit graph validator and whole-workspace integrity pass validate the entire graph; add/replace currently enforce container identity only and do not silently auto-repair invalid graphs.
 4. Sibling ordering is deterministic; duplicate sequence values are rejected by the Core graph validator.
 5. Workspace-level validation resolves Story references to `StoryPremise`, Scene references to `SceneRecord`, Campaign references to `CampaignRecord`, and PublicationEdition references to either published-book or in-world publication editions. Scene revision pins must match the current scene revision. Historical revision resolution for other content kinds is not yet modeled.
 6. A container cannot include itself transitively through child references. If composition references permit cycles beyond parent-child edges, validate the full Experience composition graph.
@@ -65,10 +65,11 @@ The initial contract should be declarative. It describes what is composed and in
 - `ExperienceContainerRecord` and `ExperienceContentReference` provide stable identity, parent containment, ordered typed references, attribution, and revision lineage.
 - `StoryWorkspace.AddExperienceContainer` and `ReplaceExperienceContainer` manage the in-memory collection. `ValidateExperienceContainers` combines graph validation with canonical target resolution.
 - Graph validation rejects duplicate container/revision/reference identities, missing or self parents, parent cycles, invalid revision metadata, invalid/ambiguous sibling sequence, and incomplete reference metadata.
-- Workspace validation resolves typed references without copying or mutating their targets and verifies exact scene revision pins.
-- Focused tests cover valid nested containers, parent errors/cycles, duplicate identities, revision lineage, sibling ordering, target resolution, dangling references, replacement, and deterministic issue ordering.
+- `StoryWorkspaceValidator.Validate` now includes Experience graph and typed-target findings in its standard whole-workspace integrity report, translating them into `WorkspaceIntegrityIssue` without mutating authored records.
+- Experience container and content-reference identities participate in workspace-wide identity checks.
+- Focused tests cover valid nested containers, parent errors/cycles, duplicate identities, revision lineage, sibling ordering, target resolution, dangling references, replacement, deterministic issue ordering, and the whole-workspace validation entry point.
 
-This slice remains deliberately in-memory. It is not serialized by `StoryWorkspaceBinaryDocument` (format 11), and the general `StoryWorkspaceValidator` does not yet include these transient records in its whole-workspace integrity report. No host activation, Renderer/Visualize integration, or cross-host manifest loader is claimed.
+This slice remains deliberately in-memory. It is not serialized by `StoryWorkspaceBinaryDocument` (format 11). The standard whole-workspace validator now checks the in-memory collection, but save/restore durability and persistence migration are not implemented. No host activation, Renderer/Visualize integration, or cross-host manifest loader is claimed.
 ## Persistence and compatibility gate
 
 Do **not** append fields to the current binary stream or increment its format version in this slice. The existing serializer writes a fixed ordered sequence of workspace members, and the restore path rebuilds records through domain add methods. A new collection changes that persisted contract.
@@ -97,7 +98,7 @@ The first implementation should remain local-first and require no hosted registr
 
 1. **Audit (this document):** establish the semantic gap and guardrails.
 2. **Core model (implemented):** add the container record, ordered typed reference model, in-memory aggregate operations, graph validator, and workspace-level reference resolution without changing persistence.
-3. **Tests (initial coverage implemented):** deterministic identity/order/revision and graph-integrity coverage; extend this with whole-workspace and restore-path checks before persistence.
+3. **Tests (whole-workspace coverage implemented):** deterministic identity/order/revision and graph-integrity coverage, including the standard whole-workspace validation entry point; add restore-path checks alongside the persistence migration.
 4. **Persistence:** only after authentic fixtures and an explicit format migration are committed.
 5. **Neutral export:** emit a versioned composition declaration with provenance and exact source revision.
 6. **Consumer proof:** load one nested Experience in a host and demonstrate one StoryBuilder-backed operation against the existing workspace records.
