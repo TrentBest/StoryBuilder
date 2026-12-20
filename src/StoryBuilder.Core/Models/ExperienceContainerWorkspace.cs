@@ -51,6 +51,11 @@ public sealed partial class StoryWorkspace
             if (!exists)
                 issues.Add(new(experience.Id, "content target",
                     $"Experience content reference '{reference.Id}' targets missing {reference.Kind} record '{reference.TargetId}'."));
+            else if (reference.Kind == ExperienceContentReferenceKind.Scene &&
+                     reference.TargetRevisionId is Guid revisionId &&
+                     !_scenes.Any(item => item.Id == reference.TargetId && item.RevisionId == revisionId))
+                issues.Add(new(experience.Id, "content revision",
+                    $"Experience content reference '{reference.Id}' pins missing scene revision '{revisionId}' on scene '{reference.TargetId}'."));
         }
 
         return issues
