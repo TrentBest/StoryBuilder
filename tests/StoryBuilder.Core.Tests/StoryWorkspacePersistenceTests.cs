@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatElevenRetainsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatTwelveRetainsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(11, payload[4]);
+        Assert.Equal(12, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -755,12 +755,17 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatElevenWriterPreservesFormatsFourThroughTenCompatibility()
+    public void BinaryFormatTwelveWriterPreservesFormatsFourThroughElevenCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionElevenPayload = output.ToArray();
-        Assert.Equal(11, versionElevenPayload[4]);
+        var versionTwelvePayload = output.ToArray();
+        Assert.Equal(12, versionTwelvePayload[4]);
+
+        // Format 12 appends the Experience container collection before the unchanged synonym list.
+        var versionElevenPayload = versionTwelvePayload[..(versionTwelvePayload.Length - 2 * sizeof(int))]
+            .Concat(versionTwelvePayload[^sizeof(int)..]).ToArray();
+        versionElevenPayload[4] = 11;
 
         // Format 11 appends adjudication and intervention collection counts before the
         // unchanged synonym list. Remove both workspace counts, preserving the final
