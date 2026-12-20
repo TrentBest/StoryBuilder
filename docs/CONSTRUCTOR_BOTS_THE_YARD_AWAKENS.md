@@ -163,3 +163,28 @@ This Markdown treatment is a StoryBuilder coordination artifact, not a substitut
 ## Current deployed destination
 
 ConstructorBots reports the public Pages destination at [https://trentbest.github.io/ConstructorBots/](https://trentbest.github.io/ConstructorBots/). The latest verified deployed browser baseline is Pages [#50229618567](https://github.com/TrentBest/ConstructorBots/actions/runs/50229618567) at exact source `9f15d029cd0ab685056d5eecec7c8472275d705b`; its .NET 10 WebAssembly build, source-derived projection, Chromium Yard/Garage journey, artifact upload, and deployment passed. The current entry embeds the actual browser-local Ground Yard and provides direct fullscreen Yard/Garage links. A later headless vehicle-manufacturing slice is present in `development` at regression source `99f12766affcbe3a8dc73b2078d8e9fabc72e292`; Simulation #801 and CiAi #135 were still queued/in progress at the latest check, so it is not yet called verified or deployed. Its current documented limits remain no inbound supply, durable restart recovery, physical factory-to-Garage delivery, or player-facing factory controls. The route-bound commissioning refinement has separate exact-source evidence above. The public browser experience remains bounded and local; it does not establish persistent hosted-world state or a full planetary RTS.
+
+## 2026-12-20 narrative refresh — logistics-fed ConstructorBot workcell
+
+The earlier seven-beat treatment above is retained as design history, but its Yard/Garage-only hand-off is no longer the latest visitor opportunity. ConstructorBots now has a deployed first-person Renderer → Visualize WebGPU Worksite with Physics-owned static collision/support integration and a real FSM_API-backed ConstructorBot work agent. The deployed workcell is now logistics-fed: the visitor requests a project-bound RawOre delivery, watches the Simulation hauler stock the workcell, then dispatches BOT-01. Dispatch remains gated until delivery completes and the material is present. The agent consumes the delivered material, completes its three-unit Simulation project, and the Refinery appears only after `WorkComplete`.
+
+**Exact-source evidence:** ConstructorBots Pages [#1252](https://github.com/TrentBest/ConstructorBots/actions/runs/50606077493) deployed source `00d9db8c53a42e7b880ca7e34931d3bbeee7b06e`. The later semantic-dispatch contract was deployed by Pages [#1245](https://github.com/TrentBest/ConstructorBots/actions/runs/50604202486) at `17016b9842225b936f3ca6a57d309bb8e7df31a0`. These are separate exact-source checkpoints; do not imply that the earlier source contains the later semantic-dispatch refinement.
+
+### Revised canonical visitor beat proposal
+
+1. **Survey the workcell.** Arrive in the real first-person Worksite and inspect the empty BOT-01 station. Establish the work order and the material requirement before showing a machine at work.
+2. **Call the supply.** The visitor requests the project-bound RawOre delivery. The Simulation hauler moves the material; the workcell remains unavailable for bot dispatch until the delivery completes.
+3. **Dispatch BOT-01.** The visitor issues the declared machine-dispatch action. The host validates the semantic request, schema, target, and station authorization before starting the FSM_API work agent.
+4. **Watch work become state.** Portray staged → working → completed from the real agent/Simulation state. The bot consumes the delivered RawOre and advances the three-unit project; do not fabricate progress or treat cinematic animation as execution.
+5. **Reveal the result.** Show the Refinery only after the Simulation reports `WorkComplete`. Tie the reveal to the exact project/output identity and leave the visitor with a clear next worksite action.
+
+This is the strongest current factual centre for the Foundry opening: material delivery is a prerequisite, dispatch is an authorized semantic action, and the output is earned through the real work loop. It should replace the previous generic “commissioned machine joins the work loop” portrayal when the treatment is next composed into canonical scene/beat records.
+
+### Updated capability boundary
+
+- **Implemented and deployed:** first-person WebGPU Worksite; bounded static AABB collision and geometric support observations; BOT-01 workcell; Simulation-backed RawOre delivery; semantic machine dispatch; FSM_API work-agent progression; post-completion Refinery realization.
+- **Not established by these runs:** full articulated/dynamic bot physics, gravity or jumping, unrestricted persistent planetary RTS, manifest-loaded MicroBundle runtime, or acceptance across AnyApp/WebApp/MyVR/ServerApp/ConsoleApp.
+- **Presentation still outstanding:** StoryBuilder's canonical cinematic/scene sequence and exported `storybuilder.authored-scene-beat.v1` manifest. ConstructorBots owns the technical scene projection and Simulation truth; StoryBuilder owns canonical beat identity, order, narrative framing, and continuity.
+- **Accessibility and transition requirements remain:** silent-first audio, captions/text equivalents, reduced-motion behavior, skip/replay, keyboard/touch access, and an honest transition into the actual Worksite. Do not claim camera matching or pointer-lock transfer unless the consumer implements and verifies it.
+
+The cinematic may foreshadow the larger foundry, conflict, ships, and air/sea frontier as clearly labelled conceptual staging, but the playable hand-off must centre on the verified Worksite and this logistics-fed bot workcell. No StoryBuilder Pages deployment, NuGet release, package publication, or cross-host compatibility claim is implied by this narrative update.
