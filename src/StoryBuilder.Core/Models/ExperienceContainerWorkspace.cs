@@ -32,7 +32,7 @@ public sealed partial class StoryWorkspace
     /// Story references currently target StoryPremise records; publication references may target
     /// either a published book edition or an in-world publication edition.
     /// </summary>
-    public IReadOnlyList<Services.ExperienceContainerGraphIssue> ValidateExperienceContainers()
+    public IReadOnlyList<ExperienceContainerGraphIssue> ValidateExperienceContainers()
     {
         var issues = Services.ExperienceContainerGraphValidator.Validate(_experienceContainers).ToList();
         foreach (var experience in _experienceContainers)
