@@ -48,6 +48,15 @@ public static class ExperienceContainerGraphValidator
                 issues.Add(new(item.Id, "content reference identity", $"Content reference identity '{duplicateReference.Key}' occurs more than once."));
         }
 
+        foreach (var siblingGroup in records.GroupBy(item => item.ParentExperienceId))
+        foreach (var duplicateSequence in siblingGroup.GroupBy(item => item.Sequence).Where(group => group.Count() > 1))
+        foreach (var item in duplicateSequence)
+            issues.Add(new(item.Id, "sequence", $"Sibling sequence '{duplicateSequence.Key}' is duplicated under parent '{siblingGroup.Key}'."));
+
+        foreach (var duplicateRevision in records.GroupBy(item => item.RevisionId).Where(group => group.Count() > 1))
+        foreach (var item in duplicateRevision)
+            issues.Add(new(item.Id, "revision identity", $"Revision identity '{duplicateRevision.Key}' occurs more than once."));
+
         var state = new Dictionary<Guid, int>();
         bool Visit(Guid id)
         {
