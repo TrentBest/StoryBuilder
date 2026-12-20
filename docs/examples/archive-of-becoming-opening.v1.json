@@ -1,0 +1,201 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "40000000-0000-4000-8000-000000000001",
+  "sceneId": "40000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "40000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "Archive of Becoming — Threshold and First Exploration",
+  "location": "Archive of Becoming, StoryBuilder",
+  "placeId": null,
+  "purpose": "A proposed opening sequence for the StoryBuilder Archive. Establish the archive's provenance-aware story domain, then hand control to the visitor.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "40000000-0000-4000-8000-000000000100",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A quiet threshold opens onto the Archive of Becoming. People, places, events, and source trails resolve as separate records, not decorative labels.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the Archive threshold",
+      "emotionalTone": "Wonder",
+      "captureNote": "Proposed authored beat; not a claim that a 3D scene or runtime consumer is implemented.",
+      "intent": "Establish the Archive as a place where stories remain connected to evidence and provenance.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "40000000-0000-4000-8000-000000000200",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The Archive wakes. A quiet threshold opens onto the Archive of Becoming. People, places, events, and source trails resolve as separate records, not decorative labels.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000201",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A quiet threshold opens onto the Archive of Becoming. People, places, events, and source trails resolve as separate records, not decorative labels.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000101",
+      "sequence": 2,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A claim appears beside its attribution and source trail. Its review state remains visible; the display does not promote it to canon.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the relevant archive station",
+      "emotionalTone": "Curiosity",
+      "captureNote": "Proposed authored beat; not a claim that a 3D scene or runtime consumer is implemented.",
+      "intent": "Show that provenance and canon status travel with authored material.",
+      "intendedDurationMilliseconds": 6000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "40000000-0000-4000-8000-000000000202",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Follow a claim. A claim appears beside its attribution and source trail. Its review state remains visible; the display does not promote it to canon.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000203",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A claim appears beside its attribution and source trail. Its review state remains visible; the display does not promote it to canon.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000102",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A selected event connects to its place, participants, and neighboring moments in the chronology.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the relevant archive station",
+      "emotionalTone": "Discovery",
+      "captureNote": "Proposed authored beat; not a claim that a 3D scene or runtime consumer is implemented.",
+      "intent": "Orient the visitor to connected story records without implying that a visual link creates a new event.",
+      "intendedDurationMilliseconds": 6000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "40000000-0000-4000-8000-000000000204",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Trace a consequence. A selected event connects to its place, participants, and neighboring moments in the chronology.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000205",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A selected event connects to its place, participants, and neighboring moments in the chronology.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000103",
+      "sequence": 4,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "A prepared objective is shown beside a participant proposal. The proposal remains distinct from the GM's later ruling and any accepted event.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the relevant archive station",
+      "emotionalTone": "Agency",
+      "captureNote": "Proposed authored beat; not a claim that a 3D scene or runtime consumer is implemented.",
+      "intent": "Demonstrate that preparation, participant action, adjudication, and canon are separate records.",
+      "intendedDurationMilliseconds": 7000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "40000000-0000-4000-8000-000000000206",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Enter the Campaign Room. A prepared objective is shown beside a participant proposal. The proposal remains distinct from the GM's later ruling and any accepted event.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000207",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A prepared objective is shown beside a participant proposal. The proposal remains distinct from the GM's later ruling and any accepted event.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "40000000-0000-4000-8000-000000000104",
+      "sequence": 5,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Archive offers an open route into exploration, with a clear return path and an invitation to inspect the source and working WebDemo.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the open exploration passage",
+      "emotionalTone": "Invitation",
+      "captureNote": "Proposed authored beat; not a claim that a 3D scene or runtime consumer is implemented.",
+      "intent": "Hand agency to the visitor and make the next step explicit.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "40000000-0000-4000-8000-000000000208",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Choose what happens next. The Archive offers an open route into exploration, with a clear return path and an invitation to inspect the source and working WebDemo.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "40000000-0000-4000-8000-000000000209",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The Archive offers an open route into exploration, with a clear return path and an invitation to inspect the source and working WebDemo.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
