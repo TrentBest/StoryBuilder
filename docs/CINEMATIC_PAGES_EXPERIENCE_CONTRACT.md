@@ -196,3 +196,32 @@ Always report these states separately:
 ## Publication and safety boundary
 
 A successful cinematic build is not permission to publish. Repository Pages workflows must continue to require their existing explicit human deployment gate. No automatic merge, release, package publication, deployment, credential change, or branch deletion is part of this contract.
+
+## Player synopsis before first play
+
+For an interactive destination, the cinematic opening is also the player's briefing. It must finish (or be skipped) before the experience asks the visitor to perform its first meaningful gameplay action. This is a required information handoff, not a requirement to lock the visitor into a timed movie.
+
+The synopsis must answer, in plain language:
+
+1. **Where am I?** Name the place, instrument, or situation the visitor has entered.
+2. **What is happening?** Give the immediate premise and why it matters, without requiring prior repository knowledge.
+3. **What am I here to do?** State the objective, experiment, or kind of activity; avoid spoilers that would undermine discovery.
+4. **How do I begin?** Preview the actual controls and identify the first meaningful action.
+5. **What is real here?** Distinguish implemented/verified behavior from illustrative staging, simulation, and planned capabilities.
+
+The final beat must provide an explicit **Begin / Explore** handoff. The player should never have to infer whether the cinematic is still in control or whether gameplay has begun. If the visitor skips the opening, the same essential synopsis and controls must remain available in an accessible briefing/help surface before the first required action.
+
+### Required visitor controls
+
+- **Skip / Explore now** is available immediately; no forced wait or unskippable sequence.
+- **Replay synopsis** is available after handoff.
+- Captions or equivalent text carry all essential narration; the silent path is complete.
+- Reduced-motion presentation avoids forced camera travel, flashing, and disorienting transitions.
+- Keyboard focus remains usable; the visitor can pause, leave, and return without losing access to the briefing.
+- Audio never starts without an intentional visitor gesture and is never required to understand the objective.
+
+### Authored content and host boundary
+
+The destination repository supplies the factual premise, objective, controls, first action, and evidence classification. StoryBuilder coordinates the shared beat grammar and authored continuity. The host/runtime owns cinematic playback, input focus, and the actual transition into gameplay. A StoryBuilder manifest can describe the authored beats; its presence alone does not prove that a host played them or that gameplay is ready.
+
+For **The Observer's Edge**, the synopsis should establish the orbital observatory, explain that observer distance/focus changes representation detail, show one grounded example of approaching or refocusing on an object, then preview the actual available controls and hand off. It must not portray CPU fixtures or software-Vulkan pixel evidence as live telemetry or a production world feed.
