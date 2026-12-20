@@ -10,7 +10,7 @@ public sealed class ExperienceContainerWorkspaceTests
     {
         var workspace = new StoryWorkspace();
         var premise = new StoryPremise { Title = "The Archive" };
-        var scene = new SceneRecord { Name = "Opening" };
+        var scene = new SceneRecord { Title = "Opening" };
         var campaign = new CampaignRecord { Name = "The First Journey" };
         workspace.AddPremise(premise);
         workspace.AddScene(scene);
