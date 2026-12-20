@@ -50,7 +50,7 @@ The manifest is authored data. It does not claim that a scene was played, that a
 
 A consumer should select an explicit scene identity and current revision, retain the exact exported manifest bytes/digest, map beat identity/order/intent to local stations or authored moments, keep local geometry/camera/controls/playback/domain behavior in the consumer, display source revision and media rights state where relevant, and report missing fields as a contract request rather than inventing a parallel schema.
 
-See [StoryBuilder issue #32](https://github.com/TrentBest/StoryBuilder/issues/32) for cross-repository acceptance and [issue #35](https://github.com/TrentBest/StoryBuilder/issues/35) for the Renderer Observer's Edge experience handoff. The FSM_COS Assembly Hall has a StoryBuilder-authored nine-beat proposal in [ASSEMBLY_HALL_AUTHORING_PROPOSAL.md](ASSEMBLY_HALL_AUTHORING_PROPOSAL.md) and [assembly-hall.v1.json](examples/assembly-hall.v1.json); its scene is ready for review and every beat remains proposed.
+See [StoryBuilder issue #32](https://github.com/TrentBest/StoryBuilder/issues/32) for cross-repository acceptance and [issue #35](https://github.com/TrentBest/StoryBuilder/issues/35) for the Renderer Observer's Edge experience handoff. The FSM_COS Assembly Hall has a StoryBuilder-authored nine-beat proposal in [ASSEMBLY_HALL_AUTHORING_PROPOSAL.md](ASSEMBLY_HALL_AUTHORING_PROPOSAL.md) and [assembly-hall.v1.json](examples/assembly-hall.v1.json); its scene is ready for review and every beat remains proposed. The Archive of Becoming now has a separate five-beat opening proposal in [archive-of-becoming-opening.v1.json](examples/archive-of-becoming-opening.v1.json), also ready for review with every beat proposed.
 
 
 ## Minimal neutral example
