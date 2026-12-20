@@ -62,7 +62,20 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         var restored = new StoryWorkspaceBinaryDocument();
         restored.Unpack(input);
 
-        Assert.Equal(new[] { root, child }, restored.Workspace.ExperienceContainers);
-        Assert.Equal(root.Id, restored.Workspace.ExperienceContainers[1].ParentExperienceId);
+        var restoredRoot = restored.Workspace.ExperienceContainers[0];
+        var restoredChild = restored.Workspace.ExperienceContainers[1];
+        Assert.Equal(2, restored.Workspace.ExperienceContainers.Count);
+        Assert.Equal(root.Id, restoredRoot.Id);
+        Assert.Equal(root.Name, restoredRoot.Name);
+        Assert.Equal(root.RevisionId, restoredRoot.RevisionId);
+        Assert.Equal(root.RevisionNumber, restoredRoot.RevisionNumber);
+        Assert.Equal(child.Id, restoredChild.Id);
+        Assert.Equal(child.ParentExperienceId, restoredChild.ParentExperienceId);
+        Assert.Equal(child.Sequence, restoredChild.Sequence);
+        Assert.Equal(child.RevisionId, restoredChild.RevisionId);
+        Assert.Equal(child.RevisionNumber, restoredChild.RevisionNumber);
+        Assert.Equal(child.SupersedesRevisionId, restoredChild.SupersedesRevisionId);
+        Assert.Equal(child.Attribution, restoredChild.Attribution);
+        Assert.Empty(restoredChild.ContentReferences);
     }
 }
