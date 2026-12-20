@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 11;
+    private const int FormatVersion = 12;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or FormatVersion))
+        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -157,6 +157,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.CampaignSessionJournal, WriteCampaignSessionJournalEntry);
         BinaryCodec.WriteList(stream, workspace.ParticipantActionAdjudications, WriteParticipantActionAdjudication);
         BinaryCodec.WriteList(stream, workspace.GameMasterInterventions, WriteGameMasterIntervention);
+        BinaryCodec.WriteList(stream, workspace.ExperienceContainers, WriteExperienceContainer);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -209,6 +210,9 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var gameMasterInterventions = formatVersion >= 11
             ? BinaryCodec.ReadList(stream, ReadGameMasterIntervention)
             : [];
+        var experienceContainers = formatVersion >= 12
+            ? BinaryCodec.ReadList(stream, ReadExperienceContainer)
+            : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -242,10 +246,60 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in campaignSessionJournal) workspace.AppendCampaignSessionJournalEntry(item);
         foreach (var item in participantActionAdjudications) workspace.AddParticipantActionAdjudication(item);
         foreach (var item in gameMasterInterventions) workspace.AddGameMasterIntervention(item);
+        // Experience containers are restored only after every typed target collection is available.
+        foreach (var item in experienceContainers) workspace.AddExperienceContainer(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
     }
+
+    private static void WriteExperienceContainer(IBinaryStream stream, ExperienceContainerRecord value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteString(stream, value.Name);
+        BinaryCodec.WriteString(stream, value.Purpose);
+        BinaryCodec.WriteNullableGuid(stream, value.ParentExperienceId);
+        BinaryCodec.WriteInt32(stream, value.Sequence);
+        BinaryCodec.WriteGuid(stream, value.RevisionId);
+        BinaryCodec.WriteInt32(stream, value.RevisionNumber);
+        BinaryCodec.WriteNullableGuid(stream, value.SupersedesRevisionId);
+        BinaryCodec.WriteString(stream, value.Attribution);
+        BinaryCodec.WriteList(stream, value.ContentReferences, WriteExperienceContentReference);
+    }
+
+    private static ExperienceContainerRecord ReadExperienceContainer(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        Name = BinaryCodec.ReadRequiredString(stream, nameof(ExperienceContainerRecord.Name)),
+        Purpose = BinaryCodec.ReadRequiredString(stream, nameof(ExperienceContainerRecord.Purpose)),
+        ParentExperienceId = BinaryCodec.ReadNullableGuid(stream),
+        Sequence = BinaryCodec.ReadInt32(stream),
+        RevisionId = BinaryCodec.ReadGuid(stream),
+        RevisionNumber = BinaryCodec.ReadInt32(stream),
+        SupersedesRevisionId = BinaryCodec.ReadNullableGuid(stream),
+        Attribution = BinaryCodec.ReadRequiredString(stream, nameof(ExperienceContainerRecord.Attribution)),
+        ContentReferences = BinaryCodec.ReadList(stream, ReadExperienceContentReference)
+    };
+
+    private static void WriteExperienceContentReference(IBinaryStream stream, ExperienceContentReference value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteEnum(stream, value.Kind);
+        BinaryCodec.WriteGuid(stream, value.TargetId);
+        BinaryCodec.WriteNullableGuid(stream, value.TargetRevisionId);
+        BinaryCodec.WriteInt32(stream, value.Sequence);
+        BinaryCodec.WriteString(stream, value.Attribution);
+    }
+
+    private static ExperienceContentReference ReadExperienceContentReference(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        Kind = BinaryCodec.ReadEnum<ExperienceContentReferenceKind>(stream),
+        TargetId = BinaryCodec.ReadGuid(stream),
+        TargetRevisionId = BinaryCodec.ReadNullableGuid(stream),
+        Sequence = BinaryCodec.ReadInt32(stream),
+        Attribution = BinaryCodec.ReadRequiredString(stream, nameof(ExperienceContentReference.Attribution))
+    };
 
     private static void WriteExperience(IBinaryStream stream, ExperienceDefinition value)
     {
