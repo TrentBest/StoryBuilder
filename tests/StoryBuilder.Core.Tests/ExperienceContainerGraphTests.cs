@@ -62,4 +62,23 @@ public sealed class ExperienceContainerGraphTests
         };
         Assert.Empty(ExperienceContainerGraphValidator.Validate([container]));
     }
+
+    [Fact]
+    public void DuplicateSiblingOrderAndRevisionIdentityAreRejected()
+    {
+        var parent = new ExperienceContainerRecord { Name = "Root" };
+        var first = new ExperienceContainerRecord { ParentExperienceId = parent.Id, Sequence = 1 };
+        var second = new ExperienceContainerRecord
+        {
+            ParentExperienceId = parent.Id,
+            Sequence = 1,
+            RevisionId = first.RevisionId
+        };
+
+        var issues = ExperienceContainerGraphValidator.Validate([parent, first, second]);
+
+        Assert.Contains(issues, issue => issue.ExperienceId == first.Id && issue.Relationship == "sequence");
+        Assert.Contains(issues, issue => issue.ExperienceId == second.Id && issue.Relationship == "sequence");
+        Assert.Contains(issues, issue => issue.Relationship == "revision identity");
+    }
 }
