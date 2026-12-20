@@ -94,4 +94,28 @@ public sealed class ExperienceContainerWorkspaceTests
             .ThenBy(issue => issue.Relationship, StringComparer.Ordinal)
             .ThenBy(issue => issue.Message, StringComparer.Ordinal), issues);
     }
+
+    [Fact]
+    public void WorkspaceRejectsSceneReferencePinnedToUnknownRevision()
+    {
+        var workspace = new StoryWorkspace();
+        var scene = new SceneRecord { Title = "Opening" };
+        workspace.AddScene(scene);
+        var experience = new ExperienceContainerRecord
+        {
+            ContentReferences =
+            [
+                new ExperienceContentReference
+                {
+                    Kind = ExperienceContentReferenceKind.Scene,
+                    TargetId = scene.Id,
+                    TargetRevisionId = Guid.NewGuid()
+                }
+            ]
+        };
+        workspace.AddExperienceContainer(experience);
+
+        Assert.Contains(workspace.ValidateExperienceContainers(),
+            issue => issue.ExperienceId == experience.Id && issue.Relationship == "content revision");
+    }
 }
