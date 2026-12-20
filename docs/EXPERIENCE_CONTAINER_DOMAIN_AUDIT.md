@@ -106,3 +106,28 @@ The first implementation should remain local-first and require no hosted registr
 ## Explicit non-claims
 
 This audit does not claim that nested Experiences, a 3D Archive runtime, a Renderer → Visualize bridge, or cross-host activation are implemented. It does not change the workspace binary format, NuGet packages, `master`, or branch topology.
+
+
+## Format-11 persistence reconnaissance (2026-12-20)
+
+The current serializer was inspected before any byte-layout changes. The verified contract is:
+
+- `StoryWorkspaceBinaryDocument` writes `SBW1` plus format version **11** and accepts formats **4–11**.
+- `WriteWorkspace` emits a fixed ordered sequence. Format 11 ends the workspace payload with campaign-session journal entries, participant-action adjudications, and GM interventions. The explicit vocabulary synonym list follows the workspace payload.
+- `ReadWorkspace` applies cumulative version gates: format 10 adds the session journal; format 11 adds adjudications and GM interventions. Older versions default those collections to empty.
+- Restore reconstructs canonical records through ordered `StoryWorkspace.Add…` methods, then validates the completed workspace. Experience containers must therefore be restored only after all typed target collections (premises, scenes, campaigns, published editions, and in-world publication editions) have been reconstructed.
+- Existing persistence tests include a compatibility test that derives formats 4–10 by removing the later appended collection counts from a format-11 writer output. This is useful structural regression coverage, but it is **not** an independent historical byte fixture. The repository tree contains no checked-in `.sbw`/binary fixture for the current format or earlier formats.
+
+### Migration design candidate — not yet implemented
+
+The least disruptive extension is a new **format 12**:
+
+1. Keep every format-4-through-11 byte layout unchanged.
+2. Append exactly one ordered Experience-container collection to the end of the format-11 workspace member sequence, after GM interventions and before the existing synonym list.
+3. Read that collection only when `formatVersion >= 12`; formats 4–11 restore an empty `ExperienceContainers` collection.
+4. Restore the collection after all canonical target records have been added to the workspace, then run the existing whole-workspace integrity validation. Preserve authored container order and each container's ordered content references; do not silently sort or repair authored data during restore.
+5. Serialize all container and content-reference identity, parent, revision lineage, typed target/revision, sequence, and attribution fields explicitly. Do not serialize runtime handles or host-specific state.
+6. Add tests for format-11-to-12 defaulting, nested composition round-trip, exact stable IDs/order/revision/provenance, typed target resolution, invalid graph rejection, deterministic repeated packing, and restore into a session.
+7. Preserve the current format-4-through-10 compatibility regression and add an independently captured format-11 payload fixture before changing the writer. A fixture must be produced by the unmodified format-11 implementation and retained as immutable test data; do not manufacture it by stripping fields from a format-12 writer.
+
+This is a design candidate, not authorization to alter the stream yet. The current in-memory collection remains intentionally non-durable until the fixture and migration tests are in place. No serializer, binary fixture, or format version was changed during this reconnaissance.
