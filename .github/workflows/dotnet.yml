@@ -41,6 +41,15 @@ jobs:
         run: dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --configuration Release
       - name: Test Story Forge temporal model and queries
         run: dotnet test tests/StoryBuilder.StoryForge.Tests/StoryBuilder.StoryForge.Tests.csproj --configuration Release
+      - name: Export format-11 historical compatibility fixture
+        run: dotnet test tests/StoryBuilder.Core.Tests/StoryBuilder.Core.Tests.csproj --configuration Release --no-build --filter FullyQualifiedName~StoryWorkspaceFormat11FixtureExportTests
+      - name: Upload format-11 fixture for immutable check-in
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: storybuilder-format-11-fixture
+          path: tests/StoryBuilder.Core.Tests/bin/Release/net10.0/Fixtures/story-workspace-format-11.sbw
+          if-no-files-found: error
+          retention-days: 7
       - name: Build WebDemo browser tests
         run: dotnet build tests/StoryBuilder.WebDemo.BrowserTests/StoryBuilder.WebDemo.BrowserTests.csproj --configuration Release
       - name: Install Chromium for browser tests
