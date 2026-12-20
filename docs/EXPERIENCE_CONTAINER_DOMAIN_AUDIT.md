@@ -1,6 +1,6 @@
 # First-Class Experience Container — Domain Audit
 
-**Status:** proposed domain design; no runtime or persistence change in this increment  
+**Status:** Core in-memory model and aggregate validation implemented; persistence and runtime activation remain out of scope  
 **Source branch:** `development`  
 **Scope:** StoryBuilder issue [#63](https://github.com/TrentBest/StoryBuilder/issues/63)
 
@@ -17,14 +17,14 @@ The distinction is real and should be modeled explicitly:
 - **Campaign** — a continuing participant-choice context that can reference scenes and events; it is not a general-purpose Experience container.
 - **Published edition** — a versioned output/snapshot of authored content, not the container in which that content is experienced.
 
-No new container type is added to the runtime in this audit. This avoids introducing a second story database or silently changing the binary workspace format before compatibility evidence exists.
+The initial Core slice now adds a separate ExperienceContainerRecord and an in-memory StoryWorkspace.ExperienceContainers collection. It does not add a second story database or change the binary workspace format. The collection is not persisted yet, so save/reopen durability is explicitly not claimed.
 
 ## Existing implementation inventory
 
 | Area | Verified current shape | Implication |
 |---|---|---|
-| `ExperienceDefinition` | One `StoryWorkspace.Experience` property; implementation/design brief for an Experience or Tool being built | Useful metadata, but no collection, parent/child graph, ordered composition, or independent container lifecycle |
-| `StoryWorkspace` | Owns lists of scenes, places, campaigns, manuscripts, assets, claims, events, and publication records | Existing authoring and canonical records should remain authoritative |
+| `ExperienceDefinition` | One `StoryWorkspace.Experience` property; implementation/design brief for an Experience or Tool being built | Retained as the design brief; it is not the container collection |
+| `StoryWorkspace` | Owns canonical story collections and now exposes an in-memory `ExperienceContainers` collection with add/replace operations | Existing authoring records remain authoritative; Experience containers hold typed references only |
 | `SceneRecord` | Scene identity/revision and a `PlaceId` relationship; beats are part of the authored scene | Experiences should reference scene identities/revisions, not copy scene content |
 | `PlaceRecord` | `ParentPlaceId` models spatial hierarchy | Do not overload this with narrative/operational nesting |
 | `CampaignRecord` | References participant characters, scenes, and events | Campaigns remain a domain-specific story/play structure |
@@ -35,12 +35,12 @@ Source files: [StoryWorkspace](../src/StoryBuilder.Core/Models/StoryWorkspace.cs
 
 ## Proposed neutral model
 
-Introduce a separate `ExperienceContainerRecord` only as a collection member of the authoring aggregate, not as a replacement for `StoryWorkspace` or `ExperienceDefinition`.
+The first implementation is present in [ExperienceContainerRecord](../src/StoryBuilder.Core/Models/ExperienceContainerRecord.cs), [ExperienceContainerWorkspace](../src/StoryBuilder.Core/Models/ExperienceContainerWorkspace.cs), and [ExperienceContainerGraphValidator](../src/StoryBuilder.Core/Services/ExperienceContainerGraphValidator.cs). It is a collection member of the authoring aggregate, not a replacement for `StoryWorkspace` or `ExperienceDefinition`.
 
 Minimum proposed fields:
 
 - `Id`: stable GUID identity.
-- `Name`, `Purpose`, `Status`: medium-neutral descriptive and lifecycle metadata.
+- `Name`, `Purpose`: medium-neutral descriptive metadata. Lifecycle/status is intentionally not introduced until its transition semantics are defined.
 - `ParentExperienceId`: optional parent container; null denotes a root within the declared composition.
 - `Sequence`: positive authored sibling order, independent of spatial coordinates.
 - `RevisionId`, `RevisionNumber`, `SupersedesRevisionId`: immutable revision lineage for a container's composition.
@@ -54,12 +54,21 @@ The initial contract should be declarative. It describes what is composed and in
 1. Every Experience ID is unique within its aggregate.
 2. A parent must exist in the same aggregate; self-parenting is invalid.
 3. The parent relation must be acyclic. Validate the entire graph on add/replace and workspace restore, not only the immediate edge.
-4. Sibling ordering is deterministic; duplicate sequence values are either rejected or explicitly resolved by a documented stable tie-breaker. Prefer rejecting ambiguity.
-5. Every typed reference resolves to an existing record of the declared kind and, where applicable, the selected revision belongs to that record.
+4. Sibling ordering is deterministic; duplicate sequence values are rejected by the Core graph validator.
+5. Workspace-level validation resolves Story references to `StoryPremise`, Scene references to `SceneRecord`, Campaign references to `CampaignRecord`, and PublicationEdition references to either published-book or in-world publication editions. Scene revision pins must match the current scene revision. Historical revision resolution for other content kinds is not yet modeled.
 6. A container cannot include itself transitively through child references. If composition references permit cycles beyond parent-child edges, validate the full Experience composition graph.
 7. A story can be referenced by multiple Experiences or medium projections without duplicating canon.
 8. Removing or revising a target must not silently rewrite historical references; dangling references are validation failures and require an explicit author decision.
 
+## Implemented Core slice
+
+- `ExperienceContainerRecord` and `ExperienceContentReference` provide stable identity, parent containment, ordered typed references, attribution, and revision lineage.
+- `StoryWorkspace.AddExperienceContainer` and `ReplaceExperienceContainer` manage the in-memory collection. `ValidateExperienceContainers` combines graph validation with canonical target resolution.
+- Graph validation rejects duplicate container/revision/reference identities, missing or self parents, parent cycles, invalid revision metadata, invalid/ambiguous sibling sequence, and incomplete reference metadata.
+- Workspace validation resolves typed references without copying or mutating their targets and verifies exact scene revision pins.
+- Focused tests cover valid nested containers, parent errors/cycles, duplicate identities, revision lineage, sibling ordering, target resolution, dangling references, replacement, and deterministic issue ordering.
+
+This slice remains deliberately in-memory. It is not serialized by `StoryWorkspaceBinaryDocument` (format 11), and the general `StoryWorkspaceValidator` does not yet include these transient records in its whole-workspace integrity report. No host activation, Renderer/Visualize integration, or cross-host manifest loader is claimed.
 ## Persistence and compatibility gate
 
 Do **not** append fields to the current binary stream or increment its format version in this slice. The existing serializer writes a fixed ordered sequence of workspace members, and the restore path rebuilds records through domain add methods. A new collection changes that persisted contract.
@@ -87,8 +96,8 @@ The first implementation should remain local-first and require no hosted registr
 ## Suggested implementation sequence
 
 1. **Audit (this document):** establish the semantic gap and guardrails.
-2. **Core model:** add the container record, ordered typed reference model, aggregate operations, and graph validator without changing persistence.
-3. **Tests:** deterministic identity/order/revision and graph-integrity coverage.
+2. **Core model (implemented):** add the container record, ordered typed reference model, in-memory aggregate operations, graph validator, and workspace-level reference resolution without changing persistence.
+3. **Tests (initial coverage implemented):** deterministic identity/order/revision and graph-integrity coverage; extend this with whole-workspace and restore-path checks before persistence.
 4. **Persistence:** only after authentic fixtures and an explicit format migration are committed.
 5. **Neutral export:** emit a versioned composition declaration with provenance and exact source revision.
 6. **Consumer proof:** load one nested Experience in a host and demonstrate one StoryBuilder-backed operation against the existing workspace records.
