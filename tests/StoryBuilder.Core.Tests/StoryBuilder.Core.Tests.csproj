@@ -9,6 +9,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="../../docs/examples/assembly-hall.v1.json" Link="Fixtures/assembly-hall.v1.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures/story-workspace-format-11.sbw" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
