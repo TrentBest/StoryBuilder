@@ -23,7 +23,7 @@ StoryBuilder is a workbench for **creating and running stories**. It records how
 
 The tool is genre-neutral. Our far-future science-fiction setting is its first demanding demonstration—not a dependency of the product.
 
-The canonical [authored scene/beat contract](docs/AUTHORED_SCENE_BEAT_CONTRACT.md) exports versioned, provenance-aware scene snapshots for Visualize, Renderer, and other Experience consumers without introducing renderer or host dependencies into StoryBuilder.Core.
+The canonical [authored scene/beat contract](docs/AUTHORED_SCENE_BEAT_CONTRACT.md) exports versioned, provenance-aware scene snapshots for Visualize, Renderer, and other Experience consumers without introducing renderer or host dependencies into StoryBuilder.Core. The shared [Cinematic Pages Experience Contract](docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) also requires every interactive destination to brief the player on the place, premise, objective, actual controls, first action, and evidence boundaries before play, with immediate skip and replay.
 
 ## 🟣 02 Why
 
