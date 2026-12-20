@@ -56,6 +56,7 @@ jobs:
           cp docs/assets/InWorldPublicationLineage.svg _site/assets/storybuilder/InWorldPublicationLineage.svg
           cp docs/examples/assembly-hall.v1.json _site/assembly-hall.v1.json
           cp docs/examples/archive-of-becoming-opening.v1.json _site/archive-of-becoming-opening.v1.json
+          cp docs/EXPERIENCE_CONTAINER_DOMAIN_AUDIT.md _site/experience-container-domain-audit.md
           cp .ciai/repository.json _site/repository.json
           cp .ciai/progress.json _site/progress.json
           python - <<'PY'
@@ -91,10 +92,12 @@ jobs:
           test -s _site/assets/storybuilder/InWorldPublicationLineage.svg
           test -s _site/assembly-hall.v1.json
           test -s _site/archive-of-becoming-opening.v1.json
+          test -s _site/experience-container-domain-audit.md
           python -m json.tool _site/assembly-hall.v1.json > /dev/null
           python -m json.tool _site/archive-of-becoming-opening.v1.json > /dev/null
           grep -F '#storybuilder-temporal-model' _site/index.html
           grep -F 'archive-of-becoming-opening.v1.json' _site/index.html
+          grep -F 'experience-container-domain-audit.md' _site/index.html
           grep -F '#storybuilder-evidence-wall' _site/index.html
           grep -F '#publication-lineage' _site/index.html
           grep -F 'The Archive' _site/index.html
