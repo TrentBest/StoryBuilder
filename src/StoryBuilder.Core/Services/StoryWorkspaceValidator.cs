@@ -49,7 +49,9 @@ public static class StoryWorkspaceValidator
             .Concat(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.TextAlternatives).Select(item => item.Id))
             .Concat(workspace.Scenes.SelectMany(item => item.Beats).SelectMany(item => item.MediaReferences).Select(item => item.Id))
             .Append(workspace.Experience.Id)
-            .Concat(workspace.Experience.Decisions.Select(item => item.Id)).ToHashSet();
+            .Concat(workspace.Experience.Decisions.Select(item => item.Id))
+            .Concat(workspace.ExperienceContainers.Select(item => item.Id))
+            .Concat(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences).Select(item => item.Id)).ToHashSet();
 
         void Missing(string ownerType, Guid ownerId, string relationship, Guid targetId, HashSet<Guid> targetIds)
         {
@@ -103,6 +105,7 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.VisualAssets, item => item.Id, nameof(VisualAssetRecord));
         DuplicateIds(workspace.VisualAssets.SelectMany(item => item.Revisions), item => item.Id, nameof(VisualAssetRevision));
         DuplicateIds(workspace.VisualAssetReviews, item => item.Id, nameof(VisualAssetReview));
+        DuplicateIds(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences), item => item.Id, nameof(ExperienceContentReference));
         DuplicateIds(workspace.Manuscripts.SelectMany(item => item.Sections), item => item.Id, nameof(ManuscriptSection));
         DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats), item => item.Id, nameof(SceneBeat));
 
@@ -166,6 +169,9 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.VisualAssets.Select(item => (item.Id, nameof(VisualAssetRecord))));
         typedIds.AddRange(workspace.VisualAssets.SelectMany(item => item.Revisions).Select(item => (item.Id, nameof(VisualAssetRevision))));
         typedIds.AddRange(workspace.VisualAssetReviews.Select(item => (item.Id, nameof(VisualAssetReview))));
+        typedIds.AddRange(workspace.ExperienceContainers.Select(item => (item.Id, nameof(ExperienceContainerRecord))));
+        typedIds.AddRange(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences)
+            .Select(item => (item.Id, nameof(ExperienceContentReference))));
 
         foreach (var collision in typedIds.GroupBy(item => item.Id)
             .Where(group => group.Select(item => item.Type).Distinct().Count() > 1))
@@ -774,6 +780,13 @@ public static class StoryWorkspaceValidator
         foreach (var issue in workspace.ContinuityIssues)
         foreach (var id in issue.RelatedRecordIds)
             Missing(nameof(ContinuityIssue), issue.Id, "related record", id, knownRecords);
+
+        // Experience composition participates in the same whole-workspace integrity pass.
+        // The aggregate validator resolves typed content targets; graph issues are translated
+        // into the established workspace issue contract without mutating authored records.
+        foreach (var issue in workspace.ValidateExperienceContainers())
+            issues.Add(new WorkspaceIntegrityIssue(nameof(ExperienceContainerRecord), issue.ExperienceId,
+                issue.Relationship, Guid.Empty, issue.Message));
 
         return issues;
     }
