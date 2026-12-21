@@ -1,4 +1,7 @@
+using System.Security.Cryptography;
+using System.Text;
 using StoryBuilder.Core.Models;
+using StoryBuilder.Core.Services;
 using StoryBuilder.Persistence;
 using TheSingularityWorkshop.FSM_Serialization;
 using Xunit;
@@ -70,10 +73,25 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         var story = new StoryPremise { Title = "A shared story" };
         var scene = new SceneRecord { Title = "Opening" };
         var campaign = new CampaignRecord { Name = "Campaign" };
-        var manuscript = new ManuscriptEdition { Title = "Published manuscript" };
-        var publishedEdition = new PublishedBookEdition { Title = "Published edition", ManuscriptId = manuscript.Id };
+        var authoring = new StoryBuilderSession("Typed reference publication");
+        var manuscript = authoring.CreateManuscript("Published manuscript");
+        var section = authoring.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Chapter, "Chapter One");
+        authoring.UpdateManuscriptSection(manuscript.Id, section.Sections[0].Id, "Chapter One", "A frozen publication snapshot.");
+        var publishedEdition = authoring.PublishManuscript(manuscript.Id);
         var outlet = new PublicationOutlet { Name = "City Gazette" };
-        var inWorldEdition = new InWorldPublicationEdition { Title = "Gazette edition", OutletId = outlet.Id, EditionNumber = 1 };
+        var inWorldContent = "A verified in-world publication snapshot.";
+        var inWorldEdition = new InWorldPublicationEdition
+        {
+            Title = "Gazette edition",
+            OutletId = outlet.Id,
+            EditionNumber = 1,
+            Content = inWorldContent,
+            ContentFormat = "text/plain",
+            ContentSha256 = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(inWorldContent))),
+            InWorldPublishedAt = "Station year 12",
+            IntendedAudience = "Station residents",
+            AccessScope = "Public"
+        };
         workspace.AddPremise(story);
         workspace.AddScene(scene);
         workspace.AddCampaign(campaign);
