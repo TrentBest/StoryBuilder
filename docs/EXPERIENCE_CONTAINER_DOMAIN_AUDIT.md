@@ -1,6 +1,6 @@
 # First-Class Experience Container — Domain Audit
 
-**Status:** Core in-memory model and aggregate validation implemented; persistence and runtime activation remain out of scope  
+**Status:** Core model, whole-workspace validation, and format-12 persistence implemented; runtime activation and cross-host consumption remain unproven  
 **Source branch:** `development`  
 **Scope:** StoryBuilder issue [#63](https://github.com/TrentBest/StoryBuilder/issues/63)
 
@@ -17,7 +17,7 @@ The distinction is real and should be modeled explicitly:
 - **Campaign** — a continuing participant-choice context that can reference scenes and events; it is not a general-purpose Experience container.
 - **Published edition** — a versioned output/snapshot of authored content, not the container in which that content is experienced.
 
-The initial Core slice now adds a separate ExperienceContainerRecord and an in-memory StoryWorkspace.ExperienceContainers collection. It does not add a second story database or change the binary workspace format. The collection is not persisted yet, so save/reopen durability is explicitly not claimed.
+The Core slice adds a separate ExperienceContainerRecord and StoryWorkspace.ExperienceContainers collection. The collection is now persisted by SBW1 format 12, with formats 4–11 retaining their historical read layouts and restoring an empty collection. The immutable format-11 fixture remains a compatibility gate. Save/reopen durability is implemented; consumer/runtime activation is not claimed.
 
 ## Existing implementation inventory
 
@@ -29,7 +29,7 @@ The initial Core slice now adds a separate ExperienceContainerRecord and an in-m
 | `PlaceRecord` | `ParentPlaceId` models spatial hierarchy | Do not overload this with narrative/operational nesting |
 | `CampaignRecord` | References participant characters, scenes, and events | Campaigns remain a domain-specific story/play structure |
 | Authored scene/beat export | `AuthoredSceneBeatManifestExporter` exports a validated snapshot for one scene revision | A neutral Experience manifest can reference this contract without owning rendering or input behavior |
-| Persistence | `StoryWorkspaceBinaryDocument` serializes the singleton Experience brief and existing workspace collections | Adding a collection requires an explicit format/migration decision and round-trip fixtures |
+| Persistence | `StoryWorkspaceBinaryDocument` emits SBW1 format 12 and serializes Experience containers after the format-11 intervention collections; formats 4–11 restore an empty collection | The format-11 immutable fixture and format-12 round-trip tests protect compatibility |
 
 Source files: [StoryWorkspace](../src/StoryBuilder.Core/Models/StoryWorkspace.cs), [PlaceRecord](../src/StoryBuilder.Core/Models/PlaceRecord.cs), [SceneRecord](../src/StoryBuilder.Core/Models/SceneRecord.cs), [binary document](../src/StoryBuilder.Persistence/StoryWorkspaceBinaryDocument.cs), [scene/beat schema](../contracts/authored-scene-beat.v1.schema.json).
 
@@ -72,18 +72,13 @@ The initial contract should be declarative. It describes what is composed and in
 This slice remains deliberately in-memory. It is not serialized by `StoryWorkspaceBinaryDocument` (format 11). The standard whole-workspace validator now checks the in-memory collection, but save/restore durability and persistence migration are not implemented. No host activation, Renderer/Visualize integration, or cross-host manifest loader is claimed.
 ## Persistence and compatibility gate
 
-Do **not** append fields to the current binary stream or increment its format version in this slice. The existing serializer writes a fixed ordered sequence of workspace members, and the restore path rebuilds records through domain add methods. A new collection changes that persisted contract.
+**Current implementation (development):** SBW1 format 12 is active. The format-12 writer appends the ordered Experience-container collection after the format-11 Game Master intervention collection and before the unchanged synonym list. Formats 4–11 retain their prior read layouts and default Experience containers to empty. Restore rebuilds all canonical target collections before adding Experience containers, then runs the standard workspace integrity validator.
 
-Before persistence implementation:
+The checked-in format-11 fixture was captured from the unmodified format-11 writer before the format-12 serializer change. Its test verifies legacy restoration and the empty-container default. Format-12 tests now cover nested container identity, revision lineage, authored order, all typed reference kinds (Story, Scene, Campaign, published-book edition, and in-world publication edition), exact scene revision pins, and truncated-payload rejection.
 
-1. Identify the current format version and preserve authentic fixtures for every supported prior version.
-2. Add a fixture produced by the unmodified current writer; do not fabricate a "legacy" fixture from the new writer.
-3. Define an explicit migration/defaulting rule for workspaces with no Experience containers.
-4. Add deterministic save/reopen tests for stable IDs, order, revision lineage, provenance, and nested references.
-5. Add invalid-parent, self-parent, multi-node cycle, duplicate-order, missing-target, and cross-workspace-reference tests.
-6. Verify old fixtures still restore and round-trip without data loss.
+The serializer explicitly persists container identity, name, purpose, parent, sequence, revision lineage, attribution, and each typed reference's identity, kind, target, optional target revision, order, and attribution. It does not persist host/runtime handles.
 
-The first implementation should remain local-first and require no hosted registry. A composition/export DTO may be introduced independently only after its semantics are stable; it must not be mistaken for persisted canonical records.
+Historical notes below document the decision sequence and should not be read as the current implementation status. No NuGet package is published and `master` remains unchanged.
 
 ## Consumer boundaries
 
