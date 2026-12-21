@@ -69,15 +69,16 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
     [Fact]
     public void FormatTwelveRoundTripsEveryTypedContentReferenceKindAndSceneRevisionPin()
     {
-        var workspace = new StoryWorkspace { Name = "Typed reference persistence" };
-        var story = new StoryPremise { Title = "A shared story" };
-        var scene = new SceneRecord { Title = "Opening" };
-        var campaign = new CampaignRecord { Name = "Campaign" };
         var authoring = new StoryBuilderSession("Typed reference publication");
         var manuscript = authoring.CreateManuscript("Published manuscript");
         var section = authoring.AddManuscriptSection(manuscript.Id, ManuscriptSectionKind.Chapter, "Chapter One");
         authoring.UpdateManuscriptSection(manuscript.Id, section.Sections[0].Id, "Chapter One", "A frozen publication snapshot.");
         var publishedEdition = authoring.PublishManuscript(manuscript.Id);
+        var workspace = authoring.Workspace;
+        workspace.Name = "Typed reference persistence";
+        var story = new StoryPremise { Title = "A shared story" };
+        var scene = new SceneRecord { Title = "Opening" };
+        var campaign = new CampaignRecord { Name = "Campaign" };
         var outlet = new PublicationOutlet { Name = "City Gazette" };
         var inWorldContent = "A verified in-world publication snapshot.";
         var inWorldEdition = new InWorldPublicationEdition
@@ -95,8 +96,6 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         workspace.AddPremise(story);
         workspace.AddScene(scene);
         workspace.AddCampaign(campaign);
-        workspace.AddManuscript(manuscript);
-        workspace.AddPublishedEdition(publishedEdition);
         workspace.AddPublicationOutlet(outlet);
         workspace.AddInWorldPublicationEdition(inWorldEdition);
 
