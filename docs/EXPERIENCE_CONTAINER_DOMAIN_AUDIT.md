@@ -181,3 +181,18 @@ The medium-neutral export now has a versioned JSON transport envelope:
 - The Pages workflow now publishes the v1 JSON Schema as `experience-projection.v1.schema.json` and validates that the published file is parseable JSON.
 
 This is a versioned projection contract, not yet a recursive package compiler or host manifest loader. Child Experiences remain explicit identity/revision links for consumers to resolve; this artifact does not inline or duplicate their content. The schema is published as a contract artifact; full JSON Schema semantic validation is not yet wired into CI. Native AnyApp/WebApp/MyVR/ServerApp/ConsoleApp loading and activation remain the next integration proof. No NuGet release, `master` write, or branch-topology change is part of this work.
+
+
+## AnyApp integration reconnaissance — existing manifest boundary (2026-12-21)
+
+A source audit of AnyApp's current `development` branch establishes the real consumer boundary:
+
+- AnyApp already owns a serialized host-neutral `ExperienceManifest`, host-side file/resource loading, startup selection, and conversion into FSM_COS runtime composition.
+- The active development runtime also has a portable composition path using Experiences-owned `ExperienceManifest` / `PortableExperienceManifest` contracts, digest-pinned portable MicroBundle roots, Repository retrieval/materialization, and FSM_COS platform-to-Domain bindings. This work is tracked in [AnyApp #65](https://github.com/TrentBest/AnyApp/issues/65).
+- AnyApp's manifest is a runtime composition request. StoryBuilder's `storybuilder.experience-projection.v1` is an authored-content projection: workspace/Experience revision identity, medium/host/output-profile declarations, canonical typed content references, and child Experience links. They are not interchangeable formats.
+- Therefore a StoryBuilder projection must **not** be passed directly to `ExperienceManifest.Parse`, treated as a MicroBundle root list, or used to select/authorize executable capabilities. It contains no runtime ID, artifact closure, publisher trust decision, capability grant, or host activation authority.
+- The likely integration seam is an owner-defined adapter at the Experiences/domain boundary: resolve the StoryBuilder projection's pinned authored references into the appropriate Experiences-owned content/Experience declaration, then let the existing portable publication and AnyApp composition path handle runtime artifacts. That mapping must preserve provenance and fail closed on missing or incompatible revisions; it must not be duplicated inside StoryBuilder.Core or AnyApp's runtime kernel.
+
+This is reconnaissance and an explicit compatibility boundary, not a completed adapter or host activation proof. The current AnyApp development source also shows a separate native host/player workstream in [AnyApp #75](https://github.com/TrentBest/AnyApp/issues/75); StoryBuilder remains responsible for authored narrative continuity, not player/camera/input lifecycle. The shared ecosystem map is [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21).
+
+**Next proof:** agree the projection-to-Experience mapping with the Experiences owner, add a small pinned-reference fixture there, and have AnyApp consume only the resulting canonical Experiences manifest through its existing portable path. Keep the StoryBuilder projection independently inspectable and host-neutral.
