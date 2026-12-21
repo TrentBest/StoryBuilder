@@ -17,14 +17,14 @@ The distinction is real and should be modeled explicitly:
 - **Campaign** — a continuing participant-choice context that can reference scenes and events; it is not a general-purpose Experience container.
 - **Published edition** — a versioned output/snapshot of authored content, not the container in which that content is experienced.
 
-The Core slice adds a separate ExperienceContainerRecord and StoryWorkspace.ExperienceContainers collection. The collection is now persisted by SBW1 format 12, with formats 4–11 retaining their historical read layouts and restoring an empty collection. The immutable format-11 fixture remains a compatibility gate. Save/reopen durability is implemented; consumer/runtime activation is not claimed.
+The Core slice adds a separate ExperienceContainerRecord and StoryWorkspace.ExperienceContainers collection. The collection is persisted by SBW1 format 12, with formats 4–11 retaining their historical read layouts and restoring an empty collection. The immutable format-11 fixture remains a compatibility gate. Save/reopen durability and a neutral medium/host projection exporter are implemented; runtime activation and native-host consumption remain unproven.
 
 ## Existing implementation inventory
 
 | Area | Verified current shape | Implication |
 |---|---|---|
 | `ExperienceDefinition` | One `StoryWorkspace.Experience` property; implementation/design brief for an Experience or Tool being built | Retained as the design brief; it is not the container collection |
-| `StoryWorkspace` | Owns canonical story collections and now exposes an in-memory `ExperienceContainers` collection with add/replace operations | Existing authoring records remain authoritative; Experience containers hold typed references only |
+| `StoryWorkspace` | Owns canonical story collections and exposes a format-12-persisted `ExperienceContainers` collection with add/replace operations | Existing authoring records remain authoritative; Experience containers hold typed references only |
 | `SceneRecord` | Scene identity/revision and a `PlaceId` relationship; beats are part of the authored scene | Experiences should reference scene identities/revisions, not copy scene content |
 | `PlaceRecord` | `ParentPlaceId` models spatial hierarchy | Do not overload this with narrative/operational nesting |
 | `CampaignRecord` | References participant characters, scenes, and events | Campaigns remain a domain-specific story/play structure |
@@ -63,13 +63,13 @@ The initial contract should be declarative. It describes what is composed and in
 ## Implemented Core slice
 
 - `ExperienceContainerRecord` and `ExperienceContentReference` provide stable identity, parent containment, ordered typed references, attribution, and revision lineage.
-- `StoryWorkspace.AddExperienceContainer` and `ReplaceExperienceContainer` manage the in-memory collection. `ValidateExperienceContainers` combines graph validation with canonical target resolution.
+- `StoryWorkspace.AddExperienceContainer` and `ReplaceExperienceContainer` manage the persisted collection. `ValidateExperienceContainers` combines graph validation with canonical target resolution.
 - Graph validation rejects duplicate container/revision/reference identities, missing or self parents, parent cycles, invalid revision metadata, invalid/ambiguous sibling sequence, and incomplete reference metadata.
 - `StoryWorkspaceValidator.Validate` now includes Experience graph and typed-target findings in its standard whole-workspace integrity report, translating them into `WorkspaceIntegrityIssue` without mutating authored records.
 - Experience container and content-reference identities participate in workspace-wide identity checks.
 - Focused tests cover valid nested containers, parent errors/cycles, duplicate identities, revision lineage, sibling ordering, target resolution, dangling references, replacement, deterministic issue ordering, and the whole-workspace validation entry point.
 
-This slice remains deliberately in-memory. It is not serialized by `StoryWorkspaceBinaryDocument` (format 11). The standard whole-workspace validator now checks the in-memory collection, but save/restore durability and persistence migration are not implemented. No host activation, Renderer/Visualize integration, or cross-host manifest loader is claimed.
+This domain slice is persisted by `StoryWorkspaceBinaryDocument` format 12. Formats 4–11 remain readable and restore an empty Experience collection. The standard whole-workspace validator checks the restored collection. No host activation, Renderer/Visualize integration, or cross-host manifest loader is claimed.
 ## Persistence and compatibility gate
 
 **Current implementation (development):** SBW1 format 12 is active. The format-12 writer appends the ordered Experience-container collection after the format-11 Game Master intervention collection and before the unchanged synonym list. Formats 4–11 retain their prior read layouts and default Experience containers to empty. Restore rebuilds all canonical target collections before adding Experience containers, then runs the standard workspace integrity validator.
@@ -87,7 +87,7 @@ Historical notes below document the decision sequence and should not be read as 
 - Renderer and Visualize consume presentation resources they own; StoryBuilder exports references and narrative intent, not renderer-specific scene graphs.
 - FSM_UserIO owns semantic input intents and accessibility-equivalent interactions.
 - GUI and host applications own their own activation/presentation lifecycle.
-- AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp may host an Experience through neutral declarations; none is hard-coded into the Core model.
+- `ExperienceProjectionExporter` emits a medium/host-neutral projection containing the exact Experience revision, ordered canonical content references, and ordered direct-child Experience identity/revision links. AnyApp, WebApp, MyVR, ServerApp, ConsoleApp, and external consumers can adapt this declaration; none is hard-coded into the Core model.
 
 ## Suggested implementation sequence
 
@@ -95,8 +95,8 @@ Historical notes below document the decision sequence and should not be read as 
 2. **Core model (implemented):** add the container record, ordered typed reference model, in-memory aggregate operations, graph validator, and workspace-level reference resolution without changing persistence.
 3. **Tests (whole-workspace coverage implemented):** deterministic identity/order/revision and graph-integrity coverage, including the standard whole-workspace validation entry point; add restore-path checks alongside the persistence migration.
 4. **Persistence:** only after authentic fixtures and an explicit format migration are committed.
-5. **Neutral export:** emit a versioned composition declaration with provenance and exact source revision.
-6. **Consumer proof:** load one nested Experience in a host and demonstrate one StoryBuilder-backed operation against the existing workspace records.
+5. **Neutral export (initial slice implemented):** `ExperienceProjectionExporter` emits the exact container revision, medium/host/output-profile declaration, ordered typed content references, and ordered direct-child identity/revision links. It does not copy canon or carry runtime handles.
+6. **Consumer proof (next):** load the nested projection through a real host adapter and demonstrate one StoryBuilder-backed operation against the existing workspace records. The host must own activation, authorization, lifecycle, and presentation.
 
 ## Explicit non-claims
 
@@ -154,3 +154,17 @@ The first persistence slice is now implemented on `development`:
 - Persistence tests now assert format-12 emission, nested container identity/parent/revision/order round-trip, and compatibility down through formats 4–11.
 
 This is the initial persistence implementation, not a claim that every typed-reference kind has a dedicated round-trip test yet. The next hardening pass should add valid-target coverage for Story, Scene (including revision pin), Campaign, and both publication edition owners, plus malformed/truncated format-12 payload cases. No NuGet package was published and `master` was not changed.
+
+
+## Medium-neutral projection export implemented (2026-12-21)
+
+The first export slice is now implemented in [ExperienceProjection](../src/StoryBuilder.Core/Models/ExperienceProjection.cs) and [ExperienceProjectionExporter](../src/StoryBuilder.Core/Services/ExperienceProjectionExporter.cs).
+
+- A projection identifies the source workspace, Experience identity, and exact Experience revision.
+- Medium, host, and output profile are declaration values, not runtime commands or proof that a host supports them.
+- Canonical content is exported as ordered typed references with stable reference identity, target identity, optional target revision, and attribution. Story canon is not copied.
+- Direct child Experiences are exported as ordered links with their own stable identity and revision. Parent/child records retain ownership in the workspace.
+- Export fails closed if whole-workspace Experience graph or typed-target validation reports an issue, or if the requested Experience does not exist.
+- Tests project the same StoryPremise into both a text/ReaderApp and interactive-game/AnyApp declaration and assert that both projections retain the same canonical target and reference identity. They also verify child Experience identity/revision links and fail-closed validation.
+
+This is a neutral domain export primitive, not yet a versioned transport schema, package compiler integration, manifest loader, or native AnyApp/WebApp/MyVR/ServerApp/ConsoleApp activation path. Those remain separate consumer work. No host-specific dependency was added to StoryBuilder.Core.
