@@ -85,7 +85,7 @@ public sealed class CampaignAdjudicationTests
     }
 
     [Fact]
-    public void AdjudicationAndInterventionRoundTripInFormatEleven()
+    public void AdjudicationAndInterventionRoundTripInFormatTwelve()
     {
         var session = new StoryBuilderSession("Format eleven");
         var campaign = session.AddCampaign(new CampaignRecord { Name = "The Watch" });
@@ -152,9 +152,9 @@ public sealed class CampaignAdjudicationTests
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(currentOutput);
         var currentBytes = currentOutput.ToArray();
 
-        // Format 11 appends two empty collection counts immediately before the synonyms list.
-        var formatTenBytes = new byte[currentBytes.Length - sizeof(int) * 2];
-        Array.Copy(currentBytes, 0, formatTenBytes, 0, currentBytes.Length - sizeof(int) * 2);
+        // Format 12 adds Experience containers after the two format-11 decision collections.\n        // Remove all three appended collection counts while preserving the trailing synonyms count.
+        var formatTenBytes = new byte[currentBytes.Length - sizeof(int) * 3];
+        Array.Copy(currentBytes, 0, formatTenBytes, 0, currentBytes.Length - sizeof(int) * 3);
         Array.Copy(currentBytes, currentBytes.Length - sizeof(int), formatTenBytes,
             formatTenBytes.Length - sizeof(int), sizeof(int));
         BinaryPrimitives.WriteInt32LittleEndian(formatTenBytes.AsSpan(4, sizeof(int)), 10);
