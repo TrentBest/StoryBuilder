@@ -1,0 +1,312 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "40000000-0000-4000-8000-000000000000",
+  "sceneId": "40000000-0000-4000-8000-000000000001",
+  "sceneRevisionId": "40000000-0000-4000-8000-000000000002",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "The Meridian Exchange — The Blind Approach",
+  "location": "The Meridian Exchange, orbital transfer station",
+  "placeId": null,
+  "purpose": "Teach visitors to operate meaningful GUI surfaces while restoring trustworthy camera coverage for a paused freight transfer. The scene is an authored proposal; camera and operations state must come from owning domains or visibly labelled teaching fixtures.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "00000005000000-0000-4000-8000-000000000001",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The Meridian Exchange opens beyond the Workshop threshold: a working orbital transfer station, quiet and deliberate. A sealed freight capsule waits at the transfer cradle while the approach remains paused.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Entering the station observation gallery.",
+      "emotionalTone": "Orientation",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Establish the place and the concrete task without manufacturing an emergency.",
+      "intendedDurationMilliseconds": 4000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000005000000-0000-4000-8001-000000000001",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "A transfer is paused. The evidence is incomplete.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000005000000-0000-4000-8001-000000000002",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A remote orbital transfer station is visible through a broad observation window. A freight capsule waits outside a marked transfer cradle.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000006000000-0000-4000-8000-000000000002",
+      "sequence": 2,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "The Architect",
+      "action": "The Architect manifests beside the operations console, then remains present as the visitor moves between interfaces. It explains that four cameras are registered, but one view is stale and another is obstructed.",
+      "reaction": null,
+      "dialogue": "Four cameras are registered. That does not yet prove four useful views.",
+      "poseOrPosition": "Beside the operations console; the Architect remains available across station interfaces.",
+      "emotionalTone": "Measured curiosity",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Introduce a persistent character who distinguishes device registration from useful, current observation.",
+      "intendedDurationMilliseconds": 4500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000006000000-0000-4000-8001-000000000003",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Four cameras are registered. That does not yet prove four useful views.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000006000000-0000-4000-8001-000000000004",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A composed station-operations figure stands beside a console. A status display distinguishes registered devices from current, healthy camera feeds.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000007000000-0000-4000-8000-000000000003",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor opens the equipment inventory, selects a spare camera, carries it to a mount, sets its orientation, and confirms power and signal state.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the equipment inventory and camera mounting bench.",
+      "emotionalTone": "Practical focus",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Teach selection, configuration, confirmation, and returned device state as separate steps.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000007000000-0000-4000-8001-000000000005",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Choose the instrument. Place it. Verify the result.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000007000000-0000-4000-8001-000000000006",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A service bay contains labelled camera equipment and mounting points. Inventory, orientation, power, and signal states are available as text and visual indicators.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000008000000-0000-4000-8000-000000000004",
+      "sequence": 4,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor walks the approach corridor, compares the physical sightline with the coverage display, and re-aims or installs a camera to reduce the blind sector.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Walking the approach corridor and inspecting camera sightlines.",
+      "emotionalTone": "Investigation",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Connect spatial context to interface state; coverage must be derived from actual pose or labelled fixture data.",
+      "intendedDurationMilliseconds": 4500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000008000000-0000-4000-8001-000000000007",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "A green indicator is not a view. Check the angle.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000008000000-0000-4000-8001-000000000008",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A corridor shows camera mounts and their sightlines. The coverage overlay identifies a remaining blind sector without relying on colour alone.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000009000000-0000-4000-8000-000000000005",
+      "sequence": 5,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "At the monitoring wall, the visitor composes a multi-feed layout, selects feeds, changes focus, zooms, and pins a current observation beside its source and timestamp.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the multi-feed monitoring wall.",
+      "emotionalTone": "Agency",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Demonstrate genuine GUI composition and inspectable source metadata.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000009000000-0000-4000-8001-000000000009",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Build the view that answers the question.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000009000000-0000-4000-8001-000000000010",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A monitoring wall contains multiple independently labelled panels. Each panel exposes source identity, timestamp, health, focus, and zoom controls.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000010000000-0000-4000-8000-000000000006",
+      "sequence": 6,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "The Architect",
+      "action": "Two feeds disagree. The Architect labels one image stale and the other current, states what can be inferred, and names the remaining uncertainty without claiming unseen perception.",
+      "reaction": null,
+      "dialogue": "The image is clear. The evidence is not current.",
+      "poseOrPosition": "Between the current and stale camera panels.",
+      "emotionalTone": "Uncertainty resolved into clarity",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Teach evidence comparison, uncertainty, and honest AI boundaries.",
+      "intendedDurationMilliseconds": 4500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000010000000-0000-4000-8001-000000000011",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The image is clear. The evidence is not current.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000010000000-0000-4000-8001-000000000012",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Two camera panels show different timestamps and health states. The Architect's observation, inference, uncertainty, and unavailable information are separately labelled.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000011000000-0000-4000-8000-000000000007",
+      "sequence": 7,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor submits a hold or resume recommendation with the supporting feed references. The owning operations authority returns the decision; a deterministic teaching fixture is explicitly identified if no live authority is connected.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the transfer decision console.",
+      "emotionalTone": "Responsibility",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "Separate semantic intent, authorization, domain decision, and returned result.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000011000000-0000-4000-8001-000000000013",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "I can recommend. The operations authority decides.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000011000000-0000-4000-8001-000000000014",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "A confirmation panel lists the recommendation and supporting evidence. The returned hold or resume decision is attributed to its authority or marked as a teaching fixture.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "00000012000000-0000-4000-8000-000000000008",
+      "sequence": 8,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The guided route opens into a sandbox where the visitor can add cameras, rearrange the monitoring wall, inspect diagnostics, and replay the approach scenario.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "On the open operations floor.",
+      "emotionalTone": "Confidence and invitation",
+      "captureNote": "Authored proposal only. Live state, device behavior, spatial hit testing, and operational decisions must be supplied by their owning domains/hosts; any deterministic teaching data must be visibly labelled.",
+      "intent": "End with free agency and a clear invitation to create new configurations.",
+      "intendedDurationMilliseconds": 3000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "00000012000000-0000-4000-8001-000000000015",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Now make the station yours to configure.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "00000012000000-0000-4000-8001-000000000016",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The visitor enters an open operations floor with camera placement, layout experiments, diagnostics, replay, and a clear return route.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
