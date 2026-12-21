@@ -31,25 +31,9 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
             RevisionId = Guid.NewGuid(),
             RevisionNumber = 2,
             SupersedesRevisionId = Guid.NewGuid(),
-            Attribution = "StoryBuilder",
-            ContentReferences =
-            [
-                new ExperienceContentReference
-                {
-                    Id = Guid.NewGuid(),
-                    Kind = ExperienceContentReferenceKind.Story,
-                    TargetId = Guid.NewGuid(),
-                    TargetRevisionId = null,
-                    Sequence = 4,
-                    Attribution = "Author"
-                }
-            ]
+            Attribution = "StoryBuilder"
         };
 
-        // The dangling typed reference is intentionally not valid workspace state. Use
-        // containers without content references here; typed-reference persistence is
-        // exercised by a valid-target integration test when a concrete target is created.
-        child = child with { ContentReferences = [] };
         workspace.AddExperienceContainer(root);
         workspace.AddExperienceContainer(child);
 
@@ -67,6 +51,7 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         Assert.Equal(2, restored.Workspace.ExperienceContainers.Count);
         Assert.Equal(root.Id, restoredRoot.Id);
         Assert.Equal(root.Name, restoredRoot.Name);
+        Assert.Equal(root.Purpose, restoredRoot.Purpose);
         Assert.Equal(root.RevisionId, restoredRoot.RevisionId);
         Assert.Equal(root.RevisionNumber, restoredRoot.RevisionNumber);
         Assert.Equal(child.Id, restoredChild.Id);
@@ -76,6 +61,65 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         Assert.Equal(child.RevisionNumber, restoredChild.RevisionNumber);
         Assert.Equal(child.SupersedesRevisionId, restoredChild.SupersedesRevisionId);
         Assert.Equal(child.Attribution, restoredChild.Attribution);
-        Assert.Empty(restoredChild.ContentReferences);
+    }
+
+    [Fact]
+    public void FormatTwelveRoundTripsEveryTypedContentReferenceKindAndSceneRevisionPin()
+    {
+        var workspace = new StoryWorkspace { Name = "Typed reference persistence" };
+        var story = new StoryPremise { Title = "A shared story" };
+        var scene = new SceneRecord { Title = "Opening" };
+        var campaign = new CampaignRecord { Name = "Campaign" };
+        var publishedEdition = new PublishedBookEdition { Title = "Published edition" };
+        var inWorldEdition = new InWorldPublicationEdition { Title = "Gazette edition" };
+        workspace.AddPremise(story);
+        workspace.AddScene(scene);
+        workspace.AddCampaign(campaign);
+        workspace.AddPublishedEdition(publishedEdition);
+        workspace.AddInWorldPublicationEdition(inWorldEdition);
+
+        var references = new[]
+        {
+            new ExperienceContentReference { Kind = ExperienceContentReferenceKind.Story, TargetId = story.Id, Sequence = 1 },
+            new ExperienceContentReference { Kind = ExperienceContentReferenceKind.Scene, TargetId = scene.Id, TargetRevisionId = scene.RevisionId, Sequence = 2 },
+            new ExperienceContentReference { Kind = ExperienceContentReferenceKind.Campaign, TargetId = campaign.Id, Sequence = 3 },
+            new ExperienceContentReference { Kind = ExperienceContentReferenceKind.PublicationEdition, TargetId = publishedEdition.Id, Sequence = 4 },
+            new ExperienceContentReference { Kind = ExperienceContentReferenceKind.PublicationEdition, TargetId = inWorldEdition.Id, Sequence = 5 }
+        };
+        var experience = new ExperienceContainerRecord { Name = "Multi-medium", ContentReferences = references.ToList() };
+        workspace.AddExperienceContainer(experience);
+
+        using var output = new MemoryBinaryStream();
+        new StoryWorkspaceBinaryDocument(workspace).Pack(output);
+        using var input = new MemoryBinaryStream(output.ToArray());
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        var restoredReferences = Assert.Single(restored.Workspace.ExperienceContainers).ContentReferences;
+        Assert.Equal(references.Length, restoredReferences.Count);
+        for (var index = 0; index < references.Length; index++)
+        {
+            Assert.Equal(references[index].Id, restoredReferences[index].Id);
+            Assert.Equal(references[index].Kind, restoredReferences[index].Kind);
+            Assert.Equal(references[index].TargetId, restoredReferences[index].TargetId);
+            Assert.Equal(references[index].TargetRevisionId, restoredReferences[index].TargetRevisionId);
+            Assert.Equal(references[index].Sequence, restoredReferences[index].Sequence);
+            Assert.Equal(references[index].Attribution, restoredReferences[index].Attribution);
+        }
+        Assert.Empty(restored.Workspace.ValidateExperienceContainers());
+    }
+
+    [Fact]
+    public void FormatTwelveRejectsTruncatedPayload()
+    {
+        var workspace = new StoryWorkspace { Name = "Truncated payload" };
+        workspace.AddExperienceContainer(new ExperienceContainerRecord { Name = "Nested data" });
+
+        using var output = new MemoryBinaryStream();
+        new StoryWorkspaceBinaryDocument(workspace).Pack(output);
+        var truncated = output.ToArray()[..^1];
+
+        using var input = new MemoryBinaryStream(truncated);
+        Assert.Throws<EndOfStreamException>(() => new StoryWorkspaceBinaryDocument().Unpack(input));
     }
 }
