@@ -18,7 +18,7 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
             Purpose = "Root experience",
             Sequence = 1,
             RevisionId = Guid.NewGuid(),
-            RevisionNumber = 3,
+            RevisionNumber = 1,
             Attribution = "Workshop"
         };
         var child = new ExperienceContainerRecord
