@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using StoryBuilder.Core.Models;
 
 namespace StoryBuilder.Core.Services;
@@ -8,6 +10,8 @@ namespace StoryBuilder.Core.Services;
 /// </summary>
 public static class ExperienceProjectionExporter
 {
+    private static readonly JsonSerializerOptions ArtifactJsonOptions = CreateArtifactJsonOptions();
+
     public static ExperienceProjection Export(
         StoryWorkspace workspace,
         Guid experienceId,
@@ -68,5 +72,38 @@ public static class ExperienceProjectionExporter
                 .ToList(),
             Children = children
         };
+    }
+
+    /// <summary>Wraps a validated projection in the stable v1 transport envelope.</summary>
+    public static ExperienceProjectionArtifact ExportArtifact(
+        StoryWorkspace workspace,
+        Guid experienceId,
+        string medium,
+        string host,
+        string outputProfile) =>
+        new()
+        {
+            Schema = ExperienceProjectionArtifact.CurrentSchema,
+            Projection = Export(workspace, experienceId, medium, host, outputProfile)
+        };
+
+    /// <summary>Serializes a v1 artifact using camel-case JSON and string-valued reference kinds.</summary>
+    public static string SerializeArtifact(ExperienceProjectionArtifact artifact)
+    {
+        ArgumentNullException.ThrowIfNull(artifact);
+        if (!string.Equals(artifact.Schema, ExperienceProjectionArtifact.CurrentSchema, StringComparison.Ordinal))
+            throw new ArgumentException("The Experience projection artifact schema is not supported.", nameof(artifact));
+        ArgumentNullException.ThrowIfNull(artifact.Projection);
+        return JsonSerializer.Serialize(artifact, ArtifactJsonOptions);
+    }
+
+    private static JsonSerializerOptions CreateArtifactJsonOptions()
+    {
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web)
+        {
+            WriteIndented = true
+        };
+        options.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase));
+        return options;
     }
 }
