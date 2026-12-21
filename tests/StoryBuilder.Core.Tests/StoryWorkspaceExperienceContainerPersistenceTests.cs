@@ -70,12 +70,16 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         var story = new StoryPremise { Title = "A shared story" };
         var scene = new SceneRecord { Title = "Opening" };
         var campaign = new CampaignRecord { Name = "Campaign" };
-        var publishedEdition = new PublishedBookEdition { Title = "Published edition" };
-        var inWorldEdition = new InWorldPublicationEdition { Title = "Gazette edition" };
+        var manuscript = new ManuscriptEdition { Title = "Published manuscript" };
+        var publishedEdition = new PublishedBookEdition { Title = "Published edition", ManuscriptId = manuscript.Id };
+        var outlet = new PublicationOutlet { Name = "City Gazette" };
+        var inWorldEdition = new InWorldPublicationEdition { Title = "Gazette edition", OutletId = outlet.Id, EditionNumber = 1 };
         workspace.AddPremise(story);
         workspace.AddScene(scene);
         workspace.AddCampaign(campaign);
+        workspace.AddManuscript(manuscript);
         workspace.AddPublishedEdition(publishedEdition);
+        workspace.AddPublicationOutlet(outlet);
         workspace.AddInWorldPublicationEdition(inWorldEdition);
 
         var references = new[]
