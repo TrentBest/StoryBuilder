@@ -5,8 +5,8 @@ public sealed partial class StoryWorkspace
     private readonly List<ExperienceContainerRecord> _experienceContainers = [];
 
     /// <summary>
-    /// Medium-neutral Experience composition records. This collection is currently in-memory
-    /// only and is not part of the format-11 binary document.
+    /// Medium-neutral Experience composition records. The format-12 binary document persists
+    /// this collection while formats 4-11 restore an empty collection for compatibility.
     /// </summary>
     public IReadOnlyList<ExperienceContainerRecord> ExperienceContainers => _experienceContainers.AsReadOnly();
 
