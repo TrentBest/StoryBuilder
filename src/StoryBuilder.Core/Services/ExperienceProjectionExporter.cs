@@ -32,6 +32,19 @@ public static class ExperienceProjectionExporter
         var experience = workspace.ExperienceContainers.SingleOrDefault(item => item.Id == experienceId)
             ?? throw new KeyNotFoundException($"Experience '{experienceId}' does not exist.");
 
+        var children = workspace.ExperienceContainers
+            .Where(item => item.ParentExperienceId == experience.Id)
+            .OrderBy(item => item.Sequence)
+            .ThenBy(item => item.Id)
+            .Select(item => new ExperienceProjectionChildReference
+            {
+                ExperienceId = item.Id,
+                RevisionId = item.RevisionId,
+                Sequence = item.Sequence,
+                Attribution = item.Attribution
+            })
+            .ToList();
+
         return new ExperienceProjection
         {
             WorkspaceId = workspace.Id,
@@ -52,7 +65,8 @@ public static class ExperienceProjectionExporter
                     Sequence = reference.Sequence,
                     Attribution = reference.Attribution
                 })
-                .ToList()
+                .ToList(),
+            Children = children
         };
     }
 }
