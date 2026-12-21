@@ -13,7 +13,7 @@
   "status": "readyForReview",
   "beats": [
     {
-      "id": "00000005000000-0000-4000-8000-000000000001",
+      "id": "50000000-0000-4000-8000-000000000001",
       "sequence": 1,
       "kind": "transition",
       "actorId": null,
@@ -31,7 +31,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000005000000-0000-4000-8001-000000000001",
+          "id": "60000000-0000-4000-8001-000000000001",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "A transfer is paused. The evidence is incomplete.",
@@ -39,7 +39,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000005000000-0000-4000-8001-000000000002",
+          "id": "60000000-0000-4000-8002-000000000002",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "A remote orbital transfer station is visible through a broad observation window. A freight capsule waits outside a marked transfer cradle.",
@@ -50,7 +50,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000006000000-0000-4000-8000-000000000002",
+      "id": "50000000-0000-4000-8000-000000000002",
       "sequence": 2,
       "kind": "dialogue",
       "actorId": null,
@@ -68,7 +68,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000006000000-0000-4000-8001-000000000003",
+          "id": "60000000-0000-4000-8001-000000000003",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "Four cameras are registered. That does not yet prove four useful views.",
@@ -76,7 +76,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000006000000-0000-4000-8001-000000000004",
+          "id": "60000000-0000-4000-8002-000000000004",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "A composed station-operations figure stands beside a console. A status display distinguishes registered devices from current, healthy camera feeds.",
@@ -87,7 +87,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000007000000-0000-4000-8000-000000000003",
+      "id": "50000000-0000-4000-8000-000000000003",
       "sequence": 3,
       "kind": "action",
       "actorId": null,
@@ -105,7 +105,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000007000000-0000-4000-8001-000000000005",
+          "id": "60000000-0000-4000-8001-000000000005",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "Choose the instrument. Place it. Verify the result.",
@@ -113,7 +113,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000007000000-0000-4000-8001-000000000006",
+          "id": "60000000-0000-4000-8002-000000000006",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "A service bay contains labelled camera equipment and mounting points. Inventory, orientation, power, and signal states are available as text and visual indicators.",
@@ -124,7 +124,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000008000000-0000-4000-8000-000000000004",
+      "id": "50000000-0000-4000-8000-000000000004",
       "sequence": 4,
       "kind": "action",
       "actorId": null,
@@ -142,7 +142,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000008000000-0000-4000-8001-000000000007",
+          "id": "60000000-0000-4000-8001-000000000007",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "A green indicator is not a view. Check the angle.",
@@ -150,7 +150,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000008000000-0000-4000-8001-000000000008",
+          "id": "60000000-0000-4000-8002-000000000008",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "A corridor shows camera mounts and their sightlines. The coverage overlay identifies a remaining blind sector without relying on colour alone.",
@@ -161,7 +161,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000009000000-0000-4000-8000-000000000005",
+      "id": "50000000-0000-4000-8000-000000000005",
       "sequence": 5,
       "kind": "action",
       "actorId": null,
@@ -179,7 +179,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000009000000-0000-4000-8001-000000000009",
+          "id": "60000000-0000-4000-8001-000000000009",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "Build the view that answers the question.",
@@ -187,7 +187,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000009000000-0000-4000-8001-000000000010",
+          "id": "60000000-0000-4000-8002-000000000010",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "A monitoring wall contains multiple independently labelled panels. Each panel exposes source identity, timestamp, health, focus, and zoom controls.",
@@ -198,7 +198,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000010000000-0000-4000-8000-000000000006",
+      "id": "50000000-0000-4000-8000-000000000006",
       "sequence": 6,
       "kind": "dialogue",
       "actorId": null,
@@ -216,7 +216,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000010000000-0000-4000-8001-000000000011",
+          "id": "60000000-0000-4000-8001-000000000011",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "The image is clear. The evidence is not current.",
@@ -224,7 +224,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000010000000-0000-4000-8001-000000000012",
+          "id": "60000000-0000-4000-8002-000000000012",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "Two camera panels show different timestamps and health states. The Architect's observation, inference, uncertainty, and unavailable information are separately labelled.",
@@ -235,7 +235,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000011000000-0000-4000-8000-000000000007",
+      "id": "50000000-0000-4000-8000-000000000007",
       "sequence": 7,
       "kind": "action",
       "actorId": null,
@@ -253,7 +253,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000011000000-0000-4000-8001-000000000013",
+          "id": "60000000-0000-4000-8001-000000000013",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "I can recommend. The operations authority decides.",
@@ -261,7 +261,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000011000000-0000-4000-8001-000000000014",
+          "id": "60000000-0000-4000-8002-000000000014",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "A confirmation panel lists the recommendation and supporting evidence. The returned hold or resume decision is attributed to its authority or marked as a teaching fixture.",
@@ -272,7 +272,7 @@
       "mediaReferences": []
     },
     {
-      "id": "00000012000000-0000-4000-8000-000000000008",
+      "id": "50000000-0000-4000-8000-000000000008",
       "sequence": 8,
       "kind": "transition",
       "actorId": null,
@@ -290,7 +290,7 @@
       "eventIds": [],
       "textAlternatives": [
         {
-          "id": "00000012000000-0000-4000-8001-000000000015",
+          "id": "60000000-0000-4000-8001-000000000015",
           "kind": "caption",
           "languageTag": "en-US",
           "text": "Now make the station yours to configure.",
@@ -298,7 +298,7 @@
           "sourceIds": []
         },
         {
-          "id": "00000012000000-0000-4000-8001-000000000016",
+          "id": "60000000-0000-4000-8002-000000000016",
           "kind": "accessibilityDescription",
           "languageTag": "en-US",
           "text": "The visitor enters an open operations floor with camera placement, layout experiments, diagnostics, replay, and a clear return route.",
