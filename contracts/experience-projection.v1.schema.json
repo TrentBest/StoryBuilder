@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:storybuilder:experience-projection:v1",
+  "title": "StoryBuilder Experience Projection Artifact v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "projection"
+  ],
+  "properties": {
+    "schema": {
+      "const": "storybuilder.experience-projection.v1"
+    },
+    "projection": {
+      "$ref": "#/$defs/projection"
+    }
+  },
+  "$defs": {
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspaceId",
+        "experienceId",
+        "experienceRevisionId",
+        "medium",
+        "host",
+        "outputProfile",
+        "content",
+        "children"
+      ],
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "experienceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "experienceRevisionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "medium": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outputProfile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contentReference"
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/childReference"
+          }
+        }
+      }
+    },
+    "contentReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "referenceId",
+        "kind",
+        "targetId",
+        "targetRevisionId",
+        "sequence",
+        "attribution"
+      ],
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "story",
+            "scene",
+            "campaign",
+            "publicationEdition"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "targetRevisionId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "attribution": {
+          "type": "string"
+        }
+      }
+    },
+    "childReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "experienceId",
+        "revisionId",
+        "sequence",
+        "attribution"
+      ],
+      "properties": {
+        "experienceId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "revisionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "attribution": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
