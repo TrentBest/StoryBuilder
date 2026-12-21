@@ -57,6 +57,7 @@ jobs:
           cp docs/examples/assembly-hall.v1.json _site/assembly-hall.v1.json
           cp docs/examples/archive-of-becoming-opening.v1.json _site/archive-of-becoming-opening.v1.json
           cp docs/examples/interface-foundry.v1.json _site/interface-foundry.v1.json
+          cp contracts/experience-projection.v1.schema.json _site/experience-projection.v1.schema.json
           cp docs/INTERFACE_FOUNDRY_AUTHORING_PROPOSAL.md _site/interface-foundry-authoring-proposal.md
           cp docs/EXPERIENCE_CONTAINER_DOMAIN_AUDIT.md _site/experience-container-domain-audit.md
           cp .ciai/repository.json _site/repository.json
@@ -95,11 +96,13 @@ jobs:
           test -s _site/assembly-hall.v1.json
           test -s _site/archive-of-becoming-opening.v1.json
           test -s _site/interface-foundry.v1.json
+          test -s _site/experience-projection.v1.schema.json
           test -s _site/interface-foundry-authoring-proposal.md
           test -s _site/experience-container-domain-audit.md
           python -m json.tool _site/assembly-hall.v1.json > /dev/null
           python -m json.tool _site/archive-of-becoming-opening.v1.json > /dev/null
           python -m json.tool _site/interface-foundry.v1.json > /dev/null
+          python -m json.tool _site/experience-projection.v1.schema.json > /dev/null
           grep -F '#storybuilder-temporal-model' _site/index.html
           grep -F 'archive-of-becoming-opening.v1.json' _site/index.html
           grep -F 'experience-container-domain-audit.md' _site/index.html
