@@ -25,7 +25,14 @@ public sealed class ExperienceProjectionExporterTests
             Name = "Archive of Becoming",
             ContentReferences = [storyReference]
         };
+        var child = new ExperienceContainerRecord
+        {
+            Name = "Story Forge",
+            ParentExperienceId = experience.Id,
+            Sequence = 1
+        };
         workspace.AddExperienceContainer(experience);
+        workspace.AddExperienceContainer(child);
 
         var book = ExperienceProjectionExporter.Export(
             workspace, experience.Id, "text", "ReaderApp", "book");
@@ -44,6 +51,8 @@ public sealed class ExperienceProjectionExporterTests
         Assert.Equal(bookReference.TargetId, gameReference.TargetId);
         Assert.Equal(storyReference.Id, bookReference.ReferenceId);
         Assert.Equal(bookReference.ReferenceId, gameReference.ReferenceId);
+        Assert.Equal(child.Id, Assert.Single(book.Children).ExperienceId);
+        Assert.Equal(child.RevisionId, Assert.Single(game.Children).RevisionId);
         Assert.Single(workspace.Premises);
         Assert.Same(story, Assert.Single(workspace.Premises));
     }
