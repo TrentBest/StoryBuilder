@@ -1,6 +1,6 @@
 # First-Class Experience Container — Domain Audit
 
-**Status:** Core model, whole-workspace validation, and format-12 persistence implemented; runtime activation and cross-host consumption remain unproven  
+**Status:** Core model, whole-workspace validation, format-12 persistence, and v1 projection artifact export implemented; runtime activation and cross-host consumption remain unproven  
 **Source branch:** `development`  
 **Scope:** StoryBuilder issue [#63](https://github.com/TrentBest/StoryBuilder/issues/63)
 
@@ -168,3 +168,16 @@ The first export slice is now implemented in [ExperienceProjection](../src/Story
 - Tests project the same StoryPremise into both a text/ReaderApp and interactive-game/AnyApp declaration and assert that both projections retain the same canonical target and reference identity. They also verify child Experience identity/revision links and fail-closed validation.
 
 This is a neutral domain export primitive, not yet a versioned transport schema, package compiler integration, manifest loader, or native AnyApp/WebApp/MyVR/ServerApp/ConsoleApp activation path. Those remain separate consumer work. No host-specific dependency was added to StoryBuilder.Core.
+
+
+## Versioned Experience projection artifact implemented (2026-12-21)
+
+The medium-neutral export now has a versioned JSON transport envelope:
+
+- [Experience projection v1 schema](../contracts/experience-projection.v1.schema.json) defines the stable `storybuilder.experience-projection.v1` envelope, exact required fields, UUID identities, ordered content references, child links, and the supported typed-reference kinds.
+- [ExperienceProjectionArtifact](../src/StoryBuilder.Core/Models/ExperienceProjectionArtifact.cs) wraps the projection with its explicit schema identifier.
+- `ExperienceProjectionExporter.ExportArtifact` performs the same whole-workspace validation and emits the versioned envelope. `SerializeArtifact` produces indented camel-case JSON and string-valued typed-reference kinds; it rejects unknown schema identifiers.
+- Tests assert schema identity, serialized field names, canonical target identity, absence of copied story content, and rejection of an unsupported schema identifier.
+- The Pages workflow now publishes the v1 JSON Schema as `experience-projection.v1.schema.json` and validates that the published file is parseable JSON.
+
+This is a versioned projection contract, not yet a recursive package compiler or host manifest loader. Child Experiences remain explicit identity/revision links for consumers to resolve; this artifact does not inline or duplicate their content. The schema is published as a contract artifact; full JSON Schema semantic validation is not yet wired into CI. Native AnyApp/WebApp/MyVR/ServerApp/ConsoleApp loading and activation remain the next integration proof. No NuGet release, `master` write, or branch-topology change is part of this work.
