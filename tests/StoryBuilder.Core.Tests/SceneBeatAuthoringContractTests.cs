@@ -202,4 +202,81 @@ public sealed class SceneBeatAuthoringContractTests
         Assert.Contains(issues, item => item.Message.Contains("does not belong to visual asset", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(issues, item => item.Message.Contains("without a rights statement", StringComparison.OrdinalIgnoreCase));
     }
+
+    [Fact]
+    public async Task PersistedWorkspaceCanBeReopenedAndExportedAsThePinnedAuthoredSceneManifest()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "StoryBuilder", Guid.NewGuid().ToString("N"));
+        var repository = new LocalStoryWorkspaceRepository(root);
+        const ulong bundleId = 0x4845524D4954UL;
+        var session = new StoryBuilderSession("Hermit's First Lap");
+        var scene = session.CreateScene(
+            "Hermit's First Lap",
+            "Model Railway Table, Experimental Workshop",
+            SceneCaptureMode.BeatByBeat);
+        scene = scene.AddBeat(new SceneBeat
+        {
+            Sequence = 1,
+            Kind = SceneBeatKind.Transition,
+            ActorLabel = "Hermit",
+            Action = "Reveal the miniature railway and introduce the first lap.",
+            Dialogue = "A little railway. A first lap.",
+            Intent = "Establish the making-of premise without claiming a completed production.",
+            IntendedDurationMilliseconds = 3000,
+            Attribution = "StoryBuilder authored proposal",
+            Status = CanonStatus.Proposed,
+            TextAlternatives =
+            [
+                new SceneBeatTextAlternative
+                {
+                    Kind = SceneBeatTextKind.Caption,
+                    LanguageTag = "en-US",
+                    Text = "A little railway. A first lap.",
+                    Attribution = "StoryBuilder authored proposal"
+                },
+                new SceneBeatTextAlternative
+                {
+                    Kind = SceneBeatTextKind.AccessibilityDescription,
+                    LanguageTag = "en-US",
+                    Text = "A title card reveals a miniature HO railway table.",
+                    Attribution = "StoryBuilder authored proposal"
+                }
+            ]
+        });
+        scene = session.UpdateScene(scene with { Status = SceneStatus.ReadyForReview });
+
+        try
+        {
+            await repository.SaveAsync(bundleId, session);
+
+            var restored = await repository.LoadAsync(bundleId);
+
+            Assert.NotNull(restored);
+            Assert.Equal(session.Workspace.Id, restored!.Workspace.Id);
+            var restoredScene = Assert.Single(restored.Workspace.Scenes);
+            Assert.Equal(scene.Id, restoredScene.Id);
+            Assert.Equal(scene.RevisionId, restoredScene.RevisionId);
+            Assert.Equal(scene.RevisionNumber, restoredScene.RevisionNumber);
+
+            var manifest = AuthoredSceneBeatManifestExporter.Export(restored.Workspace, scene.Id);
+            var json = AuthoredSceneBeatManifestExporter.ExportJson(restored.Workspace, scene.Id);
+            Assert.Equal(json, AuthoredSceneBeatManifestExporter.ExportJson(restored.Workspace, scene.Id));
+            Assert.Equal(AuthoredSceneBeatManifest.CurrentSchema, manifest.Schema);
+            Assert.Equal(session.Workspace.Id, manifest.WorkspaceId);
+            Assert.Equal(scene.Id, manifest.SceneId);
+            Assert.Equal(scene.RevisionId, manifest.SceneRevisionId);
+            Assert.Equal(SceneStatus.ReadyForReview, manifest.Status);
+            var exportedBeat = Assert.Single(manifest.Beats);
+            Assert.Equal(1, exportedBeat.Sequence);
+            Assert.Equal(3000, exportedBeat.IntendedDurationMilliseconds);
+            Assert.Equal(CanonStatus.Proposed, exportedBeat.Status);
+            Assert.Equal(2, exportedBeat.TextAlternatives.Count);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
 }
