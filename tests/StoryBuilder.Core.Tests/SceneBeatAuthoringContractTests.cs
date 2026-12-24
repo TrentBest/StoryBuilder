@@ -233,10 +233,13 @@ public sealed class SceneBeatAuthoringContractTests
             {
                 Kind = SceneBeatKind.Transition,
                 Actor = "Hermit",
-                Action = "The title resolves over the Model Railway table: one small railway, one first lap, and a creator's view of how it is being made.",
+                Action = "The title resolves over the Model Railway table. The premise is simple: one small railway, one first lap, and a creator's view of how it is being made.",
                 Dialogue = "A little railway. A first lap. Let's see what we've actually built.",
-                Intent = "The title and premise are authored intent; imagery must come from an approved Experience capture or labelled illustrative artwork.",
-                Caption = "The title resolves over the Model Railway table: one small railway, one first lap, and a creator's view of how it is being made.",
+                Pose = "Workshop title card and miniature railway reveal",
+                Tone = "Invitation",
+                CaptureNote = "Opening moniker, title, and premise; establish this as a short making-of, not a claim of a completed production pipeline.",
+                Intent = "The title and premise are authored intent. The image must come from an approved Experience capture or clearly labelled illustrative artwork.",
+                Caption = "The title resolves over the Model Railway table. The premise is simple: one small railway, one first lap, and a creator's view of how it is being made.",
                 Accessibility = "A title card gives way to a miniature HO railway table.",
                 Duration = 3000
             },
@@ -244,10 +247,13 @@ public sealed class SceneBeatAuthoringContractTests
             {
                 Kind = SceneBeatKind.Action,
                 Actor = "Narrator",
-                Action = "Frame the complete visible HO layout and its track path, holding long enough to understand the small world.",
+                Action = "The camera frames the complete visible HO layout and its track path, holding long enough for the viewer to understand the small world before moving closer.",
                 Dialogue = "First, the whole table: the route, the scenery, and the little world the train has to travel through.",
-                Intent = "The exact layout revision and captured frame must be supplied by the Experience session.",
-                Caption = "The complete visible HO layout and track path are shown.",
+                Pose = "The whole layout comes into view",
+                Tone = "Orientation",
+                CaptureNote = "Use an actual capture of the current Experience layout revision; do not add track, scenery, or operating features absent from that revision.",
+                Intent = "Layout overview is an authored shot intent. The exact layout revision and captured frame must be supplied by the Experience session.",
+                Caption = "The camera frames the complete visible HO layout and its track path, holding long enough for the viewer to understand the small world before moving closer.",
                 Accessibility = "A wide view shows the complete visible HO layout and track path.",
                 Duration = 4000
             },
@@ -255,10 +261,13 @@ public sealed class SceneBeatAuthoringContractTests
             {
                 Kind = SceneBeatKind.Action,
                 Actor = "Narrator",
-                Action = "Move from the table to the locomotive and the cars currently attached; show specifications only when supplied by pinned catalogue and Experience evidence.",
+                Action = "The view moves from the table to the locomotive and the cars currently attached. Any labels or specifications appear only when supplied by the pinned catalogue and current Experience observation.",
                 Dialogue = "Then the locomotive and its consist. We show the train that's here—not a catalogue guess.",
-                Intent = "Vehicle identity and consist membership require exact owner evidence.",
-                Caption = "The locomotive and currently attached cars are shown.",
+                Pose = "Locomotive and consist close-up",
+                Tone = "Discovery",
+                CaptureNote = "Bind the shot to the session's locomotive and consist observation; omit unsupported manufacturer, model, or specification callouts.",
+                Intent = "Close-up is a capture instruction. Vehicle identity and consist membership are runtime/catalogue facts and require exact owner evidence.",
+                Caption = "The view moves from the table to the locomotive and the cars currently attached. Any labels or specifications appear only when supplied by the pinned catalogue and current Experience observation.",
                 Accessibility = "A close view identifies the locomotive and the cars actually present.",
                 Duration = 4000
             },
@@ -266,21 +275,27 @@ public sealed class SceneBeatAuthoringContractTests
             {
                 Kind = SceneBeatKind.Action,
                 Actor = "Narrator",
-                Action = "Show movement only when the referenced Experience session contains a movement observation; otherwise hold on a still frame with an explicit movement-not-captured slate.",
+                Action = "If the referenced Experience session contains a movement observation, show that captured movement and its corresponding controller state. If not, hold on the train and show a neutral 'movement not captured in this session' slate; never animate a fabricated lap.",
                 Dialogue = "And if the session captured it, the first movement. Otherwise, we leave the moment honestly unclaimed.",
-                Intent = "A requested movement is not proof of movement; never animate a fabricated lap.",
-                Caption = "Movement is shown only when supported by the referenced Experience session; otherwise it is explicitly marked not captured.",
-                Accessibility = "A source-session-backed movement capture or a still frame with a not-captured note is shown.",
+                Pose = "The first movement, if the session proves it",
+                Tone = "Anticipation",
+                CaptureNote = "This beat is conditional on an Experience session observation. The browser control is currently a deterministic kinematic preview; it is not yet driven by the separate Physics stepper trace.",
+                Intent = "A requested movement is not proof of movement. Include only the exact session observation and its source revision; otherwise use the specified still-frame fallback.",
+                Caption = "If the referenced Experience session contains a movement observation, show that captured movement and its corresponding controller state. If not, hold on the train and show a neutral 'movement not captured in this session' slate; never animate a fabricated lap.",
+                Accessibility = "Either a source-session-backed movement capture is shown, or a still frame and explicit not-captured note are shown.",
                 Duration = 5000
             },
             new
             {
                 Kind = SceneBeatKind.Narration,
                 Actor = "Hermit",
-                Action = "Distinguish the deterministic browser kinematic preview from the separate tested longitudinal Physics stepper and its 120-step trace.",
+                Action = "A concise production note appears beside the footage: the browser train controller is a deterministic kinematic preview; the tested longitudinal Physics stepper and its 120-step trace are separate evidence until a host bridge connects them.",
                 Dialogue = "A small workshop note: the browser preview and the Physics trace are not connected yet. That's the next piece of track to lay.",
-                Intent = "This is a verified production limitation, not an invented blooper.",
-                Caption = "The browser preview and the separate Physics observation trace are not connected yet.",
+                Pose = "One honest workshop note",
+                Tone = "Candor",
+                CaptureNote = "Use the current StoryBuilder railway runtime handoff wording. This is a verified limitation, not an invented blooper. If a genuine blooper is later captured, it may replace this note only with session evidence.",
+                Intent = "Production note is grounded in the current runtime handoff; it must not be presented as a humorous incident or fabricated blooper.",
+                Caption = "A concise production note appears beside the footage: the browser train controller is a deterministic kinematic preview; the tested longitudinal Physics stepper and its 120-step trace are separate evidence until a host bridge connects them.",
                 Accessibility = "A readable production note distinguishes the browser preview from the separate Physics observation trace.",
                 Duration = 4000
             },
@@ -288,11 +303,14 @@ public sealed class SceneBeatAuthoringContractTests
             {
                 Kind = SceneBeatKind.Transition,
                 Actor = "Hermit",
-                Action = "Fade to the Experimental Workshop end card and identify the making-of as a private creator draft awaiting review.",
+                Action = "The railway fades to the Experimental Workshop end card. The making-of closes as a private creator draft awaiting review, not as a published video.",
                 Dialogue = "That's our first lap. Back to the Workshop—there's more to build.",
-                Intent = "The sequence remains an authored beat plan until a Workshop-owned producer renders media and CreatorNetwork completes review.",
-                Caption = "The Experimental Workshop end card closes the sequence as a private draft pending review.",
-                Accessibility = "The Experimental Workshop end card closes the sequence; publication status is private draft pending creator review.",
+                Pose = "Experimental Workshop end card",
+                Tone = "Completion",
+                CaptureNote = "Use the approved Workshop moniker/end-card asset and current CreatorNetwork review state. No auto-publication or playable-video claim.",
+                Intent = "End card is authored intent. The sequence remains a beat plan until a Workshop-owned producer renders media and CreatorNetwork completes review.",
+                Caption = "The railway fades to the Experimental Workshop end card. The making-of closes as a private creator draft awaiting review, not as a published video.",
+                Accessibility = "The Experimental Workshop end card closes the sequence; publication status is shown as private draft pending creator review.",
                 Duration = 5000
             }
         };
@@ -309,8 +327,11 @@ public sealed class SceneBeatAuthoringContractTests
                 Action = beat.Action,
                 Dialogue = beat.Dialogue,
                 Intent = beat.Intent,
+                PoseOrPosition = beat.Pose,
+                EmotionalTone = beat.Tone,
+                CaptureNote = beat.CaptureNote,
                 IntendedDurationMilliseconds = beat.Duration,
-                Attribution = "StoryBuilder authored proposal",
+                Attribution = "StoryBuilder authored proposal; awaiting owner review",
                 Status = CanonStatus.Proposed,
                 TextAlternatives =
                 [
@@ -320,7 +341,7 @@ public sealed class SceneBeatAuthoringContractTests
                         Kind = SceneBeatTextKind.Caption,
                         LanguageTag = "en-US",
                         Text = beat.Caption,
-                        Attribution = "StoryBuilder authored proposal"
+                        Attribution = "StoryBuilder authored proposal; awaiting owner review"
                     },
                     new SceneBeatTextAlternative
                     {
@@ -328,7 +349,7 @@ public sealed class SceneBeatAuthoringContractTests
                         Kind = SceneBeatTextKind.AccessibilityDescription,
                         LanguageTag = "en-US",
                         Text = beat.Accessibility,
-                        Attribution = "StoryBuilder authored proposal"
+                        Attribution = "StoryBuilder authored proposal; awaiting owner review"
                     }
                 ]
             });
