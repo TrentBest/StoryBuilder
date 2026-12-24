@@ -58,6 +58,7 @@ jobs:
           cp docs/examples/archive-of-becoming-opening.v1.json _site/archive-of-becoming-opening.v1.json
           cp docs/examples/model-railway-table-opening.v1.json _site/model-railway-table-opening.v1.json
           cp docs/MODEL_RAILWAY_TABLE_AUTHORING_PROPOSAL.md _site/model-railway-table-authoring-proposal.md
+          cp docs/MODEL_RAILWAY_RUNTIME_HANDOFF.md _site/model-railway-runtime-handoff.md
           cp docs/examples/interface-foundry.v1.json _site/interface-foundry.v1.json
           cp contracts/experience-projection.v1.schema.json _site/experience-projection.v1.schema.json
           cp docs/INTERFACE_FOUNDRY_AUTHORING_PROPOSAL.md _site/interface-foundry-authoring-proposal.md
@@ -99,6 +100,7 @@ jobs:
           test -s _site/archive-of-becoming-opening.v1.json
           test -s _site/model-railway-table-opening.v1.json
           test -s _site/model-railway-table-authoring-proposal.md
+          test -s _site/model-railway-runtime-handoff.md
           test -s _site/interface-foundry.v1.json
           test -s _site/experience-projection.v1.schema.json
           test -s _site/interface-foundry-authoring-proposal.md
@@ -112,6 +114,7 @@ jobs:
           grep -F 'archive-of-becoming-opening.v1.json' _site/index.html
           grep -F 'model-railway-table-opening.v1.json' _site/index.html
           grep -F 'model-railway-table-authoring-proposal.md' _site/index.html
+          grep -F 'model-railway-runtime-handoff.md' _site/index.html
           grep -F 'experience-container-domain-audit.md' _site/index.html
           grep -F '#storybuilder-evidence-wall' _site/index.html
           grep -F '#publication-lineage' _site/index.html

@@ -65,3 +65,10 @@ The proposal intentionally uses no Renderer, Visualize, GUI, Physics, Economy, F
 - Every factual product/layout/operation statement can be traced to the relevant owner revision or observation.
 - Missing interactions have explicit alternate handling.
 - The making-of remains private until creator review and authorization.
+
+
+## Runtime evidence update
+
+The Experience now has a visible HO trainset with interactive browser throttle, stop, and direction controls. The browser movement remains a deterministic kinematic preview. Physics has a tested longitudinal HO electric stepper, and Experiences has a source-linked adapter plus a deterministic 120-step Physics observation artifact; that artifact is not yet the browser player's live motion authority. Do not describe the public controller as Physics-driven until the host bridge consumes Physics observations and the exact-source replay/pose tests pass.
+
+The current beat-to-capability map, evidence links, and next integration slice are maintained in [Model Railway runtime-to-story handoff](MODEL_RAILWAY_RUNTIME_HANDOFF.md). All eight beats remain `proposed`; the handoff does not promote narrative intent to accepted canon or runtime behavior.
