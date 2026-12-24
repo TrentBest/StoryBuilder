@@ -342,7 +342,7 @@ public sealed class SceneBeatAuthoringContractTests
             Assert.Equal(SceneStatus.ReadyForReview, manifest.Status);
             Assert.Equal(6, manifest.Beats.Count);
             Assert.Equal(new[] { 1, 2, 3, 4, 5, 6 }, manifest.Beats.Select(beat => beat.Sequence));
-            Assert.Equal(new[] { 3000, 4000, 4000, 5000, 4000, 5000 },
+            Assert.Equal(new int?[] { 3000, 4000, 4000, 5000, 4000, 5000 },
                 manifest.Beats.Select(beat => beat.IntendedDurationMilliseconds));
             Assert.Equal(25000, manifest.Beats.Sum(beat => beat.IntendedDurationMilliseconds ?? 0));
             Assert.All(manifest.Beats, beat =>
