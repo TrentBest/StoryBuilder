@@ -117,6 +117,16 @@ def audit_page(root: Path, page: Path) -> tuple[list[str], tuple[int, int, int]]
             audit.errors.append("journey's initial progress label must match its authored scene count")
         if fill_match is None or abs(float(fill_match.group(1)) - (100.0 / scene_count if scene_count else 0.0)) > 0.01:
             audit.errors.append("journey's initial progress fill must represent exactly its first scene")
+    if relative_page == "index.html":
+        chapter_numbers = [
+            int(value)
+            for value in re.findall(r'<div class="number">\s*(\d+)\s*/', content)
+        ]
+        if chapter_numbers != list(range(1, len(chapter_numbers) + 1)):
+            audit.errors.append(
+                "Archive chapter numbers must be unique and sequential from 01"
+            )
+
     if "JAZZ HANDS" not in content or "👐" not in content:
         audit.errors.append("Jazz Hands signature must visibly include its mark and label")
     if "@media(prefers-reduced-motion:reduce)" not in content:
