@@ -1,0 +1,304 @@
+{
+  "schema": "storybuilder.authored-scene-beat.v1",
+  "workspaceId": "68000000-0000-4000-8000-000000000001",
+  "sceneId": "68000000-0000-4000-8000-000000000002",
+  "sceneRevisionId": "68000000-0000-4000-8000-000000000003",
+  "sceneRevisionNumber": 1,
+  "supersedesRevisionId": null,
+  "title": "The Railway Wakes — First Creator Journey",
+  "location": "Model Railway Table, Workshop",
+  "placeId": null,
+  "purpose": "Welcome the visitor to a working HO trainset, invite a creator decision, and establish an evidence-led collaboration with Hermit.",
+  "captureMode": "beatByBeat",
+  "status": "readyForReview",
+  "beats": [
+    {
+      "id": "68000000-0000-4000-8000-000000000100",
+      "sequence": 1,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The HO table comes into view. A train is already moving through the miniature scene; the visitor can take in the whole layout before approaching.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the table edge",
+      "emotionalTone": "Curiosity",
+      "intent": "Establish an immediate, legible arrival at the existing railway rather than an empty editor or a promise of future mechanics.",
+      "intendedDurationMilliseconds": 5500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000200",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The HO table comes into view. A train is already moving through the miniature scene; the visitor can take in the whole layout before approaching.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000201",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The HO table comes into view. A train is already moving through the miniature scene; the visitor can take in the whole layout before approaching.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000101",
+      "sequence": 2,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit joins the visitor at the table, welcomes them, and offers to explore the railway together.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Beside the visitor",
+      "emotionalTone": "Warmth",
+      "intent": "Make Hermit an active creative collaborator while keeping identity and capabilities host-authorized.",
+      "intendedDurationMilliseconds": 5000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000202",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Hermit joins the visitor at the table, welcomes them, and offers to explore the railway together.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000203",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Hermit joins the visitor at the table, welcomes them, and offers to explore the railway together.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000102",
+      "sequence": 3,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor approaches the locomotive and inspects the train, controller, and current consist. Hermit explains only the details exposed by the Experience and its pinned catalogue.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Beside the locomotive",
+      "emotionalTone": "Discovery",
+      "intent": "Connect the visitor to the actual trainset and distinguish sourced product facts from current runtime state.",
+      "intendedDurationMilliseconds": 6500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000204",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The visitor approaches the locomotive and inspects the train, controller, and current consist. Hermit explains only the details exposed by the Experience and its pinned catalogue.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000205",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The visitor approaches the locomotive and inspects the train, controller, and current consist. Hermit explains only the details exposed by the Experience and its pinned catalogue.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000103",
+      "sequence": 4,
+      "kind": "dialogue",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit asks what kind of railway the visitor wants to create next and offers distinct directions such as a freight yard, harbour, museum line, logging branch, or passenger excursion.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the table-side planning position",
+      "emotionalTone": "Agency",
+      "intent": "Create a genuine visitor decision point without implying that any proposed destination already exists.",
+      "intendedDurationMilliseconds": 6000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000206",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Hermit asks what kind of railway the visitor wants to create next and offers distinct directions such as a freight yard, harbour, museum line, logging branch, or passenger excursion.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000207",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Hermit asks what kind of railway the visitor wants to create next and offers distinct directions such as a freight yard, harbour, museum line, logging branch, or passenger excursion.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000104",
+      "sequence": 5,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit helps translate the visitor's choice into a small, editable design proposal linked to the current layout revision.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the layout planning surface",
+      "emotionalTone": "Collaboration",
+      "intent": "Turn creative intent into a reviewable proposal while preserving the Experience as the layout authority.",
+      "intendedDurationMilliseconds": 6500,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000208",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Hermit helps translate the visitor's choice into a small, editable design proposal linked to the current layout revision.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000209",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Hermit helps translate the visitor's choice into a small, editable design proposal linked to the current layout revision.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000105",
+      "sequence": 6,
+      "kind": "transition",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor is invited to change perspective: move closer to track level and, if the host supports it, enter the locomotive cab. If not, the journey stays at the table and explains the unavailable step.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "From table edge toward trackside or cab",
+      "emotionalTone": "Anticipation",
+      "intent": "Make the shift from observer to engineer explicit without faking a camera or gameplay transition.",
+      "intendedDurationMilliseconds": 6000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000210",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The visitor is invited to change perspective: move closer to track level and, if the host supports it, enter the locomotive cab. If not, the journey stays at the table and explains the unavailable step.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000211",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The visitor is invited to change perspective: move closer to track level and, if the host supports it, enter the locomotive cab. If not, the journey stays at the table and explains the unavailable step.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000106",
+      "sequence": 7,
+      "kind": "action",
+      "actorId": null,
+      "actorLabel": "Visitor perspective",
+      "action": "The visitor tries one currently supported train operation and observes the controller and consist response. A freight task appears only if the Experience exposes one.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "At the supported operating station",
+      "emotionalTone": "Engagement",
+      "intent": "Let the visitor operate real available behavior and distinguish a request from an accepted result.",
+      "intendedDurationMilliseconds": 7000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000212",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "The visitor tries one currently supported train operation and observes the controller and consist response. A freight task appears only if the Experience exposes one.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000213",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "The visitor tries one currently supported train operation and observes the controller and consist response. A freight task appears only if the Experience exposes one.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    },
+    {
+      "id": "68000000-0000-4000-8000-000000000107",
+      "sequence": 8,
+      "kind": "narration",
+      "actorId": null,
+      "actorLabel": "Hermit",
+      "action": "Hermit reflects on the visitor's chosen direction and the work actually observed, then prepares a private making-of draft for review.",
+      "reaction": null,
+      "dialogue": null,
+      "poseOrPosition": "Beside the railway",
+      "emotionalTone": "Reflection",
+      "intent": "Create a useful creator artifact grounded in the session without publishing or inventing outcomes.",
+      "intendedDurationMilliseconds": 6000,
+      "attribution": "StoryBuilder authored proposal; awaiting owner review",
+      "status": "proposed",
+      "eventIds": [],
+      "textAlternatives": [
+        {
+          "id": "68000000-0000-4000-8000-000000000214",
+          "kind": "caption",
+          "languageTag": "en-US",
+          "text": "Hermit reflects on the visitor's chosen direction and the work actually observed, then prepares a private making-of draft for review.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        },
+        {
+          "id": "68000000-0000-4000-8000-000000000215",
+          "kind": "accessibilityDescription",
+          "languageTag": "en-US",
+          "text": "Hermit reflects on the visitor's chosen direction and the work actually observed, then prepares a private making-of draft for review.",
+          "attribution": "StoryBuilder authored proposal",
+          "sourceIds": []
+        }
+      ],
+      "mediaReferences": []
+    }
+  ]
+}
