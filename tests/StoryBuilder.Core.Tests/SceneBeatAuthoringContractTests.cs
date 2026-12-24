@@ -214,35 +214,109 @@ public sealed class SceneBeatAuthoringContractTests
             "Hermit's First Lap",
             "Model Railway Table, Experimental Workshop",
             SceneCaptureMode.BeatByBeat);
-        scene = scene.AddBeat(new SceneBeat
+        var authoredBeats = new[]
         {
-            Sequence = 1,
-            Kind = SceneBeatKind.Transition,
-            ActorLabel = "Hermit",
-            Action = "Reveal the miniature railway and introduce the first lap.",
-            Dialogue = "A little railway. A first lap.",
-            Intent = "Establish the making-of premise without claiming a completed production.",
-            IntendedDurationMilliseconds = 3000,
-            Attribution = "StoryBuilder authored proposal",
-            Status = CanonStatus.Proposed,
-            TextAlternatives =
-            [
-                new SceneBeatTextAlternative
-                {
-                    Kind = SceneBeatTextKind.Caption,
-                    LanguageTag = "en-US",
-                    Text = "A little railway. A first lap.",
-                    Attribution = "StoryBuilder authored proposal"
-                },
-                new SceneBeatTextAlternative
-                {
-                    Kind = SceneBeatTextKind.AccessibilityDescription,
-                    LanguageTag = "en-US",
-                    Text = "A title card reveals a miniature HO railway table.",
-                    Attribution = "StoryBuilder authored proposal"
-                }
-            ]
-        });
+            new
+            {
+                Kind = SceneBeatKind.Transition,
+                Actor = "Hermit",
+                Action = "The title resolves over the Model Railway table: one small railway, one first lap, and a creator's view of how it is being made.",
+                Dialogue = "A little railway. A first lap. Let's see what we've actually built.",
+                Intent = "The title and premise are authored intent; imagery must come from an approved Experience capture or labelled illustrative artwork.",
+                Caption = "The title resolves over the Model Railway table: one small railway, one first lap, and a creator's view of how it is being made.",
+                Accessibility = "A title card gives way to a miniature HO railway table.",
+                Duration = 3000
+            },
+            new
+            {
+                Kind = SceneBeatKind.Action,
+                Actor = "Narrator",
+                Action = "Frame the complete visible HO layout and its track path, holding long enough to understand the small world.",
+                Dialogue = "First, the whole table: the route, the scenery, and the little world the train has to travel through.",
+                Intent = "The exact layout revision and captured frame must be supplied by the Experience session.",
+                Caption = "The complete visible HO layout and track path are shown.",
+                Accessibility = "A wide view shows the complete visible HO layout and track path.",
+                Duration = 4000
+            },
+            new
+            {
+                Kind = SceneBeatKind.Action,
+                Actor = "Narrator",
+                Action = "Move from the table to the locomotive and the cars currently attached; show specifications only when supplied by pinned catalogue and Experience evidence.",
+                Dialogue = "Then the locomotive and its consist. We show the train that's here—not a catalogue guess.",
+                Intent = "Vehicle identity and consist membership require exact owner evidence.",
+                Caption = "The locomotive and currently attached cars are shown.",
+                Accessibility = "A close view identifies the locomotive and the cars actually present.",
+                Duration = 4000
+            },
+            new
+            {
+                Kind = SceneBeatKind.Action,
+                Actor = "Narrator",
+                Action = "Show movement only when the referenced Experience session contains a movement observation; otherwise hold on a still frame with an explicit movement-not-captured slate.",
+                Dialogue = "And if the session captured it, the first movement. Otherwise, we leave the moment honestly unclaimed.",
+                Intent = "A requested movement is not proof of movement; never animate a fabricated lap.",
+                Caption = "Movement is shown only when supported by the referenced Experience session; otherwise it is explicitly marked not captured.",
+                Accessibility = "A source-session-backed movement capture or a still frame with a not-captured note is shown.",
+                Duration = 5000
+            },
+            new
+            {
+                Kind = SceneBeatKind.Narration,
+                Actor = "Hermit",
+                Action = "Distinguish the deterministic browser kinematic preview from the separate tested longitudinal Physics stepper and its 120-step trace.",
+                Dialogue = "A small workshop note: the browser preview and the Physics trace are not connected yet. That's the next piece of track to lay.",
+                Intent = "This is a verified production limitation, not an invented blooper.",
+                Caption = "The browser preview and the separate Physics observation trace are not connected yet.",
+                Accessibility = "A readable production note distinguishes the browser preview from the separate Physics observation trace.",
+                Duration = 4000
+            },
+            new
+            {
+                Kind = SceneBeatKind.Transition,
+                Actor = "Hermit",
+                Action = "Fade to the Experimental Workshop end card and identify the making-of as a private creator draft awaiting review.",
+                Dialogue = "That's our first lap. Back to the Workshop—there's more to build.",
+                Intent = "The sequence remains an authored beat plan until a Workshop-owned producer renders media and CreatorNetwork completes review.",
+                Caption = "The Experimental Workshop end card closes the sequence as a private draft pending review.",
+                Accessibility = "The Experimental Workshop end card closes the sequence; publication status is private draft pending creator review.",
+                Duration = 5000
+            }
+        };
+
+        for (var index = 0; index < authoredBeats.Length; index++)
+        {
+            var beat = authoredBeats[index];
+            scene = scene.AddBeat(new SceneBeat
+            {
+                Sequence = index + 1,
+                Kind = beat.Kind,
+                ActorLabel = beat.Actor,
+                Action = beat.Action,
+                Dialogue = beat.Dialogue,
+                Intent = beat.Intent,
+                IntendedDurationMilliseconds = beat.Duration,
+                Attribution = "StoryBuilder authored proposal",
+                Status = CanonStatus.Proposed,
+                TextAlternatives =
+                [
+                    new SceneBeatTextAlternative
+                    {
+                        Kind = SceneBeatTextKind.Caption,
+                        LanguageTag = "en-US",
+                        Text = beat.Caption,
+                        Attribution = "StoryBuilder authored proposal"
+                    },
+                    new SceneBeatTextAlternative
+                    {
+                        Kind = SceneBeatTextKind.AccessibilityDescription,
+                        LanguageTag = "en-US",
+                        Text = beat.Accessibility,
+                        Attribution = "StoryBuilder authored proposal"
+                    }
+                ]
+            });
+        }
         scene = session.UpdateScene(scene with { Status = SceneStatus.ReadyForReview });
 
         try
@@ -266,11 +340,19 @@ public sealed class SceneBeatAuthoringContractTests
             Assert.Equal(scene.Id, manifest.SceneId);
             Assert.Equal(scene.RevisionId, manifest.SceneRevisionId);
             Assert.Equal(SceneStatus.ReadyForReview, manifest.Status);
-            var exportedBeat = Assert.Single(manifest.Beats);
-            Assert.Equal(1, exportedBeat.Sequence);
-            Assert.Equal(3000, exportedBeat.IntendedDurationMilliseconds);
-            Assert.Equal(CanonStatus.Proposed, exportedBeat.Status);
-            Assert.Equal(2, exportedBeat.TextAlternatives.Count);
+            Assert.Equal(6, manifest.Beats.Count);
+            Assert.Equal(new[] { 1, 2, 3, 4, 5, 6 }, manifest.Beats.Select(beat => beat.Sequence));
+            Assert.Equal(new[] { 3000, 4000, 4000, 5000, 4000, 5000 },
+                manifest.Beats.Select(beat => beat.IntendedDurationMilliseconds));
+            Assert.Equal(25000, manifest.Beats.Sum(beat => beat.IntendedDurationMilliseconds ?? 0));
+            Assert.All(manifest.Beats, beat =>
+            {
+                Assert.Equal(CanonStatus.Proposed, beat.Status);
+                Assert.Equal(2, beat.TextAlternatives.Count);
+            });
+            Assert.Contains("movement observation", manifest.Beats[3].Action, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("not connected yet", manifest.Beats[4].Dialogue, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("private creator draft", manifest.Beats[5].Action, StringComparison.OrdinalIgnoreCase);
         }
         finally
         {
