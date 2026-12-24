@@ -209,11 +209,24 @@ public sealed class SceneBeatAuthoringContractTests
         var root = Path.Combine(Path.GetTempPath(), "StoryBuilder", Guid.NewGuid().ToString("N"));
         var repository = new LocalStoryWorkspaceRepository(root);
         const ulong bundleId = 0x4845524D4954UL;
-        var session = new StoryBuilderSession("Hermit's First Lap");
-        var scene = session.CreateScene(
-            "Hermit's First Lap",
-            "Model Railway Table, Experimental Workshop",
-            SceneCaptureMode.BeatByBeat);
+        var workspace = new StoryWorkspace
+        {
+            Id = Guid.Parse("42000000-0000-4000-8000-000000000001"),
+            Name = "Hermit's First Lap"
+        };
+        var session = new StoryBuilderSession();
+        session.RestoreFrom(workspace);
+        var scene = new SceneRecord
+        {
+            Id = Guid.Parse("42000000-0000-4000-8000-000000000002"),
+            RevisionId = Guid.Parse("42000000-0000-4000-8000-000000000003"),
+            RevisionNumber = 1,
+            Title = "Hermit's First Lap",
+            Location = "Model Railway Table, Experimental Workshop",
+            Purpose = "Author a 20–30 second, evidence-led making-of sequence that introduces the railway, shows only session-supported detail and movement, records one honest production note, and closes with the Experimental Workshop end card.",
+            CaptureMode = SceneCaptureMode.BeatByBeat,
+            Status = SceneStatus.InProgress
+        };
         var authoredBeats = new[]
         {
             new
@@ -289,6 +302,7 @@ public sealed class SceneBeatAuthoringContractTests
             var beat = authoredBeats[index];
             scene = scene.AddBeat(new SceneBeat
             {
+                Id = Guid.Parse($"40000000-0000-4000-8000-{index + 1:D12}"),
                 Sequence = index + 1,
                 Kind = beat.Kind,
                 ActorLabel = beat.Actor,
@@ -302,6 +316,7 @@ public sealed class SceneBeatAuthoringContractTests
                 [
                     new SceneBeatTextAlternative
                     {
+                        Id = Guid.Parse($"41000000-0000-4000-8000-{index * 2 + 1:D12}"),
                         Kind = SceneBeatTextKind.Caption,
                         LanguageTag = "en-US",
                         Text = beat.Caption,
@@ -309,6 +324,7 @@ public sealed class SceneBeatAuthoringContractTests
                     },
                     new SceneBeatTextAlternative
                     {
+                        Id = Guid.Parse($"41000000-0000-4000-8000-{index * 2 + 2:D12}"),
                         Kind = SceneBeatTextKind.AccessibilityDescription,
                         LanguageTag = "en-US",
                         Text = beat.Accessibility,
@@ -317,7 +333,8 @@ public sealed class SceneBeatAuthoringContractTests
                 ]
             });
         }
-        scene = session.UpdateScene(scene with { Status = SceneStatus.ReadyForReview });
+        scene = scene with { Status = SceneStatus.ReadyForReview };
+        workspace.AddScene(scene);
 
         try
         {
@@ -336,7 +353,9 @@ public sealed class SceneBeatAuthoringContractTests
             var json = AuthoredSceneBeatManifestExporter.ExportJson(restored.Workspace, scene.Id);
             Assert.Equal(json, AuthoredSceneBeatManifestExporter.ExportJson(restored.Workspace, scene.Id));
             Assert.Equal(AuthoredSceneBeatManifest.CurrentSchema, manifest.Schema);
-            Assert.Equal(session.Workspace.Id, manifest.WorkspaceId);
+            Assert.Equal(Guid.Parse("42000000-0000-4000-8000-000000000001"), manifest.WorkspaceId);
+            Assert.Equal(Guid.Parse("42000000-0000-4000-8000-000000000002"), manifest.SceneId);
+            Assert.Equal(Guid.Parse("42000000-0000-4000-8000-000000000003"), manifest.SceneRevisionId);
             Assert.Equal(scene.Id, manifest.SceneId);
             Assert.Equal(scene.RevisionId, manifest.SceneRevisionId);
             Assert.Equal(SceneStatus.ReadyForReview, manifest.Status);
