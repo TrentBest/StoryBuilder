@@ -341,7 +341,7 @@ public sealed class SceneBeatAuthoringContractTests
                         Kind = SceneBeatTextKind.Caption,
                         LanguageTag = "en-US",
                         Text = beat.Caption,
-                        Attribution = "StoryBuilder authored proposal; awaiting owner review"
+                        Attribution = "StoryBuilder authored proposal"
                     },
                     new SceneBeatTextAlternative
                     {
@@ -349,7 +349,7 @@ public sealed class SceneBeatAuthoringContractTests
                         Kind = SceneBeatTextKind.AccessibilityDescription,
                         LanguageTag = "en-US",
                         Text = beat.Accessibility,
-                        Attribution = "StoryBuilder authored proposal; awaiting owner review"
+                        Attribution = "StoryBuilder authored proposal"
                     }
                 ]
             });
