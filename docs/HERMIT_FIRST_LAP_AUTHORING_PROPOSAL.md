@@ -6,7 +6,8 @@
 **Revision:** `42000000-0000-4000-8000-000000000003` (revision 1; no superseded revision)  
 **Workspace identity:** `42000000-0000-4000-8000-000000000001`  
 **Target duration:** 25 seconds (3 + 4 + 4 + 5 + 4 + 5 seconds)  
-**Manifest:** [v1 JSON](examples/hermits-first-lap.v1.json)
+**Manifest:** [v1 JSON](examples/hermits-first-lap.v1.json)  
+**SHA-256 (exact checked-in bytes):** `3d1b5e3b1eda7bfa97bb7a2228920203ade8da4070bf249645cfcce2c2043712`
 
 ## Editorial sequence
 
