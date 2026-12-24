@@ -374,7 +374,7 @@ public sealed class SceneBeatAuthoringContractTests
             var json = AuthoredSceneBeatManifestExporter.ExportJson(restored.Workspace, scene.Id);
             Assert.Equal(json, AuthoredSceneBeatManifestExporter.ExportJson(restored.Workspace, scene.Id));
             var canonicalExamplePath = Path.Combine(AppContext.BaseDirectory, "Fixtures", "hermits-first-lap.v1.json");
-            var canonicalExample = (await File.ReadAllTextAsync(canonicalExamplePath)).TrimEnd('\\r', '\\n');
+            var canonicalExample = (await File.ReadAllTextAsync(canonicalExamplePath)).TrimEnd('\r', '\n');
             Assert.Equal(canonicalExample, json);
             Assert.Equal(AuthoredSceneBeatManifest.CurrentSchema, manifest.Schema);
             Assert.Equal(Guid.Parse("42000000-0000-4000-8000-000000000001"), manifest.WorkspaceId);
