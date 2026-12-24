@@ -1,6 +1,6 @@
 # Hermit's First Lap — authored making-of sequence
 
-**Status:** ready for owner review; all six beats remain `proposed`. This is a canonical-contract v1 authored manifest example, not a rendered video or playable media file.
+**Status:** ready for owner review; all six beats remain `proposed`. The v1 manifest is verified byte-for-byte against output from the real exporter after saving and reopening the six-beat `StoryWorkspace`. It is not a rendered video or playable media file.
 
 **Scene identity:** `42000000-0000-4000-8000-000000000002`  
 **Revision:** `42000000-0000-4000-8000-000000000003` (revision 1; no superseded revision)  
@@ -31,6 +31,6 @@
 
 ## Handoff
 
-The checked-in JSON is an authored v1 contract-shape manifest. The repository's documented `AuthoredSceneBeatManifestExporter.ExportJson` path exports from a validated `StoryWorkspace`; this file must not be described as exporter-produced from a persisted workspace until that workflow has actually been run and its output retained.
+The checked-in JSON is the canonical exporter output for this authored scene. `PersistedWorkspaceCanBeReopenedAndExportedAsThePinnedAuthoredSceneManifest` creates the fixed-identity six-beat workspace, saves it through `LocalStoryWorkspaceRepository`, reloads it, and compares `AuthoredSceneBeatManifestExporter.ExportJson` byte-for-byte with this fixture. The exact comparison passed on commit `80a45f792c6e9b38b5f3f4187b8fe2dc18f45922`; the SHA-256 above identifies the checked-in bytes. This proves persisted-workspace/export parity, not media rendering or runtime capture.
 
 Consumer handoffs: [Hermit #26](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/26), [CreatorNetwork #12](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/12), and [StoryBuilder #32](https://github.com/TrentBest/StoryBuilder/issues/32).
