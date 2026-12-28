@@ -17,6 +17,7 @@
 - [Ecosystem Story Vision](docs/ECOSYSTEM_STORY_VISION.md) — comprehensive review draft for the shared Workshop universe, repository roles, visitor journey, evidence boundaries, and cross-repository coordination.
 - [AppAi and Command Surfaces](docs/APP_AI_AND_COMMAND_SURFACES.md) — proposed application-module exposure, bounded CommandAi interactions, host-owned authorization, and portable creator handoffs across experiences.
 - [Publication Approval Boundary](docs/PUBLICATION_APPROVAL_BOUNDARY.md) — distinguishes immutable manuscript editions, visual review, author approval, and the approval-attested handoff contract.
+- [Ukraine Historical Archive consumer contract](docs/UKRAINE_HISTORICAL_ARCHIVE_CONSUMER_CONTRACT.md) — StoryBuilder's reviewed temporal projection boundary for the proposed source-backed Ukraine archive, including evidence, uncertainty, geography, consent, and MyVR handoff.
 - [Story Forge ownership and migration](docs/STORY_FORGE_OWNERSHIP_AND_MIGRATION.md), [StoryForge package guide](src/StoryBuilder.StoryForge/README.md), [Story Forge binary archive](src/StoryBuilder.Persistence/StoryForgeBinaryDocument.md), [aggregate authoring snapshot](src/StoryBuilder.Persistence/StoryBuilderAuthoringBinaryDocument.md), and [WebDemo Story Forge archive state](samples/StoryBuilder.WebDemo/StoryForgeArchiveState.md) — temporal records, exact-coordinate queries, `SBA1` composition, atomic repository save/load, the interactive WebDemo workbench, and the remaining native AnyApp integration gate.
 
 ## Source companion guides added in this domain audit
