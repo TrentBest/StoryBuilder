@@ -12,7 +12,7 @@
     ],
     "rule": "Navigation is not integration. A route or link does not prove a package dependency, runtime connection, shared contract, or tested integration."
   },
-  "checkedRevision": "ccb6a831c5d550a90586a8fa8e3bc7ade8333cf7",
+  "checkedRevision": "2870d817926a764082a8b733610e72f5025499c7",
   "destinations": [
     {
       "id": "gamesystems-playfield-gate",
@@ -408,16 +408,28 @@
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/49489507669",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/IMPLEMENTATION_DOCUMENTATION_MATRIX.md",
         "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/docs/EXPERIENCE_BRIEF.md",
-        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md"
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/commit/f7e1b45b2d2a4601b545b3fb50153e07b82cdff2",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/50667923515",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/50667923526",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/50667923551",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/actions/runs/50667923718",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/samples/AssemblyHallBrowserProof/README.md",
+        "https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/samples/AssemblyHallBrowserProof/Program.cs",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/ASSEMBLY_HALL_AUTHORING_PROPOSAL.md",
+        "https://github.com/TrentBest/StoryBuilder/blob/development/docs/examples/assembly-hall.v1.json",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Renderer/issues/29",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/52",
+        "https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/53"
       ],
-      "handoff": "FSM_COS owns composition semantics and returns RuntimeAssembly; MicroBundleDomain owns neutral capability declarations; MicroBundleRepository owns immutable artifact bytes and storage; FSM_Execution and the trusted host own scheduling, authorization, and execution lifecycle. StoryBuilder owns scene/beat identities, atmosphere, continuity, arrival/departure/return routing, and destination canon. Navigation does not prove runtime integration.",
+      "handoff": "FSM_COS owns composition semantics and technical station mapping; MicroBundleDomain owns neutral capability declarations; MicroBundleRepository owns immutable artifact bytes/storage; FSM_Execution and the trusted host own execution/scheduling and runtime lifecycle. StoryBuilder owns the canonical assembly-hall destination, scene/beat identities, narrative intent, atmosphere, continuity, and visitor route. Renderer owns observer-relative representation; Visualize owns frame adaptation, resource realization, and WebGPU backend execution; the Pages host owns the browser device/canvas lifecycle. The current proof is a fixed exported observer frame, not a player-controlled host. Navigation does not prove runtime integration.",
       "limitations": [
-        "The exact FSM_COS development source aaa5a53c709b8a525e3a605ea37bc173720f844b passed Pack/build/test, complete repository-source integration, and public-package compatibility in run #49489507561; CodeQL #49489507638 passed. Sith Policy #49489507669 failed closed because the extra owner-controlled fix/markdown-footer-validation branch remains. NuGet publication was skipped.",
-        "The source-only IPortableFsmCos.ExecutePortable and PortableRuntimeManifest are conditional on WORKSHOP_USE_REPOSITORY_SOURCES; the ordinary published package retains the numeric RuntimeManifest surface.",
-        "The captured .NET composition trace is real minimal-consumer output. The browser scenario, registry, and crane exhibits are deterministic teaching models, not live browser composition, runtime telemetry, or first-person 3D.",
-        "The first-person 3D Assembly Hall, live browser registry, Renderer/Visualize integration, and RuntimeAssembly-to-FSM_Execution adapter remain unimplemented. The adapter depends on an upstream typed contract; do not invent or duplicate FSM_Execution behavior.",
-        "FSM_COS Pages evidence currently validates an earlier artifact revision; no current-head Pages artifact, authorized deployment, or independently observed public route is claimed. canonicalRoute remains null until deployment is authorized and independently observed.",
-        "StoryBuilder owns the shared scene/beat roster, atmosphere, continuity, and visitor route. The repository brief is a technical proposal, not StoryBuilder-authored canon."
+        "The exact FSM_COS implementation/site head f7e1b45b2d2a4601b545b3fb50153e07b82cdff2 passed Pack/build/source integration/public-package compatibility (#50667923515), CodeQL (#50667923551), and Sith Policy (#50667923526) with exactly development and master branches. NuGet publication was skipped.",
+        "Owner-authorized FSM_COS Pages run #50667923718 built the Renderer-to-Visualize Assembly Hall submission, ran a Playwright/SwiftShader browser-pixel smoke against that exact generated submission, uploaded the artifact, and completed deployment. This is software-WebGPU pixel evidence, not physical-GPU evidence. Independent public-route observation remains outstanding; canonicalRoute stays null.",
+        "The checked-in StoryBuilder authored-scene-beat.v1 manifest is ready for review and contains nine proposed beats. FSM_COS's C# proof validates the schema/review state and consumes the exact scene/revision identity plus the threshold and Host Intake beat IDs. The proposal is not accepted canon and does not prove all nine beats are rendered or played.",
+        "The current 3D scene is a fixed exported observer view of the threshold and Host Intake station. It proves Renderer scene snapshot/frame → Visualize adapter/exporter → Visualize browser WebGPU backend → browser pixels. It is not a first-person walkabout, live repeated-frame stream, Physics collision/locomotion, semantic station-interaction loop, or live browser composition.",
+        "The browser scenario lab, runtime-registry projection, and Shipyard Crane remain deterministic teaching fixtures; they do not execute MicroBundles or create a production RuntimeAssembly. The typed RuntimeAssembly-to-FSM_Execution adapter and successful-runtime retirement/shared dependency ownership remain separate open contracts.",
+        "The ordinary published FSM_COS package retains the numeric RuntimeManifest/catalog compatibility surface; the portable ontology execution path remains conditional on Workshop repository-source integration."
       ]
     },
     {
