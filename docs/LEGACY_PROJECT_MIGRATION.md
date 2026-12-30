@@ -23,4 +23,4 @@ var document = new StoryWorkspaceBinaryDocument(workspace);
 
 The original JSON is retained verbatim in `StoryWorkspace.LegacyProjectSourceJson` and persisted by binary workspace format version 9. This is an archival preservation field, not a second live model: edits made to the new workspace do not rewrite the archived JSON. Legacy passage anchors and string observer IDs are not yet first-class equivalents in the current model, so the archive remains the authoritative place to recover their exact original values. Do not discard the archive until those concepts have an explicit migration path.
 
-Versions 1–8 of the binary workspace format remain readable. New saves use version 9. Unsupported legacy JSON schema versions fail with an explicit error instead of being guessed at.
+The binary workspace reader accepts versions 4 through 12; new saves use version 12. The immutable format-11 fixture preserves the authentic prior-version compatibility baseline. Unsupported binary or legacy JSON schema versions fail with an explicit error instead of being guessed at.
