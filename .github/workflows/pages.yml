@@ -202,7 +202,7 @@ jobs:
 
 
   deploy:
-    if: github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
+    if: github.ref == 'refs/heads/development' && github.event_name == 'workflow_dispatch' && inputs.deploy == true
     needs: [build, ciai-repository-contract, source-validation-gate, sith-publication-gate]
     permissions:
       pages: write
