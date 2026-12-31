@@ -65,6 +65,13 @@ Initially, a traceable cross-reference is sufficient. Do not claim live runtime 
 
 StoryBuilder's canonical [authored scene/beat contract](AUTHORED_SCENE_BEAT_CONTRACT.md) and [v1 JSON Schema](../contracts/authored-scene-beat.v1.schema.json) are the neutral narrative boundary. A consumer should pin the exact scene revision and exported JSON bytes, preserve beat UUIDs and authored order, and treat event IDs and media-rights declarations as references/author-declared metadata. The manifest does not define SURPS entities, rule procedures, scene mutations, observer projections, host authorization, or durable outcomes. SURPS or a trusted host may map authored content into its own domain model without importing StoryBuilder.Core or creating a competing narrative schema.
 
+
+### Shop-to-table authored identity checkpoint (2026-12-30)
+
+The current [SURPS shop-to-table Hermit manifest](examples/surps-shop-to-table-hermit.v1.json) has stable StoryBuilder workspace, scene, scene-revision, and beat UUIDs, but its `placeId` is still `null`. Its `location` value, “Singularity Games Shop, SURPS,” is descriptive text—not a canonical `PlaceRecord` identity or an accepted route binding. The scene is `readyForReview`; all ten beats remain `proposed`. Do not treat the label as a canonical place, mark the scene accepted, or synthesize a replacement place ID.
+
+This narrows the remaining narrative-authoring gate: create or select the canonical shop `PlaceRecord` in the StoryBuilder workspace, bind its exact ID to a reviewed scene revision, and export/validate that revision before claiming the destination identity is complete. The separate runtime gate remains unchanged: a live host adapter must still supply current SURPS observations and trusted checkout evidence. Neither a canonical place binding nor a valid manifest proves a live shop session, basket, purchase, receipt, or post-checkout vlog.
+
 ## Pages and publication boundary
 
 The destinations have complementary roles:
