@@ -85,3 +85,20 @@ The repositories' Pages workflows remain authoritative. This coordination does n
 - [SURPS Experience composition](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/experience-composition.md)
 - [SURPS immersive scene experiences](https://github.com/TrentBest/TheSingularityWorkshop.SingularityUniversalRoleplayingSystem/blob/development/docs/immersive-scene-experiences.md)
 - [StoryBuilder ecosystem narrative charter](ECOSYSTEM_NARRATIVE_CHARTER.md)
+
+
+## Walkable shop runtime artifact checkpoint (2026-12-30)
+
+SURPS `development` at `878213a140864eece25baac571c9317bf717a821` adds `WalkableShopRuntimeSceneArtifact.Create(...)` in `src/TheSingularityWorkshop.SURPS.Core/WalkableShopRuntimeSceneArtifact.cs` (blob `04cefa56dd9e904c71047fa3c29785bad17b8157`). This is a useful source-owned semantic/layout join for the shop experience, but it is not a StoryBuilder adapter or a complete live host integration.
+
+The artifact binds one SURPS session ID/revision and participant observer projection to the expected source revision, exact SHA-256 of canonical catalogue bytes, and matching generated walkable layout. It validates canonical book identities, unique scene/display identities, participant-visible inspect/take affordances, layout affordance authorization, finite coordinates, bounds, and revision consistency during capture. `IsCurrent(...)` rechecks session identity/revision, observer projection, and catalogue digest before reuse. Focused tests are in `tests/TheSingularityWorkshop.SURPS.Tests/WalkableShopRuntimeSceneArtifactTests.cs` (blob `f63815edd38ad80142921aed999ad59c64e5dc18`).
+
+Keep these distinct shop paths explicit:
+
+- The pinned first-person `game-store-fps.html` prototype has local book and Economy-stock display staging (including the eight expected miniature/terrain stock identities described in the SURPS shop source). This is an in-memory visual arrangement, not a durable basket or transaction.
+- The newer Renderer-backed walkable catalogue proof consumes the canonical book catalogue and generated layout through the runtime artifact. Its sample constructs a proof `SceneSession` and a build-time Renderer/Visualize frame; it is not yet a live AnyApp/FSM_COS composition, host-owned session, dynamic observer-policy loop, or durable checkout flow.
+- The newer layout's book displays and participant inspect/take affordances do not establish purchase authority, stock reservation, basket persistence, Digiten interaction, checkout commit, or a receipt.
+
+For StoryBuilder's SURPS shop-to-table scene, host observations remain mandatory: exact source/catalogue/layout revisions, the visitor-scoped projection, selected identities, and the resulting local staging projection. A source artifact can support identity and authorization checks; StoryBuilder must not treat it as evidence that a basket, purchase, or receipt exists. The post-checkout vlog remains blocked until a trusted host supplies a committed simulated receipt bound to the exact presented basket and operation.
+
+The next cross-repository seam is a trusted host adapter that resolves this artifact and the relevant Economy transaction contract, emits revisioned participant observations to StoryBuilder, and separately proves durable basket/receipt semantics. Until that adapter exists, the authored scene is a reviewable proposal and the static/browser proofs remain build-time demonstrations.
