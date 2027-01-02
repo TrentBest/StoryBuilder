@@ -97,7 +97,7 @@ public sealed partial class StoryWorkspace
             throw new KeyNotFoundException("A superseded review entry must already exist for the same subject.");
         _evidenceReviewEntries.Add(entry);
     }
-}
+
     /// <summary>Adds an investigative proposition linked only to source assertions, never raw artifacts.</summary>
     public void AddInvestigativeClaim(InvestigativeClaim claim)
     {
@@ -118,3 +118,4 @@ public sealed partial class StoryWorkspace
             ContradictingAssertionIds = claim.ContradictingAssertionIds.ToList()
         });
     }
+}
