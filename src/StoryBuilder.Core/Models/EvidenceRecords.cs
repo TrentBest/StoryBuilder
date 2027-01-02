@@ -42,6 +42,14 @@ public enum SourceAssertionKind
     Other
 }
 
+public enum InvestigativeClaimState
+{
+    Draft,
+    UnderReview,
+    Unresolved,
+    Withdrawn
+}
+
 public enum EvidenceReviewDecision
 {
     AcceptedAsAccurateTranscription,
@@ -148,4 +156,19 @@ public sealed record EvidenceReviewEntry
     public DateTimeOffset ReviewedAtUtc { get; init; } = DateTimeOffset.UtcNow;
     public string Rationale { get; init; } = string.Empty;
     public Guid? SupersedesReviewEntryId { get; init; }
+}
+
+
+/// <summary>
+/// A separately authored investigative proposition. Links point only to attributed source
+/// assertions; those links do not establish truth, corroboration, identity, or guilt.
+/// </summary>
+public sealed record InvestigativeClaim
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public string Statement { get; init; } = string.Empty;
+    public InvestigativeClaimState State { get; init; } = InvestigativeClaimState.Draft;
+    public List<Guid> SupportingAssertionIds { get; init; } = [];
+    public List<Guid> ContradictingAssertionIds { get; init; } = [];
+    public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
 }
