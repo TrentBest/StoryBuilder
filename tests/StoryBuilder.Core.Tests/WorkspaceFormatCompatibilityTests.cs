@@ -7,7 +7,7 @@ namespace StoryBuilder.Core.Tests;
 public sealed class WorkspaceFormatCompatibilityTests
 {
     [Fact]
-    public void FormatTwelveFixtureRemainsReadableAfterFormatThirteen()
+    public void FormatTwelveFixtureRemainsReadableAfterFormatFourteen()
     {
         var fixtureDirectory = Path.Combine(AppContext.BaseDirectory, "Fixtures");
         var formatTwelveBase64Path = Path.Combine(fixtureDirectory, "story-workspace-format-12.sbw.b64");
@@ -27,5 +27,6 @@ public sealed class WorkspaceFormatCompatibilityTests
         Assert.Empty(document.Workspace.SourceRedactions);
         Assert.Empty(document.Workspace.SourceAssertions);
         Assert.Empty(document.Workspace.EvidenceReviewEntries);
+        Assert.Empty(document.Workspace.InvestigativeClaims);
     }
 }
