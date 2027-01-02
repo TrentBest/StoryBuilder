@@ -291,12 +291,12 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         Id = BinaryCodec.ReadGuid(stream),
         Title = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRecord.Title)),
         IntakeKind = BinaryCodec.ReadEnum<EvidenceIntakeKind>(stream),
-        IssuingAuthority = BinaryCodec.ReadString(stream),
+        IssuingAuthority = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRecord.IssuingAuthority)),
         CanonicalUri = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRecord.CanonicalUri)),
         PublishedAtUtc = BinaryCodec.ReadBoolean(stream) ? BinaryCodec.ReadDateTimeOffset(stream) : null,
         FirstRetrievedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
         ReviewState = BinaryCodec.ReadEnum<EvidenceReviewState>(stream),
-        Attribution = BinaryCodec.ReadString(stream)
+        Attribution = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRecord.Attribution))
     };
 
     private static void WriteSourceArtifactRevision(IBinaryStream stream, SourceArtifactRevision value)
