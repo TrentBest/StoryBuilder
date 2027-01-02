@@ -12,6 +12,7 @@ public sealed partial class StoryWorkspace
     private readonly List<SourceRedactionAnnotation> _sourceRedactions = [];
     private readonly List<SourceAssertion> _sourceAssertions = [];
     private readonly List<EvidenceReviewEntry> _evidenceReviewEntries = [];
+    private readonly List<InvestigativeClaim> _investigativeClaims = [];
 
     public IReadOnlyList<SourceArtifactRecord> SourceArtifacts => _sourceArtifacts.AsReadOnly();
     public IReadOnlyList<SourceArtifactRevision> SourceArtifactRevisions => _sourceArtifactRevisions.AsReadOnly();
@@ -19,6 +20,7 @@ public sealed partial class StoryWorkspace
     public IReadOnlyList<SourceRedactionAnnotation> SourceRedactions => _sourceRedactions.AsReadOnly();
     public IReadOnlyList<SourceAssertion> SourceAssertions => _sourceAssertions.AsReadOnly();
     public IReadOnlyList<EvidenceReviewEntry> EvidenceReviewEntries => _evidenceReviewEntries.AsReadOnly();
+    public IReadOnlyList<InvestigativeClaim> InvestigativeClaims => _investigativeClaims.AsReadOnly();
 
     public void AddSourceArtifact(SourceArtifactRecord artifact)
     {
@@ -96,3 +98,23 @@ public sealed partial class StoryWorkspace
         _evidenceReviewEntries.Add(entry);
     }
 }
+    /// <summary>Adds an investigative proposition linked only to source assertions, never raw artifacts.</summary>
+    public void AddInvestigativeClaim(InvestigativeClaim claim)
+    {
+        ArgumentNullException.ThrowIfNull(claim);
+        EnsureUnique(_investigativeClaims.Select(item => item.Id), claim.Id, nameof(claim));
+        if (string.IsNullOrWhiteSpace(claim.Statement) || !Enum.IsDefined(claim.State) || claim.CreatedAtUtc == default)
+            throw new ArgumentException("An investigative claim requires a statement, defined state, and timestamp.", nameof(claim));
+        if (claim.SupportingAssertionIds is null || claim.ContradictingAssertionIds is null)
+            throw new ArgumentException("Investigative claim assertion links must be supplied.", nameof(claim));
+        if (claim.SupportingAssertionIds.Intersect(claim.ContradictingAssertionIds).Any())
+            throw new ArgumentException("An assertion cannot be both supporting and contradicting the same claim.", nameof(claim));
+        foreach (var id in claim.SupportingAssertionIds.Concat(claim.ContradictingAssertionIds))
+            if (!_sourceAssertions.Any(item => item.Id == id))
+                throw new KeyNotFoundException($"Source assertion '{id}' must exist before an investigative claim can reference it.");
+        _investigativeClaims.Add(claim with
+        {
+            SupportingAssertionIds = claim.SupportingAssertionIds.ToList(),
+            ContradictingAssertionIds = claim.ContradictingAssertionIds.ToList()
+        });
+    }
