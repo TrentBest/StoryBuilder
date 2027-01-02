@@ -940,4 +940,52 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
     }
 
+    [Fact]
+    public void BinaryFormatFifteenRoundTripsInvestigativeEntitiesAndAttributedAliases()
+    {
+        var workspace = new StoryWorkspace { Name = "Investigative entity persistence" };
+        var artifact = new SourceArtifactRecord { Title = "Source", CanonicalUri = "https://example.invalid/source" };
+        workspace.AddSourceArtifact(artifact);
+        var revision = new SourceArtifactRevision { ArtifactId = artifact.Id, Sha256 = new string('b', 64) };
+        workspace.AddSourceArtifactRevision(revision);
+        var locator = new SourceLocator { ArtifactRevisionId = revision.Id, Kind = SourceLocatorKind.DocumentPage, PageNumber = 3 };
+        workspace.AddSourceLocator(locator);
+        var assertion = new SourceAssertion
+        {
+            ArtifactRevisionId = revision.Id,
+            SourceLocatorId = locator.Id,
+            AssertedBy = "Document",
+            Text = "The source uses this alternate name."
+        };
+        workspace.AddSourceAssertion(assertion);
+        var entity = new InvestigativeEntity
+        {
+            Kind = InvestigativeEntityKind.Person,
+            DisplayName = "Subject A",
+            Description = "An explicitly authored investigative subject."
+        };
+        workspace.AddInvestigativeEntity(entity);
+        var alias = new InvestigativeEntityAlias
+        {
+            EntityId = entity.Id,
+            SourceAssertionId = assertion.Id,
+            Value = "A. Subject",
+            ReviewState = EvidenceReviewState.Unreviewed
+        };
+        workspace.AddInvestigativeEntityAlias(alias);
+
+        using var output = new MemoryBinaryStream();
+        new StoryWorkspaceBinaryDocument(workspace).Pack(output);
+        var payload = output.ToArray();
+        Assert.Equal(15, payload[4]);
+
+        using var input = new MemoryBinaryStream(payload);
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        Assert.Equal(entity, Assert.Single(restored.Workspace.InvestigativeEntities));
+        Assert.Equal(alias, Assert.Single(restored.Workspace.InvestigativeEntityAliases));
+        Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
+    }
+
 }
