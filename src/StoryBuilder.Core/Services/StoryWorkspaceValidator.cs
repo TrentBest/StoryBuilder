@@ -57,7 +57,8 @@ public static class StoryWorkspaceValidator
             .Concat(workspace.SourceLocators.Select(item => item.Id))
             .Concat(workspace.SourceRedactions.Select(item => item.Id))
             .Concat(workspace.SourceAssertions.Select(item => item.Id))
-            .Concat(workspace.EvidenceReviewEntries.Select(item => item.Id)).ToHashSet();
+            .Concat(workspace.EvidenceReviewEntries.Select(item => item.Id))
+            .Concat(workspace.InvestigativeClaims.Select(item => item.Id)).ToHashSet();
 
         void Missing(string ownerType, Guid ownerId, string relationship, Guid targetId, HashSet<Guid> targetIds)
         {
@@ -118,6 +119,7 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.SourceRedactions, item => item.Id, nameof(SourceRedactionAnnotation));
         DuplicateIds(workspace.SourceAssertions, item => item.Id, nameof(SourceAssertion));
         DuplicateIds(workspace.EvidenceReviewEntries, item => item.Id, nameof(EvidenceReviewEntry));
+        DuplicateIds(workspace.InvestigativeClaims, item => item.Id, nameof(InvestigativeClaim));
         DuplicateIds(workspace.Manuscripts.SelectMany(item => item.Sections), item => item.Id, nameof(ManuscriptSection));
         DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats), item => item.Id, nameof(SceneBeat));
 
@@ -190,6 +192,7 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.SourceRedactions.Select(item => (item.Id, nameof(SourceRedactionAnnotation))));
         typedIds.AddRange(workspace.SourceAssertions.Select(item => (item.Id, nameof(SourceAssertion))));
         typedIds.AddRange(workspace.EvidenceReviewEntries.Select(item => (item.Id, nameof(EvidenceReviewEntry))));
+        typedIds.AddRange(workspace.InvestigativeClaims.Select(item => (item.Id, nameof(InvestigativeClaim))));
 
         foreach (var collision in typedIds.GroupBy(item => item.Id)
             .Where(group => group.Select(item => item.Type).Distinct().Count() > 1))
@@ -866,6 +869,28 @@ public static class StoryWorkspaceValidator
                 string.IsNullOrWhiteSpace(assertion.AssertedBy) || string.IsNullOrWhiteSpace(assertion.Text))
                 issues.Add(new WorkspaceIntegrityIssue(nameof(SourceAssertion), assertion.Id, "assertion metadata", assertion.Id,
                     "A source assertion requires a defined kind and review state, attribution, and text."));
+        }
+
+        foreach (var claim in workspace.InvestigativeClaims)
+        {
+            if (string.IsNullOrWhiteSpace(claim.Statement) || !Enum.IsDefined(claim.State) || claim.CreatedAtUtc == default)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeClaim), claim.Id, "claim metadata", claim.Id,
+                    "An investigative claim requires a statement, defined state, and timestamp."));
+            if (claim.SupportingAssertionIds is null || claim.ContradictingAssertionIds is null)
+            {
+                issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeClaim), claim.Id, "assertion links", claim.Id,
+                    "Investigative claim assertion-link collections must be present."));
+                continue;
+            }
+            foreach (var assertionId in claim.SupportingAssertionIds)
+                Missing(nameof(InvestigativeClaim), claim.Id, "supporting source assertion", assertionId,
+                    workspace.SourceAssertions.Select(item => item.Id).ToHashSet());
+            foreach (var assertionId in claim.ContradictingAssertionIds)
+                Missing(nameof(InvestigativeClaim), claim.Id, "contradicting source assertion", assertionId,
+                    workspace.SourceAssertions.Select(item => item.Id).ToHashSet());
+            if (claim.SupportingAssertionIds.Intersect(claim.ContradictingAssertionIds).Any())
+                issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeClaim), claim.Id, "conflicting assertion role", claim.Id,
+                    "A source assertion cannot be both supporting and contradicting the same claim."));
         }
 
         foreach (var review in workspace.EvidenceReviewEntries)
