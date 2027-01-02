@@ -16,6 +16,12 @@ Do not interpret the singular `Experience` property as evidence that nested Expe
 
 See the focused [StoryWorkspace UML](../../../docs/UML/StoryWorkspaceUML.md) for the class diagram and use case.
 
+## Evidence provenance and investigative claims
+
+The evidence board keeps source artifacts, captured revisions, exact locators, attributed source assertions, visible-only redaction annotations, review-history entries, and investigative claims as distinct records. A `SourceAssertion` records what a source says at a locator in one exact captured revision; it is not a finding that the statement is true. `InvestigativeClaim` is a separate proposition with supporting and contradicting links that target only source assertions. Both sides may remain empty while a proposition is drafted or reviewed. Adding a link does not promote an assertion or artifact from its existing review state, and the claim's `Draft` default is not an evidentiary conclusion. An assertion cannot be assigned both roles on the same claim. User-submitted material remains unreviewed until explicitly reviewed. Redaction annotations retain only the visible marker and visible span; concealed content is not represented.
+
+The evidence model does not use fictional `HistoricalClaim` records or `CharacterProfile` records to model real-world investigations or people. Identity resolution, corroboration, and conclusions require explicit human review and separate domain contracts.
+
 ## Boundary
 
 This is an in-memory aggregate, not a database or serialization format. The host is responsible for durable storage. The WebDemo exposes an organization authoring/relationship-inspection page at `/organizations`; it is a host adapter over the Core session API, not a second source of domain truth. The domain types provide stable identities and explicit status/provenance fields for those adapters. `PublishedEditions` are append-only through the public workspace API; each publication points to its source manuscript, stores exact Markdown plus SHA-256, and may link to a prior edition when correcting a publication. Timeline Process Group execution is supplied by the optional StoryBuilder.FSM adapter.
