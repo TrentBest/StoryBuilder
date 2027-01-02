@@ -87,4 +87,47 @@ public sealed class EvidenceContractTests
         Assert.Equal(EvidenceReviewDecision.AuthenticityUnresolved, review.Decision);
         Assert.Null(review.SupersedesReviewEntryId);
     }
+
+    [Fact]
+    public void InvestigativeClaimLinksSupportingAndContradictingAssertionsWithoutPromotingThem()
+    {
+        var workspace = new StoryWorkspace();
+        var artifact = new SourceArtifactRecord { Title = "Unreviewed submission", IntakeKind = EvidenceIntakeKind.UserSubmission };
+        workspace.AddSourceArtifact(artifact);
+        var revision = new SourceArtifactRevision { ArtifactId = artifact.Id, Sha256 = new string('b', 64) };
+        workspace.AddSourceArtifactRevision(revision);
+        var locator = new SourceLocator { ArtifactRevisionId = revision.Id, Kind = SourceLocatorKind.DocumentPage, PageNumber = 1 };
+        workspace.AddSourceLocator(locator);
+        var supporting = new SourceAssertion { ArtifactRevisionId = revision.Id, SourceLocatorId = locator.Id, Text = "A source statement." };
+        var contradicting = new SourceAssertion { ArtifactRevisionId = revision.Id, SourceLocatorId = locator.Id, Text = "A conflicting source statement." };
+        workspace.AddSourceAssertion(supporting);
+        workspace.AddSourceAssertion(contradicting);
+
+        var claim = new InvestigativeClaim
+        {
+            Statement = "A proposition requiring review.",
+            SupportingAssertionIds = [supporting.Id],
+            ContradictingAssertionIds = [contradicting.Id]
+        };
+        workspace.AddInvestigativeClaim(claim);
+
+        Assert.Equal(InvestigativeClaimState.Draft, workspace.InvestigativeClaims.Single().State);
+        Assert.Equal(EvidenceReviewState.Unreviewed, workspace.SourceAssertions[0].ReviewState);
+        Assert.Equal(EvidenceReviewState.Unreviewed, workspace.SourceAssertions[1].ReviewState);
+    }
+
+    [Fact]
+    public void InvestigativeClaimRejectsMissingOrDoubleClassifiedAssertions()
+    {
+        var workspace = new StoryWorkspace();
+        var missing = Guid.NewGuid();
+        Assert.Throws<KeyNotFoundException>(() => workspace.AddInvestigativeClaim(new InvestigativeClaim
+        {
+            Statement = "Unlinked proposition.", SupportingAssertionIds = [missing]
+        }));
+        Assert.Throws<ArgumentException>(() => workspace.AddInvestigativeClaim(new InvestigativeClaim
+        {
+            Statement = "Ambiguous proposition.", SupportingAssertionIds = [missing], ContradictingAssertionIds = [missing]
+        }));
+    }
 }
