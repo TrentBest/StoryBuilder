@@ -130,7 +130,7 @@ public sealed class SceneBeatAuthoringContractTests
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(workspace).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(13, payload[4]);
+        Assert.Equal(14, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
