@@ -152,10 +152,13 @@ public sealed class CampaignAdjudicationTests
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(currentOutput);
         var currentBytes = currentOutput.ToArray();
 
-        // Format 12 adds Experience containers after the two format-11 decision collections.
-        // Remove all three appended collection counts while preserving the trailing synonyms count.
-        var formatTenBytes = new byte[currentBytes.Length - sizeof(int) * 3];
-        Array.Copy(currentBytes, 0, formatTenBytes, 0, currentBytes.Length - sizeof(int) * 3);
+        // Format 13 adds six evidence collections, format 12 adds Experience containers,
+        // and format 11 adds two decision collections. Remove all nine appended counts
+        // while preserving the trailing synonyms count to reconstruct format 10.
+        const int formatElevenThroughThirteenCollectionCounts = 9;
+        var removedCountBytes = sizeof(int) * formatElevenThroughThirteenCollectionCounts;
+        var formatTenBytes = new byte[currentBytes.Length - removedCountBytes];
+        Array.Copy(currentBytes, 0, formatTenBytes, 0, currentBytes.Length - removedCountBytes);
         Array.Copy(currentBytes, currentBytes.Length - sizeof(int), formatTenBytes,
             formatTenBytes.Length - sizeof(int), sizeof(int));
         BinaryPrimitives.WriteInt32LittleEndian(formatTenBytes.AsSpan(4, sizeof(int)), 10);
