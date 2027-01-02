@@ -58,7 +58,9 @@ public sealed class StoryWorkspaceEvidenceTests
 
         Assert.Throws<InvalidOperationException>(() => workspace.AddSourceArtifactRevision(
             new SourceArtifactRevision { ArtifactId = artifact.Id, RevisionNumber = 1, Sha256 = new string('e', 64) }));
-        [Fact]
+    }
+
+    [Fact]
     public void InvestigativeEntityAliasRequiresAnEntityAndSourceAssertionAndDoesNotResolveIdentity()
     {
         var workspace = new StoryWorkspace();
@@ -99,6 +101,4 @@ public sealed class StoryWorkspaceEvidenceTests
         Assert.Equal(EvidenceReviewState.Unreviewed, workspace.InvestigativeEntityAliases[0].ReviewState);
         Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
     }
-
-}
 }
