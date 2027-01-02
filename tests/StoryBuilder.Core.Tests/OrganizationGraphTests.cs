@@ -9,7 +9,7 @@ namespace StoryBuilder.Core.Tests;
 public sealed class OrganizationGraphTests
 {
     [Fact]
-    public void OrganizationMetadataAndAttributedRelationshipsRoundTripInFormatThirteen()
+    public void OrganizationMetadataAndAttributedRelationshipsRoundTripInFormatFourteen()
     {
         var session = new StoryBuilderSession("Organization graph");
         var source = new SourceRecord { Title = "Imperial archive", SourceType = "Archive" };
@@ -43,7 +43,7 @@ public sealed class OrganizationGraphTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var bytes = output.ToArray();
-        Assert.Equal(13, BitConverter.ToInt32(bytes, 4));
+        Assert.Equal(14, BitConverter.ToInt32(bytes, 4));
 
         using var input = new MemoryBinaryStream(bytes);
         var restored = new StoryWorkspaceBinaryDocument();
