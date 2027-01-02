@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 14;
+    private const int FormatVersion = 15;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -165,6 +165,8 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.SourceAssertions, WriteSourceAssertion);
         BinaryCodec.WriteList(stream, workspace.EvidenceReviewEntries, WriteEvidenceReviewEntry);
         BinaryCodec.WriteList(stream, workspace.InvestigativeClaims, WriteInvestigativeClaim);
+        BinaryCodec.WriteList(stream, workspace.InvestigativeEntities, WriteInvestigativeEntity);
+        BinaryCodec.WriteList(stream, workspace.InvestigativeEntityAliases, WriteInvestigativeEntityAlias);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -227,6 +229,8 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var sourceAssertions = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceAssertion) : [];
         var evidenceReviewEntries = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadEvidenceReviewEntry) : [];
         var investigativeClaims = formatVersion >= 14 ? BinaryCodec.ReadList(stream, ReadInvestigativeClaim) : [];
+        var investigativeEntities = formatVersion >= 15 ? BinaryCodec.ReadList(stream, ReadInvestigativeEntity) : [];
+        var investigativeEntityAliases = formatVersion >= 15 ? BinaryCodec.ReadList(stream, ReadInvestigativeEntityAlias) : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -269,11 +273,51 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in sourceAssertions) workspace.AddSourceAssertion(item);
         foreach (var item in evidenceReviewEntries) workspace.AppendEvidenceReviewEntry(item);
         foreach (var item in investigativeClaims) workspace.AddInvestigativeClaim(item);
+        foreach (var item in investigativeEntities) workspace.AddInvestigativeEntity(item);
+        foreach (var item in investigativeEntityAliases) workspace.AddInvestigativeEntityAlias(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
     }
 
+
+    private static void WriteInvestigativeEntity(IBinaryStream stream, InvestigativeEntity value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteEnum(stream, value.Kind);
+        BinaryCodec.WriteString(stream, value.DisplayName);
+        BinaryCodec.WriteString(stream, value.Description);
+        BinaryCodec.WriteDateTimeOffset(stream, value.CreatedAtUtc);
+    }
+
+    private static InvestigativeEntity ReadInvestigativeEntity(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        Kind = BinaryCodec.ReadEnum<InvestigativeEntityKind>(stream),
+        DisplayName = BinaryCodec.ReadRequiredString(stream, nameof(InvestigativeEntity.DisplayName)),
+        Description = BinaryCodec.ReadRequiredString(stream, nameof(InvestigativeEntity.Description)),
+        CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+    };
+
+    private static void WriteInvestigativeEntityAlias(IBinaryStream stream, InvestigativeEntityAlias value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.EntityId);
+        BinaryCodec.WriteGuid(stream, value.SourceAssertionId);
+        BinaryCodec.WriteString(stream, value.Value);
+        BinaryCodec.WriteEnum(stream, value.ReviewState);
+        BinaryCodec.WriteDateTimeOffset(stream, value.RecordedAtUtc);
+    }
+
+    private static InvestigativeEntityAlias ReadInvestigativeEntityAlias(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        EntityId = BinaryCodec.ReadGuid(stream),
+        SourceAssertionId = BinaryCodec.ReadGuid(stream),
+        Value = BinaryCodec.ReadRequiredString(stream, nameof(InvestigativeEntityAlias.Value)),
+        ReviewState = BinaryCodec.ReadEnum<EvidenceReviewState>(stream),
+        RecordedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+    };
 
     private static void WriteInvestigativeClaim(IBinaryStream stream, InvestigativeClaim value)
     {
