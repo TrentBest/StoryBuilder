@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatTwelveRetainsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatThirteenRetainsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(12, payload[4]);
+        Assert.Equal(13, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -755,12 +755,18 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatTwelveWriterPreservesFormatsFourThroughElevenCompatibility()
+    public void BinaryFormatThirteenWriterPreservesFormatsFourThroughTwelveCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionTwelvePayload = output.ToArray();
-        Assert.Equal(12, versionTwelvePayload[4]);
+        var versionThirteenPayload = output.ToArray();
+        Assert.Equal(13, versionThirteenPayload[4]);
+
+        // Format 13 appends six evidence collections before the unchanged synonym list.
+        // Remove those empty collection counts to reconstruct the format-12 payload.
+        var versionTwelvePayload = versionThirteenPayload[..(versionThirteenPayload.Length - 7 * sizeof(int))]
+            .Concat(versionThirteenPayload[^sizeof(int)..]).ToArray();
+        versionTwelvePayload[4] = 12;
 
         // Format 12 appends the Experience container collection before the unchanged synonym list.
         var versionElevenPayload = versionTwelvePayload[..(versionTwelvePayload.Length - 2 * sizeof(int))]
