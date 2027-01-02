@@ -891,6 +891,10 @@ public static class StoryWorkspaceValidator
             if (claim.SupportingAssertionIds.Intersect(claim.ContradictingAssertionIds).Any())
                 issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeClaim), claim.Id, "conflicting assertion role", claim.Id,
                     "A source assertion cannot be both supporting and contradicting the same claim."));
+            if (claim.SupportingAssertionIds.Count != claim.SupportingAssertionIds.Distinct().Count() ||
+                claim.ContradictingAssertionIds.Count != claim.ContradictingAssertionIds.Distinct().Count())
+                issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeClaim), claim.Id, "duplicate assertion link", claim.Id,
+                    "Investigative claim assertion links must be unique within each role."));
         }
 
         foreach (var review in workspace.EvidenceReviewEntries)
@@ -902,6 +906,7 @@ public static class StoryWorkspaceValidator
                 nameof(SourceLocator) => locatorIds.Contains(review.SubjectRecordId),
                 nameof(SourceRedactionAnnotation) => workspace.SourceRedactions.Any(item => item.Id == review.SubjectRecordId),
                 nameof(SourceAssertion) => assertionIds.Contains(review.SubjectRecordId),
+                nameof(InvestigativeClaim) => workspace.InvestigativeClaims.Any(item => item.Id == review.SubjectRecordId),
                 _ => false
             };
             if (!subjectExists)
