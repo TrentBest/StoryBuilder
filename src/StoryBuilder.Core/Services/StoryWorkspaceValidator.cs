@@ -58,7 +58,9 @@ public static class StoryWorkspaceValidator
             .Concat(workspace.SourceRedactions.Select(item => item.Id))
             .Concat(workspace.SourceAssertions.Select(item => item.Id))
             .Concat(workspace.EvidenceReviewEntries.Select(item => item.Id))
-            .Concat(workspace.InvestigativeClaims.Select(item => item.Id)).ToHashSet();
+            .Concat(workspace.InvestigativeClaims.Select(item => item.Id))
+            .Concat(workspace.InvestigativeEntities.Select(item => item.Id))
+            .Concat(workspace.InvestigativeEntityAliases.Select(item => item.Id)).ToHashSet();
 
         void Missing(string ownerType, Guid ownerId, string relationship, Guid targetId, HashSet<Guid> targetIds)
         {
@@ -120,6 +122,8 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.SourceAssertions, item => item.Id, nameof(SourceAssertion));
         DuplicateIds(workspace.EvidenceReviewEntries, item => item.Id, nameof(EvidenceReviewEntry));
         DuplicateIds(workspace.InvestigativeClaims, item => item.Id, nameof(InvestigativeClaim));
+        DuplicateIds(workspace.InvestigativeEntities, item => item.Id, nameof(InvestigativeEntity));
+        DuplicateIds(workspace.InvestigativeEntityAliases, item => item.Id, nameof(InvestigativeEntityAlias));
         DuplicateIds(workspace.Manuscripts.SelectMany(item => item.Sections), item => item.Id, nameof(ManuscriptSection));
         DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats), item => item.Id, nameof(SceneBeat));
 
@@ -193,6 +197,8 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.SourceAssertions.Select(item => (item.Id, nameof(SourceAssertion))));
         typedIds.AddRange(workspace.EvidenceReviewEntries.Select(item => (item.Id, nameof(EvidenceReviewEntry))));
         typedIds.AddRange(workspace.InvestigativeClaims.Select(item => (item.Id, nameof(InvestigativeClaim))));
+        typedIds.AddRange(workspace.InvestigativeEntities.Select(item => (item.Id, nameof(InvestigativeEntity))));
+        typedIds.AddRange(workspace.InvestigativeEntityAliases.Select(item => (item.Id, nameof(InvestigativeEntityAlias))));
 
         foreach (var collision in typedIds.GroupBy(item => item.Id)
             .Where(group => group.Select(item => item.Type).Distinct().Count() > 1))
@@ -897,6 +903,23 @@ public static class StoryWorkspaceValidator
                     "Investigative claim assertion links must be unique within each role."));
         }
 
+        foreach (var entity in workspace.InvestigativeEntities)
+            if (!Enum.IsDefined(entity.Kind) || string.IsNullOrWhiteSpace(entity.DisplayName) || entity.CreatedAtUtc == default)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeEntity), entity.Id, "entity metadata", entity.Id,
+                    "An investigative entity requires a defined kind, display name, and timestamp."));
+
+        foreach (var alias in workspace.InvestigativeEntityAliases)
+        {
+            Missing(nameof(InvestigativeEntityAlias), alias.Id, "investigative entity", alias.EntityId,
+                workspace.InvestigativeEntities.Select(item => item.Id).ToHashSet());
+            Missing(nameof(InvestigativeEntityAlias), alias.Id, "source assertion", alias.SourceAssertionId,
+                workspace.SourceAssertions.Select(item => item.Id).ToHashSet());
+            if (string.IsNullOrWhiteSpace(alias.Value) || !Enum.IsDefined(alias.ReviewState) ||
+                alias.RecordedAtUtc == default || alias.RecordedAtUtc.Offset != TimeSpan.Zero)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(InvestigativeEntityAlias), alias.Id, "alias metadata", alias.Id,
+                    "An investigative alias requires a value, defined review state, and UTC timestamp."));
+        }
+
         foreach (var review in workspace.EvidenceReviewEntries)
         {
             var subjectExists = review.SubjectRecordType switch
@@ -907,6 +930,8 @@ public static class StoryWorkspaceValidator
                 nameof(SourceRedactionAnnotation) => workspace.SourceRedactions.Any(item => item.Id == review.SubjectRecordId),
                 nameof(SourceAssertion) => assertionIds.Contains(review.SubjectRecordId),
                 nameof(InvestigativeClaim) => workspace.InvestigativeClaims.Any(item => item.Id == review.SubjectRecordId),
+                nameof(InvestigativeEntity) => workspace.InvestigativeEntities.Any(item => item.Id == review.SubjectRecordId),
+                nameof(InvestigativeEntityAlias) => workspace.InvestigativeEntityAliases.Any(item => item.Id == review.SubjectRecordId),
                 _ => false
             };
             if (!subjectExists)
