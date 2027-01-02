@@ -109,6 +109,9 @@ public sealed partial class StoryWorkspace
             throw new ArgumentException("Investigative claim assertion links must be supplied.", nameof(claim));
         if (claim.SupportingAssertionIds.Intersect(claim.ContradictingAssertionIds).Any())
             throw new ArgumentException("An assertion cannot be both supporting and contradicting the same claim.", nameof(claim));
+        if (claim.SupportingAssertionIds.Count != claim.SupportingAssertionIds.Distinct().Count() ||
+            claim.ContradictingAssertionIds.Count != claim.ContradictingAssertionIds.Distinct().Count())
+            throw new ArgumentException("Investigative claim assertion links must be unique within each role.", nameof(claim));
         foreach (var id in claim.SupportingAssertionIds.Concat(claim.ContradictingAssertionIds))
             if (!_sourceAssertions.Any(item => item.Id == id))
                 throw new KeyNotFoundException($"Source assertion '{id}' must exist before an investigative claim can reference it.");
