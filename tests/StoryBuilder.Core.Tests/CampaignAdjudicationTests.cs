@@ -153,10 +153,10 @@ public sealed class CampaignAdjudicationTests
         var currentBytes = currentOutput.ToArray();
 
         // Format 13 adds six evidence collections, format 12 adds Experience containers,
-        // and format 11 adds two decision collections. Remove all nine appended counts
-        // while preserving the trailing synonyms count to reconstruct format 10.
-        const int formatElevenThroughThirteenCollectionCounts = 9;
-        var removedCountBytes = sizeof(int) * formatElevenThroughThirteenCollectionCounts;
+        // format 11 adds two decision collections, and format 14 adds investigative claims.
+        // Remove all ten appended counts while preserving the trailing synonyms count.
+        const int formatElevenThroughFourteenCollectionCounts = 10;
+        var removedCountBytes = sizeof(int) * formatElevenThroughFourteenCollectionCounts;
         var formatTenBytes = new byte[currentBytes.Length - removedCountBytes];
         Array.Copy(currentBytes, 0, formatTenBytes, 0, currentBytes.Length - removedCountBytes);
         Array.Copy(currentBytes, currentBytes.Length - sizeof(int), formatTenBytes,
