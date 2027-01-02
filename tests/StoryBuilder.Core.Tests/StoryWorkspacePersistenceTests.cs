@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatThirteenRetainsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatFourteenRetainsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(13, payload[4]);
+        Assert.Equal(14, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -755,12 +755,17 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatThirteenWriterPreservesFormatsFourThroughTwelveCompatibility()
+    public void BinaryFormatFourteenWriterPreservesFormatsFourThroughTwelveCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionThirteenPayload = output.ToArray();
-        Assert.Equal(13, versionThirteenPayload[4]);
+        var versionFourteenPayload = output.ToArray();
+        Assert.Equal(14, versionFourteenPayload[4]);
+
+        // Format 14 appends the investigative-claim collection before the unchanged synonym list.
+        var versionThirteenPayload = versionFourteenPayload[..(versionFourteenPayload.Length - 2 * sizeof(int))]
+            .Concat(versionFourteenPayload[^sizeof(int)..]).ToArray();
+        versionThirteenPayload[4] = 13;
 
         // Format 13 appends six evidence collections before the unchanged synonym list.
         // Remove those empty collection counts to reconstruct the format-12 payload.
@@ -844,7 +849,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatThirteenRoundTripsEvidenceProvenanceAndReviewHistory()
+    public void BinaryFormatFourteenRoundTripsEvidenceProvenanceAndReviewHistory()
     {
         var workspace = new StoryWorkspace { Name = "Evidence persistence" };
         var artifact = new SourceArtifactRecord
@@ -895,16 +900,22 @@ public sealed class StoryWorkspacePersistenceTests
             Reviewer = "Independent reviewer",
             Rationale = "The surrounding context remains unresolved."
         };
+        var claim = new InvestigativeClaim
+        {
+            Statement = "A proposition whose evidentiary basis remains reviewable.",
+            SupportingAssertionIds = [assertion.Id]
+        };
         workspace.AddSourceArtifact(artifact);
         workspace.AddSourceArtifactRevision(revision);
         workspace.AddSourceLocator(locator);
         workspace.AddSourceRedaction(redaction);
         workspace.AddSourceAssertion(assertion);
         workspace.AppendEvidenceReviewEntry(review);
+        workspace.AddInvestigativeClaim(claim);
 
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(workspace).Pack(output);
-        Assert.Equal(13, output.ToArray()[4]);
+        Assert.Equal(14, output.ToArray()[4]);
 
         using var input = new MemoryBinaryStream(output.ToArray());
         var restored = new StoryWorkspaceBinaryDocument();
@@ -916,6 +927,11 @@ public sealed class StoryWorkspacePersistenceTests
         Assert.Equal(redaction, Assert.Single(restored.Workspace.SourceRedactions));
         Assert.Equal(assertion, Assert.Single(restored.Workspace.SourceAssertions));
         Assert.Equal(review, Assert.Single(restored.Workspace.EvidenceReviewEntries));
+        var restoredClaim = Assert.Single(restored.Workspace.InvestigativeClaims);
+        Assert.Equal(claim.Id, restoredClaim.Id);
+        Assert.Equal(claim.Statement, restoredClaim.Statement);
+        Assert.Equal(claim.State, restoredClaim.State);
+        Assert.Equal(claim.SupportingAssertionIds, restoredClaim.SupportingAssertionIds);
         Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
     }
 
