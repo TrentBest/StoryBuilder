@@ -58,5 +58,47 @@ public sealed class StoryWorkspaceEvidenceTests
 
         Assert.Throws<InvalidOperationException>(() => workspace.AddSourceArtifactRevision(
             new SourceArtifactRevision { ArtifactId = artifact.Id, RevisionNumber = 1, Sha256 = new string('e', 64) }));
+        [Fact]
+    public void InvestigativeEntityAliasRequiresAnEntityAndSourceAssertionAndDoesNotResolveIdentity()
+    {
+        var workspace = new StoryWorkspace();
+        var artifact = new SourceArtifactRecord { Title = "Record", CanonicalUri = "https://example.invalid/record" };
+        workspace.AddSourceArtifact(artifact);
+        var revision = new SourceArtifactRevision { ArtifactId = artifact.Id, Sha256 = new string('a', 64) };
+        workspace.AddSourceArtifactRevision(revision);
+        var locator = new SourceLocator { ArtifactRevisionId = revision.Id, Kind = SourceLocatorKind.DocumentPage, PageNumber = 1 };
+        workspace.AddSourceLocator(locator);
+        var assertion = new SourceAssertion
+        {
+            ArtifactRevisionId = revision.Id,
+            SourceLocatorId = locator.Id,
+            AssertedBy = "Document",
+            Text = "The source uses an alternate label."
+        };
+        workspace.AddSourceAssertion(assertion);
+        var entity = new InvestigativeEntity { Kind = InvestigativeEntityKind.Person, DisplayName = "Person A" };
+
+        Assert.Throws<KeyNotFoundException>(() => workspace.AddInvestigativeEntityAlias(new InvestigativeEntityAlias
+        {
+            EntityId = entity.Id,
+            SourceAssertionId = assertion.Id,
+            Value = "P. A."
+        }));
+
+        workspace.AddInvestigativeEntity(entity);
+        var alias = new InvestigativeEntityAlias
+        {
+            EntityId = entity.Id,
+            SourceAssertionId = assertion.Id,
+            Value = "P. A."
+        };
+        workspace.AddInvestigativeEntityAlias(alias);
+
+        Assert.Equal(entity.Id, Assert.Single(workspace.InvestigativeEntities).Id);
+        Assert.Equal(assertion.Id, Assert.Single(workspace.InvestigativeEntityAliases).SourceAssertionId);
+        Assert.Equal(EvidenceReviewState.Unreviewed, workspace.InvestigativeEntityAliases[0].ReviewState);
+        Assert.Empty(StoryWorkspaceValidator.Validate(workspace));
     }
+
+}
 }
