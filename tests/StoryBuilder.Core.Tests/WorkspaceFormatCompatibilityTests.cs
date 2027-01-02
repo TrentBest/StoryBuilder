@@ -38,7 +38,12 @@ public sealed class WorkspaceFormatCompatibilityTests
 
         Assert.Equal(legacyDocument.Workspace.Id, formatTwelveDocument.Workspace.Id);
         Assert.Equal(legacyDocument.Workspace.Name, formatTwelveDocument.Workspace.Name);
-        Assert.Equal(legacyDocument.Workspace.Experience, formatTwelveDocument.Workspace.Experience);
+        Assert.Equal(legacyDocument.Workspace.Experience.Id, formatTwelveDocument.Workspace.Experience.Id);
+        Assert.Equal(legacyDocument.Workspace.Experience.Name, formatTwelveDocument.Workspace.Experience.Name);
+        Assert.Equal(legacyDocument.Workspace.Experience.Purpose, formatTwelveDocument.Workspace.Experience.Purpose);
+        Assert.Equal(legacyDocument.Workspace.Experience.Audience, formatTwelveDocument.Workspace.Experience.Audience);
+        Assert.Equal(legacyDocument.Workspace.Experience.Capabilities, formatTwelveDocument.Workspace.Experience.Capabilities);
+        Assert.Equal(legacyDocument.Workspace.Experience.Constraints, formatTwelveDocument.Workspace.Experience.Constraints);
         Assert.Empty(formatTwelveDocument.Workspace.ExperienceContainers);
         Assert.Equal(legacyDocument.Synonyms, formatTwelveDocument.Synonyms);
     }
