@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 12;
+    private const int FormatVersion = 13;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or FormatVersion))
+        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -158,6 +158,12 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.ParticipantActionAdjudications, WriteParticipantActionAdjudication);
         BinaryCodec.WriteList(stream, workspace.GameMasterInterventions, WriteGameMasterIntervention);
         BinaryCodec.WriteList(stream, workspace.ExperienceContainers, WriteExperienceContainer);
+        BinaryCodec.WriteList(stream, workspace.SourceArtifacts, WriteSourceArtifact);
+        BinaryCodec.WriteList(stream, workspace.SourceArtifactRevisions, WriteSourceArtifactRevision);
+        BinaryCodec.WriteList(stream, workspace.SourceLocators, WriteSourceLocator);
+        BinaryCodec.WriteList(stream, workspace.SourceRedactions, WriteSourceRedaction);
+        BinaryCodec.WriteList(stream, workspace.SourceAssertions, WriteSourceAssertion);
+        BinaryCodec.WriteList(stream, workspace.EvidenceReviewEntries, WriteEvidenceReviewEntry);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -213,6 +219,12 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var experienceContainers = formatVersion >= 12
             ? BinaryCodec.ReadList(stream, ReadExperienceContainer)
             : [];
+        var sourceArtifacts = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceArtifact) : [];
+        var sourceArtifactRevisions = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceArtifactRevision) : [];
+        var sourceLocators = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceLocator) : [];
+        var sourceRedactions = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceRedaction) : [];
+        var sourceAssertions = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceAssertion) : [];
+        var evidenceReviewEntries = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadEvidenceReviewEntry) : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -248,10 +260,184 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in gameMasterInterventions) workspace.AddGameMasterIntervention(item);
         // Experience containers are restored only after every typed target collection is available.
         foreach (var item in experienceContainers) workspace.AddExperienceContainer(item);
+        foreach (var item in sourceArtifacts) workspace.AddSourceArtifact(item);
+        foreach (var item in sourceArtifactRevisions) workspace.AddSourceArtifactRevision(item);
+        foreach (var item in sourceLocators) workspace.AddSourceLocator(item);
+        foreach (var item in sourceRedactions) workspace.AddSourceRedaction(item);
+        foreach (var item in sourceAssertions) workspace.AddSourceAssertion(item);
+        foreach (var item in evidenceReviewEntries) workspace.AppendEvidenceReviewEntry(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
     }
+
+
+    private static void WriteSourceArtifact(IBinaryStream stream, SourceArtifactRecord value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteString(stream, value.Title);
+        BinaryCodec.WriteEnum(stream, value.IntakeKind);
+        BinaryCodec.WriteString(stream, value.IssuingAuthority);
+        BinaryCodec.WriteString(stream, value.CanonicalUri);
+        BinaryCodec.WriteBoolean(stream, value.PublishedAtUtc.HasValue);
+        if (value.PublishedAtUtc.HasValue) BinaryCodec.WriteDateTimeOffset(stream, value.PublishedAtUtc.Value);
+        BinaryCodec.WriteDateTimeOffset(stream, value.FirstRetrievedAtUtc);
+        BinaryCodec.WriteEnum(stream, value.ReviewState);
+        BinaryCodec.WriteString(stream, value.Attribution);
+    }
+
+    private static SourceArtifactRecord ReadSourceArtifact(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        Title = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRecord.Title)),
+        IntakeKind = BinaryCodec.ReadEnum<EvidenceIntakeKind>(stream),
+        IssuingAuthority = BinaryCodec.ReadString(stream),
+        CanonicalUri = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRecord.CanonicalUri)),
+        PublishedAtUtc = BinaryCodec.ReadBoolean(stream) ? BinaryCodec.ReadDateTimeOffset(stream) : null,
+        FirstRetrievedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+        ReviewState = BinaryCodec.ReadEnum<EvidenceReviewState>(stream),
+        Attribution = BinaryCodec.ReadString(stream)
+    };
+
+    private static void WriteSourceArtifactRevision(IBinaryStream stream, SourceArtifactRevision value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.ArtifactId);
+        BinaryCodec.WriteInt32(stream, value.RevisionNumber);
+        BinaryCodec.WriteString(stream, value.Sha256);
+        BinaryCodec.WriteString(stream, value.MediaType);
+        BinaryCodec.WriteInt64(stream, value.ByteLength);
+        BinaryCodec.WriteDateTimeOffset(stream, value.CapturedAtUtc);
+        BinaryCodec.WriteString(stream, value.OriginalFileName);
+    }
+
+    private static SourceArtifactRevision ReadSourceArtifactRevision(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        ArtifactId = BinaryCodec.ReadGuid(stream),
+        RevisionNumber = BinaryCodec.ReadInt32(stream),
+        Sha256 = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRevision.Sha256)),
+        MediaType = BinaryCodec.ReadRequiredString(stream, nameof(SourceArtifactRevision.MediaType)),
+        ByteLength = BinaryCodec.ReadInt64(stream),
+        CapturedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+        OriginalFileName = BinaryCodec.ReadString(stream)
+    };
+
+    private static void WriteSourceLocator(IBinaryStream stream, SourceLocator value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.ArtifactRevisionId);
+        BinaryCodec.WriteEnum(stream, value.Kind);
+        WriteNullableInt32(stream, value.PageNumber);
+        WriteNullableInt32(stream, value.StartLine);
+        WriteNullableInt32(stream, value.EndLine);
+        BinaryCodec.WriteString(stream, value.ParagraphReference);
+        WriteNullableInt64(stream, value.StartMilliseconds);
+        WriteNullableInt64(stream, value.EndMilliseconds);
+        WriteNullableInt64(stream, value.StartByte);
+        WriteNullableInt64(stream, value.EndByteExclusive);
+        BinaryCodec.WriteString(stream, value.LocatorNote);
+    }
+
+    private static SourceLocator ReadSourceLocator(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        ArtifactRevisionId = BinaryCodec.ReadGuid(stream),
+        Kind = BinaryCodec.ReadEnum<SourceLocatorKind>(stream),
+        PageNumber = ReadNullableInt32(stream),
+        StartLine = ReadNullableInt32(stream),
+        EndLine = ReadNullableInt32(stream),
+        ParagraphReference = BinaryCodec.ReadString(stream),
+        StartMilliseconds = ReadNullableInt64(stream),
+        EndMilliseconds = ReadNullableInt64(stream),
+        StartByte = ReadNullableInt64(stream),
+        EndByteExclusive = ReadNullableInt64(stream),
+        LocatorNote = BinaryCodec.ReadString(stream)
+    };
+
+    private static void WriteSourceRedaction(IBinaryStream stream, SourceRedactionAnnotation value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.SourceLocatorId);
+        BinaryCodec.WriteInt32(stream, value.VisibleStartOffset);
+        BinaryCodec.WriteInt32(stream, value.VisibleLength);
+        BinaryCodec.WriteString(stream, value.VisibleMarker);
+        BinaryCodec.WriteString(stream, value.AnnotationNote);
+    }
+
+    private static SourceRedactionAnnotation ReadSourceRedaction(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        SourceLocatorId = BinaryCodec.ReadGuid(stream),
+        VisibleStartOffset = BinaryCodec.ReadInt32(stream),
+        VisibleLength = BinaryCodec.ReadInt32(stream),
+        VisibleMarker = BinaryCodec.ReadRequiredString(stream, nameof(SourceRedactionAnnotation.VisibleMarker)),
+        AnnotationNote = BinaryCodec.ReadString(stream)
+    };
+
+    private static void WriteSourceAssertion(IBinaryStream stream, SourceAssertion value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.ArtifactRevisionId);
+        BinaryCodec.WriteGuid(stream, value.SourceLocatorId);
+        BinaryCodec.WriteEnum(stream, value.Kind);
+        BinaryCodec.WriteString(stream, value.AssertedBy);
+        BinaryCodec.WriteString(stream, value.Text);
+        BinaryCodec.WriteEnum(stream, value.ReviewState);
+    }
+
+    private static SourceAssertion ReadSourceAssertion(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        ArtifactRevisionId = BinaryCodec.ReadGuid(stream),
+        SourceLocatorId = BinaryCodec.ReadGuid(stream),
+        Kind = BinaryCodec.ReadEnum<SourceAssertionKind>(stream),
+        AssertedBy = BinaryCodec.ReadRequiredString(stream, nameof(SourceAssertion.AssertedBy)),
+        Text = BinaryCodec.ReadRequiredString(stream, nameof(SourceAssertion.Text)),
+        ReviewState = BinaryCodec.ReadEnum<EvidenceReviewState>(stream)
+    };
+
+    private static void WriteEvidenceReviewEntry(IBinaryStream stream, EvidenceReviewEntry value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteGuid(stream, value.SubjectRecordId);
+        BinaryCodec.WriteString(stream, value.SubjectRecordType);
+        BinaryCodec.WriteEnum(stream, value.Decision);
+        BinaryCodec.WriteString(stream, value.Reviewer);
+        BinaryCodec.WriteDateTimeOffset(stream, value.ReviewedAtUtc);
+        BinaryCodec.WriteString(stream, value.Rationale);
+        BinaryCodec.WriteNullableGuid(stream, value.SupersedesReviewEntryId);
+    }
+
+    private static EvidenceReviewEntry ReadEvidenceReviewEntry(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        SubjectRecordId = BinaryCodec.ReadGuid(stream),
+        SubjectRecordType = BinaryCodec.ReadRequiredString(stream, nameof(EvidenceReviewEntry.SubjectRecordType)),
+        Decision = BinaryCodec.ReadEnum<EvidenceReviewDecision>(stream),
+        Reviewer = BinaryCodec.ReadRequiredString(stream, nameof(EvidenceReviewEntry.Reviewer)),
+        ReviewedAtUtc = BinaryCodec.ReadDateTimeOffset(stream),
+        Rationale = BinaryCodec.ReadRequiredString(stream, nameof(EvidenceReviewEntry.Rationale)),
+        SupersedesReviewEntryId = BinaryCodec.ReadNullableGuid(stream)
+    };
+
+    private static void WriteNullableInt32(IBinaryStream stream, int? value)
+    {
+        BinaryCodec.WriteBoolean(stream, value.HasValue);
+        if (value.HasValue) BinaryCodec.WriteInt32(stream, value.Value);
+    }
+
+    private static int? ReadNullableInt32(IBinaryStream stream) =>
+        BinaryCodec.ReadBoolean(stream) ? BinaryCodec.ReadInt32(stream) : null;
+
+    private static void WriteNullableInt64(IBinaryStream stream, long? value)
+    {
+        BinaryCodec.WriteBoolean(stream, value.HasValue);
+        if (value.HasValue) BinaryCodec.WriteInt64(stream, value.Value);
+    }
+
+    private static long? ReadNullableInt64(IBinaryStream stream) =>
+        BinaryCodec.ReadBoolean(stream) ? BinaryCodec.ReadInt64(stream) : null;
 
     private static void WriteExperienceContainer(IBinaryStream stream, ExperienceContainerRecord value)
     {
