@@ -51,7 +51,13 @@ public static class StoryWorkspaceValidator
             .Append(workspace.Experience.Id)
             .Concat(workspace.Experience.Decisions.Select(item => item.Id))
             .Concat(workspace.ExperienceContainers.Select(item => item.Id))
-            .Concat(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences).Select(item => item.Id)).ToHashSet();
+            .Concat(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences).Select(item => item.Id))
+            .Concat(workspace.SourceArtifacts.Select(item => item.Id))
+            .Concat(workspace.SourceArtifactRevisions.Select(item => item.Id))
+            .Concat(workspace.SourceLocators.Select(item => item.Id))
+            .Concat(workspace.SourceRedactions.Select(item => item.Id))
+            .Concat(workspace.SourceAssertions.Select(item => item.Id))
+            .Concat(workspace.EvidenceReviewEntries.Select(item => item.Id)).ToHashSet();
 
         void Missing(string ownerType, Guid ownerId, string relationship, Guid targetId, HashSet<Guid> targetIds)
         {
@@ -106,6 +112,12 @@ public static class StoryWorkspaceValidator
         DuplicateIds(workspace.VisualAssets.SelectMany(item => item.Revisions), item => item.Id, nameof(VisualAssetRevision));
         DuplicateIds(workspace.VisualAssetReviews, item => item.Id, nameof(VisualAssetReview));
         DuplicateIds(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences), item => item.Id, nameof(ExperienceContentReference));
+        DuplicateIds(workspace.SourceArtifacts, item => item.Id, nameof(SourceArtifactRecord));
+        DuplicateIds(workspace.SourceArtifactRevisions, item => item.Id, nameof(SourceArtifactRevision));
+        DuplicateIds(workspace.SourceLocators, item => item.Id, nameof(SourceLocator));
+        DuplicateIds(workspace.SourceRedactions, item => item.Id, nameof(SourceRedactionAnnotation));
+        DuplicateIds(workspace.SourceAssertions, item => item.Id, nameof(SourceAssertion));
+        DuplicateIds(workspace.EvidenceReviewEntries, item => item.Id, nameof(EvidenceReviewEntry));
         DuplicateIds(workspace.Manuscripts.SelectMany(item => item.Sections), item => item.Id, nameof(ManuscriptSection));
         DuplicateIds(workspace.Scenes.SelectMany(item => item.Beats), item => item.Id, nameof(SceneBeat));
 
@@ -172,6 +184,12 @@ public static class StoryWorkspaceValidator
         typedIds.AddRange(workspace.ExperienceContainers.Select(item => (item.Id, nameof(ExperienceContainerRecord))));
         typedIds.AddRange(workspace.ExperienceContainers.SelectMany(item => item.ContentReferences)
             .Select(item => (item.Id, nameof(ExperienceContentReference))));
+        typedIds.AddRange(workspace.SourceArtifacts.Select(item => (item.Id, nameof(SourceArtifactRecord))));
+        typedIds.AddRange(workspace.SourceArtifactRevisions.Select(item => (item.Id, nameof(SourceArtifactRevision))));
+        typedIds.AddRange(workspace.SourceLocators.Select(item => (item.Id, nameof(SourceLocator))));
+        typedIds.AddRange(workspace.SourceRedactions.Select(item => (item.Id, nameof(SourceRedactionAnnotation))));
+        typedIds.AddRange(workspace.SourceAssertions.Select(item => (item.Id, nameof(SourceAssertion))));
+        typedIds.AddRange(workspace.EvidenceReviewEntries.Select(item => (item.Id, nameof(EvidenceReviewEntry))));
 
         foreach (var collision in typedIds.GroupBy(item => item.Id)
             .Where(group => group.Select(item => item.Type).Distinct().Count() > 1))
@@ -780,6 +798,113 @@ public static class StoryWorkspaceValidator
         foreach (var issue in workspace.ContinuityIssues)
         foreach (var id in issue.RelatedRecordIds)
             Missing(nameof(ContinuityIssue), issue.Id, "related record", id, knownRecords);
+
+        var artifactIds = workspace.SourceArtifacts.Select(item => item.Id).ToHashSet();
+        var revisionIds = workspace.SourceArtifactRevisions.Select(item => item.Id).ToHashSet();
+        var locatorIds = workspace.SourceLocators.Select(item => item.Id).ToHashSet();
+        var assertionIds = workspace.SourceAssertions.Select(item => item.Id).ToHashSet();
+        var reviewEntriesById = workspace.EvidenceReviewEntries.GroupBy(item => item.Id)
+            .ToDictionary(group => group.Key, group => group.First());
+
+        foreach (var artifact in workspace.SourceArtifacts)
+        {
+            if (!Enum.IsDefined(artifact.IntakeKind) || !Enum.IsDefined(artifact.ReviewState))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceArtifactRecord), artifact.Id, "intake or review state", artifact.Id,
+                    "A source artifact has an undefined intake kind or review state."));
+            if (string.IsNullOrWhiteSpace(artifact.Title) || string.IsNullOrWhiteSpace(artifact.CanonicalUri) ||
+                artifact.FirstRetrievedAtUtc == default || artifact.FirstRetrievedAtUtc.Offset != TimeSpan.Zero ||
+                (artifact.PublishedAtUtc is DateTimeOffset published && published.Offset != TimeSpan.Zero))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceArtifactRecord), artifact.Id, "artifact metadata", artifact.Id,
+                    "A source artifact requires a title, canonical URI, and UTC retrieval/publication timestamps."));
+        }
+
+        foreach (var revision in workspace.SourceArtifactRevisions)
+        {
+            Missing(nameof(SourceArtifactRevision), revision.Id, "source artifact", revision.ArtifactId, artifactIds);
+            if (revision.RevisionNumber < 1 || revision.ByteLength < 0 ||
+                revision.Sha256.Length != 64 || revision.Sha256.Any(character => !Uri.IsHexDigit(character)) ||
+                string.IsNullOrWhiteSpace(revision.MediaType) || revision.CapturedAtUtc == default ||
+                revision.CapturedAtUtc.Offset != TimeSpan.Zero)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceArtifactRevision), revision.Id, "revision metadata", revision.Id,
+                    "A source revision requires a positive number, valid SHA-256 digest, media type, non-negative byte length, and UTC capture timestamp."));
+            if (workspace.SourceArtifactRevisions.Count(item => item.ArtifactId == revision.ArtifactId &&
+                item.RevisionNumber == revision.RevisionNumber) > 1)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceArtifactRevision), revision.Id, "duplicate revision number", revision.Id,
+                    "Revision numbers must be unique within a source artifact."));
+        }
+
+        foreach (var locator in workspace.SourceLocators)
+        {
+            Missing(nameof(SourceLocator), locator.Id, "artifact revision", locator.ArtifactRevisionId, revisionIds);
+            if (!Enum.IsDefined(locator.Kind) || locator.PageNumber is < 1 || locator.StartLine is < 1 ||
+                locator.EndLine is < 1 || (locator.StartLine is not null && locator.EndLine is not null && locator.EndLine < locator.StartLine) ||
+                locator.StartMilliseconds is < 0 || locator.EndMilliseconds is < 0 ||
+                (locator.StartMilliseconds is not null && locator.EndMilliseconds is not null && locator.EndMilliseconds < locator.StartMilliseconds) ||
+                locator.StartByte is < 0 || locator.EndByteExclusive is < 0 ||
+                (locator.StartByte is not null && locator.EndByteExclusive is not null && locator.EndByteExclusive < locator.StartByte))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceLocator), locator.Id, "locator range", locator.Id,
+                    "A source locator has an undefined kind or an invalid, negative, or reversed range."));
+        }
+
+        foreach (var redaction in workspace.SourceRedactions)
+        {
+            Missing(nameof(SourceRedactionAnnotation), redaction.Id, "source locator", redaction.SourceLocatorId, locatorIds);
+            if (redaction.VisibleStartOffset < 0 || redaction.VisibleLength < 0 || string.IsNullOrWhiteSpace(redaction.VisibleMarker))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceRedactionAnnotation), redaction.Id, "visible redaction span", redaction.Id,
+                    "A redaction annotation must describe a non-negative visible span and visible marker only."));
+        }
+
+        foreach (var assertion in workspace.SourceAssertions)
+        {
+            Missing(nameof(SourceAssertion), assertion.Id, "artifact revision", assertion.ArtifactRevisionId, revisionIds);
+            Missing(nameof(SourceAssertion), assertion.Id, "source locator", assertion.SourceLocatorId, locatorIds);
+            var locator = workspace.SourceLocators.FirstOrDefault(item => item.Id == assertion.SourceLocatorId);
+            if (locator is not null && locator.ArtifactRevisionId != assertion.ArtifactRevisionId)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceAssertion), assertion.Id, "exact revision locator", assertion.SourceLocatorId,
+                    "A source assertion must point to a locator belonging to its exact captured revision."));
+            if (!Enum.IsDefined(assertion.Kind) || !Enum.IsDefined(assertion.ReviewState) ||
+                string.IsNullOrWhiteSpace(assertion.AssertedBy) || string.IsNullOrWhiteSpace(assertion.Text))
+                issues.Add(new WorkspaceIntegrityIssue(nameof(SourceAssertion), assertion.Id, "assertion metadata", assertion.Id,
+                    "A source assertion requires a defined kind and review state, attribution, and text."));
+        }
+
+        foreach (var review in workspace.EvidenceReviewEntries)
+        {
+            var subjectExists = review.SubjectRecordType switch
+            {
+                nameof(SourceArtifactRecord) => artifactIds.Contains(review.SubjectRecordId),
+                nameof(SourceArtifactRevision) => revisionIds.Contains(review.SubjectRecordId),
+                nameof(SourceLocator) => locatorIds.Contains(review.SubjectRecordId),
+                nameof(SourceRedactionAnnotation) => workspace.SourceRedactions.Any(item => item.Id == review.SubjectRecordId),
+                nameof(SourceAssertion) => assertionIds.Contains(review.SubjectRecordId),
+                _ => false
+            };
+            if (!subjectExists)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(EvidenceReviewEntry), review.Id, "review subject", review.SubjectRecordId,
+                    "An evidence review entry must identify an existing supported evidence record."));
+            if (!Enum.IsDefined(review.Decision) || string.IsNullOrWhiteSpace(review.Reviewer) ||
+                string.IsNullOrWhiteSpace(review.Rationale) || review.ReviewedAtUtc == default ||
+                review.ReviewedAtUtc.Offset != TimeSpan.Zero)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(EvidenceReviewEntry), review.Id, "review metadata", review.Id,
+                    "An evidence review entry requires a defined decision, reviewer, rationale, and UTC timestamp."));
+            if (review.SupersedesReviewEntryId is Guid priorId)
+            {
+                if (!reviewEntriesById.TryGetValue(priorId, out var prior))
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(EvidenceReviewEntry), review.Id, "superseded review entry", priorId,
+                        "The superseded review entry does not exist."));
+                else if (prior.SubjectRecordId != review.SubjectRecordId || prior.SubjectRecordType != review.SubjectRecordType)
+                    issues.Add(new WorkspaceIntegrityIssue(nameof(EvidenceReviewEntry), review.Id, "review supersession ownership", priorId,
+                        "A review entry may supersede only an earlier entry for the same evidence subject."));
+            }
+        }
+
+        foreach (var duplicateSuccessor in workspace.EvidenceReviewEntries
+            .Where(item => item.SupersedesReviewEntryId is not null)
+            .GroupBy(item => item.SupersedesReviewEntryId))
+            if (duplicateSuccessor.Count() > 1)
+                issues.Add(new WorkspaceIntegrityIssue(nameof(EvidenceReviewEntry), duplicateSuccessor.Key!.Value,
+                    "multiple superseding reviews", duplicateSuccessor.Key.Value,
+                    "A review entry cannot have more than one superseding successor."));
 
         // Experience composition participates in the same whole-workspace integrity pass.
         // The aggregate validator resolves typed content targets; graph issues are translated
