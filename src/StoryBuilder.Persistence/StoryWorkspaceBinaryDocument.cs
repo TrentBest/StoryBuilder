@@ -11,7 +11,7 @@ namespace StoryBuilder.Persistence;
 /// </summary>
 public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
 {
-    private const int FormatVersion = 13;
+    private const int FormatVersion = 14;
     private static readonly byte[] Magic = Encoding.ASCII.GetBytes("SBW1");
 
     public StoryWorkspaceBinaryDocument()
@@ -64,7 +64,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
             throw new InvalidDataException("The payload is not a StoryBuilder workspace document.");
 
         var version = BinaryCodec.ReadInt32(stream);
-        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or FormatVersion))
+        if (version is not (4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or FormatVersion))
             throw new InvalidDataException($"Unsupported StoryBuilder workspace format version: {version}.");
 
         Workspace = ReadWorkspace(stream, version);
@@ -164,6 +164,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         BinaryCodec.WriteList(stream, workspace.SourceRedactions, WriteSourceRedaction);
         BinaryCodec.WriteList(stream, workspace.SourceAssertions, WriteSourceAssertion);
         BinaryCodec.WriteList(stream, workspace.EvidenceReviewEntries, WriteEvidenceReviewEntry);
+        BinaryCodec.WriteList(stream, workspace.InvestigativeClaims, WriteInvestigativeClaim);
     }
 
     private static StoryWorkspace ReadWorkspace(IBinaryStream stream, int formatVersion)
@@ -225,6 +226,7 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         var sourceRedactions = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceRedaction) : [];
         var sourceAssertions = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadSourceAssertion) : [];
         var evidenceReviewEntries = formatVersion >= 13 ? BinaryCodec.ReadList(stream, ReadEvidenceReviewEntry) : [];
+        var investigativeClaims = formatVersion >= 14 ? BinaryCodec.ReadList(stream, ReadInvestigativeClaim) : [];
 
         var workspace = new StoryWorkspace { Id = id, Name = name, Experience = experience, LegacyProjectSourceJson = legacyProjectSourceJson };
         foreach (var item in timelines) workspace.AddTimeline(item);
@@ -266,11 +268,32 @@ public sealed class StoryWorkspaceBinaryDocument : IBinarySerializable
         foreach (var item in sourceRedactions) workspace.AddSourceRedaction(item);
         foreach (var item in sourceAssertions) workspace.AddSourceAssertion(item);
         foreach (var item in evidenceReviewEntries) workspace.AppendEvidenceReviewEntry(item);
+        foreach (var item in investigativeClaims) workspace.AddInvestigativeClaim(item);
         foreach (var item in publicationApprovals) workspace.AddPublicationApprovalAttestation(item);
         foreach (var item in compositionManifestProvenance) workspace.AddCompositionManifestProvenance(item);
         return workspace;
     }
 
+
+    private static void WriteInvestigativeClaim(IBinaryStream stream, InvestigativeClaim value)
+    {
+        BinaryCodec.WriteGuid(stream, value.Id);
+        BinaryCodec.WriteString(stream, value.Statement);
+        BinaryCodec.WriteEnum(stream, value.State);
+        BinaryCodec.WriteGuidList(stream, value.SupportingAssertionIds);
+        BinaryCodec.WriteGuidList(stream, value.ContradictingAssertionIds);
+        BinaryCodec.WriteDateTimeOffset(stream, value.CreatedAtUtc);
+    }
+
+    private static InvestigativeClaim ReadInvestigativeClaim(IBinaryStream stream) => new()
+    {
+        Id = BinaryCodec.ReadGuid(stream),
+        Statement = BinaryCodec.ReadRequiredString(stream, nameof(InvestigativeClaim.Statement)),
+        State = BinaryCodec.ReadEnum<InvestigativeClaimState>(stream),
+        SupportingAssertionIds = BinaryCodec.ReadGuidList(stream),
+        ContradictingAssertionIds = BinaryCodec.ReadGuidList(stream),
+        CreatedAtUtc = BinaryCodec.ReadDateTimeOffset(stream)
+    };
 
     private static void WriteSourceArtifact(IBinaryStream stream, SourceArtifactRecord value)
     {
