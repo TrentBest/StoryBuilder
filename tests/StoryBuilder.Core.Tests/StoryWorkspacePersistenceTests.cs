@@ -702,7 +702,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatFourteenRetainsAppendOnlyPublicationApprovalAttestations()
+    public void BinaryFormatFifteenRetainsAppendOnlyPublicationApprovalAttestations()
     {
         var session = new StoryBuilderSession("Approval persistence");
         var manuscript = session.CreateManuscript("Approved manuscript");
@@ -741,7 +741,7 @@ public sealed class StoryWorkspacePersistenceTests
         using var output = new MemoryBinaryStream();
         StoryWorkspaceBinaryDocument.FromSession(session).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(14, payload[4]);
+        Assert.Equal(15, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
@@ -755,12 +755,17 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
     [Fact]
-    public void BinaryFormatFourteenWriterPreservesFormatsFourThroughTwelveCompatibility()
+    public void BinaryFormatFifteenWriterPreservesFormatsFourThroughTwelveCompatibility()
     {
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(new StoryWorkspace()).Pack(output);
-        var versionFourteenPayload = output.ToArray();
-        Assert.Equal(14, versionFourteenPayload[4]);
+        var versionFifteenPayload = output.ToArray();
+        Assert.Equal(15, versionFifteenPayload[4]);
+
+        // Format 15 appends entity and alias collections before the unchanged synonym list.
+        var versionFourteenPayload = versionFifteenPayload[..(versionFifteenPayload.Length - 3 * sizeof(int))]
+            .Concat(versionFifteenPayload[^sizeof(int)..]).ToArray();
+        versionFourteenPayload[4] = 14;
 
         // Format 14 appends the investigative-claim collection before the unchanged synonym list.
         var versionThirteenPayload = versionFourteenPayload[..(versionFourteenPayload.Length - 2 * sizeof(int))]
@@ -849,7 +854,7 @@ public sealed class StoryWorkspacePersistenceTests
 
 
     [Fact]
-    public void BinaryFormatFourteenRoundTripsEvidenceProvenanceAndReviewHistory()
+    public void BinaryFormatFifteenRoundTripsEvidenceProvenanceAndReviewHistory()
     {
         var workspace = new StoryWorkspace { Name = "Evidence persistence" };
         var artifact = new SourceArtifactRecord
@@ -915,7 +920,7 @@ public sealed class StoryWorkspacePersistenceTests
 
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(workspace).Pack(output);
-        Assert.Equal(14, output.ToArray()[4]);
+        Assert.Equal(15, output.ToArray()[4]);
 
         using var input = new MemoryBinaryStream(output.ToArray());
         var restored = new StoryWorkspaceBinaryDocument();
