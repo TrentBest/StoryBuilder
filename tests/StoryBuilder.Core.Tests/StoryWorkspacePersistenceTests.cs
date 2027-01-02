@@ -836,4 +836,81 @@ public sealed class StoryWorkspacePersistenceTests
     }
 
 
+
+    [Fact]
+    public void BinaryFormatThirteenRoundTripsEvidenceProvenanceAndReviewHistory()
+    {
+        var workspace = new StoryWorkspace { Name = "Evidence persistence" };
+        var artifact = new SourceArtifactRecord
+        {
+            Title = "Publicly released document",
+            IntakeKind = EvidenceIntakeKind.OfficialPublication,
+            IssuingAuthority = "Publishing authority",
+            CanonicalUri = "https://example.invalid/document",
+            Attribution = "Official release"
+        };
+        var revision = new SourceArtifactRevision
+        {
+            ArtifactId = artifact.Id,
+            RevisionNumber = 1,
+            Sha256 = new string('a', 64),
+            MediaType = "application/pdf",
+            ByteLength = 2048,
+            OriginalFileName = "release.pdf"
+        };
+        var locator = new SourceLocator
+        {
+            ArtifactRevisionId = revision.Id,
+            Kind = SourceLocatorKind.PageLineRange,
+            PageNumber = 4,
+            StartLine = 10,
+            EndLine = 12,
+            LocatorNote = "Visible passage"
+        };
+        var assertion = new SourceAssertion
+        {
+            ArtifactRevisionId = revision.Id,
+            SourceLocatorId = locator.Id,
+            AssertedBy = "Document text",
+            Text = "The document contains this statement."
+        };
+        var redaction = new SourceRedactionAnnotation
+        {
+            SourceLocatorId = locator.Id,
+            VisibleStartOffset = 20,
+            VisibleLength = 8,
+            VisibleMarker = "[REDACTED]"
+        };
+        var review = new EvidenceReviewEntry
+        {
+            SubjectRecordId = assertion.Id,
+            SubjectRecordType = nameof(SourceAssertion),
+            Decision = EvidenceReviewDecision.ContextUnresolved,
+            Reviewer = "Independent reviewer",
+            Rationale = "The surrounding context remains unresolved."
+        };
+        workspace.AddSourceArtifact(artifact);
+        workspace.AddSourceArtifactRevision(revision);
+        workspace.AddSourceLocator(locator);
+        workspace.AddSourceRedaction(redaction);
+        workspace.AddSourceAssertion(assertion);
+        workspace.AppendEvidenceReviewEntry(review);
+
+        using var output = new MemoryBinaryStream();
+        new StoryWorkspaceBinaryDocument(workspace).Pack(output);
+        Assert.Equal(13, output.ToArray()[4]);
+
+        using var input = new MemoryBinaryStream(output.ToArray());
+        var restored = new StoryWorkspaceBinaryDocument();
+        restored.Unpack(input);
+
+        Assert.Equal(artifact, Assert.Single(restored.Workspace.SourceArtifacts));
+        Assert.Equal(revision, Assert.Single(restored.Workspace.SourceArtifactRevisions));
+        Assert.Equal(locator, Assert.Single(restored.Workspace.SourceLocators));
+        Assert.Equal(redaction, Assert.Single(restored.Workspace.SourceRedactions));
+        Assert.Equal(assertion, Assert.Single(restored.Workspace.SourceAssertions));
+        Assert.Equal(review, Assert.Single(restored.Workspace.EvidenceReviewEntries));
+        Assert.Empty(StoryWorkspaceValidator.Validate(restored.Workspace));
+    }
+
 }
