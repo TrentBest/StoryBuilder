@@ -13,6 +13,8 @@ public sealed partial class StoryWorkspace
     private readonly List<SourceAssertion> _sourceAssertions = [];
     private readonly List<EvidenceReviewEntry> _evidenceReviewEntries = [];
     private readonly List<InvestigativeClaim> _investigativeClaims = [];
+    private readonly List<InvestigativeEntity> _investigativeEntities = [];
+    private readonly List<InvestigativeEntityAlias> _investigativeEntityAliases = [];
 
     public IReadOnlyList<SourceArtifactRecord> SourceArtifacts => _sourceArtifacts.AsReadOnly();
     public IReadOnlyList<SourceArtifactRevision> SourceArtifactRevisions => _sourceArtifactRevisions.AsReadOnly();
@@ -21,6 +23,8 @@ public sealed partial class StoryWorkspace
     public IReadOnlyList<SourceAssertion> SourceAssertions => _sourceAssertions.AsReadOnly();
     public IReadOnlyList<EvidenceReviewEntry> EvidenceReviewEntries => _evidenceReviewEntries.AsReadOnly();
     public IReadOnlyList<InvestigativeClaim> InvestigativeClaims => _investigativeClaims.AsReadOnly();
+    public IReadOnlyList<InvestigativeEntity> InvestigativeEntities => _investigativeEntities.AsReadOnly();
+    public IReadOnlyList<InvestigativeEntityAlias> InvestigativeEntityAliases => _investigativeEntityAliases.AsReadOnly();
 
     public void AddSourceArtifact(SourceArtifactRecord artifact)
     {
@@ -96,6 +100,30 @@ public sealed partial class StoryWorkspace
             item.SubjectRecordId == entry.SubjectRecordId && item.SubjectRecordType == entry.SubjectRecordType))
             throw new KeyNotFoundException("A superseded review entry must already exist for the same subject.");
         _evidenceReviewEntries.Add(entry);
+    }
+
+    /// <summary>Adds a real-world investigative entity without resolving it against any other entity.</summary>
+    public void AddInvestigativeEntity(InvestigativeEntity entity)
+    {
+        ArgumentNullException.ThrowIfNull(entity);
+        EnsureUnique(_investigativeEntities.Select(item => item.Id), entity.Id, nameof(entity));
+        if (!Enum.IsDefined(entity.Kind) || string.IsNullOrWhiteSpace(entity.DisplayName) || entity.CreatedAtUtc == default)
+            throw new ArgumentException("An investigative entity requires a defined kind, display name, and timestamp.", nameof(entity));
+        _investigativeEntities.Add(entity);
+    }
+
+    /// <summary>Adds an attributed alias; matching text never merges or resolves entity identities.</summary>
+    public void AddInvestigativeEntityAlias(InvestigativeEntityAlias alias)
+    {
+        ArgumentNullException.ThrowIfNull(alias);
+        EnsureUnique(_investigativeEntityAliases.Select(item => item.Id), alias.Id, nameof(alias));
+        if (!_investigativeEntities.Any(item => item.Id == alias.EntityId))
+            throw new KeyNotFoundException($"Investigative entity '{alias.EntityId}' must exist before an alias can be added.");
+        if (!_sourceAssertions.Any(item => item.Id == alias.SourceAssertionId))
+            throw new KeyNotFoundException($"Source assertion '{alias.SourceAssertionId}' must exist before an alias can be added.");
+        if (string.IsNullOrWhiteSpace(alias.Value) || !Enum.IsDefined(alias.ReviewState) || alias.RecordedAtUtc == default)
+            throw new ArgumentException("An investigative alias requires a value, defined review state, and timestamp.", nameof(alias));
+        _investigativeEntityAliases.Add(alias);
     }
 
     /// <summary>Adds an investigative proposition linked only to source assertions, never raw artifacts.</summary>
