@@ -42,6 +42,11 @@ public enum SourceAssertionKind
     Other
 }
 
+public enum InvestigativeEntityKind
+{
+    Person, Organization, Department, Office, Case, Interview, Event, Document, Other
+}
+
 public enum InvestigativeClaimState
 {
     Draft,
@@ -158,6 +163,27 @@ public sealed record EvidenceReviewEntry
     public Guid? SupersedesReviewEntryId { get; init; }
 }
 
+
+/// <summary>Real-world investigative subject, separate from fictional character and organization records.</summary>
+public sealed record InvestigativeEntity
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public InvestigativeEntityKind Kind { get; init; } = InvestigativeEntityKind.Other;
+    public string DisplayName { get; init; } = string.Empty;
+    public string Description { get; init; } = string.Empty;
+    public DateTimeOffset CreatedAtUtc { get; init; } = DateTimeOffset.UtcNow;
+}
+
+/// <summary>An attributed alternate label; it is not an identity match or merge.</summary>
+public sealed record InvestigativeEntityAlias
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+    public Guid EntityId { get; init; }
+    public Guid SourceAssertionId { get; init; }
+    public string Value { get; init; } = string.Empty;
+    public EvidenceReviewState ReviewState { get; init; } = EvidenceReviewState.Unreviewed;
+    public DateTimeOffset RecordedAtUtc { get; init; } = DateTimeOffset.UtcNow;
+}
 
 /// <summary>
 /// A separately authored investigative proposition. Links point only to attributed source
