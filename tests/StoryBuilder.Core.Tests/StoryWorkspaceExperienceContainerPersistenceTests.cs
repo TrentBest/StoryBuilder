@@ -11,7 +11,7 @@ namespace StoryBuilder.Core.Tests;
 public sealed class StoryWorkspaceExperienceContainerPersistenceTests
 {
     [Fact]
-    public void FormatTwelveRoundTripsNestedExperienceIdentityRevisionAndOrder()
+    public void FormatThirteenRoundTripsNestedExperienceIdentityRevisionAndOrder()
     {
         var workspace = new StoryWorkspace { Name = "Experience persistence" };
         var root = new ExperienceContainerRecord
@@ -43,7 +43,7 @@ public sealed class StoryWorkspaceExperienceContainerPersistenceTests
         using var output = new MemoryBinaryStream();
         new StoryWorkspaceBinaryDocument(workspace).Pack(output);
         var payload = output.ToArray();
-        Assert.Equal(12, payload[4]);
+        Assert.Equal(13, payload[4]);
 
         using var input = new MemoryBinaryStream(payload);
         var restored = new StoryWorkspaceBinaryDocument();
